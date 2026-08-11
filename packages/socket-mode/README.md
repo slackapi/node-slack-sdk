@@ -136,10 +136,25 @@ In the table below, the client's states are listed, which are also the names of 
 
 The client also emits events that are part of its lifecycle, but aren't states. Instead, they represent specific moments that might be helpful to your app. The following table lists these events, their description, and includes the arguments that a listener would receive.
 
-| Event Name    | Arguments            | Description                                |
-| ------------- | -------------------- | ------------------------------------------ |
-| `error`       | `(error)`            | An error has occurred.                     |
-| `slack_event` | `(eventType, event)` | An incoming Slack event has been received. |
+| Event Name    | Arguments            | Description                                                                                                               |
+| ------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `error`       | `(error)`            | An error has occurred.                                                                                                    |
+| `hello`       | `(message)`          | Slack has finalized the connection handshake. Emitted just before `connected`, including for each replacement connection. |
+| `slack_event` | `(eventType, event)` | An incoming Slack event has been received.                                                                                |
+
+The `hello` message reports how many connections are currently open for your app-level token, which is one way to notice that a second instance of your app is running:
+
+```javascript
+socketModeClient.once('hello', ({ num_connections }) => {
+  if (num_connections > 1) {
+    console.warn(`This app token has ${num_connections} open connections.`);
+  }
+});
+```
+
+The example only checks the first `hello`. When Slack refreshes a connection, the client opens the replacement before the old connection closes, so a later `hello` can count both.
+
+The message also carries `debug_info` and `connection_info`, including `debug_info.approximate_connection_time`, an estimate in seconds of how long Slack will keep this connection before refreshing it.
 
 ---
 
