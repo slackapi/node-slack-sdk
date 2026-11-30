@@ -564,18 +564,18 @@ export class WebClient extends Methods {
    * @returns An array of file upload entries
    */
   private async getAllFileUploads(options: FilesUploadV2Arguments): Promise<FileUploadV2Job[]> {
-    let fileUploads: FileUploadV2Job[] = [];
+    const fileUploads: Promise<FileUploadV2Job | FileUploadV2Job[]>[] = [];
 
     // add single file data to uploads if file or content exists at the top level
     if ('file' in options || 'content' in options) {
-      fileUploads.push(await getFileUploadJob(options, this.logger));
+      fileUploads.push(getFileUploadJob(options, this.logger));
     }
 
     // add multiple files data when file_uploads is supplied
     if ('file_uploads' in options) {
-      fileUploads = fileUploads.concat(await getMultipleFileUploadJobs(options, this.logger));
+      fileUploads.push(getMultipleFileUploadJobs(options, this.logger));
     }
-    return fileUploads;
+    return (await Promise.all(fileUploads)).flat();
   }
 
   /**

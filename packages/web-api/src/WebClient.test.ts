@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import zlib from 'node:zlib';
 import type { ContextActionsBlock } from '@slack/types';
@@ -8,6 +9,7 @@ import sinon from 'sinon';
 import {
   ErrorCode,
   SlackError,
+  WebAPIFileUploadReadFileDataError,
   WebAPIHTTPError,
   WebAPIPlatformError,
   WebAPIRateLimitedError,
@@ -1875,6 +1877,22 @@ describe('WebClient', () => {
       // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
       const res = await client.getAllFileUploads(entryWithFileUploadsAndSingleFile);
       assert.strictEqual(res.length, 5);
+    });
+    it('rejects when a file_uploads stream errors while the top level file is read', async () => {
+      const slowFile = new Readable({ read() {} });
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const options = {
+        file: slowFile,
+        filename: 'slow.txt',
+        channel_id: 'C1234',
+        file_uploads: [{ file: missingFile, filename: 'missing.txt' }],
+      };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), (err: unknown) => {
+        assert.ok(err instanceof WebAPIFileUploadReadFileDataError);
+        assert.strictEqual((err.cause as NodeJS.ErrnoException).code, 'ENOENT');
+        return true;
+      });
     });
     it('handles multiple files with a single channel_id, initial_comment and/or thread_ts', async () => {
       const validPattern = {

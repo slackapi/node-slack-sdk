@@ -93,7 +93,7 @@ export async function getMultipleFileUploadJobs(
   if ('file_uploads' in options) {
     // go through each file_upload and create a job for it
     return Promise.all(
-      options.file_uploads.map((upload) => {
+      options.file_uploads.map(async (upload) => {
         // ensure no omitted properties included in files_upload entry
         // these properties are valid only at the top-level, not
         // inside file_uploads.
