@@ -9,6 +9,7 @@ import sinon from 'sinon';
 import {
   ErrorCode,
   SlackError,
+  WebAPIFileUploadInvalidArgumentsError,
   WebAPIFileUploadReadFileDataError,
   WebAPIHTTPError,
   WebAPIPlatformError,
@@ -1901,6 +1902,26 @@ describe('WebClient', () => {
         assert.strictEqual((err.cause as NodeJS.ErrnoException).code, 'ENOENT');
         return true;
       });
+    });
+    it('rejects an invalid file_uploads entry without crashing on its unread stream', async () => {
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const options = {
+        channel_id: 'C1234',
+        // channel_id is only valid at the top level, so this entry is never read
+        file_uploads: [{ file: missingFile, filename: 'missing.txt', channel_id: 'C1234' }],
+      };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), WebAPIFileUploadInvalidArgumentsError);
+      await closed;
+    });
+    it('rejects invalid top level channels without crashing on the unread file stream', async () => {
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const options = { file: missingFile, filename: 'missing.txt', channels: 'C1234,C5678' };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), WebAPIFileUploadInvalidArgumentsError);
+      await closed;
     });
     it('handles multiple files with a single channel_id, initial_comment and/or thread_ts', async () => {
       const validPattern = {

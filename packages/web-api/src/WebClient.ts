@@ -6,7 +6,12 @@ import pQueue from 'p-queue';
 import pRetry, { AbortError } from 'p-retry';
 import { ChatStreamer, type ChatStreamerOptions } from './chat-stream';
 import { SlackError, WebAPIHTTPError, WebAPIPlatformError, WebAPIRateLimitedError, WebAPIRequestError } from './errors';
-import { getAllFileUploadsToComplete, getFileUploadJob, getMultipleFileUploadJobs } from './file-upload';
+import {
+  getAllFileUploadsToComplete,
+  getFileUploadJob,
+  getMultipleFileUploadJobs,
+  handleUnreadFileStreamErrors,
+} from './file-upload';
 import delay from './helpers';
 import { getUserAgent } from './instrument';
 import { getLogger, type Logger, LogLevel } from './logger';
@@ -564,6 +569,8 @@ export class WebClient extends Methods {
    * @returns An array of file upload entries
    */
   private async getAllFileUploads(options: FilesUploadV2Arguments): Promise<FileUploadV2Job[]> {
+    handleUnreadFileStreamErrors(options);
+
     // start every job before awaiting any, so each file stream has an error listener while the others are read
     const fileUploads: Promise<FileUploadV2Job | FileUploadV2Job[]>[] = [];
 
