@@ -92,7 +92,6 @@ export async function getMultipleFileUploadJobs(
 ): Promise<FileUploadV2Job[]> {
   if ('file_uploads' in options) {
     // go through each file_upload and create a job for it
-    // async, so an invalid entry rejects its own job instead of skipping the later entries and their streams
     return Promise.all(
       options.file_uploads.map(async (upload) => {
         // ensure no omitted properties included in files_upload entry

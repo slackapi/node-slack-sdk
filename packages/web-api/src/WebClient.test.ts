@@ -1880,15 +1880,7 @@ describe('WebClient', () => {
       assert.strictEqual(res.length, 5);
     });
     it('rejects when a file_uploads stream errors while the top level file is read', async () => {
-      // the top level file is still being read when the file_uploads stream fails
-      const slowFile = new Readable({
-        read() {
-          setTimeout(() => {
-            this.push('slow data');
-            this.push(null);
-          }, 20);
-        },
-      });
+      const slowFile = new Readable({ read() {} });
       const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
       const options = {
         file: slowFile,

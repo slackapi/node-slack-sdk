@@ -167,16 +167,12 @@ describe('file-upload', () => {
     it('rejects an invalid entry without leaving the later entry streams unread', async () => {
       const missingFile = createReadStream('./test/fixtures/does-not-exist.txt');
       const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const entryWithNestedChannelId = { content: 'howdy world!', filename: 'hello.txt', channel_id: 'C12345' };
       const invalid = {
         channel_id: 'C12345',
-        file_uploads: [
-          // channel_id is only valid at the top level
-          { content: 'howdy world!', filename: 'hello.txt', channel_id: 'C12345' },
-          { file: missingFile, filename: 'missing.txt' },
-        ],
+        file_uploads: [entryWithNestedChannelId, { file: missingFile, filename: 'missing.txt' }],
       };
       await assert.rejects(getMultipleFileUploadJobs(invalid, logger), WebAPIFileUploadInvalidArgumentsError);
-      // the later stream fails once it opens, which crashes the process unless it is being read
       await closed;
     });
   });
