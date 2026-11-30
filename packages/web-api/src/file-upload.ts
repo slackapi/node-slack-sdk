@@ -157,11 +157,17 @@ export function handleUnreadFileStreamErrors(options: FilesUploadV2Arguments): v
     uploads.push(...options.file_uploads);
   }
   for (const upload of uploads) {
-    if ('file' in upload && upload.file instanceof Readable) {
-      upload.file.on('error', () => {});
+    if (
+      'file' in upload &&
+      upload.file instanceof Readable &&
+      !upload.file.listeners('error').includes(ignoreUnreadFileStreamError)
+    ) {
+      upload.file.once('error', ignoreUnreadFileStreamError);
     }
   }
 }
+
+function ignoreUnreadFileStreamError(): void {}
 
 // Helpers to build the FileUploadJob
 

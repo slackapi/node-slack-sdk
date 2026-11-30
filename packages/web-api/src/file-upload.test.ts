@@ -22,6 +22,7 @@ import {
   getFileDataLength,
   getFileUploadJob,
   getMultipleFileUploadJobs,
+  handleUnreadFileStreamErrors,
 } from './file-upload';
 import type { Logger } from './logger';
 import type { FileUploadBinaryContents, FileUploadStringContents } from './types/request/files';
@@ -177,6 +178,22 @@ describe('file-upload', () => {
       await assert.rejects(getMultipleFileUploadJobs(invalid, logger), WebAPIFileUploadInvalidArgumentsError);
       // the later stream fails once it opens, which crashes the process unless it is being read
       await closed;
+    });
+  });
+  describe('handleUnreadFileStreamErrors', () => {
+    it('adds one error listener to each file stream, however often it runs', () => {
+      const file = Readable.from(['top level']);
+      const entry = Readable.from(['entry']);
+      const options = {
+        channel_id: 'C12345',
+        file,
+        filename: 'a.txt',
+        file_uploads: [{ file: entry, filename: 'b.txt' }],
+      };
+      handleUnreadFileStreamErrors(options);
+      handleUnreadFileStreamErrors(options);
+      assert.strictEqual(file.listenerCount('error'), 1);
+      assert.strictEqual(entry.listenerCount('error'), 1);
     });
   });
   describe('getFileData', () => {
