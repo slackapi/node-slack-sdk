@@ -143,13 +143,6 @@ export async function getMultipleFileUploadJobs(
   throw new Error(buildFilesUploadMissingMessage());
 }
 
-/**
- * Adds an error listener to every file stream in the upload, so a stream that is
- * never read still can't crash the process. That happens when validation rejects
- * the upload before its stream is read. A stream that is read rejects the upload
- * with its own error, from the listener in `getFileDataAsStream`.
- * @param options provided by user
- */
 export function handleUnreadFileStreamErrors(options: FilesUploadV2Arguments): void {
   const uploads: (FilesUploadV2Arguments | FileUploadV2)[] = [options];
   if ('file_uploads' in options && Array.isArray(options.file_uploads)) {

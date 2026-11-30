@@ -1895,12 +1895,11 @@ describe('WebClient', () => {
         return true;
       });
     });
-    it('rejects an invalid file_uploads entry without crashing on its unread stream', async () => {
+    it('rejects a file_uploads entry with a top-level-only channel_id without crashing on its unread stream', async () => {
       const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
       const closed = new Promise((resolve) => missingFile.on('close', resolve));
       const options = {
         channel_id: 'C1234',
-        // channel_id is only valid at the top level, so this entry is never read
         file_uploads: [{ file: missingFile, filename: 'missing.txt', channel_id: 'C1234' }],
       };
       // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
