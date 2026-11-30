@@ -22,6 +22,7 @@ import {
   getFileDataLength,
   getFileUploadJob,
   getMultipleFileUploadJobs,
+  handleUnreadFileStreamErrors,
 } from './file-upload';
 import type { Logger } from './logger';
 import type { FileUploadBinaryContents, FileUploadStringContents } from './types/request/files';
@@ -173,6 +174,29 @@ describe('file-upload', () => {
       };
       await assert.rejects(getMultipleFileUploadJobs(invalid, logger), WebAPIFileUploadInvalidArgumentsError);
       await closed;
+    });
+  });
+  describe('handleUnreadFileStreamErrors', () => {
+    it('adds one error listener to each file stream, however often it runs', () => {
+      const file = Readable.from(['top level']);
+      const entry = Readable.from(['entry']);
+      const options = {
+        channel_id: 'C12345',
+        file,
+        filename: 'a.txt',
+        file_uploads: [{ file: entry, filename: 'b.txt' }],
+      };
+      handleUnreadFileStreamErrors(options);
+      handleUnreadFileStreamErrors(options);
+      assert.strictEqual(file.listenerCount('error'), 1);
+      assert.strictEqual(entry.listenerCount('error'), 1);
+    });
+    it('adds error listeners to the file_uploads entries after a null entry', () => {
+      const entry = Readable.from(['entry']);
+      const options = { channel_id: 'C12345', file_uploads: [null, { file: entry, filename: 'b.txt' }] };
+      // @ts-expect-error a null entry is not a valid upload
+      handleUnreadFileStreamErrors(options);
+      assert.strictEqual(entry.listenerCount('error'), 1);
     });
   });
   describe('getFileData', () => {

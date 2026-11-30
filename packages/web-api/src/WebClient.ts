@@ -6,7 +6,12 @@ import pQueue from 'p-queue';
 import pRetry, { AbortError } from 'p-retry';
 import { ChatStreamer, type ChatStreamerOptions } from './chat-stream';
 import { SlackError, WebAPIHTTPError, WebAPIPlatformError, WebAPIRateLimitedError, WebAPIRequestError } from './errors';
-import { getAllFileUploadsToComplete, getFileUploadJob, getMultipleFileUploadJobs } from './file-upload';
+import {
+  getAllFileUploadsToComplete,
+  getFileUploadJob,
+  getMultipleFileUploadJobs,
+  handleUnreadFileStreamErrors,
+} from './file-upload';
 import delay from './helpers';
 import { getUserAgent } from './instrument';
 import { getLogger, type Logger, LogLevel } from './logger';
@@ -564,6 +569,8 @@ export class WebClient extends Methods {
    * @returns An array of file upload entries
    */
   private async getAllFileUploads(options: FilesUploadV2Arguments): Promise<FileUploadV2Job[]> {
+    handleUnreadFileStreamErrors(options);
+
     const fileUploads: Promise<FileUploadV2Job | FileUploadV2Job[]>[] = [];
 
     // add single file data to uploads if file or content exists at the top level
