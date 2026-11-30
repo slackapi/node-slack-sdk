@@ -188,9 +188,12 @@ describe('file-upload', () => {
         channel_id: 'C12345',
         file,
         filename: 'a.txt',
-        file_uploads: [{ file: entry, filename: 'b.txt' }],
+        // a null entry from a JavaScript caller must not stop the later entries from being handled
+        file_uploads: [null, { file: entry, filename: 'b.txt' }],
       };
+      // @ts-expect-error a null entry is not a valid upload
       handleUnreadFileStreamErrors(options);
+      // @ts-expect-error a null entry is not a valid upload
       handleUnreadFileStreamErrors(options);
       assert.strictEqual(file.listenerCount('error'), 1);
       assert.strictEqual(entry.listenerCount('error'), 1);

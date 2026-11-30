@@ -158,6 +158,8 @@ export function handleUnreadFileStreamErrors(options: FilesUploadV2Arguments): v
   }
   for (const upload of uploads) {
     if (
+      typeof upload === 'object' &&
+      upload !== null &&
       'file' in upload &&
       upload.file instanceof Readable &&
       !upload.file.listeners('error').includes(ignoreUnreadFileStreamError)
