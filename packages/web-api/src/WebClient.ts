@@ -564,7 +564,6 @@ export class WebClient extends Methods {
    * @returns An array of file upload entries
    */
   private async getAllFileUploads(options: FilesUploadV2Arguments): Promise<FileUploadV2Job[]> {
-    // start every job before awaiting any, so each file stream has an error listener while the others are read
     const fileUploads: Promise<FileUploadV2Job | FileUploadV2Job[]>[] = [];
 
     // add single file data to uploads if file or content exists at the top level
