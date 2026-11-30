@@ -163,6 +163,21 @@ describe('file-upload', () => {
       assert.ok(res[0].length);
       assert.ok(res[1].length);
     });
+    it('rejects an invalid entry without leaving the later entry streams unread', async () => {
+      const missingFile = createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const invalid = {
+        channel_id: 'C12345',
+        file_uploads: [
+          // channel_id is only valid at the top level
+          { content: 'howdy world!', filename: 'hello.txt', channel_id: 'C12345' },
+          { file: missingFile, filename: 'missing.txt' },
+        ],
+      };
+      await assert.rejects(getMultipleFileUploadJobs(invalid, logger), WebAPIFileUploadInvalidArgumentsError);
+      // the later stream fails once it opens, which crashes the process unless it is being read
+      await closed;
+    });
   });
   describe('getFileData', () => {
     it('throws an error with missing file or content', async () => {
