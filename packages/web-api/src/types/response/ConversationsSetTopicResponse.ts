@@ -41,6 +41,7 @@ export interface Channel {
   pending_connected_team_ids?: string[];
   pending_shared?: string[];
   previous_names?: string[];
+  properties?: Properties;
   purpose?: Purpose;
   shared_team_ids?: string[];
   topic?: Purpose;
@@ -51,10 +52,13 @@ export interface Channel {
 export interface Latest { // Manual addition pending regeneration
   subtype?: string;
   text?: string;
+  topic?: string;
   ts?: string;
   type?: string;
   user?: string;
 }
+
+export type Properties = {};
 
 export interface Purpose {
   creator?: string;

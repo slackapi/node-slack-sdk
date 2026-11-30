@@ -6,48 +6,48 @@
 type BlocksValidateResponse = WebAPICallResult & object;
 ```
 
-Defined in: [packages/web-api/src/types/response/BlocksValidateResponse.ts:12](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/response/BlocksValidateResponse.ts#L12)
+Defined in: [packages/web-api/src/types/response/BlocksValidateResponse.ts:11](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/response/BlocksValidateResponse.ts#L11)
 
 ## Type Declaration
 
 ### error?
 
 ```ts
-optional error?: string;
+error?: string;
 ```
 
 ### errors?
 
 ```ts
-optional errors?: Error[];
+errors?: Error[];
 ```
 
 ### needed?
 
 ```ts
-optional needed?: string;
+needed?: string;
 ```
 
 ### ok?
 
 ```ts
-optional ok?: boolean;
+ok?: boolean;
 ```
 
 ### provided?
 
 ```ts
-optional provided?: string;
+provided?: string;
 ```
 
 ### response\_metadata?
 
 ```ts
-optional response_metadata?: ResponseMetadata;
+response_metadata?: ResponseMetadata;
 ```
 
 ### warning?
 
 ```ts
-optional warning?: string;
+warning?: string;
 ```

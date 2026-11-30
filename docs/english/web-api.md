@@ -19,8 +19,8 @@ We recommend you read our documentation on [Basic app setup](/quickstart).
 This article contains the steps you must follow to get your access token:
 
 1. [Create a new Slack application](/quickstart)
-2. [Set permissions your app will request](/quickstart#scopes)
-3. [Install the app to a workspace](/quickstart#installing)
+2. [Set permissions your app will request](/app-management/quickstart-app-settings#scopes)
+3. [Install the app to a workspace](/app-management/quickstart-app-settings#installing)
 4. Finally, get your access token
 
 You can also read the [Getting Started guide](/tools/node-slack-sdk/getting-started) which guides
@@ -99,7 +99,7 @@ If you're using an editor that supports TypeScript, even if you're not using Typ
 you'll get hints for all of the arguments each method supports. This saves time by reducing the number of
 times you need to open a webpage to check the reference. More information about [using TypeScript here](/tools/node-slack-sdk/typescript).
 
-Use the [Block Kit Builder](https://api.slack.com/tools/block-kit-builder) for a playground
+Use the [Block Kit Builder](https://app.slack.com/block-kit-builder) for a playground
 where you can prototype your message's look and feel.
 
 <details>
@@ -498,7 +498,7 @@ are marked "public" when shared to a provided `channel_id`.
 Multiple files can also be uploaded at once, without needing to write a loop, using the `files_uploads` parameter. This
 accepts similar attributes as a single file:
 
-* `alt_text`: A description of images for a screen-reader.
+* `alt_txt`: A description of images for a screen-reader.
 * `content`: The file contents as a string. If omitted, `file` must be provided.
 * `file`: The file path or data to upload. If omitted, `content` must be provided.
 * `filename`: The name of the file.
@@ -633,33 +633,34 @@ Please note
 
 ---
 
-## Proxy requests with a custom agent
+## Proxy requests
 
-The client allows you to customize the HTTP
-[`Agent`](https://nodejs.org/docs/latest/api/http.html#http_class_http_agent) used to create the connection to Slack.
-Using this option is the best way to make all requests from your app through a proxy, which is a common requirement in
-many corporate settings.
+The client sends requests with the [`fetch`](https://nodejs.org/docs/latest/api/globals.html#fetch) built into Node.js, which can route all requests from your app through a proxy. This is a common requirement in many corporate settings.
 
-In order to create an `Agent` from some proxy information (such as a host, port, username, and password), you can use
-one of many npm packages. We recommend [`https-proxy-agent`](https://www.npmjs.com/package/https-proxy-agent). Start
-by installing this package and saving it to your `package.json`.
+Set the [`NODE_USE_ENV_PROXY`](https://nodejs.org/docs/latest/api/cli.html#node_use_env_proxy1) environment variable to route requests through the proxy in your `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY` environment variables. This requires Node.js v22.21.0, v24.0.0, or later.
 
 ```shell
-$ npm install https-proxy-agent
+$ NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://corporate.proxy:8080 node app.js
 ```
 
-Import the `HttpsProxyAgent` class, and create an instance that can be used as the `agent` option of the `WebClient`.
+On Node.js v24.14.0 and later, you can instead call [`http.setGlobalProxyFromEnv()`](https://nodejs.org/docs/latest/api/http.html#httpsetglobalproxyfromenvproxyenv) once at startup.
+
+To use a proxy with a single `WebClient` or with an earlier version of Node.js, pass a `fetch` option with an [undici](https://undici.nodejs.org/) `ProxyAgent` as the `dispatcher`. Install the undici major version that matches your version of Node.js from the [long-term support table](https://undici.nodejs.org/#long-term-support), such as `undici@7` for Node.js v24.
+
+```shell
+$ npm install undici@7
+```
 
 ```javascript
-const { WebClient } = require('@slack/web-api');
-const HttpsProxyAgent = require('https-proxy-agent');
+import { WebClient } from '@slack/web-api';
+import { ProxyAgent } from 'undici';
+
 const token = process.env.SLACK_TOKEN;
+const dispatcher = new ProxyAgent('http://corporate.proxy:8080');
 
-// One of the ways you can configure HttpsProxyAgent is using a simple string.
-// See: https://github.com/TooTallNate/node-https-proxy-agent for more options
-const proxy = new HttpsProxyAgent(process.env.http_proxy || 'http://168.63.76.32:3128');
-
-const web = new WebClient(token, { agent: proxy });
+const web = new WebClient(token, {
+  fetch: (input, init) => globalThis.fetch(input, { ...init, dispatcher }),
+});
 
 // All API method calls will now go through the proxy
 ```

@@ -29,6 +29,7 @@ export interface Channel {
   is_archived?: boolean;
   is_channel?: boolean;
   is_ext_shared?: boolean;
+  is_file?: boolean;
   is_general?: boolean;
   is_global_shared?: boolean;
   is_group?: boolean;
@@ -37,6 +38,7 @@ export interface Channel {
   is_moved?: number;
   is_mpim?: boolean;
   is_non_threadable?: boolean;
+  is_open?: boolean;
   is_org_default?: boolean;
   is_org_mandatory?: boolean;
   is_org_shared?: boolean;
@@ -62,10 +64,46 @@ export interface Channel {
 }
 
 export interface Properties {
+  agent_session?: AgentSession;
+  code_channel?: CodeChannel;
   has_slack_connect_invite_created?: boolean;
   is_dormant?: boolean;
+  record_channel?: RecordChannel;
   tabs?: Tab[];
   tabz?: Tabz[];
+}
+
+export interface AgentSession {
+  agent_bot_user_ids?: string[];
+  encoded_agent_bot_user_ids?: string[];
+  encoded_initiator_user_id?: string;
+  origin_link?: OriginLink;
+  status?: string;
+  title?: string;
+}
+
+export interface OriginLink {
+  channel_id?: string;
+  ts?: string;
+}
+
+export interface CodeChannel {
+  context_bar_items?: ContextBarItem[];
+}
+
+export interface ContextBarItem {
+  bot_user_id?: string;
+  icon?: string;
+  key?: string;
+  label?: string;
+  url?: string;
+}
+
+export interface RecordChannel {
+  record_id?: string;
+  record_label?: string;
+  record_label_plural?: string;
+  record_type?: string;
 }
 
 export interface Tab {

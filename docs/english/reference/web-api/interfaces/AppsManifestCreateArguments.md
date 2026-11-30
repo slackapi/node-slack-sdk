@@ -2,7 +2,7 @@
 
 # Interface: AppsManifestCreateArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:15](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L15)
+Defined in: [packages/web-api/src/types/request/apps.ts:34](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L34)
 
 ## Extends
 
@@ -16,14 +16,14 @@ Defined in: [packages/web-api/src/types/request/apps.ts:15](https://github.com/s
 manifest: Manifest;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:16](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L16)
+Defined in: [packages/web-api/src/types/request/apps.ts:35](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L35)
 
 ***
 
 ### token?
 
 ```ts
-optional token?: string;
+token?: string;
 ```
 
 Defined in: [packages/web-api/src/types/request/common.ts:43](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L43)
@@ -34,6 +34,4 @@ Overridable authentication token bearing required scopes.
 
 #### Inherited from
 
-```ts
-TokenOverridable.token
-```
+`TokenOverridable.token`

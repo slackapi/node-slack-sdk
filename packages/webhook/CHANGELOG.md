@@ -1,5 +1,25 @@
 # @slack/webhook
 
+## 8.1.0
+
+### Minor Changes
+
+- c043b50: feat: warn when a URL pattern mismatches the webhook class
+
+  `IncomingWebhook` and `WebhookTrigger` now accept optional `logger` and `logLevel` options. On construction, `IncomingWebhook` warns when the URL contains `/triggers/` and `WebhookTrigger` warns when the URL contains `/services/`, so a URL used with the wrong class shows up in the logs before anything is sent.
+
+### Patch Changes
+
+- 713f176: fix: use the `fetch`, `timeout` and `retryConfig` given to `IncomingWebhook.send()`
+
+  `send()` accepted these options but only used the ones given to the constructor. Options given to `send()` now apply to that call, and fall back to the constructor's when left out.
+- 8011e1d: fix: stop `IncomingWebhook.send()` from posting the `timeout` and `retryConfig` options
+
+  These options were already removed from the constructor defaults, but options given to `send()` were merged in afterward and posted in the payload. They're now removed from every payload before it's sent.
+- Updated dependencies [fd8f6dd]
+- Updated dependencies [bce2a92]
+  - @slack/types@3.3.1
+
 ## 8.0.2
 
 ### Patch Changes
@@ -26,7 +46,6 @@
 - fc98c8c: Restructured error classes to use proper `Error` subclasses extending a new `SlackWebhookError` base class.
 
   **Breaking changes to `IncomingWebhookHTTPError`:**
-
   - The `original` property has been removed. HTTP response details are now direct properties:
     - `statusCode: number`
     - `statusMessage: string`
@@ -34,11 +53,9 @@
   - Migrate from `error.original.response.status` to `error.statusCode`, `error.original.response.data` to `error.body`, etc.
 
   **Breaking changes to `IncomingWebhookRequestError`:**
-
   - The `original` property is now a standard `Error` (previously it was an `AxiosError`). The original error is also available via the standard `cause` property.
 
   **Removed factory functions** (use `new` with the corresponding class instead):
-
   - `requestErrorWithOriginal()` → `new IncomingWebhookRequestError(original)`
   - `httpErrorWithOriginal()` → `new IncomingWebhookHTTPError(statusCode, statusMessage, body)`
   - `errorWithCode()` — Use the specific error class directly.
@@ -50,8 +67,8 @@
 - fc98c8c: Replaced `axios` with the standard Fetch API for HTTP transport.
 
   **Removed options from `IncomingWebhookDefaultArguments`:**
-
   - **`agent`** — Use the new `fetch` option to provide a custom fetch implementation with proxy or TLS support. For proxies, prefer the built-in `http.setGlobalProxyFromEnv()` or `NODE_USE_ENV_PROXY=1` (Node.js 24+). For advanced use cases:
+
     ```ts
     import { fetch, Agent } from "undici";
     const webhook = new IncomingWebhook(url, {
