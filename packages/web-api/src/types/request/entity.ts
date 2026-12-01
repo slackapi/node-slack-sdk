@@ -9,23 +9,17 @@ import type { TokenOverridable } from './common';
 
 interface EntityComment {
   /** @description The comment content. Provide one of `comment.blocks` or `comment.value`. */
-  comment:
-    | {
-        /** @description A rich text block containing the comment content. */
-        blocks: RichTextBlock;
-        format?: never;
-        value?: never;
-      }
-    | {
-        /** @description If set to `"markdown"`, the `comment.value` will be formatted as markdown. */
-        format?: 'markdown';
-        /**
-         * @description Plain or markdown string containing the comment content. This will be used if `blocks` is not
-         * present on the comment object.
-         */
-        value: string;
-        blocks?: never;
-      };
+  comment: {
+    /** @description A rich text block containing the comment content. */
+    blocks?: RichTextBlock;
+    /** @description If set to `"markdown"`, the `comment.value` will be formatted as markdown. */
+    format?: 'markdown';
+    /**
+     * @description Plain or markdown string containing the comment content. This will be used if `blocks` is not
+     * present on the comment object.
+     */
+    value?: string;
+  };
   /**
    * @description A unique ID sourced from your app and associated with the comment. It will be used if editing a
    * comment.
