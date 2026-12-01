@@ -27,6 +27,7 @@ export { ChatStreamer, ChatStreamerOptions } from './chat-stream';
 
 export {
   FetchFunction,
+  FilesUploadV2Response,
   PageAccumulator,
   PageReducer,
   PaginatePredicate,

@@ -26,7 +26,6 @@ import type {
   AdminAnalyticsPublicChannelMetadataDetails,
   FilesCompleteUploadExternalResponse,
   FilesGetUploadURLExternalResponse,
-  FilesUploadV2Response,
 } from './types/response';
 
 /*
@@ -90,6 +89,15 @@ export interface WebAPICallResult {
     messages?: string[];
   };
 }
+
+export type FilesUploadV2Response = WebAPICallResult & {
+  error?: string;
+  files: FilesCompleteUploadExternalResponse[];
+  needed?: string;
+  ok?: boolean;
+  provided?: string;
+  warning?: string;
+};
 
 // NOTE: should there be an async predicate?
 export type PaginatePredicate = (page: WebAPICallResult) => boolean | undefined | undefined;

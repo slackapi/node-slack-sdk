@@ -523,7 +523,6 @@ import type {
   FilesRemoteUpdateResponse,
   FilesRevokePublicURLResponse,
   FilesSharedPublicURLResponse,
-  FilesUploadV2Response,
   FunctionsCompleteErrorResponse,
   FunctionsCompleteSuccessResponse,
   MigrationExchangeResponse,
@@ -609,7 +608,7 @@ import type {
   WorkflowsFeaturedSetResponse,
 } from './types/response/index';
 
-import { type WebAPICallResult, WebClient, type WebClientEvent } from './WebClient';
+import { type FilesUploadV2Response, type WebAPICallResult, WebClient, type WebClientEvent } from './WebClient';
 
 /**
  * Generic method definition

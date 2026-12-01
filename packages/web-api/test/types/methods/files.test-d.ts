@@ -1,6 +1,5 @@
 import { expectAssignable, expectError, expectType } from 'tsd';
-import type { FilesUploadV2Response } from '../../../src/types/response/FilesUploadV2Response';
-import { WebClient } from '../../../src/WebClient';
+import { type FilesUploadV2Response, WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
 
