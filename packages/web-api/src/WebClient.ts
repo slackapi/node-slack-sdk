@@ -6,7 +6,12 @@ import pQueue from 'p-queue';
 import pRetry, { AbortError } from 'p-retry';
 import { ChatStreamer, type ChatStreamerOptions } from './chat-stream';
 import { SlackError, WebAPIHTTPError, WebAPIPlatformError, WebAPIRateLimitedError, WebAPIRequestError } from './errors';
-import { getAllFileUploadsToComplete, getFileUploadJob, getMultipleFileUploadJobs } from './file-upload';
+import {
+  getAllFileUploadsToComplete,
+  getFileUploadJob,
+  getMultipleFileUploadJobs,
+  handleUnreadFileStreamErrors,
+} from './file-upload';
 import delay from './helpers';
 import { getUserAgent } from './instrument';
 import { getLogger, type Logger, LogLevel } from './logger';
@@ -564,18 +569,20 @@ export class WebClient extends Methods {
    * @returns An array of file upload entries
    */
   private async getAllFileUploads(options: FilesUploadV2Arguments): Promise<FileUploadV2Job[]> {
-    let fileUploads: FileUploadV2Job[] = [];
+    handleUnreadFileStreamErrors(options);
+
+    const fileUploads: Promise<FileUploadV2Job | FileUploadV2Job[]>[] = [];
 
     // add single file data to uploads if file or content exists at the top level
     if ('file' in options || 'content' in options) {
-      fileUploads.push(await getFileUploadJob(options, this.logger));
+      fileUploads.push(getFileUploadJob(options, this.logger));
     }
 
     // add multiple files data when file_uploads is supplied
     if ('file_uploads' in options) {
-      fileUploads = fileUploads.concat(await getMultipleFileUploadJobs(options, this.logger));
+      fileUploads.push(getMultipleFileUploadJobs(options, this.logger));
     }
-    return fileUploads;
+    return (await Promise.all(fileUploads)).flat();
   }
 
   /**
