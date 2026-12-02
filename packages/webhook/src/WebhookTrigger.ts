@@ -49,7 +49,8 @@ export class WebhookTrigger {
     }
 
     this.url = url;
-    this.fetchFn = defaults.fetch ?? globalThis.fetch;
+    const { fetch = globalThis.fetch } = defaults;
+    this.fetchFn = (input, init) => fetch(input, init);
     this.timeout = defaults.timeout ?? 0;
     this.retryConfig = defaults.retryConfig ?? { retries: 0 };
     this.headers = {
@@ -85,7 +86,7 @@ export class WebhookTrigger {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify(payload),
-          redirect: 'error',
+          redirect: 'manual',
           signal,
         });
 
