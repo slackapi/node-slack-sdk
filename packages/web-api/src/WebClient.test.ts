@@ -1246,7 +1246,6 @@ describe('WebClient', () => {
 
     it('should call the fetch function without the WebClient as its `this`', async () => {
       let receivedThis: unknown = 'not called';
-      // A regular function (not an arrow) so that `this` reflects how it was invoked, like Cloudflare Workers' fetch
       const strictFetch = async function (this: unknown): Promise<Response> {
         receivedThis = this;
         if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');

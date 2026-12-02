@@ -2,4 +2,4 @@
 "@slack/web-api": patch
 ---
 
-fix: call the configured `fetch` without `this` bound to the `WebClient`, so the default global `fetch` works on runtimes such as Cloudflare Workers that throw "Illegal invocation" otherwise
+fix(web-api): call the configured `fetch` without the `WebClient` as its `this`, so a strict global `fetch` no longer throws "Illegal invocation"
