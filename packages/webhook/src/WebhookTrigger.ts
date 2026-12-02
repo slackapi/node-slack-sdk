@@ -49,8 +49,7 @@ export class WebhookTrigger {
     }
 
     this.url = url;
-    const resolvedFetch = defaults.fetch ?? globalThis.fetch;
-    this.fetchFn = (input, init) => resolvedFetch(input, init);
+    this.fetchFn = defaults.fetch ?? globalThis.fetch;
     this.timeout = defaults.timeout ?? 0;
     this.retryConfig = defaults.retryConfig ?? { retries: 0 };
     this.headers = {
@@ -79,7 +78,8 @@ export class WebhookTrigger {
       const signal = this.timeout > 0 ? AbortSignal.timeout(this.timeout) : undefined;
 
       try {
-        const response = await this.fetchFn(this.url, {
+        const fetchFn = this.fetchFn;
+        const response = await fetchFn(this.url, {
           method: 'POST',
           headers: {
             ...this.headers,

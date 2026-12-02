@@ -203,7 +203,7 @@ describe('IncomingWebhook', () => {
 
     describe('when the response is a redirect', () => {
       it('should reject with an HTTPError without following it', async () => {
-        const redirectTarget = nock('https://elsewhere.example').post('/').reply(200, 'ok');
+        const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, 'ok');
         const scope = nock('https://hooks.slack.com')
           .post(/services/)
           .reply(302, '', { Location: 'https://elsewhere.example/' });
