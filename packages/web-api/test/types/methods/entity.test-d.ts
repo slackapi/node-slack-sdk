@@ -24,6 +24,25 @@ expectError(
     },
   }),
 );
+expectError(
+  web.entity.acknowledgeCommentAction({
+    trigger_id: '1234567890123.1234567890123.abcdef01234567890abcdef012345689',
+    comment: {
+      id: 'comment-unique-identifier-003',
+      sender: {
+        user_id: 'U123456789',
+      },
+      comment: {
+        value: 'The saved comment text',
+        blocks: {
+          type: 'rich_text',
+          elements: [],
+        }, // only one of blocks or value
+      },
+      timestamp: 1741164500,
+    },
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.entity.acknowledgeCommentAction>>([
   {
