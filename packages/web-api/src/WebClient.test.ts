@@ -502,6 +502,24 @@ describe('WebClient', () => {
       }
     });
 
+    it('should fail with WebAPIHTTPError without following a redirect', async () => {
+      const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, { ok: true });
+      const scope = nock('https://slack.com')
+        .post('/api/method')
+        .reply(302, '', { Location: 'https://elsewhere.example/' });
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      try {
+        await client.apiCall('method');
+        assert.fail('expected error to be thrown');
+      } catch (error) {
+        assert.ok(error instanceof WebAPIHTTPError);
+        assert.strictEqual(error.statusCode, 302);
+        assert.strictEqual(error.headers.location, 'https://elsewhere.example/');
+        assert.strictEqual(redirectTarget.isDone(), false);
+        scope.done();
+      }
+    });
+
     it('should fail with WebAPIRequestError when the API request fails', async () => {
       // One known request error is when the node encounters an ECONNREFUSED. In order to simulate this, rather than
       // using nock, we send the request to a host:port that is not listening.
@@ -1242,6 +1260,21 @@ describe('WebClient', () => {
       const client = new WebClient(token, { fetch: customFetch, retryConfig: { retries: 0 } });
       await client.apiCall('method');
       assert.ok(fetchCalled);
+    });
+
+    it('should call the fetch function without the WebClient as its `this`', async () => {
+      let receivedThis: unknown = 'not called';
+      const strictFetch = async function (this: unknown): Promise<Response> {
+        receivedThis = this;
+        if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: strictFetch as FetchFunction, retryConfig: { retries: 0 } });
+      await client.apiCall('method');
+      assert.ok(receivedThis === undefined || receivedThis === globalThis);
     });
   });
 
