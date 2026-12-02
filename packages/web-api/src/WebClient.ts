@@ -212,7 +212,7 @@ export class WebClient extends Methods {
       logLevel = undefined,
       maxRequestConcurrency = 100,
       retryConfig = tenRetriesInAboutThirtyMinutes,
-      fetch = globalThis.fetch,
+      fetch = undefined,
       timeout = 0,
       rejectRateLimitedCalls = false,
       headers = {},
@@ -246,7 +246,8 @@ export class WebClient extends Methods {
 
     if (this.token && !headers.Authorization) headers.Authorization = `Bearer ${this.token}`;
 
-    this.fetchFn = (url, init) => fetch(url, init);
+    const resolvedFetch = fetch ?? globalThis.fetch;
+    this.fetchFn = (input, init) => resolvedFetch(input, init);
     this.timeout = timeout;
     this.defaultHeaders = { 'User-Agent': getUserAgent(), Accept: 'application/json', ...headers };
 
