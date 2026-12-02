@@ -246,7 +246,8 @@ export class WebClient extends Methods {
 
     if (this.token && !headers.Authorization) headers.Authorization = `Bearer ${this.token}`;
 
-    this.fetchFn = fetch ?? globalThis.fetch;
+    const fetchImpl = fetch ?? globalThis.fetch;
+    this.fetchFn = (url, init) => fetchImpl(url, init);
     this.timeout = timeout;
     this.defaultHeaders = { 'User-Agent': getUserAgent(), Accept: 'application/json', ...headers };
 
@@ -617,7 +618,7 @@ export class WebClient extends Methods {
             method: 'POST',
             headers: allHeaders,
             body: serializedBody,
-            redirect: 'error',
+            redirect: 'manual',
             signal,
           });
           this.logger.debug('http response received');
