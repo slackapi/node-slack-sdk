@@ -502,6 +502,24 @@ describe('WebClient', () => {
       }
     });
 
+    it('should fail with WebAPIHTTPError without following a redirect', async () => {
+      const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, { ok: true });
+      const scope = nock('https://slack.com')
+        .post('/api/method')
+        .reply(302, '', { Location: 'https://elsewhere.example/' });
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      try {
+        await client.apiCall('method');
+        assert.fail('expected error to be thrown');
+      } catch (error) {
+        assert.ok(error instanceof WebAPIHTTPError);
+        assert.strictEqual(error.statusCode, 302);
+        assert.strictEqual(error.headers.location, 'https://elsewhere.example/');
+        assert.strictEqual(redirectTarget.isDone(), false);
+        scope.done();
+      }
+    });
+
     it('should fail with WebAPIRequestError when the API request fails', async () => {
       // One known request error is when the node encounters an ECONNREFUSED. In order to simulate this, rather than
       // using nock, we send the request to a host:port that is not listening.

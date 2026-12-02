@@ -618,7 +618,7 @@ export class WebClient extends Methods {
             method: 'POST',
             headers: allHeaders,
             body: serializedBody,
-            redirect: 'error',
+            redirect: 'manual',
             signal,
           });
           this.logger.debug('http response received');
