@@ -503,7 +503,7 @@ describe('WebClient', () => {
     });
 
     it('should fail with WebAPIHTTPError without following a redirect', async () => {
-      const redirectTarget = nock('https://elsewhere.example').post('/').reply(200, { ok: true });
+      const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, { ok: true });
       const scope = nock('https://slack.com')
         .post('/api/method')
         .reply(302, '', { Location: 'https://elsewhere.example/' });
