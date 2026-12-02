@@ -246,7 +246,8 @@ export class WebClient extends Methods {
 
     if (this.token && !headers.Authorization) headers.Authorization = `Bearer ${this.token}`;
 
-    this.fetchFn = fetch ?? globalThis.fetch;
+    const resolvedFetch = fetch ?? globalThis.fetch;
+    this.fetchFn = (input, init) => resolvedFetch(input, init);
     this.timeout = timeout;
     this.defaultHeaders = { 'User-Agent': getUserAgent(), Accept: 'application/json', ...headers };
 
