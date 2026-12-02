@@ -49,8 +49,8 @@ export class WebhookTrigger {
     }
 
     this.url = url;
-    const { fetch = globalThis.fetch } = defaults;
-    this.fetchFn = (input, init) => fetch(input, init);
+    const resolvedFetch = defaults.fetch ?? globalThis.fetch;
+    this.fetchFn = (input, init) => resolvedFetch(input, init);
     this.timeout = defaults.timeout ?? 0;
     this.retryConfig = defaults.retryConfig ?? { retries: 0 };
     this.headers = {
