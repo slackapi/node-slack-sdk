@@ -613,7 +613,10 @@ export class WebClient extends Methods {
         const signal = this.timeout > 0 ? AbortSignal.timeout(this.timeout) : undefined;
 
         try {
-          const response = await this.fetchFn(url, {
+          // Call fetch without `this`: runtimes such as Cloudflare Workers throw "Illegal invocation" when the
+          // global fetch is invoked as a method of another object.
+          const fetchFn = this.fetchFn;
+          const response = await fetchFn(url, {
             method: 'POST',
             headers: allHeaders,
             body: serializedBody,

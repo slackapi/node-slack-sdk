@@ -1243,6 +1243,22 @@ describe('WebClient', () => {
       await client.apiCall('method');
       assert.ok(fetchCalled);
     });
+
+    it('should call the fetch function without the WebClient as its `this`', async () => {
+      let receivedThis: unknown = 'not called';
+      // A regular function (not an arrow) so that `this` reflects how it was invoked, like Cloudflare Workers' fetch
+      const strictFetch = async function (this: unknown): Promise<Response> {
+        receivedThis = this;
+        if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: strictFetch as FetchFunction, retryConfig: { retries: 0 } });
+      await client.apiCall('method');
+      assert.ok(receivedThis === undefined || receivedThis === globalThis);
+    });
   });
 
   it('should throw an error if the response has no retry info', async () => {
