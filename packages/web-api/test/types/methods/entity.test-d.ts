@@ -24,6 +24,25 @@ expectError(
     error: '', // error is an object
   }),
 );
+expectError(
+  web.entity.presentComments({
+    trigger_id: '1234567890123.1234567890123.abcdef01234567890abcdef012345689',
+    comments: [{ id: 'c1', sender: { user_id: 'U123456789' }, timestamp: 1741164235, comment: {} }],
+  }),
+);
+expectError(
+  web.entity.presentComments({
+    trigger_id: '1234567890123.1234567890123.abcdef01234567890abcdef012345689',
+    comments: [
+      {
+        id: 'c1',
+        sender: { user_id: 'U123456789' },
+        timestamp: 1741164235,
+        comment: { blocks: { type: 'rich_text', elements: [] }, value: 'both' },
+      },
+    ],
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.entity.presentComments>>([
   {
