@@ -1262,16 +1262,19 @@ describe('WebClient', () => {
       assert.ok(fetchCalled);
     });
 
-    it('should call the fetch function without the client as its receiver', async () => {
-      function receiverCheckedFetch(this: unknown): Promise<Response> {
-        if (this !== undefined && this !== globalThis) {
-          return Promise.reject(new TypeError('Illegal invocation'));
-        }
-        return Promise.resolve(Response.json({ ok: true }));
-      }
-      const client = new WebClient(token, { fetch: receiverCheckedFetch, retryConfig: { retries: 0 } });
-      const result = await client.apiCall('method');
-      assert.strictEqual(result.ok, true);
+    it('should call the fetch function without the WebClient as its `this`', async () => {
+      let receivedThis: unknown = 'not called';
+      const strictFetch = async function (this: unknown): Promise<Response> {
+        receivedThis = this;
+        if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: strictFetch as FetchFunction, retryConfig: { retries: 0 } });
+      await client.apiCall('method');
+      assert.ok(receivedThis === undefined || receivedThis === globalThis);
     });
   });
 
