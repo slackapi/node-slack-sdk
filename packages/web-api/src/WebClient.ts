@@ -246,7 +246,8 @@ export class WebClient extends Methods {
 
     if (this.token && !headers.Authorization) headers.Authorization = `Bearer ${this.token}`;
 
-    this.fetchFn = fetch ?? globalThis.fetch;
+    const resolvedFetch = fetch ?? globalThis.fetch;
+    this.fetchFn = (input, init) => resolvedFetch(input, init);
     this.timeout = timeout;
     this.defaultHeaders = { 'User-Agent': getUserAgent(), Accept: 'application/json', ...headers };
 
@@ -613,8 +614,7 @@ export class WebClient extends Methods {
         const signal = this.timeout > 0 ? AbortSignal.timeout(this.timeout) : undefined;
 
         try {
-          const fetchFn = this.fetchFn;
-          const response = await fetchFn(url, {
+          const response = await this.fetchFn(url, {
             method: 'POST',
             headers: allHeaders,
             body: serializedBody,
