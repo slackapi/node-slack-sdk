@@ -10,22 +10,22 @@
 import type { WebAPICallResult } from '../../WebClient';
 export type OauthV2UserAccessResponse = WebAPICallResult & {
   access_token?: string;
-  authed_user?: AuthedUser;
+  app_id?: string;
   error?: string;
-  id_token?: string;
+  expires_in?: number;
+  is_enterprise_install?: boolean;
   needed?: string;
   ok?: boolean;
   provided?: string;
+  refresh_token?: string;
+  scope?: string;
   team?: Team;
   token_type?: string;
+  user_id?: string;
   warning?: string;
 };
 
-export interface AuthedUser {
-  id?: string;
-  scope?: string;
-}
-
 export interface Team {
   id?: string;
+  name?: string;
 }
