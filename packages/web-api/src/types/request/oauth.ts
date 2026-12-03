@@ -13,7 +13,10 @@ export interface OAuthV2ExchangeArguments extends Pick<OAuthCredentials, 'client
   token: string;
 }
 // https://docs.slack.dev/reference/methods/oauth.v2.user.access
-export interface OAuthV2UserAccessArguments extends OAuthCredentials, Omit<OAuthGrantRefresh, 'grant_type'> {
+export interface OAuthV2UserAccessArguments
+  extends Omit<OAuthCredentials, 'client_secret'>,
+    Partial<Pick<OAuthCredentials, 'client_secret'>>,
+    Omit<OAuthGrantRefresh, 'grant_type'> {
   /** @description The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
   code_verifier?: string;
   /** @description The `grant_type` param as described in the OAuth spec. */
