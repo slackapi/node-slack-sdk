@@ -95,6 +95,15 @@ export interface WebAPICallResult {
   };
 }
 
+export type FilesUploadV2Response = WebAPICallResult & {
+  error?: string;
+  files: FilesCompleteUploadExternalResponse[];
+  needed?: string;
+  ok?: boolean;
+  provided?: string;
+  warning?: string;
+};
+
 // NOTE: should there be an async predicate?
 export type PaginatePredicate = (page: WebAPICallResult) => boolean | undefined | undefined;
 
@@ -471,9 +480,7 @@ export class WebClient extends Methods {
    * **#3**: Complete uploads {@link https://docs.slack.dev/reference/methods/files.completeuploadexternal files.completeUploadExternal}
    * @param options
    */
-  public async filesUploadV2(
-    options: FilesUploadV2Arguments,
-  ): Promise<WebAPICallResult & { files: FilesCompleteUploadExternalResponse[] }> {
+  public async filesUploadV2(options: FilesUploadV2Arguments): Promise<FilesUploadV2Response> {
     this.logger.debug('files.uploadV2() start');
     // 1
     const fileUploads = await this.getAllFileUploads(options);
