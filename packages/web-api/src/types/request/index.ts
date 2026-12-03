@@ -144,6 +144,8 @@ export type { APITestArguments } from './api';
 export type {
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
+  AppsIconSetArguments,
+  AppsManagedPermissionsSetArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -156,6 +158,8 @@ export type {
   UserConnectionPrimaryProvider,
 } from './apps';
 export type {
+  AssistantSearchContextArguments,
+  AssistantSearchInfoArguments,
   AssistantThreadsSetStatusArguments,
   AssistantThreadsSetSuggestedPromptsArguments,
   AssistantThreadsSetTitleArguments,
@@ -244,7 +248,7 @@ export type {
   DndTeamInfoArguments,
 } from './dnd';
 export type { EmojiListArguments } from './emoji';
-export type { EntityPresentDetailsArguments } from './entity';
+export type { EntityPresentCommentsArguments, EntityPresentDetailsArguments } from './entity';
 export type {
   FilesCommentsDeleteArguments,
   FilesCompleteUploadExternalArguments,
@@ -302,6 +306,15 @@ export type {
   SearchMessagesArguments,
 } from './search';
 export type {
+  SlackbotSkillSetsCreateArguments,
+  SlackbotSkillSetsDeleteArguments,
+  SlackbotSkillSetsInfoArguments,
+  SlackbotSkillSetsItemsAddArguments,
+  SlackbotSkillSetsItemsRemoveArguments,
+  SlackbotSkillSetsLibraryAddArguments,
+  SlackbotSkillSetsLibraryRemoveArguments,
+  SlackbotSkillSetsListArguments,
+  SlackbotSkillSetsUpdateArguments,
   SlackbotSkillsCreateArguments,
   SlackbotSkillsDeleteArguments,
   SlackbotSkillsInfoArguments,

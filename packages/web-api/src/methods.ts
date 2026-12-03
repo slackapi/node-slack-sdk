@@ -119,6 +119,8 @@ import type {
   APITestArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
+  AppsIconSetArguments,
+  AppsManagedPermissionsSetArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -128,6 +130,8 @@ import type {
   AppsUserConnectionBulkUpdateArguments,
   AppsUserConnectionRequestAuthArguments,
   AppsUserConnectionUpdateArguments,
+  AssistantSearchContextArguments,
+  AssistantSearchInfoArguments,
   AssistantThreadsSetStatusArguments,
   AssistantThreadsSetSuggestedPromptsArguments,
   AssistantThreadsSetTitleArguments,
@@ -201,6 +205,7 @@ import type {
   DndSetSnoozeArguments,
   DndTeamInfoArguments,
   EmojiListArguments,
+  EntityPresentCommentsArguments,
   EntityPresentDetailsArguments,
   FilesCommentsDeleteArguments,
   FilesCompleteUploadExternalArguments,
@@ -242,6 +247,15 @@ import type {
   SearchAllArguments,
   SearchFilesArguments,
   SearchMessagesArguments,
+  SlackbotSkillSetsCreateArguments,
+  SlackbotSkillSetsDeleteArguments,
+  SlackbotSkillSetsInfoArguments,
+  SlackbotSkillSetsItemsAddArguments,
+  SlackbotSkillSetsItemsRemoveArguments,
+  SlackbotSkillSetsLibraryAddArguments,
+  SlackbotSkillSetsLibraryRemoveArguments,
+  SlackbotSkillSetsListArguments,
+  SlackbotSkillSetsUpdateArguments,
   SlackbotSkillsCreateArguments,
   SlackbotSkillsDeleteArguments,
   SlackbotSkillsInfoArguments,
@@ -419,6 +433,8 @@ import type {
   ApiTestResponse,
   AppsConnectionsOpenResponse,
   AppsEventAuthorizationsListResponse,
+  AppsIconSetResponse,
+  AppsManagedPermissionsSetResponse,
   AppsManifestCreateResponse,
   AppsManifestDeleteResponse,
   AppsManifestExportResponse,
@@ -428,6 +444,8 @@ import type {
   AppsUserConnectionBulkUpdateResponse,
   AppsUserConnectionRequestAuthResponse,
   AppsUserConnectionUpdateResponse,
+  AssistantSearchContextResponse,
+  AssistantSearchInfoResponse,
   AssistantThreadsSetStatusResponse,
   AssistantThreadsSetSuggestedPromptsResponse,
   AssistantThreadsSetTitleResponse,
@@ -501,6 +519,7 @@ import type {
   DndSetSnoozeResponse,
   DndTeamInfoResponse,
   EmojiListResponse,
+  EntityPresentCommentsResponse,
   EntityPresentDetailsResponse,
   FilesCommentsDeleteResponse,
   FilesCompleteUploadExternalResponse,
@@ -541,6 +560,15 @@ import type {
   SearchAllResponse,
   SearchFilesResponse,
   SearchMessagesResponse,
+  SlackbotSkillSetsCreateResponse,
+  SlackbotSkillSetsDeleteResponse,
+  SlackbotSkillSetsInfoResponse,
+  SlackbotSkillSetsItemsAddResponse,
+  SlackbotSkillSetsItemsRemoveResponse,
+  SlackbotSkillSetsLibraryAddResponse,
+  SlackbotSkillSetsLibraryRemoveResponse,
+  SlackbotSkillSetsListResponse,
+  SlackbotSkillSetsUpdateResponse,
   SlackbotSkillsCreateResponse,
   SlackbotSkillsDeleteResponse,
   SlackbotSkillsInfoResponse,
@@ -1601,6 +1629,24 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   };
 
   public readonly assistant = {
+    search: {
+      /**
+       * @description Searches messages, files, channels and users across your Slack organization.
+       * @see {@link https://docs.slack.dev/reference/methods/assistant.search.context `assistant.search.context` API reference}.
+       */
+      context: bindApiCall<AssistantSearchContextArguments, AssistantSearchContextResponse>(
+        this,
+        'assistant.search.context',
+      ),
+      /**
+       * @description Returns search capabilities on a given team.
+       * @see {@link https://docs.slack.dev/reference/methods/assistant.search.info `assistant.search.info` API reference}.
+       */
+      info: bindApiCallWithOptionalArgument<AssistantSearchInfoArguments, AssistantSearchInfoResponse>(
+        this,
+        'assistant.search.info',
+      ),
+    },
     threads: {
       /**
        * @description Set loading status to indicate that the app is building a response.
@@ -1651,6 +1697,25 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         list: bindApiCall<AppsEventAuthorizationsListArguments, AppsEventAuthorizationsListResponse>(
           this,
           'apps.event.authorizations.list',
+        ),
+      },
+    },
+    icon: {
+      /**
+       * @description Sets the app icon.
+       * @see {@link https://docs.slack.dev/reference/methods/apps.icon.set `apps.icon.set` API reference}.
+       */
+      set: bindApiCall<AppsIconSetArguments, AppsIconSetResponse>(this, 'apps.icon.set'),
+    },
+    managed: {
+      permissions: {
+        /**
+         * @description Set who can interact with a managed app.
+         * @see {@link https://docs.slack.dev/reference/methods/apps.managed.permissions.set `apps.managed.permissions.set` API reference}.
+         */
+        set: bindApiCall<AppsManagedPermissionsSetArguments, AppsManagedPermissionsSetResponse>(
+          this,
+          'apps.managed.permissions.set',
         ),
       },
     },
@@ -2171,6 +2236,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
 
   public readonly entity = {
     /**
+     * @description Provide comments for work objects.
+     * @see {@link https://docs.slack.dev/reference/methods/entity.presentComments `entity.presentComments` API reference}.
+     */
+    presentComments: bindApiCall<EntityPresentCommentsArguments, EntityPresentCommentsResponse>(
+      this,
+      'entity.presentComments',
+    ),
+    /**
      * @description Provide information about the entity to be displayed in the flexpane.
      * @see {@link https://docs.slack.dev/reference/methods/entity.presentDetails}
      */
@@ -2454,6 +2527,81 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   };
 
   public readonly slackbot = {
+    skillSets: {
+      /**
+       * @description Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.create `slackbot.skillSets.create` API reference}.
+       */
+      create: bindApiCall<SlackbotSkillSetsCreateArguments, SlackbotSkillSetsCreateResponse>(
+        this,
+        'slackbot.skillSets.create',
+      ),
+      /**
+       * @description Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.delete `slackbot.skillSets.delete` API reference}.
+       */
+      delete: bindApiCall<SlackbotSkillSetsDeleteArguments, SlackbotSkillSetsDeleteResponse>(
+        this,
+        'slackbot.skillSets.delete',
+      ),
+      /**
+       * @description Returns one Slackbot skill set and the skills in it, in display order.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.info `slackbot.skillSets.info` API reference}.
+       */
+      info: bindApiCall<SlackbotSkillSetsInfoArguments, SlackbotSkillSetsInfoResponse>(this, 'slackbot.skillSets.info'),
+      items: {
+        /**
+         * @description Adds skills to a Slackbot skill set.
+         * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.items.add `slackbot.skillSets.items.add` API reference}.
+         */
+        add: bindApiCall<SlackbotSkillSetsItemsAddArguments, SlackbotSkillSetsItemsAddResponse>(
+          this,
+          'slackbot.skillSets.items.add',
+        ),
+        /**
+         * @description Removes skills from a Slackbot skill set.
+         * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.items.remove `slackbot.skillSets.items.remove` API reference}.
+         */
+        remove: bindApiCall<SlackbotSkillSetsItemsRemoveArguments, SlackbotSkillSetsItemsRemoveResponse>(
+          this,
+          'slackbot.skillSets.items.remove',
+        ),
+      },
+      library: {
+        /**
+         * @description Adds a Slackbot skill set to the caller's library.
+         * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.library.add `slackbot.skillSets.library.add` API reference}.
+         */
+        add: bindApiCall<SlackbotSkillSetsLibraryAddArguments, SlackbotSkillSetsLibraryAddResponse>(
+          this,
+          'slackbot.skillSets.library.add',
+        ),
+        /**
+         * @description Removes a Slackbot skill set from the caller's library.
+         * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove `slackbot.skillSets.library.remove` API reference}.
+         */
+        remove: bindApiCall<SlackbotSkillSetsLibraryRemoveArguments, SlackbotSkillSetsLibraryRemoveResponse>(
+          this,
+          'slackbot.skillSets.library.remove',
+        ),
+      },
+      /**
+       * @description Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.list `slackbot.skillSets.list` API reference}.
+       */
+      list: bindApiCallWithOptionalArgument<SlackbotSkillSetsListArguments, SlackbotSkillSetsListResponse>(
+        this,
+        'slackbot.skillSets.list',
+      ),
+      /**
+       * @description Changes a Slackbot skill set's display name or description.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.update `slackbot.skillSets.update` API reference}.
+       */
+      update: bindApiCall<SlackbotSkillSetsUpdateArguments, SlackbotSkillSetsUpdateResponse>(
+        this,
+        'slackbot.skillSets.update',
+      ),
+    },
     skills: {
       /**
        * @description Creates a skill from markdown instructions, or turns an existing canvas the caller owns into a skill.

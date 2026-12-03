@@ -20,6 +20,63 @@ expectAssignable<Parameters<typeof web.apps.event.authorizations.list>>([
   },
 ]);
 
+// apps.icon.set
+// -- sad path
+expectError(web.apps.icon.set()); // lacking argument
+expectError(web.apps.icon.set({})); // empty argument
+expectError(
+  web.apps.icon.set({
+    file: Buffer.from([1]), // missing app_id
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.icon.set>>([
+  {
+    app_id: 'A1234',
+    file: Buffer.from([1]),
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.icon.set>>([
+  {
+    app_id: 'A1234',
+    url: 'https://example.com/icon.png',
+  },
+]);
+
+// apps.managed.permissions.set
+// -- sad path
+expectError(web.apps.managed.permissions.set()); // lacking argument
+expectError(web.apps.managed.permissions.set({})); // empty argument
+expectError(
+  web.apps.managed.permissions.set({
+    app_id: 'A1234', // missing permissions
+  }),
+);
+expectError(
+  web.apps.managed.permissions.set({
+    permissions: 'everyone', // missing app_id
+  }),
+);
+expectError(
+  web.apps.managed.permissions.set({
+    app_id: 'A1234',
+    permissions: 'no_one', // invalid permissions
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.managed.permissions.set>>([
+  {
+    app_id: 'A1234',
+    permissions: 'everyone',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.managed.permissions.set>>([
+  {
+    app_id: 'A1234',
+    permissions: 'app_owner',
+  },
+]);
+
 // apps.manifest.create
 // -- sad path
 expectError(web.apps.manifest.create()); // lacking argument
