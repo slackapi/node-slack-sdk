@@ -95,13 +95,6 @@ expectAssignable<Parameters<typeof web.oauth.v2.exchange>>([
 
 // oauth.v2.user.access
 // -- sad path
-expectError(web.oauth.v2.user.access()); // lacking argument
-expectError(web.oauth.v2.user.access({})); // empty argument
-expectError(
-  web.oauth.v2.user.access({
-    client_secret: '1234.567', // missing `client_id`
-  }),
-);
 expectError(
   web.oauth.v2.user.access({
     ...creds,
@@ -109,6 +102,13 @@ expectError(
   }),
 );
 // -- happy path
+expectAssignable<Parameters<typeof web.oauth.v2.user.access>>([]); // no arg is fine
+expectAssignable<Parameters<typeof web.oauth.v2.user.access>>([
+  {
+    code: '4724469134.4644010092847.232b4e6d82c333b475fc30f5f5a341d294feb1a94392c2fd791f7ab7731a443d1a', // client credentials sent with HTTP Basic authentication
+    redirect_uri: 'http://example.com',
+  },
+]);
 expectAssignable<Parameters<typeof web.oauth.v2.user.access>>([
   {
     client_id: 'C1234', // no client_secret with PKCE

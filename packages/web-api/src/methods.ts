@@ -2416,7 +2416,10 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
          * @description Exchanges a temporary OAuth verifier code for a user access token.
          * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.user.access `oauth.v2.user.access` API reference}.
          */
-        access: bindApiCall<OAuthV2UserAccessArguments, OauthV2UserAccessResponse>(this, 'oauth.v2.user.access'),
+        access: bindApiCallWithOptionalArgument<OAuthV2UserAccessArguments, OauthV2UserAccessResponse>(
+          this,
+          'oauth.v2.user.access',
+        ),
       },
     },
   };

@@ -1,3 +1,4 @@
+import type { OptionalArgument } from '../helpers';
 import type { OAuthCredentials, OAuthGrantRefresh } from './common';
 
 // https://docs.slack.dev/reference/methods/oauth.access
@@ -13,14 +14,14 @@ export interface OAuthV2ExchangeArguments extends Pick<OAuthCredentials, 'client
   token: string;
 }
 // https://docs.slack.dev/reference/methods/oauth.v2.user.access
-export interface OAuthV2UserAccessArguments
-  extends Omit<OAuthCredentials, 'client_secret'>,
-    Partial<Pick<OAuthCredentials, 'client_secret'>>,
-    Omit<OAuthGrantRefresh, 'grant_type'> {
-  /** @description The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
-  code_verifier?: string;
-  /** @description The `grant_type` param as described in the OAuth spec. */
-  grant_type?: 'authorization_code' | 'refresh_token' | 'urn:ietf:params:oauth:grant-type:jwt-bearer';
-  /** @description Identity assertion JWT authorization grant. */
-  assertion?: string;
-}
+export type OAuthV2UserAccessArguments = OptionalArgument<
+  Partial<OAuthCredentials> &
+    Omit<OAuthGrantRefresh, 'grant_type'> & {
+      /** @description The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
+      code_verifier?: string;
+      /** @description The `grant_type` param as described in the OAuth spec. */
+      grant_type?: 'authorization_code' | 'refresh_token' | 'urn:ietf:params:oauth:grant-type:jwt-bearer';
+      /** @description Identity assertion JWT authorization grant. */
+      assertion?: string;
+    }
+>;
