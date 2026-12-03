@@ -65,7 +65,11 @@ interface EntityComment {
 export interface EntityAcknowledgeCommentActionArguments extends TokenOverridable {
   /** @description A reference to the original user action that initiated the comment mutation. */
   trigger_id: string;
-  /** @description The full comment data. Required for edit and post actions. */
+  /**
+   * @description The full comment data. Required for edit and post actions. See the
+   * {@link https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method comment schema}
+   * for the full list of properties.
+   */
   comment?: EntityComment;
   /**
    * @description Error message if the action failed in the app. When present, signals that the mutation could not be
@@ -76,7 +80,11 @@ export interface EntityAcknowledgeCommentActionArguments extends TokenOverridabl
 
 // https://docs.slack.dev/reference/methods/entity.presentComments
 export interface EntityPresentCommentsArguments extends TokenOverridable {
-  /** @description Array of comments to present to the user. */
+  /**
+   * @description Array of comments to present to the user. See the
+   * {@link https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method comment schema}
+   * for the full list of properties.
+   */
   comments: EntityComment[];
   /** @description A reference to the original user action that initiated the request. */
   trigger_id: string;
