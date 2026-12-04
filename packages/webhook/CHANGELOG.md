@@ -1,5 +1,11 @@
 # @slack/webhook
 
+## 8.1.1
+
+### Patch Changes
+
+- 1889ee3: fix(webhook): send `IncomingWebhook` and `WebhookTrigger` requests on Cloudflare Workers by calling `fetch` without the client as its receiver and not using `redirect: "error"`; a redirect response now rejects with an HTTP error
+
 ## 8.1.0
 
 ### Minor Changes

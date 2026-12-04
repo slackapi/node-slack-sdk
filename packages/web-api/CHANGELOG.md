@@ -1,5 +1,23 @@
 # @slack/web-api
 
+## 8.6.0
+
+### Minor Changes
+
+- e4a5193: feat(web-api): add [`entity.acknowledgeCommentAction`](https://docs.slack.dev/reference/methods/entity.acknowledgeCommentAction) method
+- 3b27e4e: feat(web-api): add [`entity.presentComments`](https://docs.slack.dev/reference/methods/entity.presentComments) method
+- 2a7adb1: feat(web-api): add [`oauth.v2.user.access`](https://docs.slack.dev/reference/methods/oauth.v2.user.access) method
+- 1a1091f: feat(web-api): add [`slackbot.skillSets.create`](https://docs.slack.dev/reference/methods/slackbot.skillSets.create), [`slackbot.skillSets.delete`](https://docs.slack.dev/reference/methods/slackbot.skillSets.delete), [`slackbot.skillSets.info`](https://docs.slack.dev/reference/methods/slackbot.skillSets.info), [`slackbot.skillSets.items.add`](https://docs.slack.dev/reference/methods/slackbot.skillSets.items.add), [`slackbot.skillSets.items.remove`](https://docs.slack.dev/reference/methods/slackbot.skillSets.items.remove), [`slackbot.skillSets.library.add`](https://docs.slack.dev/reference/methods/slackbot.skillSets.library.add), [`slackbot.skillSets.library.remove`](https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove), [`slackbot.skillSets.list`](https://docs.slack.dev/reference/methods/slackbot.skillSets.list), and [`slackbot.skillSets.update`](https://docs.slack.dev/reference/methods/slackbot.skillSets.update) methods
+- 6ee2686: feat(web-api): add webapi response changes as of 2026-12-03
+
+### Patch Changes
+
+- bb23fad: fix(web-api): call the configured `fetch` without the `WebClient` as its `this`, so a strict global `fetch` no longer throws "Illegal invocation"
+- 498cfe3: fix(web-api): reject `files.uploadV2` instead of crashing when a `file_uploads` stream errors alongside a top-level `file` or an invalid `file_uploads` entry
+- 8d4e90c: fix(web-api): reject `files.uploadV2` with the validation error instead of crashing when the invalid upload's own file stream errors
+- 7d054f2: fix: reject `files.uploadV2` with a `WebAPIFileUploadReadFileDataError` when the `file` stream errors, instead of an uncaught exception
+- 3694668: fix(web-api): send requests on Cloudflare Workers by not using `redirect: "error"`; a redirect response now rejects with `WebAPIHTTPError`, as in v7
+
 ## 8.5.0
 
 ### Minor Changes

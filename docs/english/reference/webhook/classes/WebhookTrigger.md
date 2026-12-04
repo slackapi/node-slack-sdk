@@ -42,7 +42,7 @@ Defined in: [packages/webhook/src/WebhookTrigger.ts:41](https://github.com/slack
 send(payload?): Promise<WebhookTriggerResult>;
 ```
 
-Defined in: [packages/webhook/src/WebhookTrigger.ts:76](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L76)
+Defined in: [packages/webhook/src/WebhookTrigger.ts:77](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L77)
 
 Send a payload to the webhook trigger
 

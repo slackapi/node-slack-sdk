@@ -1,6 +1,6 @@
 {
   "name": "@slack/webhook",
-  "version": "8.1.0",
+  "version": "8.1.1",
   "description": "Official library for using webhooks on the Slack Platform",
   "author": "Slack Technologies, LLC",
   "license": "MIT",
