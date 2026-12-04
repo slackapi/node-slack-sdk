@@ -16,6 +16,12 @@ Defined in: [packages/web-api/src/types/response/UsersProfileGetResponse.ts:11](
 error?: string;
 ```
 
+### external\_photo?
+
+```ts
+external_photo?: ExternalPhoto;
+```
+
 ### needed?
 
 ```ts

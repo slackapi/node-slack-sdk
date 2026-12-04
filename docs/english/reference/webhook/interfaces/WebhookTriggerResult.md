@@ -2,7 +2,7 @@
 
 # Interface: WebhookTriggerResult
 
-Defined in: [packages/webhook/src/WebhookTrigger.ts:140](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L140)
+Defined in: [packages/webhook/src/WebhookTrigger.ts:141](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L141)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [packages/webhook/src/WebhookTrigger.ts:140](https://github.com/slac
 error?: string;
 ```
 
-Defined in: [packages/webhook/src/WebhookTrigger.ts:142](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L142)
+Defined in: [packages/webhook/src/WebhookTrigger.ts:143](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L143)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [packages/webhook/src/WebhookTrigger.ts:142](https://github.com/slac
 ok: boolean;
 ```
 
-Defined in: [packages/webhook/src/WebhookTrigger.ts:141](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L141)
+Defined in: [packages/webhook/src/WebhookTrigger.ts:142](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L142)

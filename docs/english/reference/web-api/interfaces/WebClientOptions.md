@@ -2,7 +2,7 @@
 
 # Interface: WebClientOptions
 
-Defined in: [packages/web-api/src/WebClient.ts:42](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L42)
+Defined in: [packages/web-api/src/WebClient.ts:47](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L47)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [packages/web-api/src/WebClient.ts:42](https://github.com/slackapi/n
 allowAbsoluteUrls?: boolean;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:70](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L70)
+Defined in: [packages/web-api/src/WebClient.ts:75](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L75)
 
 Determines if a dynamic method name being an absolute URL overrides the configured slackApiUrl.
 When set to false, the URL used in Slack API requests will always begin with the slackApiUrl.
@@ -33,7 +33,7 @@ true
 fetch?: FetchFunction;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:58](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L58)
+Defined in: [packages/web-api/src/WebClient.ts:63](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L63)
 
 A custom `fetch` implementation conforming to the WHATWG Fetch standard.
 Defaults to `globalThis.fetch`. Use this to configure proxies, TLS, or other transport-level behavior.
@@ -46,7 +46,7 @@ Defaults to `globalThis.fetch`. Use this to configure proxies, TLS, or other tra
 headers?: Record<string, string>;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:61](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L61)
+Defined in: [packages/web-api/src/WebClient.ts:66](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L66)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [packages/web-api/src/WebClient.ts:61](https://github.com/slackapi/n
 logger?: Logger;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:50](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L50)
+Defined in: [packages/web-api/src/WebClient.ts:55](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L55)
 
 ***
 
@@ -66,7 +66,7 @@ Defined in: [packages/web-api/src/WebClient.ts:50](https://github.com/slackapi/n
 logLevel?: LogLevel;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:51](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L51)
+Defined in: [packages/web-api/src/WebClient.ts:56](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L56)
 
 ***
 
@@ -76,7 +76,7 @@ Defined in: [packages/web-api/src/WebClient.ts:51](https://github.com/slackapi/n
 maxRequestConcurrency?: number;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:52](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L52)
+Defined in: [packages/web-api/src/WebClient.ts:57](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L57)
 
 ***
 
@@ -86,7 +86,7 @@ Defined in: [packages/web-api/src/WebClient.ts:52](https://github.com/slackapi/n
 rejectRateLimitedCalls?: boolean;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:60](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L60)
+Defined in: [packages/web-api/src/WebClient.ts:65](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L65)
 
 ***
 
@@ -96,7 +96,7 @@ Defined in: [packages/web-api/src/WebClient.ts:60](https://github.com/slackapi/n
 retryConfig?: RetryOptions;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:53](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L53)
+Defined in: [packages/web-api/src/WebClient.ts:58](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L58)
 
 ***
 
@@ -106,7 +106,7 @@ Defined in: [packages/web-api/src/WebClient.ts:53](https://github.com/slackapi/n
 slackApiUrl?: string;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:49](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L49)
+Defined in: [packages/web-api/src/WebClient.ts:54](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L54)
 
 The base URL requests are sent to. Often unchanged, but might be set for testing techniques.
 
@@ -126,7 +126,7 @@ https://slack.com/api/
 teamId?: string;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:62](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L62)
+Defined in: [packages/web-api/src/WebClient.ts:67](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L67)
 
 ***
 
@@ -136,4 +136,4 @@ Defined in: [packages/web-api/src/WebClient.ts:62](https://github.com/slackapi/n
 timeout?: number;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:59](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L59)
+Defined in: [packages/web-api/src/WebClient.ts:64](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L64)

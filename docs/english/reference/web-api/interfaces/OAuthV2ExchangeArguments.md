@@ -2,7 +2,7 @@
 
 # Interface: OAuthV2ExchangeArguments
 
-Defined in: [packages/web-api/src/types/request/oauth.ts:11](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L11)
+Defined in: [packages/web-api/src/types/request/oauth.ts:12](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L12)
 
 ## Extends
 
@@ -52,7 +52,7 @@ Issued when you created your application.
 token: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/oauth.ts:13](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L13)
+Defined in: [packages/web-api/src/types/request/oauth.ts:14](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L14)
 
 #### Description
 
