@@ -67,6 +67,7 @@ export interface Properties {
   agent_session?: AgentSession;
   code_channel?: CodeChannel;
   has_slack_connect_invite_created?: boolean;
+  is_channel_setup_eligible?: boolean;
   is_dormant?: boolean;
   record_channel?: RecordChannel;
   tabs?: Tab[];

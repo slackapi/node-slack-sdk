@@ -1017,7 +1017,7 @@ export interface List {
   private_channels_with_file_access_count?: number;
   private_file_with_access_count?: number;
   public_url_shared?: boolean;
-  shares?: Knocks;
+  shares?: CodeChannel;
   size?: number;
   timestamp?: number;
   title?: string;
@@ -1029,7 +1029,7 @@ export interface List {
   username?: string;
 }
 
-export type Knocks = {};
+export type CodeChannel = {};
 
 export interface PurpleListRecord {
   record?: Record;
@@ -1123,12 +1123,24 @@ export interface Message {
 }
 
 export interface AgentSession {
-  agent_bot_user_ids?: any[];
-  agent_statuses?: any[];
+  agent_bot_user_ids?: string[];
+  agent_statuses?: AgentStatus[];
   date_status_processing_expire?: number;
+  encoded_agent_bot_user_ids?: string[];
   encoded_initiator_user_id?: string;
+  origin_link?: OriginLink;
   status?: string;
   title?: string;
+}
+
+export interface AgentStatus {
+  agent_bot_user_id?: string;
+  status?: string;
+}
+
+export interface OriginLink {
+  channel_id?: string;
+  ts?: string;
 }
 
 export interface BotProfile {
@@ -1288,7 +1300,7 @@ export interface MessageFile {
   reactions?: any[];
   saved?: Saved;
   sent_to_self?: boolean;
-  shares?: Knocks;
+  shares?: CodeChannel;
   show_badge?: boolean;
   simplified_html?: string;
   size?: number;
@@ -1400,8 +1412,8 @@ export interface Room {
   is_dm_call?: boolean;
   is_prewarmed?: boolean;
   is_scheduled?: boolean;
-  knocks?: Knocks;
-  last_invite_status_by_user?: Knocks;
+  knocks?: CodeChannel;
+  last_invite_status_by_user?: CodeChannel;
   media_backend_type?: string;
   media_server?: string;
   name?: string;
@@ -1411,7 +1423,7 @@ export interface Room {
   participants_camera_on?: string[];
   participants_screenshare_off?: string[];
   participants_screenshare_on?: string[];
-  pending_invitees?: Knocks;
+  pending_invitees?: CodeChannel;
   recording?: Recording;
   thread_root_ts?: string;
   was_accepted?: boolean;
@@ -1521,15 +1533,18 @@ export interface AttachmentPreview {
 }
 
 export interface Properties {
+  agent_session?: AgentSession;
   at_channel_restricted?: boolean;
   at_here_restricted?: boolean;
   canvas?: Canvas;
   channel_workflows?: ChannelWorkflow[];
+  code_channel?: CodeChannel;
   has_slack_connect_invite_created?: boolean;
   huddles_restricted?: boolean;
   is_dormant?: boolean;
   meeting_notes?: MeetingNotes;
   posting_restricted_to?: RestrictedTo;
+  record_channel?: RecordChannel;
   tabs?: Tab[];
   tabz?: Tab[];
   threads_restricted_to?: RestrictedTo;
@@ -1555,6 +1570,15 @@ export interface MeetingNotes {
 export interface RestrictedTo {
   type?: string[];
   user?: string[];
+}
+
+export interface RecordChannel {
+  name_override?: boolean;
+  name_sync?: boolean;
+  record_id?: string;
+  record_label?: string;
+  record_label_plural?: string;
+  record_type?: string;
 }
 
 export interface Tab {

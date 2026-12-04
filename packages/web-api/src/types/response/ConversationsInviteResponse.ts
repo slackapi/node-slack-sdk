@@ -52,7 +52,9 @@ export interface Channel {
   updated?: number;
 }
 
-export type Properties = {};
+export interface Properties {
+  is_channel_setup_eligible?: boolean;
+}
 
 export interface Purpose {
   creator?: string;
