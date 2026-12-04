@@ -10,12 +10,15 @@
 import type { WebAPICallResult } from '../../WebClient';
 export type UsersProfileGetResponse = WebAPICallResult & {
   error?: string;
+  external_photo?: ExternalPhoto;
   needed?: string;
   ok?: boolean;
   profile?: Profile;
   provided?: string;
   warning?: string;
 };
+
+export type ExternalPhoto = {};
 
 export interface Profile {
   always_active?: boolean;
