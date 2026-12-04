@@ -117,6 +117,16 @@ jobs:
           name: version
           path: ${{ runner.temp }}/version
 
+      - name: Check the version changes
+        run: |
+          index="${RUNNER_TEMP}/version.index"
+          GIT_INDEX_FILE="$index" git read-tree HEAD
+          GIT_INDEX_FILE="$index" git apply --cached "${RUNNER_TEMP}/version/version.patch"
+          if GIT_INDEX_FILE="$index" git ls-files --stage | grep -v -E '^100(644|755) '; then
+            echo "::error::The version changes hold a file that isn't a regular file"
+            exit 1
+          fi
+
       - name: Create or update release PR
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
