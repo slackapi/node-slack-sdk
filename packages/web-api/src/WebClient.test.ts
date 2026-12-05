@@ -1278,6 +1278,27 @@ describe('WebClient', () => {
     });
   });
 
+  describe('readable stream arguments', () => {
+    it('should send a readable stream as a multipart file part', async () => {
+      let sentBody: unknown;
+      const customFetch: FetchFunction = async (_url, init) => {
+        sentBody = init?.body;
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: customFetch, retryConfig: { retries: 0 } });
+      await client.users.setPhoto({ image: fs.createReadStream('./test/fixtures/test-png.png') });
+
+      assert.ok(sentBody instanceof FormData, 'stream arguments must be sent as multipart/form-data');
+      const part = sentBody.get('image');
+      assert.ok(part instanceof Blob, 'stream argument must be sent as a file part');
+      assert.equal((part as File).name, 'test-png.png');
+      assert.deepEqual(Buffer.from(await part.arrayBuffer()), fs.readFileSync('./test/fixtures/test-png.png'));
+    });
+  });
+
   it('should throw an error if the response has no retry info', async () => {
     const emptyHeaders: ReplyHeaders & { 'retry-after'?: never } = {}; // Ensure that 'retry-after' is not in the headers
     const scope = nock('https://slack.com').post(/api/).reply(429, {}, emptyHeaders);
