@@ -966,8 +966,14 @@ function redact(body: object): Record<string, unknown> {
 
     let serializedValue = value;
 
-    // redact possible tokens
-    if (key.match(/.*token.*/) !== null || key.match(/[Aa]uthorization/)) {
+    // redact possible tokens and OAuth secrets
+    if (
+      key.match(/.*token.*/) !== null ||
+      key.match(/[Aa]uthorization/) ||
+      key === 'client_secret' ||
+      key === 'assertion' ||
+      key === 'code_verifier'
+    ) {
       serializedValue = '[[REDACTED]]';
     }
 
