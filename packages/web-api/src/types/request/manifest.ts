@@ -14,6 +14,11 @@ export interface Manifest extends Record<string, unknown> {
   settings?: ManifestSettings;
   /** @description A group of settings corresponding to Custom Functions bundled in your application. */
   functions?: Record<string, ManifestFunction>;
+  /**
+   * @description Declares the {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP servers} used by the app,
+   * keyed by a server key of 1 to 25 characters. Maximum of 30 servers.
+   */
+  mcp_servers?: Record<string, ManifestMCPServer>;
   // TODO: future additions: external_auth_providers, workflows
 }
 
@@ -273,6 +278,31 @@ interface ManifestOAuthScopes {
   user_optional?: UserScope[];
 }
 
+interface ManifestMCPServer {
+  /**
+   * @description A string referencing the key of an
+   * {@link https://docs.slack.dev/reference/app-manifest#external-auth-providers external auth provider} to use for
+   * authentication. Maximum length is 255 characters.
+   */
+  auth_provider_key?: string;
+  /**
+   * @description A string specifying the authentication type. Possible values are `dynamic_client_registration`,
+   * `no_auth`, `manual_auth`, or `slack_identity_auth`.
+   */
+  auth_type: string;
+  /** @description A string with a short description of what the MCP server lets Slackbot do. Maximum length is 80 characters. */
+  description?: string;
+  /** @description An object of HTTP headers to send with requests to the MCP server. */
+  headers?: Record<string, string>;
+  /**
+   * @description A string containing an emoji to display as the icon for the MCP server, such as `:robot_face:`.
+   * Maximum length is 100 characters.
+   */
+  icon_emoji?: string;
+  /** @description A string containing the URL of the MCP server. Maximum length is 500 characters. */
+  url: string;
+}
+
 interface ManifestSettings {
   /**
    * @description An array of strings that contain IP addresses that conform to the
@@ -285,6 +315,8 @@ interface ManifestSettings {
   incoming_webhooks?: ManifestIncomingWebhooks;
   /** @description A subgroup of settings that describe {@link https://docs.slack.dev/interactivityinteractivity} configuration for the app. */
   interactivity?: ManifestInteractivity;
+  /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP} is enabled for the app. */
+  is_mcp_enabled?: boolean;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/enterprise-grid/organization-ready-apps organization-wide deployment} is enabled. */
   org_deploy_enabled?: boolean;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/apis/events-api/using-socket-mode Socket Mode} is enabled. */
