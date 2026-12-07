@@ -118,6 +118,8 @@ interface ManifestAssistantView {
    * @description An array of pre-written prompts designed to guide users when interacting with the app assistant.
    */
   suggested_prompts?: ManifestSuggestedPrompt[];
+  /** @description An array of action objects available in the assistant container. */
+  actions?: ManifestAgentAction[];
 }
 
 interface ManifestSuggestedPrompt {
@@ -135,6 +137,14 @@ interface ManifestAgentAction {
 }
 
 interface ManifestAppHome {
+  /**
+   * @description A boolean that specifies whether or not the {@link https://docs.slack.dev/surfaces/app-home#tasks-tab Tasks tab}
+   * is enabled for all installs of your agent. The Tasks tab requires the
+   * {@link https://docs.slack.dev/ai/migrating-to-agent-messaging Agent messaging experience}. The Tasks tab is on by
+   * default, and is only turned off if explicitly set to `false`.
+   * @see {@link https://docs.slack.dev/surfaces/app-home#tasks-tab Tasks tab}.
+   */
+  agent_tasks_enabled?: boolean;
   /**
    * @description A boolean that specifies whether or not the {@link https://docs.slack.dev/surfaces/app-home#home-tab Home tab} is enabled.
    * @see {@link https://docs.slack.dev/surfaces/app-home#home-tab Home tab}.
@@ -174,6 +184,12 @@ interface ManifestCodeChannels {
    * @see {@link https://docs.slack.dev/ai/slack-code/agent-slash-commands Agent slash commands}.
    */
   slash_command_url?: string;
+  /**
+   * @description A boolean that specifies whether or not Slack skips showing the user an ephemeral prompt when they
+   * mention your app. When `true`, your app receives `app_mention` events directly and decides whether to reply in
+   * place or create a code channel. Defaults to `true`.
+   */
+  suppress_mention_ephemeral?: boolean;
 }
 
 interface ManifestShortcut {

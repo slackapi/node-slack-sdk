@@ -143,7 +143,7 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
-// -- happy path: agent_view, optional scopes, agent events, and metadata subscriptions
+// -- happy path: agent_view, the App Home Tasks tab, optional scopes, agent events, and metadata subscriptions
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
     manifest: {
@@ -153,6 +153,9 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
           agent_description: 'Helps you get things done',
           suggested_prompts: [{ title: 'Summarize', message: 'Summarize this channel' }],
           actions: [{ name: 'summarize', description: 'Summarize the current view' }],
+        },
+        app_home: {
+          agent_tasks_enabled: false,
         },
       },
       oauth_config: {
@@ -171,6 +174,20 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: assistant_view actions
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Assistant' },
+      features: {
+        assistant_view: {
+          assistant_description: 'Helps you get things done',
+          actions: [{ name: 'summarize', description: 'Summarize the current view' }],
+        },
+      },
+    },
+  },
+]);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
@@ -180,6 +197,7 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
         code_channels: {
           enabled: true,
           slash_command_url: 'https://example.com/slack/code-channel-commands',
+          suppress_mention_ephemeral: false,
         },
       },
       oauth_config: {
