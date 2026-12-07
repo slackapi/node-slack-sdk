@@ -14,7 +14,7 @@ interface BookmarkFields {
 
 // https://docs.slack.dev/reference/methods/bookmarks.add
 export interface BookmarksAddArguments extends ChannelID, BookmarkFields, TokenOverridable {
-  /** @description Type of the bookmark: `link`, or `local_folder` to create a folder. */
+  /** @description Type of the bookmark. Use `BookmarksAddFolderArguments` with `local_folder` to create a folder. */
   type: 'link';
   /** @description ID of the entity being bookmarked. Only applies to message and file types. */
   entity_id?: string;
@@ -23,7 +23,7 @@ export interface BookmarksAddArguments extends ChannelID, BookmarkFields, TokenO
 }
 // https://docs.slack.dev/reference/methods/bookmarks.add#folders
 export interface BookmarksAddFolderArguments extends ChannelID, Omit<BookmarkFields, 'link'>, TokenOverridable {
-  /** @description Type of the bookmark: `link`, or `local_folder` to create a folder. */
+  /** @description Type of the bookmark. Use `BookmarksAddArguments` with `link` to add a link. */
   type: 'local_folder';
 }
 // https://docs.slack.dev/reference/methods/bookmarks.edit
