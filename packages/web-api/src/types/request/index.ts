@@ -172,6 +172,7 @@ export type {
 export type { BlocksValidateArguments } from './blocks';
 export type {
   BookmarksAddArguments,
+  BookmarksAddFolderArguments,
   BookmarksEditArguments,
   BookmarksListArguments,
   BookmarksRemoveArguments,
