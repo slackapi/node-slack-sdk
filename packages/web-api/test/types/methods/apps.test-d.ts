@@ -211,6 +211,7 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
           description: 'Query dashboards and metrics',
           headers: { 'X-Team': 'example' },
           icon_emoji: ':bar_chart:',
+          auth_provider_key: 'google',
         },
       },
       settings: {
