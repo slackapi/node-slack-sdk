@@ -99,7 +99,6 @@ jobs:
       - name: Build packages
         run: |
           # Build base dependencies
-          npm run build --workspace=@slack/cli-test
           npm run build --workspace=@slack/logger
           npm run build --workspace=@slack/types
 
@@ -111,6 +110,9 @@ jobs:
           npm run build --workspace=@slack/oauth
           npm run build --workspace=@slack/rtm-api
           npm run build --workspace=@slack/socket-mode
+
+          # Build standalone packages
+          npm run build --workspace=@slack/cli-test
 
       - name: Pack packages
         id: pack
