@@ -140,6 +140,7 @@ import type {
   AuthTestArguments,
   BlocksValidateArguments,
   BookmarksAddArguments,
+  BookmarksAddFolderArguments,
   BookmarksEditArguments,
   BookmarksListArguments,
   BookmarksRemoveArguments,
@@ -1807,7 +1808,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
      * @description Add bookmark to a channel.
      * @see {@link https://docs.slack.dev/reference/methods/bookmarks.add `bookmarks.add` API reference}.
      */
-    add: bindApiCall<BookmarksAddArguments, BookmarksAddResponse>(this, 'bookmarks.add'),
+    add: bindApiCall<BookmarksAddArguments | BookmarksAddFolderArguments, BookmarksAddResponse>(this, 'bookmarks.add'),
     /**
      * @description Edit bookmark.
      * @see {@link https://docs.slack.dev/reference/methods/bookmarks.edit `bookmarks.edit` API reference}.
