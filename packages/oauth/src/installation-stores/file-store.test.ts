@@ -219,6 +219,17 @@ describe('FileInstallationStore', async () => {
     ]);
   });
 
+  it('should reject deleting an org-wide installation without an enterpriseId', async () => {
+    const installationStore = new FileInstallationStore({ baseDir: os.tmpdir() });
+    const query = { enterpriseId: undefined, teamId: undefined, isEnterpriseInstall: true as const };
+
+    await assert.rejects(installationStore.deleteInstallation(query), {
+      message: 'enterpriseId is required to delete data of an enterprise installation',
+    });
+    assert.deepEqual(callsTo(fsReaddirSync), []);
+    assert.deepEqual(callsTo(fsUnlinkSync), []);
+  });
+
   it("should run authorize with triage-bot's MongoDB data", async () => {
     // Refer to https://github.com/slackapi/bolt-js/issues/1265 to learn the context
     const storedInstallation = {
