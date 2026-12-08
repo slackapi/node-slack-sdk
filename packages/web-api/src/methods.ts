@@ -289,6 +289,7 @@ import type {
   TeamPreferencesListArguments,
   TeamProfileGetArguments,
   TodosCreateArguments,
+  TodosListArguments,
   ToolingTokensRotateArguments,
   UsergroupsCreateArguments,
   UsergroupsDisableArguments,
@@ -605,6 +606,7 @@ import type {
   TeamPreferencesListResponse,
   TeamProfileGetResponse,
   TodosCreateResponse,
+  TodosListResponse,
   ToolingTokensRotateResponse,
   UsergroupsCreateResponse,
   UsergroupsDisableResponse,
@@ -2832,6 +2834,12 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
      * @see {@link https://docs.slack.dev/reference/methods/todos.create `todos.create` API reference}.
      */
     create: bindApiCall<TodosCreateArguments, TodosCreateResponse>(this, 'todos.create'),
+    /**
+     * @description Returns the user's to-dos, including messages and files they've saved to act on, manually created
+     * to-dos, and Salesforce task to-dos.
+     * @see {@link https://docs.slack.dev/reference/methods/todos.list `todos.list` API reference}.
+     */
+    list: bindApiCallWithOptionalArgument<TodosListArguments, TodosListResponse>(this, 'todos.list'),
   };
 
   public readonly tooling = {

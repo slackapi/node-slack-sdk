@@ -25,3 +25,23 @@ expectAssignable<Parameters<typeof web.todos.create>>([
     message_ts: '1752969600.000200',
   },
 ]);
+
+// todos.list
+// -- sad path
+expectError(
+  web.todos.list({
+    status: 'archived', // invalid status
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.todos.list>>([]); // no arg is fine
+expectAssignable<Parameters<typeof web.todos.list>>([{}]); // empty arg is fine
+expectAssignable<Parameters<typeof web.todos.list>>([
+  {
+    status: 'all',
+    sort_by: 'date_created',
+    sort_direction: 'desc',
+    limit: 50,
+    cursor: 'dXNlcjpVMDYxTkZUVDI=',
+  },
+]);

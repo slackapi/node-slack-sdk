@@ -1,3 +1,5 @@
+import type { OptionalArgument } from '../helpers';
+
 import type { TokenOverridable } from './common';
 
 // https://docs.slack.dev/reference/methods/todos.create
@@ -25,3 +27,22 @@ export interface TodosCreateArguments extends TokenOverridable {
    */
   message_ts?: string;
 }
+
+// https://docs.slack.dev/reference/methods/todos.list
+export type TodosListArguments = OptionalArgument<
+  TokenOverridable & {
+    /** @description Filter to-dos by status. Defaults to pending. */
+    status?: 'all' | 'completed' | 'pending' | 'snoozed';
+    /** @description Sort order for to-dos. One of `date_due`, `date_created`. Defaults to date_due. */
+    sort_by?: 'date_created' | 'date_due';
+    /** @description Sort direction. `asc` or `desc`. Defaults to asc. */
+    sort_direction?: 'asc' | 'desc';
+    /** @description Number of to-dos per page, between 1 and 50. Defaults to 20. */
+    limit?: number;
+    /**
+     * @description Paginate through collections of data by setting the cursor parameter to a next_cursor attribute
+     * returned by a previous request.
+     */
+    cursor?: string;
+  }
+>;
