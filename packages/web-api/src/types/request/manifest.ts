@@ -666,11 +666,11 @@ interface ManifestOAuth2TokenUrlConfig {
 
 interface ManifestCompliance {
   /** @description FedRAMP certification. */
-  fedramp_authorization?: string;
-  /** @description Department of Defense (DoD) Cloud Computing Security Requirements Guide (SRG). */
-  dod_srg_ilx?: string;
+  fedramp_authorization?: 'None' | 'Customer Responsibility' | 'Low' | 'Moderate' | 'High' | (string & {});
+  /** @description Department of Defense (DoD) Cloud Computing Security Requirements Guide (SRG) impact level. */
+  dod_srg_ilx?: 'None' | 'Customer Responsibility' | 'IL2' | 'IL4' | 'IL5' | 'IL6' | (string & {});
   /** @description ITAR compliance. */
-  itar_compliant?: string;
+  itar_compliant?: 'Yes' | 'No' | 'Customer Responsibility' | (string & {});
 }
 
 // https://docs.slack.dev/reference/scopes?token_types=Bot
