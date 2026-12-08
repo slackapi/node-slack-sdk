@@ -1,4 +1,4 @@
-# @slack/web-api v8.6.0
+# @slack/web-api v8.7.0
 
 ## Enumerations
 
@@ -152,6 +152,7 @@
 - [Block](interfaces/Block.md)
 - [BlocksChunk](interfaces/BlocksChunk.md)
 - [BookmarksAddArguments](interfaces/BookmarksAddArguments.md)
+- [BookmarksAddFolderArguments](interfaces/BookmarksAddFolderArguments.md)
 - [BookmarksEditArguments](interfaces/BookmarksEditArguments.md)
 - [BookmarksListArguments](interfaces/BookmarksListArguments.md)
 - [BookmarksRemoveArguments](interfaces/BookmarksRemoveArguments.md)
@@ -450,6 +451,8 @@
 - [TeamRenameEvent](interfaces/TeamRenameEvent.md)
 - [ThreadBroadcastMessageEvent](interfaces/ThreadBroadcastMessageEvent.md)
 - [Timepicker](interfaces/Timepicker.md)
+- [TodosCreateArguments](interfaces/TodosCreateArguments.md)
+- [TodosUpdateArguments](interfaces/TodosUpdateArguments.md)
 - [TokensRevokedEvent](interfaces/TokensRevokedEvent.md)
 - [ToolingTokensRotateArguments](interfaces/ToolingTokensRotateArguments.md)
 - [UrlImageObject](interfaces/UrlImageObject.md)
@@ -957,6 +960,10 @@
 - [TeamProfileGetArguments](type-aliases/TeamProfileGetArguments.md)
 - [TeamProfileGetResponse](type-aliases/TeamProfileGetResponse.md)
 - [TextObject](type-aliases/TextObject.md)
+- [TodosCreateResponse](type-aliases/TodosCreateResponse.md)
+- [TodosListArguments](type-aliases/TodosListArguments.md)
+- [TodosListResponse](type-aliases/TodosListResponse.md)
+- [TodosUpdateResponse](type-aliases/TodosUpdateResponse.md)
 - [ToolingTokensRotateResponse](type-aliases/ToolingTokensRotateResponse.md)
 - [UserConnectionEvent](type-aliases/UserConnectionEvent.md)
 - [UsergroupsCreateResponse](type-aliases/UsergroupsCreateResponse.md)
