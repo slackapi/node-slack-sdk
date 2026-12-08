@@ -259,6 +259,55 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: oauth_config, documented scopes and token rotation
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      oauth_config: {
+        is_enterprise_managed_auth_supported: false,
+        pkce_enabled: true,
+        scopes: {
+          bot: ['assistant:write', 'canvases:write', 'lists:write', 'search:read.public'],
+          user: ['search:read.im', 'todos:read'],
+        },
+        token_management_enabled: true,
+      },
+      settings: {
+        app_level_token_rotation_enabled: true,
+        token_rotation_enabled: true,
+      },
+    },
+  },
+]);
+// -- happy path: documented Events API events
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      settings: {
+        event_subscriptions: {
+          bot_events: ['agent_session_stopped', 'function_executed', 'message.session'],
+          user_events: ['user_guest_status_changed'],
+        },
+      },
+    },
+  },
+]);
+// -- happy path: hosted settings and SIWS links
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Hosted' },
+      settings: {
+        function_runtime: 'slack',
+        is_hosted: true,
+        org_deploy_enabled: true,
+        siws_links: { initiate_uri: 'https://example.com/siws' },
+      },
+    },
+  },
+]);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {

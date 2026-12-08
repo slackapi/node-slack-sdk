@@ -357,6 +357,11 @@ export type {
   TeamPreferencesListArguments,
   TeamProfileGetArguments,
 } from './team';
+export type {
+  TodosCreateArguments,
+  TodosListArguments,
+  TodosUpdateArguments,
+} from './todos';
 export type { ToolingTokensRotateArguments } from './tooling';
 export type {
   UsergroupsCreateArguments,

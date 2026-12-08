@@ -10,7 +10,7 @@ export interface Manifest extends Record<string, unknown> {
   features?: ManifestFeatures;
   /** @description A group of settings describing OAuth configuration for the app. */
   oauth_config?: ManifestOAuthConfig;
-  /** @description A group of settings corresponding to the Settings section of the app config pages. */
+  /** @description A group of settings corresponding to the **Settings** section of an app's configuration pages. */
   settings?: ManifestSettings;
   /** @description A group of settings corresponding to Custom Functions bundled in your application. */
   functions?: Record<string, ManifestFunction>;
@@ -291,34 +291,45 @@ interface ManifestUserConnections {
 
 interface ManifestOAuthConfig {
   /**
-   * @description An array of strings containing {@link https://docs.slack.dev/authentication/installing-with-oauth OAuth redirect URLs}.
-   * A maximum of 1000 redirect URLs can be included in this array.
+   * @description A boolean that specifies whether or not the app supports
+   * {@link https://docs.slack.dev/authentication/enterprise-managed-authorization enterprise-managed authorization}.
+   */
+  is_enterprise_managed_auth_supported?: boolean;
+  /** @description A boolean that specifies whether or not {@link https://oauth.net/2/pkce/ PKCE} is enabled for the OAuth flow. */
+  pkce_enabled?: boolean;
+  /**
+   * @description An array of strings containing
+   * {@link https://docs.slack.dev/authentication/installing-with-oauth#asking OAuth redirect URLs}. A maximum of 1000
+   * redirect URLs can be included in this array, and each URL has a maximum length of 2500 characters.
    */
   redirect_urls?: string[];
   /** @description A subgroup of settings that describe {@link https://docs.slack.dev/reference/scopes permission scopes} configuration. */
   scopes?: ManifestOAuthScopes;
+  /** @description A boolean that indicates if token management should be enabled. */
   token_management_enabled?: boolean;
 }
 
 interface ManifestOAuthScopes {
   /**
-   * @description An array of strings containing {@link https://docs.slack.dev/reference/scopes?token_types=Bot granular bot scopes}
-   * to request upon app installation. A maximum of 255 scopes can included in this array.
+   * @description An array of strings containing {@link https://docs.slack.dev/reference/scopes bot scopes} to request
+   * upon app installation. A maximum of 255 scopes can be included in this array.
    */
   bot?: BotScope[];
   /**
-   * @description An array of strings containing {@link https://docs.slack.dev/reference/scopes?token_types=User user scopes}
-   * to request upon app installation. A maximum of 255 scopes can included in this array.
+   * @description An array of strings containing {@link https://docs.slack.dev/reference/scopes user scopes} to request
+   * upon app installation. A maximum of 255 scopes can be included in this array.
    */
   user?: UserScope[];
   /**
-   * @description An array of strings containing optional {@link https://docs.slack.dev/reference/scopes?token_types=Bot granular bot scopes}
-   * to request upon app installation. A maximum of 255 scopes can included in this array.
+   * @description An array of strings containing
+   * {@link https://docs.slack.dev/authentication/installing-with-oauth#optional-scopes optional bot scopes}. Optional
+   * scopes must also be listed in the corresponding bot fields. A maximum of 255 scopes can be included in this array.
    */
   bot_optional?: BotScope[];
   /**
-   * @description An array of strings containing optional {@link https://docs.slack.dev/reference/scopes?token_types=User user scopes}
-   * to request upon app installation. A maximum of 255 scopes can included in this array.
+   * @description An array of strings containing
+   * {@link https://docs.slack.dev/authentication/installing-with-oauth#optional-scopes optional user scopes}. Optional
+   * scopes must also be listed in the corresponding user fields. A maximum of 255 scopes can be included in this array.
    */
   user_optional?: UserScope[];
 }
@@ -351,23 +362,43 @@ interface ManifestMCPServer {
 interface ManifestSettings {
   /**
    * @description An array of strings that contain IP addresses that conform to the
-   * {@link https://docs.slack.dev/authentication/best-practices-for-security Allowed IP Ranges} feature. Maximum of 50 IP addresses.
+   * {@link https://docs.slack.dev/concepts/security#verify Allowed IP Ranges feature}.
    */
   allowed_ip_address_ranges?: string[];
-  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/apis/web-api/using-the-conversations-api Events API} configuration for the app. */
+  /** @description A boolean that specifies whether or not app-level token rotation is enabled. */
+  app_level_token_rotation_enabled?: boolean;
+  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/apis/events-api Events API} configuration for the app. */
   event_subscriptions?: ManifestEventSubscriptions;
-  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks Incoming Webhooks} configuration for the app. */
+  /**
+   * @description An object with a single boolean property, `incoming_webhooks_enabled`, that maps to
+   * {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks#enable_webhooks Enabling incoming webhooks}
+   * via your app settings.
+   */
   incoming_webhooks?: ManifestIncomingWebhooks;
-  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/interactivityinteractivity} configuration for the app. */
+  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/interactivity interactivity} configuration for the app. */
   interactivity?: ManifestInteractivity;
+  /** @description A boolean that indicates if the app is hosted by Slack. */
+  is_hosted?: boolean;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP} is enabled for the app. */
   is_mcp_enabled?: boolean;
-  /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/enterprise-grid/organization-ready-apps organization-wide deployment} is enabled. */
+  /**
+   * @description A boolean that specifies whether or not
+   * {@link https://docs.slack.dev/enterprise/organization-ready-apps organization-wide deployment} is enabled. Must be
+   * `true` if the manifest includes `functions`, `workflows`, `datastores`, `types`, `outgoing_domains`, or `events`. It
+   * must also be `true` if `settings.function_runtime` is `slack`, `settings.is_hosted` is set,
+   * `oauth_config.token_management_enabled` is `false`, or `oauth_config.is_enterprise_managed_auth_supported` is `true`.
+   */
   org_deploy_enabled?: boolean;
+  /** @description An object that indicates the use of SIWS Links. */
+  siws_links?: ManifestSiwsLinks;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/apis/events-api/using-socket-mode Socket Mode} is enabled. */
   socket_mode_enabled?: boolean;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/authentication/using-token-rotation token rotation} is enabled. */
   token_rotation_enabled?: boolean;
+  /**
+   * @description A string that indicates the runtime of any `functions` declared in the manifest. Possible values are
+   * `remote` for a self-hosted app or `slack` for an {@link https://docs.slack.dev/workflows app built with the Deno Slack SDK}.
+   */
   function_runtime?: string;
 }
 
@@ -386,13 +417,15 @@ interface ManifestEventSubscriptions {
   user_events?: ManifestEvent[];
   /**
    * @description A string containing the full `https` URL that acts as the
-   * {@link https://docs.slack.dev/apis/events-api/using-http-request-urls Events API request URL}.
-   * If set, you'll need to manually verify the Request URL in the App Manifest section of App Management.
+   * {@link https://docs.slack.dev/apis/events-api/using-http-request-urls#request-urls Events API request URL}.
+   * If set, you'll need to manually verify the Request URL in the **App Manifest** section of your app's settings.
+   * Maximum length is 3500 characters.
    */
   request_url?: string; // can be absent when enabling Socket Mode
   /**
-   * @description An array describing {@link https://docs.slack.dev/messaging/message-metadata message metadata} event
-   * types the app subscribes to. Between 1 and 20 subscriptions can be included in this array.
+   * @description An array of objects that contain two required properties: a string `app_id` and a string
+   * `event_type`. A maximum of 20 subscriptions can be included in this array, and each `event_type` has a maximum
+   * length of 50 characters.
    */
   metadata_subscriptions?: ManifestMetadataSubscription[];
 }
@@ -412,10 +445,23 @@ interface ManifestIncomingWebhooks {
 interface ManifestInteractivity {
   /** @description A boolean that specifies whether or not interactivity features are enabled. */
   is_enabled: boolean;
-  /** @description A string containing the full https URL that acts as the {@link https://docs.slack.dev/interactivity/handling-user-interaction interactive Options Load URL}. */
+  /**
+   * @description A string containing the full `https` URL that acts as the
+   * {@link https://docs.slack.dev/interactivity/handling-user-interaction#setup interactive **Options Load URL**}. Maximum
+   * length is 3500 characters.
+   */
   message_menu_options_url?: string;
-  /** @description A string containing the full https URL that acts as the {@link https://docs.slack.dev/interactivity/handling-user-interaction interactive Request URL}. */
+  /**
+   * @description A string containing the full `https` URL that acts as the
+   * {@link https://docs.slack.dev/interactivity/handling-user-interaction#setup interactive **Request URL**}. Maximum
+   * length is 3500 characters.
+   */
   request_url?: string; // can be absent when enabling Socket Mode
+}
+
+interface ManifestSiwsLinks {
+  /** @description A string that follows the pattern ^https:\/\/ and indicates the URI. Maximum length is 3500 characters. */
+  initiate_uri?: string;
 }
 
 interface ManifestFunction {
@@ -476,10 +522,13 @@ interface NumberManifestParameterProperty extends CommonManifestParameterPropert
 // .map(e => '"' + e.innerText + '"').join(' | '); console.log("type BotScope = " + scopes + ";");
 type BotScope =
   | 'app_mentions:read'
+  | 'assistant:write'
   | 'bookmarks:read'
   | 'bookmarks:write'
   | 'calls:read'
   | 'calls:write'
+  | 'canvases:read'
+  | 'canvases:write'
   | 'channels:history'
   | 'channels:join'
   | 'channels:manage'
@@ -496,6 +545,9 @@ type BotScope =
   | 'conversations.connect:write'
   | 'datastore:read'
   | 'datastore:write'
+  | 'developer_accounts:write'
+  | 'developer_sandboxes:read'
+  | 'developer_sandboxes:write'
   | 'dnd:read'
   | 'emoji:read'
   | 'files:read'
@@ -508,10 +560,15 @@ type BotScope =
   | 'im:history'
   | 'im:read'
   | 'im:write'
+  | 'im:write.topic'
   | 'incoming-webhook'
   | 'links.embed:write'
   | 'links:read'
   | 'links:write'
+  | 'lists:read'
+  | 'lists:write'
+  | 'managed_apps:install'
+  | 'mcp:connect'
   | 'metadata.message:read'
   | 'mpim:history'
   | 'mpim:read'
@@ -528,6 +585,12 @@ type BotScope =
   | 'remote_files:read'
   | 'remote_files:share'
   | 'remote_files:write'
+  | 'search:read.enterprise'
+  | 'search:read.files'
+  | 'search:read.public'
+  | 'search:read.users'
+  | 'skills:read'
+  | 'skills:write'
   | 'team.billing:read'
   | 'team.preferences:read'
   | 'team:read'
@@ -540,7 +603,9 @@ type BotScope =
   | 'users:read'
   | 'users:read.email'
   | 'users:write'
-  | 'workflow.steps:execute';
+  | 'workflow.steps:execute'
+  | 'workflows.templates:read'
+  | 'workflows.templates:write';
 
 // https://docs.slack.dev/reference/scopes?token_types=User
 // var scopes = [].slice.call(document.getElementsByClassName('apiReferenceFilterableList__listItemLink'))
@@ -553,12 +618,17 @@ type UserScope =
   | 'admin.apps:write'
   | 'admin.barriers:read'
   | 'admin.barriers:write'
+  | 'admin.chat:read'
+  | 'admin.chat:write'
+  | 'admin.conversations:manage_objects'
   | 'admin.conversations:read'
   | 'admin.conversations:write'
   | 'admin.invites:read'
   | 'admin.invites:write'
   | 'admin.roles:read'
   | 'admin.roles:write'
+  | 'admin.skills:read'
+  | 'admin.skills:write'
   | 'admin.teams:read'
   | 'admin.teams:write'
   | 'admin.usergroups:read'
@@ -572,6 +642,8 @@ type UserScope =
   | 'bookmarks:write'
   | 'calls:read'
   | 'calls:write'
+  | 'canvases:read'
+  | 'canvases:write'
   | 'channels:history'
   | 'channels:read'
   | 'channels:write'
@@ -593,6 +665,8 @@ type UserScope =
   | 'groups:write'
   | 'groups:write.invites'
   | 'groups:write.topic'
+  | 'hosting:read'
+  | 'identify'
   | 'identity.avatar'
   | 'identity.basic'
   | 'identity.email'
@@ -600,10 +674,14 @@ type UserScope =
   | 'im:history'
   | 'im:read'
   | 'im:write'
+  | 'im:write.topic'
   | 'incoming-webhook'
   | 'links.embed:write'
   | 'links:read'
   | 'links:write'
+  | 'lists:read'
+  | 'lists:write'
+  | 'managed_apps:install'
   | 'mpim:history'
   | 'mpim:read'
   | 'mpim:write'
@@ -620,11 +698,21 @@ type UserScope =
   | 'remote_files:read'
   | 'remote_files:share'
   | 'search:read'
+  | 'search:read.files'
+  | 'search:read.im'
+  | 'search:read.mpim'
+  | 'search:read.private'
+  | 'search:read.public'
+  | 'search:read.users'
+  | 'skills:read'
+  | 'skills:write'
   | 'stars:read'
   | 'stars:write'
   | 'team.billing:read'
   | 'team.preferences:read'
   | 'team:read'
+  | 'todos:read'
+  | 'todos:write'
   | 'tokens.basic'
   | 'usergroups:read'
   | 'usergroups:write'
@@ -632,7 +720,9 @@ type UserScope =
   | 'users.profile:write'
   | 'users:read'
   | 'users:read.email'
-  | 'users:write';
+  | 'users:write'
+  | 'workflows.templates:read'
+  | 'workflows.templates:write';
 
 // https://docs.slack.dev/reference/scopes?token_types=Configuration
 // var scopes = [].slice.call(document.getElementsByClassName('apiReferenceFilterableList__listItemLink'))
@@ -645,12 +735,17 @@ export type AppManifestLevelScopes = 'authorizations:read' | 'connections:write'
 // var events = [].slice.call(document.getElementsByClassName('apiReferenceFilterableList__listItemLink'))
 // .map(e => '"' + e.innerText + '"').join(' | '); console.log("export type AnyMafifestEvent = " + events + ";");
 type ManifestEvent =
+  | 'agent_session_stopped'
+  | 'agent_session_title_changed'
   | 'app_context_changed'
+  | 'app_deleted'
   | 'app_home_opened'
+  | 'app_installed'
   | 'app_mention'
   | 'app_rate_limited'
   | 'app_requested'
   | 'app_uninstalled'
+  | 'app_uninstalled_team'
   | 'assistant_thread_context_changed'
   | 'assistant_thread_started'
   | 'call_rejected'
@@ -668,6 +763,7 @@ type ManifestEvent =
   | 'dnd_updated_user'
   | 'email_domain_changed'
   | 'emoji_changed'
+  | 'entity_comments_requested'
   | 'entity_details_requested'
   | 'file_change'
   | 'file_comment_added'
@@ -678,6 +774,7 @@ type ManifestEvent =
   | 'file_public'
   | 'file_shared'
   | 'file_unshared'
+  | 'function_executed'
   | 'grid_migration_finished'
   | 'grid_migration_started'
   | 'group_archive'
@@ -702,6 +799,7 @@ type ManifestEvent =
   | 'message.groups'
   | 'message.im'
   | 'message.mpim'
+  | 'message.session'
   | 'message_metadata_deleted'
   | 'message_metadata_posted'
   | 'message_metadata_updated'
@@ -717,6 +815,7 @@ type ManifestEvent =
   | 'shared_channel_invite_approved'
   | 'shared_channel_invite_declined'
   | 'shared_channel_invite_received'
+  | 'shared_channel_invite_requested'
   | 'star_added'
   | 'star_removed'
   | 'subteam_created'
@@ -734,6 +833,7 @@ type ManifestEvent =
   | 'user_change'
   | 'user_connection'
   | 'user_connection_status_requested'
+  | 'user_guest_status_changed'
   | 'user_huddle_changed'
   | 'user_profile_changed'
   | 'user_resource_denied'
