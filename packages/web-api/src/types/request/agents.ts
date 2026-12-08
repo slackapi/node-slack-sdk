@@ -191,8 +191,10 @@ export interface AgentsConversationsSetViewArguments extends TokenOverridable {
    */
   list_id?: string;
   /**
-   * @description For canvas views: access level granted to the channel for the canvas tab. Defaults to `write`. Use
-   * `comment` to grant channel members comment access (read and comment, no editing) so the agent remains the sole author of the canvas text.
+   * @description For `canvas` and `list` views: access level granted to the channel for the canvas or list tab.
+   * Defaults to `write`. Use `comment` to grant channel members comment access (read and comment, no editing) so the
+   * agent remains the sole author of the canvas text. For a list your agent didn't create, the level is capped at your
+   * agent's own access to the list.
    */
   access_level?: string;
   /**
