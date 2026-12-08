@@ -558,7 +558,7 @@ interface ManifestExternalAuthProviders {
 
 interface ManifestOAuth2Provider {
   /** @description Can be either `CUSTOM` or `SLACK_PROVIDED`. */
-  provider_type: string;
+  provider_type: 'CUSTOM' | 'SLACK_PROVIDED' | (string & {});
   /**
    * @description If `provider_type` is `SLACK_PROVIDED`, the object will contain a string `client_id` and string
    * `scope`. If the `provider_type` is `CUSTOM`, the object will contain a `client_id`, `provider_name`,
@@ -580,7 +580,7 @@ interface ManifestOAuth2ProviderOptions {
   /** @description String array of scopes. */
   scope: string[];
   /** @description Object of extras configurations. */
-  authorization_url_extras?: Record<string, unknown>;
+  authorization_url_extras?: Record<string, string>;
   /**
    * @description Identity configuration object. See
    * {@link https://docs.slack.dev/reference/app-manifest#identity-config identity config object} for fields.
@@ -601,11 +601,11 @@ interface ManifestOAuth2IdentityConfig {
    */
   account_identifier: string;
   /** @description An object of headers. */
-  headers?: Record<string, unknown>;
+  headers?: Record<string, string>;
   /** @description An object of the request body. */
   body?: Record<string, unknown>;
   /** @description Can be either `GET` or `POST`. */
-  http_method_type?: string;
+  http_method_type?: 'GET' | 'POST' | (string & {});
 }
 
 interface ManifestOAuth2TokenUrlConfig {
