@@ -13,7 +13,7 @@ jobs:
     name: Changelog
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: release-pr
+    environment: changeset
     outputs:
       hasChangesets: ${{ steps.changesets.outputs.has-changesets }}
       releaseExists: ${{ steps.published.outputs.exists }}
