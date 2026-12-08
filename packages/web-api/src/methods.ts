@@ -1660,7 +1660,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       /**
        * @description Set loading status to indicate that the app is building a response.
        * @deprecated Use `agents.sessions.setStatus` instead.
-       * See {@link https://docs.slack.dev/ai/migrating-to-agent-messaging#migration migrating from `assistant.threads.*` methods}.
+       * See {@link https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace replacing `setStatus` and `setTitle`}.
        * @see {@link https://docs.slack.dev/reference/methods/assistant.threads.setStatus `assistant.threads.setStatus` API reference}.
        */
       setStatus: bindApiCall<AssistantThreadsSetStatusArguments, AssistantThreadsSetStatusResponse>(
@@ -1678,7 +1678,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       /**
        * @description Set the title of the thread. This is shown when a user views the app's chat history.
        * @deprecated Use `agents.sessions.rename` instead.
-       * See {@link https://docs.slack.dev/ai/migrating-to-agent-messaging#migration migrating from `assistant.threads.*` methods}.
+       * See {@link https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace replacing `setStatus` and `setTitle`}.
        * @see {@link https://docs.slack.dev/reference/methods/assistant.threads.setTitle `assistant.threads.setTitle` API reference}.
        */
       setTitle: bindApiCall<AssistantThreadsSetTitleArguments, AssistantThreadsSetTitleResponse>(
@@ -3009,7 +3009,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   public readonly stars = {
     /**
      * @description Save an item for later. Formerly known as adding a star.
-     * @deprecated Stars can still be added but they can no longer be viewed or interacted with by end-users. Use `todos.create` instead.
+     * @deprecated Stars can still be added but they can no longer be viewed or interacted with by end-users. Use `todos.create` to save a message instead.
      * See {@link https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders our post on stars and the Later list}.
      * @see {@link https://docs.slack.dev/reference/methods/stars.add `stars.add` API reference}.
      */
