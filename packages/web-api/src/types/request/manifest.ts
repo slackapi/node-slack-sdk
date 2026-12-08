@@ -14,6 +14,11 @@ export interface Manifest extends Record<string, unknown> {
   settings?: ManifestSettings;
   /** @description A group of settings corresponding to Custom Functions bundled in your application. */
   functions?: Record<string, ManifestFunction>;
+  /**
+   * @description Declares the {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP servers} used by the app,
+   * keyed by a server key of 1 to 25 characters. Maximum of 30 servers.
+   */
+  mcp_servers?: Record<string, ManifestMCPServer>;
   // TODO: future additions: external_auth_providers, workflows
 }
 
@@ -71,6 +76,13 @@ interface ManifestFeatures {
    * @see {@link https://docs.slack.dev/ai/slack-code#enabling-code-channels Enabling code channels}.
    */
   code_channels?: ManifestCodeChannels;
+  /** @description A subgroup of settings that describe rich previews configuration. */
+  rich_previews?: ManifestRichPreviews;
+  /**
+   * @description A subgroup of settings that describe {@link https://docs.slack.dev/enterprise-search enterprise search}
+   * configuration.
+   */
+  search?: ManifestSearch;
   /**
    * @description An array of settings groups that describe {@link https://docs.slack.dev/interactivity/implementing-shortcuts shortcuts}
    * configuration. A maximum of 10 shortcuts can be included in this array.
@@ -118,6 +130,8 @@ interface ManifestAssistantView {
    * @description An array of pre-written prompts designed to guide users when interacting with the app assistant.
    */
   suggested_prompts?: ManifestSuggestedPrompt[];
+  /** @description An array of action objects available in the assistant container. */
+  actions?: ManifestAgentAction[];
 }
 
 interface ManifestSuggestedPrompt {
@@ -135,6 +149,14 @@ interface ManifestAgentAction {
 }
 
 interface ManifestAppHome {
+  /**
+   * @description A boolean that specifies whether or not the {@link https://docs.slack.dev/surfaces/app-home#tasks-tab Tasks tab}
+   * is enabled for all installs of your agent. The Tasks tab requires the
+   * {@link https://docs.slack.dev/ai/migrating-to-agent-messaging Agent messaging experience}. The Tasks tab is on by
+   * default, and is only turned off if explicitly set to `false`.
+   * @see {@link https://docs.slack.dev/surfaces/app-home#tasks-tab Tasks tab}.
+   */
+  agent_tasks_enabled?: boolean;
   /**
    * @description A boolean that specifies whether or not the {@link https://docs.slack.dev/surfaces/app-home#home-tab Home tab} is enabled.
    * @see {@link https://docs.slack.dev/surfaces/app-home#home-tab Home tab}.
@@ -174,6 +196,50 @@ interface ManifestCodeChannels {
    * @see {@link https://docs.slack.dev/ai/slack-code/agent-slash-commands Agent slash commands}.
    */
   slash_command_url?: string;
+  /**
+   * @description A boolean that specifies whether or not Slack skips showing the user an ephemeral prompt when they
+   * mention your app. When `true`, your app receives `app_mention` events directly and decides whether to reply in
+   * place or create a code channel. Defaults to `true`.
+   */
+  suppress_mention_ephemeral?: boolean;
+}
+
+interface ManifestRichPreviews {
+  /** @description Whether or not Work Object embeds render with the allow-same-origin sandbox token. */
+  allow_same_origin?: boolean;
+  /**
+   * @description Domains allowed for Work Object embeds. A maximum of 20 domains can be included in this array, and
+   * each domain has a maximum length of 255 characters.
+   */
+  domain_allowlist?: string[];
+  /** @description An array of strings containing entity types for rich previews. */
+  entity_types?: string[];
+  /** @description A boolean that specifies whether or not rich previews are enabled. */
+  is_active?: boolean;
+  slug?: ManifestRichPreviewsSlug;
+}
+
+interface ManifestRichPreviewsSlug {
+  /** @description Whether or not a task’s slug leaves out its display ID. */
+  hide_display_id?: boolean;
+}
+
+interface ManifestSearch {
+  /** @description A string containing the `callback_id` of the function used to provide filters for search. */
+  search_filters_function_callback_id?: string;
+  /** @description A string containing the `callback_id` of the function used to search for items. */
+  search_function_callback_id: string;
+  /**
+   * @description A subgroup of settings that describe how AI interacts with your search connector. Contains a string
+   * `description`, an array of `examples` (max 5), and a string `example_query`.
+   */
+  slackbot_metadata?: ManifestSearchSlackbotMetadata;
+}
+
+interface ManifestSearchSlackbotMetadata {
+  description?: string;
+  examples?: string[];
+  example_query?: string;
 }
 
 interface ManifestShortcut {
@@ -257,6 +323,31 @@ interface ManifestOAuthScopes {
   user_optional?: UserScope[];
 }
 
+interface ManifestMCPServer {
+  /**
+   * @description A string referencing the key of an
+   * {@link https://docs.slack.dev/reference/app-manifest#external-auth-providers external auth provider} to use for
+   * authentication. Maximum length is 255 characters.
+   */
+  auth_provider_key?: string;
+  /**
+   * @description A string specifying the authentication type. Possible values are `dynamic_client_registration`,
+   * `no_auth`, `manual_auth`, or `slack_identity_auth`.
+   */
+  auth_type: string;
+  /** @description A string with a short description of what the MCP server lets Slackbot do. Maximum length is 80 characters. */
+  description?: string;
+  /** @description An object of HTTP headers to send with requests to the MCP server. */
+  headers?: Record<string, string>;
+  /**
+   * @description A string containing an emoji to display as the icon for the MCP server, such as `:robot_face:`.
+   * Maximum length is 100 characters.
+   */
+  icon_emoji?: string;
+  /** @description A string containing the URL of the MCP server. Maximum length is 500 characters. */
+  url: string;
+}
+
 interface ManifestSettings {
   /**
    * @description An array of strings that contain IP addresses that conform to the
@@ -269,6 +360,8 @@ interface ManifestSettings {
   incoming_webhooks?: ManifestIncomingWebhooks;
   /** @description A subgroup of settings that describe {@link https://docs.slack.dev/interactivityinteractivity} configuration for the app. */
   interactivity?: ManifestInteractivity;
+  /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP} is enabled for the app. */
+  is_mcp_enabled?: boolean;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/enterprise-grid/organization-ready-apps organization-wide deployment} is enabled. */
   org_deploy_enabled?: boolean;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/apis/events-api/using-socket-mode Socket Mode} is enabled. */

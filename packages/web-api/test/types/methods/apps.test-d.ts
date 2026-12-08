@@ -133,6 +133,30 @@ expectError(
     },
   }),
 );
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Agent' },
+      mcp_servers: {
+        // auth_type is required
+        dashboards: { url: 'https://example.com/mcp' },
+      },
+    },
+  }),
+);
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Search' },
+      features: {
+        search: {
+          // search_function_callback_id is required
+          search_filters_function_callback_id: 'search_filters',
+        },
+      },
+    },
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
@@ -143,7 +167,7 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
-// -- happy path: agent_view, optional scopes, agent events, and metadata subscriptions
+// -- happy path: agent_view, the App Home Tasks tab, optional scopes, agent events, and metadata subscriptions
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
     manifest: {
@@ -153,6 +177,9 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
           agent_description: 'Helps you get things done',
           suggested_prompts: [{ title: 'Summarize', message: 'Summarize this channel' }],
           actions: [{ name: 'summarize', description: 'Summarize the current view' }],
+        },
+        app_home: {
+          agent_tasks_enabled: false,
         },
       },
       oauth_config: {
@@ -171,6 +198,67 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: assistant_view actions
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Assistant' },
+      features: {
+        assistant_view: {
+          assistant_description: 'Helps you get things done',
+          actions: [{ name: 'summarize', description: 'Summarize the current view' }],
+        },
+      },
+    },
+  },
+]);
+// -- happy path: mcp_servers
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      mcp_servers: {
+        dashboards: {
+          url: 'https://example.com/mcp',
+          auth_type: 'dynamic_client_registration',
+          description: 'Query dashboards and metrics',
+          headers: { 'X-Team': 'example' },
+          icon_emoji: ':bar_chart:',
+          auth_provider_key: 'google',
+        },
+      },
+      settings: {
+        is_mcp_enabled: true,
+      },
+    },
+  },
+]);
+// -- happy path: rich_previews and search
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Search' },
+      features: {
+        rich_previews: {
+          allow_same_origin: false,
+          domain_allowlist: ['example.com'],
+          entity_types: ['slack#/entities/task'],
+          is_active: true,
+          slug: { hide_display_id: true },
+        },
+        search: {
+          search_filters_function_callback_id: 'search_filters',
+          search_function_callback_id: 'search',
+          slackbot_metadata: {
+            description: 'Searches the example knowledge base',
+            examples: ['Find the onboarding guide'],
+            example_query: 'onboarding guide',
+          },
+        },
+      },
+    },
+  },
+]);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
@@ -180,6 +268,7 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
         code_channels: {
           enabled: true,
           slash_command_url: 'https://example.com/slack/code-channel-commands',
+          suppress_mention_ephemeral: false,
         },
       },
       oauth_config: {
