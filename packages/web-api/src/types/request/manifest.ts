@@ -76,6 +76,13 @@ interface ManifestFeatures {
    * @see {@link https://docs.slack.dev/ai/slack-code#enabling-code-channels Enabling code channels}.
    */
   code_channels?: ManifestCodeChannels;
+  /** @description A subgroup of settings that describe rich previews configuration. */
+  rich_previews?: ManifestRichPreviews;
+  /**
+   * @description A subgroup of settings that describe {@link https://docs.slack.dev/enterprise-search enterprise search}
+   * configuration.
+   */
+  search?: ManifestSearch;
   /**
    * @description An array of settings groups that describe {@link https://docs.slack.dev/interactivity/implementing-shortcuts shortcuts}
    * configuration. A maximum of 10 shortcuts can be included in this array.
@@ -195,6 +202,44 @@ interface ManifestCodeChannels {
    * place or create a code channel. Defaults to `true`.
    */
   suppress_mention_ephemeral?: boolean;
+}
+
+interface ManifestRichPreviews {
+  /** @description Whether or not Work Object embeds render with the allow-same-origin sandbox token. */
+  allow_same_origin?: boolean;
+  /**
+   * @description Domains allowed for Work Object embeds. A maximum of 20 domains can be included in this array, and
+   * each domain has a maximum length of 255 characters.
+   */
+  domain_allowlist?: string[];
+  /** @description An array of strings containing entity types for rich previews. */
+  entity_types?: string[];
+  /** @description A boolean that specifies whether or not rich previews are enabled. */
+  is_active?: boolean;
+  slug?: ManifestRichPreviewsSlug;
+}
+
+interface ManifestRichPreviewsSlug {
+  /** @description Whether or not a task’s slug leaves out its display ID. */
+  hide_display_id?: boolean;
+}
+
+interface ManifestSearch {
+  /** @description A string containing the `callback_id` of the function used to provide filters for search. */
+  search_filters_function_callback_id?: string;
+  /** @description A string containing the `callback_id` of the function used to search for items. */
+  search_function_callback_id: string;
+  /**
+   * @description A subgroup of settings that describe how AI interacts with your search connector. Contains a string
+   * `description`, an array of `examples` (max 5), and a string `example_query`.
+   */
+  slackbot_metadata?: ManifestSearchSlackbotMetadata;
+}
+
+interface ManifestSearchSlackbotMetadata {
+  description?: string;
+  examples?: string[];
+  example_query?: string;
 }
 
 interface ManifestShortcut {

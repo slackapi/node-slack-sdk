@@ -144,6 +144,19 @@ expectError(
     },
   }),
 );
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Search' },
+      features: {
+        search: {
+          // search_function_callback_id is required
+          search_filters_function_callback_id: 'search_filters',
+        },
+      },
+    },
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
@@ -216,6 +229,32 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
       },
       settings: {
         is_mcp_enabled: true,
+      },
+    },
+  },
+]);
+// -- happy path: rich_previews and search
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Search' },
+      features: {
+        rich_previews: {
+          allow_same_origin: false,
+          domain_allowlist: ['example.com'],
+          entity_types: ['slack#/entities/task'],
+          is_active: true,
+          slug: { hide_display_id: true },
+        },
+        search: {
+          search_filters_function_callback_id: 'search_filters',
+          search_function_callback_id: 'search',
+          slackbot_metadata: {
+            description: 'Searches the example knowledge base',
+            examples: ['Find the onboarding guide'],
+            example_query: 'onboarding guide',
+          },
+        },
       },
     },
   },
