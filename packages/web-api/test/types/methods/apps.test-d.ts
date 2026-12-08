@@ -133,6 +133,30 @@ expectError(
     },
   }),
 );
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Agent' },
+      mcp_servers: {
+        // auth_type is required
+        dashboards: { url: 'https://example.com/mcp' },
+      },
+    },
+  }),
+);
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Search' },
+      features: {
+        search: {
+          // search_function_callback_id is required
+          search_filters_function_callback_id: 'search_filters',
+        },
+      },
+    },
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
@@ -184,6 +208,74 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
           assistant_description: 'Helps you get things done',
           actions: [{ name: 'summarize', description: 'Summarize the current view' }],
         },
+      },
+    },
+  },
+]);
+// -- happy path: mcp_servers
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      mcp_servers: {
+        dashboards: {
+          url: 'https://example.com/mcp',
+          auth_type: 'dynamic_client_registration',
+          description: 'Query dashboards and metrics',
+          headers: { 'X-Team': 'example' },
+          icon_emoji: ':bar_chart:',
+          auth_provider_key: 'google',
+        },
+      },
+      settings: {
+        is_mcp_enabled: true,
+      },
+    },
+  },
+]);
+// -- happy path: rich_previews and search
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Search' },
+      features: {
+        rich_previews: {
+          allow_same_origin: false,
+          domain_allowlist: ['example.com'],
+          entity_types: ['slack#/entities/task'],
+          is_active: true,
+          slug: { hide_display_id: true },
+        },
+        search: {
+          search_filters_function_callback_id: 'search_filters',
+          search_function_callback_id: 'search',
+          slackbot_metadata: {
+            description: 'Searches the example knowledge base',
+            examples: ['Find the onboarding guide'],
+            example_query: 'onboarding guide',
+          },
+        },
+      },
+    },
+  },
+]);
+// -- happy path: oauth_config, documented scopes and token rotation
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      oauth_config: {
+        is_enterprise_managed_auth_supported: false,
+        pkce_enabled: true,
+        scopes: {
+          bot: ['assistant:write', 'canvases:write', 'lists:write', 'search:read.public'],
+          user: ['search:read.im', 'todos:read'],
+        },
+        token_management_enabled: true,
+      },
+      settings: {
+        app_level_token_rotation_enabled: true,
+        token_rotation_enabled: true,
       },
     },
   },
