@@ -288,6 +288,7 @@ import type {
   TeamIntegrationLogsArguments,
   TeamPreferencesListArguments,
   TeamProfileGetArguments,
+  TodosCreateArguments,
   ToolingTokensRotateArguments,
   UsergroupsCreateArguments,
   UsergroupsDisableArguments,
@@ -603,6 +604,7 @@ import type {
   TeamIntegrationLogsResponse,
   TeamPreferencesListResponse,
   TeamProfileGetResponse,
+  TodosCreateResponse,
   ToolingTokensRotateResponse,
   UsergroupsCreateResponse,
   UsergroupsDisableResponse,
@@ -2822,6 +2824,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        */
       get: bindApiCallWithOptionalArgument<TeamProfileGetArguments, TeamProfileGetResponse>(this, 'team.profile.get'),
     },
+  };
+
+  public readonly todos = {
+    /**
+     * @description Creates a to-do for the calling user, either a free-text to-do or one sourced from a Slack message.
+     * @see {@link https://docs.slack.dev/reference/methods/todos.create `todos.create` API reference}.
+     */
+    create: bindApiCall<TodosCreateArguments, TodosCreateResponse>(this, 'todos.create'),
   };
 
   public readonly tooling = {
