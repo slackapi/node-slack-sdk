@@ -382,6 +382,31 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: external auth provider scope groups, app aware redirects and a null identity config
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          github: {
+            provider_type: 'CUSTOM',
+            options: {
+              client_id: 'Your Client ID',
+              provider_name: 'GitHub',
+              authorization_url: 'https://github.com/login/oauth/authorize',
+              token_url: 'https://github.com/login/oauth/access_token',
+              scope: ['read:user'],
+              scope_groups: { repositories: { scope: ['repo'] } },
+              identity_config: null,
+              use_app_aware_redirect_callback: true,
+            },
+          },
+        },
+      },
+    },
+  },
+]);
 // -- sad path: an external auth provider without a client_id
 expectError(
   web.apps.manifest.create({
@@ -392,6 +417,22 @@ expectError(
           google: {
             provider_type: 'SLACK_PROVIDED',
             options: { scope: [] },
+          },
+        },
+      },
+    },
+  }),
+);
+// -- sad path: an external auth provider scope group without its scope
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          github: {
+            provider_type: 'CUSTOM',
+            options: { client_id: 'Your Client ID', scope: [], scope_groups: { repositories: {} } },
           },
         },
       },

@@ -597,10 +597,10 @@ interface ManifestOAuth2Provider {
   /** @description Can be either `CUSTOM` or `SLACK_PROVIDED`. */
   provider_type: 'CUSTOM' | 'SLACK_PROVIDED' | (string & {});
   /**
-   * @description If `provider_type` is `SLACK_PROVIDED`, the object will contain a string `client_id` and string
-   * `scope`. If the `provider_type` is `CUSTOM`, the object will contain a `client_id`, `provider_name`,
-   * `authorization_url`, `token_url`, `scope`, `identity_config`, `authorization_url_extras`, `use_pkce`, and
-   * `token_url_config`.
+   * @description If `provider_type` is `SLACK_PROVIDED`, the object contains a string `client_id` and an array
+   * `scope`. If `provider_type` is `CUSTOM`, the object contains a `client_id`, `provider_name`, `authorization_url`,
+   * `token_url`, `scope`, and `identity_config`, and can also contain `scope_groups`, `authorization_url_extras`,
+   * `use_pkce`, `use_app_aware_redirect_callback`, and `token_url_config`.
    */
   options: ManifestOAuth2ProviderOptions;
 }
@@ -616,17 +616,32 @@ interface ManifestOAuth2ProviderOptions {
   token_url?: string;
   /** @description String array of scopes. */
   scope: string[];
+  /**
+   * @description A map of named scope groups. Each group is an object with a required `scope` array of unique scope
+   * strings.
+   */
+  scope_groups?: Record<string, ManifestOAuth2ScopeGroup>;
   /** @description Object of extras configurations. */
   authorization_url_extras?: Record<string, string>;
   /**
-   * @description Identity configuration object. See
-   * {@link https://docs.slack.dev/reference/app-manifest#identity-config identity config object} for fields.
+   * @description Identity configuration object, or `null`. The object contains a `url` and `account_identifier`, and
+   * can also contain `headers`, `body`, and `http_method_type`. See
+   * {@link https://docs.slack.dev/reference/app-manifest#identity-config identity config object} for details.
    */
-  identity_config?: ManifestOAuth2IdentityConfig;
+  identity_config?: ManifestOAuth2IdentityConfig | null;
   /** @description Boolean flag indicating if this provider uses PKCE. */
   use_pkce?: boolean;
+  /**
+   * @description Boolean flag indicating if the redirect URI for this provider's OAuth 2.0 flow is built from the app
+   * ID and the provider.
+   */
+  use_app_aware_redirect_callback?: boolean;
   /** @description An object with one boolean value, `use_basic_auth_scheme`. */
   token_url_config?: ManifestOAuth2TokenUrlConfig;
+}
+
+interface ManifestOAuth2ScopeGroup {
+  scope: string[];
 }
 
 interface ManifestOAuth2IdentityConfig {
