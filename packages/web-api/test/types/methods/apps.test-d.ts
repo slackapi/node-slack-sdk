@@ -308,6 +308,43 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: datastores and outgoing domains
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Drafts' },
+      datastores: {
+        drafts: {
+          primary_key: 'id',
+          time_to_live_attribute: 'expire_ts',
+          attributes: {
+            id: { type: 'string' },
+            expire_ts: { type: 'slack#/types/timestamp' },
+            tags: { type: 'array', items: { type: 'string' } },
+          },
+        },
+      },
+      outgoing_domains: ['api.example.com'],
+      settings: {
+        function_runtime: 'slack',
+        org_deploy_enabled: true,
+      },
+    },
+  },
+]);
+// -- sad path: a datastore without a primary_key
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Drafts' },
+      datastores: {
+        drafts: {
+          attributes: { id: { type: 'string' } },
+        },
+      },
+    },
+  }),
+);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {

@@ -14,6 +14,14 @@ export interface Manifest extends Record<string, unknown> {
   settings?: ManifestSettings;
   /** @description A group of settings corresponding to Custom Functions bundled in your application. */
   functions?: Record<string, ManifestFunction>;
+  /** @description Declares the datastores used by the app. Max 10. */
+  datastores?: Record<string, ManifestDatastore>;
+  /**
+   * @description An array of accepted egress domains for an app with `function_runtime` = `slack`. Each string item
+   * must follow the pattern `^(?![\.\-])([-a-zA-Z0-9\.])+([a-zA-Z0-9])$` and has a maximum length of 100 characters.
+   * Max 100 items.
+   */
+  outgoing_domains?: string[];
   /**
    * @description Declares the {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP servers} used by the app,
    * keyed by a server key of 1 to 25 characters. Maximum of 30 servers.
@@ -516,6 +524,31 @@ interface NumberManifestParameterProperty extends CommonManifestParameterPropert
 }
 
 // TODO: add more types that we support
+
+interface ManifestDatastore {
+  /** @description A unique string. */
+  primary_key: string;
+  /** @description An object of datastore attributes. Max 100 attributes per datastore. */
+  attributes: Record<string, ManifestDatastoreAttribute>;
+  /**
+   * @description A string that represents the time to live attribute. See
+   * {@link https://docs.slack.dev/tools/deno-slack-sdk/guides/deleting-items-from-a-datastore#delete-automatically Delete items automatically}
+   * in the datastore documentation for more information.
+   */
+  time_to_live_attribute?: string;
+}
+
+interface ManifestDatastoreAttribute {
+  /** @description A string representing the object type of the attribute. */
+  type: string;
+  /**
+   * @description An object with two properties: a required string `type` and `properties`, which is an array of
+   * strings.
+   */
+  items?: Record<string, unknown>;
+  /** @description An object array of properties. */
+  properties?: Record<string, unknown>;
+}
 
 // https://docs.slack.dev/reference/scopes?token_types=Bot
 // var scopes = [].slice.call(document.getElementsByClassName('apiReferenceFilterableList__listItemLink'))
