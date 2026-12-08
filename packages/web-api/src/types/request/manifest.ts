@@ -650,11 +650,11 @@ interface ManifestOAuth2TokenUrlConfig {
 }
 
 interface ManifestCompliance {
-  /** @description String; FedRAMP certification. */
+  /** @description FedRAMP certification. */
   fedramp_authorization?: string;
-  /** @description String; Department of Defense (DoD) Cloud Computing Security Requirements Guide (SRG). */
+  /** @description Department of Defense (DoD) Cloud Computing Security Requirements Guide (SRG). */
   dod_srg_ilx?: string;
-  /** @description String; ITAR compliance. */
+  /** @description ITAR compliance. */
   itar_compliant?: string;
 }
 
