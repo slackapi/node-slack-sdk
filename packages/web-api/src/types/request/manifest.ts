@@ -24,13 +24,14 @@ export interface Manifest extends Record<string, unknown> {
    * Max 100 items.
    */
   outgoing_domains?: string[];
-  /** @description Declares the OAuth configuration used by the app. */
+  /** @description Declares the OAuth configuration used by the app. Contains a single `oauth2` object. */
   external_auth_providers?: ManifestExternalAuthProviders;
   /** @description Compliance certifications for GovSlack. */
   compliance?: ManifestCompliance;
   /**
    * @description Declares the {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP servers} used by the app,
-   * keyed by a server key of 1 to 25 characters. Maximum of 30 servers.
+   * keyed by a server key of 1 to 25 characters. A server key can contain only letters, digits, spaces, underscores
+   * (`_`), and hyphens (`-`), so a key such as `foo.bar` is rejected. Maximum of 30 servers.
    */
   mcp_servers?: Record<string, ManifestMCPServer>;
   // TODO: future additions: workflows
@@ -409,7 +410,7 @@ interface ManifestMCPServer {
 interface ManifestSettings {
   /**
    * @description An array of strings that contain IP addresses that conform to the
-   * {@link https://docs.slack.dev/concepts/security#verify Allowed IP Ranges feature}.
+   * {@link https://docs.slack.dev/concepts/security#verify Allowed IP Ranges feature}. Maximum 50 items.
    */
   allowed_ip_address_ranges?: string[];
   /** @description A boolean that specifies whether or not app-level token rotation is enabled. */
@@ -417,9 +418,10 @@ interface ManifestSettings {
   /** @description A subgroup of settings that describe {@link https://docs.slack.dev/apis/events-api Events API} configuration for the app. */
   event_subscriptions?: ManifestEventSubscriptions;
   /**
-   * @description An object with a single boolean property, `incoming_webhooks_enabled`, that maps to
-   * {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks#enable_webhooks Enabling incoming webhooks}
-   * via your app settings.
+   * @description An object with a single boolean property, `incoming_webhooks_enabled`. Manifest validation accepts this
+   * field, but it has no effect: it doesn't turn on
+   * {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks#enable_webhooks incoming webhooks},
+   * and it isn't included when the manifest is exported. Turn on incoming webhooks in your app settings instead.
    */
   incoming_webhooks?: ManifestIncomingWebhooks;
   /** @description A subgroup of settings that describe {@link https://docs.slack.dev/interactivity interactivity} configuration for the app. */
@@ -451,13 +453,13 @@ interface ManifestSettings {
 
 interface ManifestEventSubscriptions {
   /**
-   * @description An array of strings matching the event types you want to the app to subscribe to.
+   * @description An array of strings matching the event types you want the app to subscribe to.
    * A maximum of 100 event types can be used.
    * @see {@link https://docs.slack.dev/reference/events Event types}.
    */
   bot_events?: ManifestEvent[];
   /**
-   * @description An array of strings matching the event types you want to the app to subscribe to on
+   * @description An array of strings matching the event types you want the app to subscribe to on
    * behalf of authorized users. A maximum of 100 event types can be used.
    * @see {@link https://docs.slack.dev/reference/events Event types}.
    */
@@ -485,7 +487,11 @@ interface ManifestMetadataSubscription {
 }
 
 interface ManifestIncomingWebhooks {
-  /** @description Whether to {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks enable Incoming Webhooks} for your application or not. */
+  /**
+   * @description Accepted by manifest validation but has no effect. Turn on
+   * {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks#enable_webhooks incoming webhooks}
+   * in your app settings instead.
+   */
   incoming_webhooks_enabled?: boolean;
 }
 
