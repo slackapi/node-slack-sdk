@@ -345,6 +345,59 @@ expectError(
     },
   }),
 );
+// -- happy path: external auth providers
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          github: {
+            provider_type: 'CUSTOM',
+            options: {
+              client_id: 'Your Client ID',
+              provider_name: 'GitHub',
+              authorization_url: 'https://github.com/login/oauth/authorize',
+              token_url: 'https://github.com/login/oauth/access_token',
+              scope: ['read:user'],
+              identity_config: {
+                url: 'https://api.github.com/user',
+                account_identifier: '$.login',
+                headers: { Accept: 'application/vnd.github+json' },
+                http_method_type: 'GET',
+              },
+              use_pkce: true,
+              token_url_config: { use_basic_auth_scheme: false },
+            },
+          },
+          google: {
+            provider_type: 'SLACK_PROVIDED',
+            options: {
+              client_id: 'Your Client ID',
+              scope: ['https://www.googleapis.com/auth/userinfo.email'],
+            },
+          },
+        },
+      },
+    },
+  },
+]);
+// -- sad path: an external auth provider without a client_id
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          google: {
+            provider_type: 'SLACK_PROVIDED',
+            options: { scope: [] },
+          },
+        },
+      },
+    },
+  }),
+);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
