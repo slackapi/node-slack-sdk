@@ -10,7 +10,7 @@ export interface Manifest extends Record<string, unknown> {
   features?: ManifestFeatures;
   /** @description A group of settings describing OAuth configuration for the app. */
   oauth_config?: ManifestOAuthConfig;
-  /** @description A group of settings corresponding to the Settings section of the app config pages. */
+  /** @description A group of settings corresponding to the **Settings** section of an app's configuration pages. */
   settings?: ManifestSettings;
   /** @description A group of settings corresponding to Custom Functions bundled in your application. */
   functions?: Record<string, ManifestFunction>;
@@ -362,25 +362,43 @@ interface ManifestMCPServer {
 interface ManifestSettings {
   /**
    * @description An array of strings that contain IP addresses that conform to the
-   * {@link https://docs.slack.dev/authentication/best-practices-for-security Allowed IP Ranges} feature. Maximum of 50 IP addresses.
+   * {@link https://docs.slack.dev/concepts/security#verify Allowed IP Ranges feature}.
    */
   allowed_ip_address_ranges?: string[];
   /** @description A boolean that specifies whether or not app-level token rotation is enabled. */
   app_level_token_rotation_enabled?: boolean;
   /** @description A subgroup of settings that describe {@link https://docs.slack.dev/apis/events-api Events API} configuration for the app. */
   event_subscriptions?: ManifestEventSubscriptions;
-  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks Incoming Webhooks} configuration for the app. */
+  /**
+   * @description An object with a single boolean property, `incoming_webhooks_enabled`, that maps to
+   * {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks#enable_webhooks Enabling incoming webhooks}
+   * via your app settings.
+   */
   incoming_webhooks?: ManifestIncomingWebhooks;
-  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/interactivityinteractivity} configuration for the app. */
+  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/interactivity interactivity} configuration for the app. */
   interactivity?: ManifestInteractivity;
+  /** @description A boolean that indicates if the app is hosted by Slack. */
+  is_hosted?: boolean;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP} is enabled for the app. */
   is_mcp_enabled?: boolean;
-  /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/enterprise-grid/organization-ready-apps organization-wide deployment} is enabled. */
+  /**
+   * @description A boolean that specifies whether or not
+   * {@link https://docs.slack.dev/enterprise/organization-ready-apps organization-wide deployment} is enabled. Must be
+   * `true` if the manifest includes `functions`, `workflows`, `datastores`, `types`, `outgoing_domains`, or `events`. It
+   * must also be `true` if `settings.function_runtime` is `slack`, `settings.is_hosted` is set,
+   * `oauth_config.token_management_enabled` is `false`, or `oauth_config.is_enterprise_managed_auth_supported` is `true`.
+   */
   org_deploy_enabled?: boolean;
+  /** @description An object that indicates the use of SIWS Links. */
+  siws_links?: ManifestSiwsLinks;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/apis/events-api/using-socket-mode Socket Mode} is enabled. */
   socket_mode_enabled?: boolean;
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/authentication/using-token-rotation token rotation} is enabled. */
   token_rotation_enabled?: boolean;
+  /**
+   * @description A string that indicates the runtime of any `functions` declared in the manifest. Possible values are
+   * `remote` for a self-hosted app or `slack` for an {@link https://docs.slack.dev/workflows app built with the Deno Slack SDK}.
+   */
   function_runtime?: string;
 }
 
@@ -427,10 +445,23 @@ interface ManifestIncomingWebhooks {
 interface ManifestInteractivity {
   /** @description A boolean that specifies whether or not interactivity features are enabled. */
   is_enabled: boolean;
-  /** @description A string containing the full https URL that acts as the {@link https://docs.slack.dev/interactivity/handling-user-interaction interactive Options Load URL}. */
+  /**
+   * @description A string containing the full `https` URL that acts as the
+   * {@link https://docs.slack.dev/interactivity/handling-user-interaction#setup interactive **Options Load URL**}. Maximum
+   * length is 3500 characters.
+   */
   message_menu_options_url?: string;
-  /** @description A string containing the full https URL that acts as the {@link https://docs.slack.dev/interactivity/handling-user-interaction interactive Request URL}. */
+  /**
+   * @description A string containing the full `https` URL that acts as the
+   * {@link https://docs.slack.dev/interactivity/handling-user-interaction#setup interactive **Request URL**}. Maximum
+   * length is 3500 characters.
+   */
   request_url?: string; // can be absent when enabling Socket Mode
+}
+
+interface ManifestSiwsLinks {
+  /** @description A string that follows the pattern ^https:\/\/ and indicates the URI. Maximum length is 3500 characters. */
+  initiate_uri?: string;
 }
 
 interface ManifestFunction {
