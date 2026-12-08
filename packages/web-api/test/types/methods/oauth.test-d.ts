@@ -47,6 +47,14 @@ expectAssignable<Parameters<typeof web.oauth.v2.access>>([
     ...creds,
   },
 ]);
+expectAssignable<Parameters<typeof web.oauth.v2.access>>([
+  {
+    ...creds,
+    code: '4724469134.4644010092847.232b4e6d82c333b475fc30f5f5a341d294feb1a94392c2fd791f7ab7731a443d1a',
+    code_verifier: 'secret12345',
+    redirect_uri: 'http://example.com',
+  },
+]);
 
 // oauth.v2.exchange
 // -- sad path
