@@ -136,7 +136,7 @@ export interface AgentsConversationsSetPropertiesArguments extends TokenOverrida
     };
     /**
      * @description The PR status of the channel as a whole, a rollup of all of its pull requests: `open`, `draft`,
-     * `merged`, `closed`, or `blocked`. Your app sets it, and Slack never changes it.
+     * `merged`, `closed`, or `blocked`, or an empty string to clear it. Your app sets it, and Slack never changes it.
      * @see {@link https://docs.slack.dev/ai/slack-code/pr-tabs#pr-status Setting the channel's PR status}.
      */
     pr_status?: string;
