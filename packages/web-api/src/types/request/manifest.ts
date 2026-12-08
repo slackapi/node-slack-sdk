@@ -362,7 +362,7 @@ interface ManifestMCPServer {
 interface ManifestSettings {
   /**
    * @description An array of strings that contain IP addresses that conform to the
-   * {@link https://docs.slack.dev/concepts/security#verify Allowed IP Ranges feature}. Maximum 20 items.
+   * {@link https://docs.slack.dev/concepts/security#verify Allowed IP Ranges feature}.
    */
   allowed_ip_address_ranges?: string[];
   /** @description A boolean that specifies whether or not app-level token rotation is enabled. */
