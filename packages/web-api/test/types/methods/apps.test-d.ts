@@ -133,6 +133,17 @@ expectError(
     },
   }),
 );
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Agent' },
+      mcp_servers: {
+        // auth_type is required
+        dashboards: { url: 'https://example.com/mcp' },
+      },
+    },
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
@@ -184,6 +195,27 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
           assistant_description: 'Helps you get things done',
           actions: [{ name: 'summarize', description: 'Summarize the current view' }],
         },
+      },
+    },
+  },
+]);
+// -- happy path: mcp_servers
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      mcp_servers: {
+        dashboards: {
+          url: 'https://example.com/mcp',
+          auth_type: 'dynamic_client_registration',
+          description: 'Query dashboards and metrics',
+          headers: { 'X-Team': 'example' },
+          icon_emoji: ':bar_chart:',
+          auth_provider_key: 'google',
+        },
+      },
+      settings: {
+        is_mcp_enabled: true,
       },
     },
   },
