@@ -973,7 +973,7 @@ function redact(body: object): Record<string, unknown> {
       key === 'client_secret' ||
       key === 'assertion' ||
       key === 'code_verifier' ||
-      key === 'code' ||
+      (key === 'code' && typeof value === 'string') ||
       key === 'signing_secret'
     ) {
       serializedValue = '[[REDACTED]]';

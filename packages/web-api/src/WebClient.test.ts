@@ -225,6 +225,18 @@ describe('WebClient', () => {
         'expected raw signing_secret to not appear in logs',
       );
     });
+
+    it('should keep non-string code values readable in debug logs', async () => {
+      const scope = nock('https://slack.com').post('/api/chat.postMessage').reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('chat.postMessage', { style: { code: true } });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const bodyLog = debugCalls.find((c) => c.args[0].startsWith('http request body:'));
+      assert.ok(bodyLog, 'expected a debug log for the http request body');
+      assert.ok(bodyLog.args[0].includes('"code":true'), 'expected boolean code flag to remain in logs');
+    });
   });
 
   describe('has an option to override the timeout value', () => {
