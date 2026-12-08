@@ -347,6 +347,7 @@ export { TeamIntegrationLogsResponse } from './TeamIntegrationLogsResponse';
 export { TeamPreferencesListResponse } from './TeamPreferencesListResponse';
 export { TeamProfileGetResponse } from './TeamProfileGetResponse';
 export { TodosCreateResponse } from './TodosCreateResponse';
+export { TodosListResponse } from './TodosListResponse';
 export { ToolingTokensRotateResponse } from './ToolingTokensRotateResponse';
 export { UsergroupsCreateResponse } from './UsergroupsCreateResponse';
 export { UsergroupsDisableResponse } from './UsergroupsDisableResponse';
