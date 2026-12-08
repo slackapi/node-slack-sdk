@@ -33,6 +33,11 @@ expectError(web.oauth.v2.access()); // lacking argument
 expectError(web.oauth.v2.access({})); // empty argument
 expectError(
   web.oauth.v2.access({
+    client_id: 'C1234', // missing client_secret
+  }),
+);
+expectError(
+  web.oauth.v2.access({
     client_secret: '1234.567', // missing `client_id`
   }),
 );
@@ -48,21 +53,6 @@ expectAssignable<Parameters<typeof web.oauth.v2.access>>([
     code: '4724469134.4644010092847.232b4e6d82c333b475fc30f5f5a341d294feb1a94392c2fd791f7ab7731a443d1a',
     code_verifier: 'secret12345',
     redirect_uri: 'http://example.com',
-  },
-]);
-expectAssignable<Parameters<typeof web.oauth.v2.access>>([
-  {
-    client_id: 'C1234', // no client_secret with PKCE
-    code: '4724469134.4644010092847.232b4e6d82c333b475fc30f5f5a341d294feb1a94392c2fd791f7ab7731a443d1a',
-    code_verifier: 'secret12345',
-    redirect_uri: 'http://example.com',
-  },
-]);
-expectAssignable<Parameters<typeof web.oauth.v2.access>>([
-  {
-    client_id: 'C1234', // no client_secret for a PKCE refresh from a desktop redirect
-    grant_type: 'refresh_token',
-    refresh_token: 'xoxe-1-abcdefg',
   },
 ]);
 
