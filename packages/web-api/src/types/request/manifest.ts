@@ -487,7 +487,11 @@ interface ManifestMetadataSubscription {
 }
 
 interface ManifestIncomingWebhooks {
-  /** @description Whether to {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks enable Incoming Webhooks} for your application or not. */
+  /**
+   * @description Accepted by manifest validation but has no effect. Turn on
+   * {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks#enable_webhooks incoming webhooks}
+   * in your app settings instead.
+   */
   incoming_webhooks_enabled?: boolean;
 }
 
