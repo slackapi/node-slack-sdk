@@ -22,12 +22,14 @@ export interface Manifest extends Record<string, unknown> {
    * Max 100 items.
    */
   outgoing_domains?: string[];
+  /** @description Declares the OAuth configuration used by the app. */
+  external_auth_providers?: ManifestExternalAuthProviders;
   /**
    * @description Declares the {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP servers} used by the app,
    * keyed by a server key of 1 to 25 characters. Maximum of 30 servers.
    */
   mcp_servers?: Record<string, ManifestMCPServer>;
-  // TODO: future additions: external_auth_providers, workflows
+  // TODO: future additions: workflows
 }
 
 interface ManifestMetadata {
@@ -548,6 +550,66 @@ interface ManifestDatastoreAttribute {
   items?: Record<string, unknown>;
   /** @description An object array of properties. */
   properties?: Record<string, unknown>;
+}
+
+interface ManifestExternalAuthProviders {
+  oauth2?: Record<string, ManifestOAuth2Provider>;
+}
+
+interface ManifestOAuth2Provider {
+  /** @description Can be either `CUSTOM` or `SLACK_PROVIDED`. */
+  provider_type: string;
+  /**
+   * @description If `provider_type` is `SLACK_PROVIDED`, the object will contain a string `client_id` and string
+   * `scope`. If the `provider_type` is `CUSTOM`, the object will contain a `client_id`, `provider_name`,
+   * `authorization_url`, `token_url`, `scope`, `identity_config`, `authorization_url_extras`, `use_pkce`, and
+   * `token_url_config`.
+   */
+  options: ManifestOAuth2ProviderOptions;
+}
+
+interface ManifestOAuth2ProviderOptions {
+  /** @description String, max 1024 characters. */
+  client_id: string;
+  /** @description String, min length of 2 and max of 255 characters. */
+  provider_name?: string;
+  /** @description String, min length of 5 and max of 255 characters. Must follow the pattern ^https:\/\/. */
+  authorization_url?: string;
+  /** @description String, min length of 5 and max of 255 characters. Must follow the pattern ^https:\/\/. */
+  token_url?: string;
+  /** @description String array of scopes. */
+  scope: string[];
+  /** @description Object of extras configurations. */
+  authorization_url_extras?: Record<string, unknown>;
+  /**
+   * @description Identity configuration object. See
+   * {@link https://docs.slack.dev/reference/app-manifest#identity-config identity config object} for fields.
+   */
+  identity_config?: ManifestOAuth2IdentityConfig;
+  /** @description Boolean flag indicating if this provider uses PKCE. */
+  use_pkce?: boolean;
+  /** @description An object with one boolean value, `use_basic_auth_scheme`. */
+  token_url_config?: ManifestOAuth2TokenUrlConfig;
+}
+
+interface ManifestOAuth2IdentityConfig {
+  /** @description String, min length of 5 and max of 255. Must follow pattern ^https:\/\/. */
+  url: string;
+  /**
+   * @description String, min length of 1 and max of 255. Must be a JSONPath expression that follows the pattern
+   * `^\$\.(.)+`, such as `$.user.id`.
+   */
+  account_identifier: string;
+  /** @description An object of headers. */
+  headers?: Record<string, unknown>;
+  /** @description An object of the request body. */
+  body?: Record<string, unknown>;
+  /** @description Can be either `GET` or `POST`. */
+  http_method_type?: string;
+}
+
+interface ManifestOAuth2TokenUrlConfig {
+  use_basic_auth_scheme?: boolean;
 }
 
 // https://docs.slack.dev/reference/scopes?token_types=Bot
