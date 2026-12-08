@@ -972,7 +972,9 @@ function redact(body: object): Record<string, unknown> {
       key.match(/[Aa]uthorization/) ||
       key === 'client_secret' ||
       key === 'assertion' ||
-      key === 'code_verifier'
+      key === 'code_verifier' ||
+      key === 'code' ||
+      key === 'signing_secret'
     ) {
       serializedValue = '[[REDACTED]]';
     }
