@@ -398,6 +398,46 @@ expectError(
     },
   }),
 );
+// -- happy path: Slack Marketplace and compliance
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      _metadata: { major_version: 2 },
+      app_directory: {
+        app_directory_categories: ['Productivity'],
+        use_direct_install: true,
+        direct_install_url: 'https://example.com/slack/install',
+        installation_landing_page: 'https://example.com/slack',
+        privacy_policy_url: 'https://example.com/privacy',
+        support_url: 'https://example.com/support',
+        support_email: 'support@example.com',
+        supported_languages: ['English'],
+        pricing: 'Free',
+      },
+      display_information: { name: 'Listed' },
+      compliance: {
+        fedramp_authorization: 'Moderate',
+        dod_srg_ilx: 'IL4',
+        itar_compliant: 'Yes',
+      },
+    },
+  },
+]);
+// -- sad path: an app directory listing without its pricing
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      app_directory: {
+        installation_landing_page: 'https://example.com/slack',
+        privacy_policy_url: 'https://example.com/privacy',
+        support_url: 'https://example.com/support',
+        support_email: 'support@example.com',
+        supported_languages: ['English'],
+      },
+      display_information: { name: 'Listed' },
+    },
+  }),
+);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
