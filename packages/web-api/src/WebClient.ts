@@ -1,5 +1,6 @@
 import { basename } from 'node:path';
 import { stringify as qsStringify } from 'node:querystring';
+import { Readable } from 'node:stream';
 import zlib from 'node:zlib';
 
 import pQueue from 'p-queue';
@@ -8,6 +9,7 @@ import { ChatStreamer, type ChatStreamerOptions } from './chat-stream';
 import { SlackError, WebAPIHTTPError, WebAPIPlatformError, WebAPIRateLimitedError, WebAPIRequestError } from './errors';
 import {
   getAllFileUploadsToComplete,
+  getFileDataAsStream,
   getFileUploadJob,
   getMultipleFileUploadJobs,
   handleUnreadFileStreamErrors,
@@ -595,6 +597,15 @@ export class WebClient extends Methods {
     headers: Record<string, string>,
     parseResponse: (response: FetchResponse) => Promise<T>,
   ): Promise<T> {
+    // Read stream arguments (e.g. users.setPhoto `image`) into buffers once, so they are sent as multipart file
+    // parts and can be resent on retries. The stream's path or name is kept for the upload filename.
+    for (const [key, value] of Object.entries(body)) {
+      if (value instanceof Readable) {
+        const { name, path } = value as Readable & { name?: unknown; path?: unknown };
+        body[key] = Object.assign(await getFileDataAsStream(value), { name, path });
+      }
+    }
+
     const task = () =>
       this.requestQueue.add(async () => {
         // apps.event.authorizations.list will reject HTTP requests that send token in the body
