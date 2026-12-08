@@ -423,6 +423,22 @@ expectError(
     },
   }),
 );
+// -- sad path: an external auth provider scope group without its scope
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          github: {
+            provider_type: 'CUSTOM',
+            options: { client_id: 'Your Client ID', scope: [], scope_groups: { repositories: {} } },
+          },
+        },
+      },
+    },
+  }),
+);
 // -- happy path: Slack Marketplace and compliance
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
