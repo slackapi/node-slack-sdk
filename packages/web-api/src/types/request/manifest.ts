@@ -367,7 +367,7 @@ interface ManifestSettings {
   allowed_ip_address_ranges?: string[];
   /** @description A boolean that specifies whether or not app-level token rotation is enabled. */
   app_level_token_rotation_enabled?: boolean;
-  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/apis/web-api/using-the-conversations-api Events API} configuration for the app. */
+  /** @description A subgroup of settings that describe {@link https://docs.slack.dev/apis/events-api Events API} configuration for the app. */
   event_subscriptions?: ManifestEventSubscriptions;
   /** @description A subgroup of settings that describe {@link https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks Incoming Webhooks} configuration for the app. */
   incoming_webhooks?: ManifestIncomingWebhooks;
@@ -399,13 +399,15 @@ interface ManifestEventSubscriptions {
   user_events?: ManifestEvent[];
   /**
    * @description A string containing the full `https` URL that acts as the
-   * {@link https://docs.slack.dev/apis/events-api/using-http-request-urls Events API request URL}.
-   * If set, you'll need to manually verify the Request URL in the App Manifest section of App Management.
+   * {@link https://docs.slack.dev/apis/events-api/using-http-request-urls#request-urls Events API request URL}.
+   * If set, you'll need to manually verify the Request URL in the **App Manifest** section of your app's settings.
+   * Maximum length is 3500 characters.
    */
   request_url?: string; // can be absent when enabling Socket Mode
   /**
-   * @description An array describing {@link https://docs.slack.dev/messaging/message-metadata message metadata} event
-   * types the app subscribes to. Between 1 and 20 subscriptions can be included in this array.
+   * @description An array of objects that contain two required properties: a string `app_id` and a string
+   * `event_type`. A maximum of 20 subscriptions can be included in this array, and each `event_type` has a maximum
+   * length of 50 characters.
    */
   metadata_subscriptions?: ManifestMetadataSubscription[];
 }
@@ -702,12 +704,17 @@ export type AppManifestLevelScopes = 'authorizations:read' | 'connections:write'
 // var events = [].slice.call(document.getElementsByClassName('apiReferenceFilterableList__listItemLink'))
 // .map(e => '"' + e.innerText + '"').join(' | '); console.log("export type AnyMafifestEvent = " + events + ";");
 type ManifestEvent =
+  | 'agent_session_stopped'
+  | 'agent_session_title_changed'
   | 'app_context_changed'
+  | 'app_deleted'
   | 'app_home_opened'
+  | 'app_installed'
   | 'app_mention'
   | 'app_rate_limited'
   | 'app_requested'
   | 'app_uninstalled'
+  | 'app_uninstalled_team'
   | 'assistant_thread_context_changed'
   | 'assistant_thread_started'
   | 'call_rejected'
@@ -725,6 +732,7 @@ type ManifestEvent =
   | 'dnd_updated_user'
   | 'email_domain_changed'
   | 'emoji_changed'
+  | 'entity_comments_requested'
   | 'entity_details_requested'
   | 'file_change'
   | 'file_comment_added'
@@ -735,6 +743,7 @@ type ManifestEvent =
   | 'file_public'
   | 'file_shared'
   | 'file_unshared'
+  | 'function_executed'
   | 'grid_migration_finished'
   | 'grid_migration_started'
   | 'group_archive'
@@ -759,6 +768,7 @@ type ManifestEvent =
   | 'message.groups'
   | 'message.im'
   | 'message.mpim'
+  | 'message.session'
   | 'message_metadata_deleted'
   | 'message_metadata_posted'
   | 'message_metadata_updated'
@@ -774,6 +784,7 @@ type ManifestEvent =
   | 'shared_channel_invite_approved'
   | 'shared_channel_invite_declined'
   | 'shared_channel_invite_received'
+  | 'shared_channel_invite_requested'
   | 'star_added'
   | 'star_removed'
   | 'subteam_created'
@@ -791,6 +802,7 @@ type ManifestEvent =
   | 'user_change'
   | 'user_connection'
   | 'user_connection_status_requested'
+  | 'user_guest_status_changed'
   | 'user_huddle_changed'
   | 'user_profile_changed'
   | 'user_resource_denied'

@@ -280,6 +280,20 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: documented Events API events
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      settings: {
+        event_subscriptions: {
+          bot_events: ['agent_session_stopped', 'function_executed', 'message.session'],
+          user_events: ['user_guest_status_changed'],
+        },
+      },
+    },
+  },
+]);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
