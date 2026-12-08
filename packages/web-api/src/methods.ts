@@ -290,6 +290,7 @@ import type {
   TeamProfileGetArguments,
   TodosCreateArguments,
   TodosListArguments,
+  TodosUpdateArguments,
   ToolingTokensRotateArguments,
   UsergroupsCreateArguments,
   UsergroupsDisableArguments,
@@ -607,6 +608,7 @@ import type {
   TeamProfileGetResponse,
   TodosCreateResponse,
   TodosListResponse,
+  TodosUpdateResponse,
   ToolingTokensRotateResponse,
   UsergroupsCreateResponse,
   UsergroupsDisableResponse,
@@ -2840,6 +2842,12 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
      * @see {@link https://docs.slack.dev/reference/methods/todos.list `todos.list` API reference}.
      */
     list: bindApiCallWithOptionalArgument<TodosListArguments, TodosListResponse>(this, 'todos.list'),
+    /**
+     * @description Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual
+     * to-do. A Salesforce task to-do can only be snoozed or woken with this method.
+     * @see {@link https://docs.slack.dev/reference/methods/todos.update `todos.update` API reference}.
+     */
+    update: bindApiCall<TodosUpdateArguments, TodosUpdateResponse>(this, 'todos.update'),
   };
 
   public readonly tooling = {

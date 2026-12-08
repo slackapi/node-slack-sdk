@@ -360,6 +360,7 @@ export type {
 export type {
   TodosCreateArguments,
   TodosListArguments,
+  TodosUpdateArguments,
 } from './todos';
 export type { ToolingTokensRotateArguments } from './tooling';
 export type {

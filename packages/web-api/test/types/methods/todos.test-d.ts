@@ -51,3 +51,34 @@ expectAssignable<Parameters<typeof web.todos.list>>([
     cursor: 'dXNlcjpVMDYxTkZUVDI=',
   },
 ]);
+
+// todos.update
+// -- sad path
+expectError(web.todos.update()); // lacking argument
+expectError(web.todos.update({})); // empty argument
+expectError(
+  web.todos.update({
+    status: 'completed', // missing todo_id
+  }),
+);
+expectError(
+  web.todos.update({
+    todo_id: 'bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo',
+    status: 'all', // invalid status
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.todos.update>>([
+  {
+    todo_id: 'bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo',
+    status: 'snoozed',
+    date_snoozed_until: 1753142400,
+  },
+]);
+expectAssignable<Parameters<typeof web.todos.update>>([
+  {
+    todo_id: 'bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo',
+    title: 'Review the gizmo launch doc',
+    date_due: 0, // clears the due date
+  },
+]);
