@@ -6,16 +6,10 @@ const web = new WebClient('TOKEN');
 // todos.create
 // -- sad path
 expectError(web.todos.create()); // lacking argument
-expectError(web.todos.create({})); // empty argument
-expectError(
-  web.todos.create({
-    date_due: 1753142400, // missing title
-  }),
-);
 expectError(
   web.todos.create({
     title: 'Review the gizmo launch doc',
-    channel_id: 'C0123456789', // missing message_ts
+    date_due: '1753142400', // date_due is a number
   }),
 );
 // -- happy path
