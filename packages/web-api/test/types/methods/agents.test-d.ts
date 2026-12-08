@@ -195,3 +195,17 @@ expectAssignable<Parameters<typeof web.agents.conversations.setView>>([
     head_branch: 'agent/migrate-cron',
   },
 ]);
+expectAssignable<Parameters<typeof web.agents.conversations.setView>>([
+  {
+    channel_id: 'C9876543210',
+    view_key: 'reports/coverage.html',
+    file_id: 'F1234567890',
+  },
+]);
+expectAssignable<Parameters<typeof web.agents.conversations.setView>>([
+  {
+    channel_id: 'C9876543210',
+    type: 'list',
+    list_id: 'F1234567890',
+  },
+]);
