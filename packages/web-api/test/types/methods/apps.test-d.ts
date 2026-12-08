@@ -464,6 +464,20 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: compliance values from string variables
+declare const certification: string;
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Listed' },
+      compliance: {
+        fedramp_authorization: certification,
+        dod_srg_ilx: certification,
+        itar_compliant: certification,
+      },
+    },
+  },
+]);
 // -- sad path: an app directory listing without its pricing
 expectError(
   web.apps.manifest.create({
