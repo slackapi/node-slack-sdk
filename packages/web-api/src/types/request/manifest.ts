@@ -1,6 +1,8 @@
 export interface Manifest extends Record<string, unknown> {
   /** @description A group of settings that describe the manifest. */
   _metadata?: ManifestMetadata;
+  /** @description An object containing information to be listed in the Slack Marketplace. */
+  app_directory?: ManifestAppDirectory;
   /**
    * @description A group of settings that describe parts of an app's appearance within Slack. If you're distributing
    * the app via the Slack Marketplace, read our {@link https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements listing guidelines} to pick the best values for these settings.
@@ -24,6 +26,8 @@ export interface Manifest extends Record<string, unknown> {
   outgoing_domains?: string[];
   /** @description Declares the OAuth configuration used by the app. */
   external_auth_providers?: ManifestExternalAuthProviders;
+  /** @description Compliance certifications for GovSlack. */
+  compliance?: ManifestCompliance;
   /**
    * @description Declares the {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP servers} used by the app,
    * keyed by a server key of 1 to 25 characters. Maximum of 30 servers.
@@ -40,6 +44,39 @@ interface ManifestMetadata {
   major_version?: number;
   /** @description An integer that specifies the minor version of the manifest schema to target. */
   minor_version?: number;
+}
+
+interface ManifestAppDirectory {
+  /**
+   * @description An array of strings. A maximum of 3 categories can be included in this array, and each category has
+   * a maximum length of 255 characters.
+   */
+  app_directory_categories?: string[];
+  /** @description Boolean value if the app should use direct install. */
+  use_direct_install?: boolean;
+  /**
+   * @description A string URL of the install page, following the pattern ^https?:\/\/. Maximum length is 255
+   * characters.
+   */
+  direct_install_url?: string;
+  /**
+   * @description A string URL of the installation landing page, following the pattern ^https?:\/\/. Maximum length is
+   * 255 characters.
+   */
+  installation_landing_page: string;
+  /** @description A link to your app's privacy policy. Maximum length is 500 characters. */
+  privacy_policy_url: string;
+  /** @description A link to your app's support URL. Maximum length is 350 characters. */
+  support_url: string;
+  /** @description An email address to contact your app's support. Maximum length is 100 characters. */
+  support_email: string;
+  /**
+   * @description An array of strings representing the languages supported by the app. Must include between 1 and 50
+   * languages, and each language has a maximum length of 50 characters.
+   */
+  supported_languages: string[];
+  /** @description A string of pricing information. Maximum length is 30 characters. */
+  pricing: string;
 }
 
 interface ManifestDisplayInformation {
@@ -610,6 +647,15 @@ interface ManifestOAuth2IdentityConfig {
 
 interface ManifestOAuth2TokenUrlConfig {
   use_basic_auth_scheme?: boolean;
+}
+
+interface ManifestCompliance {
+  /** @description String; FedRAMP certification. */
+  fedramp_authorization?: string;
+  /** @description String; Department of Defense (DoD) Cloud Computing Security Requirements Guide (SRG). */
+  dod_srg_ilx?: string;
+  /** @description String; ITAR compliance. */
+  itar_compliant?: string;
 }
 
 // https://docs.slack.dev/reference/scopes?token_types=Bot
