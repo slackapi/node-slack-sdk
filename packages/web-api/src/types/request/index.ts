@@ -279,6 +279,7 @@ export type { MigrationExchangeArguments } from './migration';
 export type {
   OAuthAccessArguments,
   OAuthV2AccessArguments,
+  OAuthV2AccessPKCEArguments,
   OAuthV2ExchangeArguments,
   OAuthV2UserAccessArguments,
 } from './oauth';

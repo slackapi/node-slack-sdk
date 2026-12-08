@@ -229,6 +229,7 @@ import type {
   MigrationExchangeArguments,
   OAuthAccessArguments,
   OAuthV2AccessArguments,
+  OAuthV2AccessPKCEArguments,
   OAuthV2ExchangeArguments,
   OAuthV2UserAccessArguments,
   OpenIDConnectTokenArguments,
@@ -2412,7 +2413,10 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @description Exchanges a temporary OAuth verifier code for an access token.
        * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.access `oauth.v2.access` API reference}.
        */
-      access: bindApiCall<OAuthV2AccessArguments, OauthV2AccessResponse>(this, 'oauth.v2.access'),
+      access: bindApiCall<OAuthV2AccessArguments | OAuthV2AccessPKCEArguments, OauthV2AccessResponse>(
+        this,
+        'oauth.v2.access',
+      ),
       /**
        * @description Exchanges a legacy access token for a new expiring access token and refresh token.
        * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.exchange `oauth.v2.exchange` API reference}.
