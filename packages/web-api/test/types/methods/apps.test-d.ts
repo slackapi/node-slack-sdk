@@ -259,6 +259,27 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: oauth_config, documented scopes and token rotation
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      oauth_config: {
+        is_enterprise_managed_auth_supported: false,
+        pkce_enabled: true,
+        scopes: {
+          bot: ['assistant:write', 'canvases:write', 'lists:write', 'search:read.public'],
+          user: ['search:read.im', 'todos:read'],
+        },
+        token_management_enabled: true,
+      },
+      settings: {
+        app_level_token_rotation_enabled: true,
+        token_rotation_enabled: true,
+      },
+    },
+  },
+]);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
