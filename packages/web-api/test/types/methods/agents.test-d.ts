@@ -169,6 +169,14 @@ expectAssignable<Parameters<typeof web.agents.conversations.setProperties>>([
     },
   },
 ]);
+expectAssignable<Parameters<typeof web.agents.conversations.setProperties>>([
+  {
+    channel_id: 'C9876543210',
+    code_channel: {
+      pr_status: 'open',
+    },
+  },
+]);
 
 // agents.conversations.setView
 // -- sad path
