@@ -294,6 +294,20 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: hosted settings and SIWS links
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Hosted' },
+      settings: {
+        function_runtime: 'slack',
+        is_hosted: true,
+        org_deploy_enabled: true,
+        siws_links: { initiate_uri: 'https://example.com/siws' },
+      },
+    },
+  },
+]);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
