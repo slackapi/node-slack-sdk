@@ -345,25 +345,11 @@ expectError(
     },
   }),
 );
-// -- happy path: types and function parameters
+// -- happy path: function parameters
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
     manifest: {
       display_information: { name: 'Time Off' },
-      types: {
-        approver: {
-          type: 'slack#/types/user_id',
-          title: 'Approver',
-          description: 'Person who approves the request',
-          is_required: true,
-          is_hidden: false,
-          hint: 'Select a manager',
-        },
-        request: {
-          type: 'object',
-          properties: { reason: { type: 'string' } },
-        },
-      },
       functions: {
         review_request: {
           title: 'Review request',
@@ -371,10 +357,9 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
           input_parameters: {
             properties: {
               approver: {
-                type: '#/types/approver',
+                type: 'slack#/types/user_id',
                 name: 'approver',
                 is_required: true,
-                is_hidden: false,
               },
             },
             required: ['approver'],

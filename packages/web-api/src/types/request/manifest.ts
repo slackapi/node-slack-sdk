@@ -24,11 +24,6 @@ export interface Manifest extends Record<string, unknown> {
    * Max 100 items.
    */
   outgoing_domains?: string[];
-  /**
-   * @description Declare the types the app provides, keyed by type name. Max 50 types, and each type name has a
-   * maximum length of 100 characters.
-   */
-  types?: Record<string, ManifestType | Record<string, unknown>>;
   /** @description Declares the OAuth configuration used by the app. Contains a single `oauth2` object. */
   external_auth_providers?: ManifestExternalAuthProviders;
   /** @description Compliance certifications for GovSlack. */
@@ -557,8 +552,6 @@ interface CommonManifestParameterProperty {
   title?: string;
   /** @description Property usage hint. */
   hint?: string;
-  /** @description Whether the property is hidden. */
-  is_hidden?: boolean;
   /** @description Whether the property is required. */
   is_required?: boolean;
   /** @description The name of the property. */
@@ -604,21 +597,6 @@ interface ManifestDatastoreAttribute {
   items?: Record<string, unknown>;
   /** @description An object array of properties. */
   properties?: Record<string, unknown>;
-}
-
-interface ManifestType {
-  /** @description String type. */
-  type: string;
-  /** @description String title of the type. */
-  title?: string;
-  /** @description String description of the type. */
-  description?: string;
-  /** @description Boolean indicating if the type is required. */
-  is_required?: boolean;
-  /** @description Boolean indicating if the type is hidden. */
-  is_hidden?: boolean;
-  /** @description String hint for the type. */
-  hint?: string;
 }
 
 interface ManifestExternalAuthProviders {
