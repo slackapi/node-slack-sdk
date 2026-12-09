@@ -90,7 +90,7 @@ Defined in: [packages/web-api/src/types/request/bookmarks.ts:22](https://github.
 
 #### Description
 
-ID of this bookmark's parent.
+ID of the folder to add this link to. Must be a `local_folder` bookmark.
 
 ***
 
@@ -140,4 +140,4 @@ Defined in: [packages/web-api/src/types/request/bookmarks.ts:18](https://github.
 
 #### Description
 
-Type of the bookmark. Only `link` is supported at the moment.
+Type of the bookmark. Use `BookmarksAddFolderArguments` with `local_folder` to create a folder.

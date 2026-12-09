@@ -65,6 +65,20 @@ The `code` parameter returned via the OAuth callback.
 
 ***
 
+### code\_verifier?
+
+```ts
+code_verifier?: string;
+```
+
+Defined in: [packages/web-api/src/types/request/oauth.ts:12](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L12)
+
+#### Description
+
+The code_verifier param used to generate the code_challenge originally. Used for PKCE.
+
+***
+
 ### grant\_type?
 
 ```ts

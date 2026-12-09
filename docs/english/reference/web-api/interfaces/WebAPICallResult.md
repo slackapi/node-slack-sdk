@@ -2,7 +2,7 @@
 
 # Interface: WebAPICallResult
 
-Defined in: [packages/web-api/src/WebClient.ts:83](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L83)
+Defined in: [packages/web-api/src/WebClient.ts:85](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L85)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [packages/web-api/src/WebClient.ts:83](https://github.com/slackapi/n
 ok: boolean;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:84](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L84)
+Defined in: [packages/web-api/src/WebClient.ts:86](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L86)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [packages/web-api/src/WebClient.ts:84](https://github.com/slackapi/n
 response_metadata?: object;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:85](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L85)
+Defined in: [packages/web-api/src/WebClient.ts:87](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L87)
 
 #### acceptedScopes?
 

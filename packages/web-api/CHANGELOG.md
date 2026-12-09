@@ -1,5 +1,36 @@
 # @slack/web-api
 
+## 8.7.0
+
+### Minor Changes
+
+- acb7343: feat(web-api): add `code_channel.pr_status` to [`agents.conversations.setProperties`](https://docs.slack.dev/reference/methods/agents.conversations.setProperties) arguments
+- 6b8c465: feat(web-api): add `file_id` and `list_id` to [`agents.conversations.setView`](https://docs.slack.dev/reference/methods/agents.conversations.setView) arguments
+- 9b4f046: feat(web-api): add `BookmarksAddFolderArguments` for `type: 'local_folder'` in [`bookmarks.add`](https://docs.slack.dev/reference/methods/bookmarks.add) and `include_folders` to [`bookmarks.list`](https://docs.slack.dev/reference/methods/bookmarks.list) arguments
+- 12cff67: feat(web-api): mark [`assistant.threads.setStatus`](https://docs.slack.dev/reference/methods/assistant.threads.setStatus) and [`assistant.threads.setTitle`](https://docs.slack.dev/reference/methods/assistant.threads.setTitle) as deprecated in favor of [`agents.sessions.setStatus`](https://docs.slack.dev/reference/methods/agents.sessions.setStatus) and [`agents.sessions.rename`](https://docs.slack.dev/reference/methods/agents.sessions.rename), and point the deprecated `stars.*` methods to the [`todos.*`](https://docs.slack.dev/changelog/2026/12/07/todos-api) methods
+- 7611ffa: feat: add `agent_tasks_enabled` to `app_home`, `actions` to `assistant_view` and `suppress_mention_ephemeral` to `code_channels` in the app manifest types
+- feb3eed: feat: add `app_directory` and `compliance` to the app manifest types
+- b1f4041: feat: suggest the documented values for `compliance` fields in the app manifest types
+- 8f7bf08: feat: add `datastores` and `outgoing_domains` to the app manifest types
+- 811120f: feat: add the Events API events the events reference lists, such as `function_executed` and `agent_session_stopped`, to the app manifest event types
+- 4c162e2: feat: add `external_auth_providers` to the app manifest types
+- fd4b4a7: feat: add `scope_groups` and `use_app_aware_redirect_callback` to the external auth provider options in the app manifest types
+- e3b9e9e: feat: add the `name` and `is_required` function parameter fields to the app manifest types
+- 9aff56c: feat: add `mcp_servers` and `settings.is_mcp_enabled` to the app manifest types
+- 292e0ea: feat: add `oauth_config.is_enterprise_managed_auth_supported`, `oauth_config.pkce_enabled`, `settings.app_level_token_rotation_enabled` and the documented bot and user scopes to the app manifest types
+- 20fc181: feat: add the `rich_previews` and `search` features to the app manifest types
+- 8fd532c: feat: add `settings.is_hosted` and `settings.siws_links` to the app manifest types
+- 16d168c: feat(web-api): add `code_verifier` to [`oauth.v2.access`](https://docs.slack.dev/reference/methods/oauth.v2.access) arguments for PKCE
+- 5f4ed40: feat(web-api): add [`todos.create`](https://docs.slack.dev/reference/methods/todos.create) method
+- b85a7ec: feat(web-api): add [`todos.list`](https://docs.slack.dev/reference/methods/todos.list) method
+- 45ec25d: feat(web-api): add [`todos.update`](https://docs.slack.dev/reference/methods/todos.update) method
+- eec5888: feat(web-api): add webapi response changes as of 2026-12-09 with `is_discoverable` in [`admin.conversations.search`](https://docs.slack.dev/reference/methods/admin.conversations.search), `list_id` in [`agents.conversations.setView`](https://docs.slack.dev/reference/methods/agents.conversations.setView), `code_channel.pr_status` in [`conversations.info`](https://docs.slack.dev/reference/methods/conversations.info), and `app_directory`, `compliance`, `datastores`, `external_auth_providers`, `mcp_servers`, `outgoing_domains`, `types` and more manifest fields in [`apps.manifest.export`](https://docs.slack.dev/reference/methods/apps.manifest.export) responses
+
+### Patch Changes
+
+- 0c10fb6: docs: match the reworded app manifest reference descriptions for `external_auth_providers`, `mcp_servers`, `allowed_ip_address_ranges`, `bot_events`, `user_events`, `incoming_webhooks` and `incoming_webhooks_enabled`
+- 5e3e21c: fix(web-api): upload readable stream arguments such as `users.setPhoto` `image` as multipart file parts, as in v7, instead of sending them as JSON strings
+
 ## 8.6.0
 
 ### Minor Changes
