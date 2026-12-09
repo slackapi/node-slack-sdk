@@ -6,7 +6,7 @@
 type PaginatePredicate = (page) => boolean | undefined | undefined;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:99](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L99)
+Defined in: [packages/web-api/src/WebClient.ts:101](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L101)
 
 ## Parameters
 

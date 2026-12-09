@@ -2,7 +2,7 @@
 
 # Interface: AgentsSessionsSetStatusArguments
 
-Defined in: [packages/web-api/src/types/request/agents.ts:222](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L222)
+Defined in: [packages/web-api/src/types/request/agents.ts:248](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L248)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/agents.ts:222](https://github.co
 channel_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:224](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L224)
+Defined in: [packages/web-api/src/types/request/agents.ts:250](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L250)
 
 #### Description
 
@@ -30,7 +30,7 @@ ID of the channel containing the agent session.
 icon_emoji?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:247](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L247)
+Defined in: [packages/web-api/src/types/request/agents.ts:273](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L273)
 
 #### Description
 
@@ -51,7 +51,7 @@ Emoji to use as the agent's icon. Takes priority over `icon_url`. Remains in eff
 icon_url?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:253](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L253)
+Defined in: [packages/web-api/src/types/request/agents.ts:279](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L279)
 
 #### Description
 
@@ -72,7 +72,7 @@ http://lorempixel.com/48/48
 initiator_user_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:241](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L241)
+Defined in: [packages/web-api/src/types/request/agents.ts:267](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L267)
 
 #### Description
 
@@ -87,7 +87,7 @@ already exists. Must be a member of the channel.
 status: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:226](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L226)
+Defined in: [packages/web-api/src/types/request/agents.ts:252](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L252)
 
 #### Description
 
@@ -101,7 +101,7 @@ The lifecycle status to set. Acceptable values: `active`, `processing`, `suspend
 thread_ts?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:231](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L231)
+Defined in: [packages/web-api/src/types/request/agents.ts:257](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L257)
 
 #### Description
 
@@ -116,7 +116,7 @@ regular channels and DMs. Must be omitted for session channels.
 title?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:236](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L236)
+Defined in: [packages/web-api/src/types/request/agents.ts:262](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L262)
 
 #### Description
 
@@ -149,7 +149,7 @@ Overridable authentication token bearing required scopes.
 username?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:259](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L259)
+Defined in: [packages/web-api/src/types/request/agents.ts:285](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L285)
 
 #### Description
 
