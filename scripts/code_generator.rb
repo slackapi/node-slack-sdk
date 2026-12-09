@@ -14,8 +14,8 @@ File.truncate(index_file, 0)
 # twin with a trailing underscore, like "0000000000" and "0000000000_" or
 # "datastore" and "datastore_". quicktype reads a placeholder repeated across a
 # sample as an enum or a literal type, and reads an object with word keys as a
-# class instead of a map, so these placeholders are blanked and the map keys
-# renumbered.
+# class instead of a map, so these placeholders are blanked and the keys of an
+# object whose keys are all map keys renumbered.
 module SampleNormalizer
   PLACEHOLDER_VALUE = /\A(?:[A-Z]0{8}|0{10}\.0{6})\z/
   PLACEHOLDER_KEY = /\A0{10}_*\z/
@@ -23,13 +23,9 @@ module SampleNormalizer
   def self.normalize(node)
     case node
     when Hash
-      placeholder_keys = 0
-      node.each_with_object({}) do |(key, value), normalized|
-        if map_key?(node, key)
-          key = format('%010d', placeholder_keys)
-          placeholder_keys += 1
-        end
-        normalized[key] = normalize(value)
+      map = node.keys.all? { |key| map_key?(node, key) }
+      node.each_with_index.to_h do |(key, value), index|
+        [map ? format('%010d', index) : key, normalize(value)]
       end
     when Array
       node.map { |value| normalize(value) }
@@ -43,7 +39,7 @@ module SampleNormalizer
   def self.map_key?(node, key)
     return true if key.match?(PLACEHOLDER_KEY)
 
-    base = key.sub(/_+\z/, '')
+    base = key.delete_suffix('_')
     node.key?(base) && node.key?("#{base}_")
   end
 end
