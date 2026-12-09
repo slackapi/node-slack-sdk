@@ -63,8 +63,12 @@ export interface Datastore {
 }
 
 export interface Attribute {
-  items?: { [key: string]: string };
-  properties?: { [key: string]: string };
+  items?: Items;
+  properties?: { [key: string]: Items };
+  type?: string;
+}
+
+export interface Items {
   type?: string;
 }
 
@@ -92,7 +96,7 @@ export interface Options {
   provider_name?: string;
   scope?: string[];
   token_url?: string;
-  token_url_config?: { [key: string]: string };
+  token_url_config?: TokenurlConfig;
   use_pkce?: boolean;
 }
 
@@ -102,6 +106,10 @@ export interface IdentityConfig {
   headers?: { [key: string]: string };
   http_method_type?: string;
   url?: string;
+}
+
+export interface TokenurlConfig {
+  use_basic_auth_scheme?: boolean;
 }
 
 export interface Features {
