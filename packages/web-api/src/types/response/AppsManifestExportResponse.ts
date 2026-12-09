@@ -30,6 +30,7 @@ export interface Manifest {
   oauth_config?: OauthConfig;
   outgoing_domains?: string[];
   settings?: Settings;
+  types?: { [key: string]: Type };
 }
 
 export interface Metadata {
@@ -283,4 +284,13 @@ export interface Interactivity {
 
 export interface SiwsLinks {
   initiate_uri?: string;
+}
+
+export interface Type {
+  description?: string;
+  hint?: string;
+  is_hidden?: boolean;
+  is_required?: boolean;
+  title?: string;
+  type?: string;
 }
