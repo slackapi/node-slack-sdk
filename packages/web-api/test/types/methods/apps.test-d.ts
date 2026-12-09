@@ -345,6 +345,51 @@ expectError(
     },
   }),
 );
+// -- happy path: function parameters
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Time Off' },
+      functions: {
+        review_request: {
+          title: 'Review request',
+          description: 'Asks the approver to review a request',
+          input_parameters: {
+            properties: {
+              approver: {
+                type: 'slack#/types/user_id',
+                name: 'approver',
+                is_required: true,
+              },
+            },
+            required: ['approver'],
+          },
+          output_parameters: { properties: {} },
+        },
+      },
+    },
+  },
+]);
+// -- sad path: a function parameter with a string is_required
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Time Off' },
+      functions: {
+        review_request: {
+          title: 'Review request',
+          description: 'Asks the approver to review a request',
+          input_parameters: {
+            properties: {
+              approver: { type: 'slack#/types/user_id', is_required: 'yes' },
+            },
+          },
+          output_parameters: { properties: {} },
+        },
+      },
+    },
+  }),
+);
 // -- happy path: external auth providers
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {

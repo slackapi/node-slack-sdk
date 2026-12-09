@@ -552,6 +552,10 @@ interface CommonManifestParameterProperty {
   title?: string;
   /** @description Property usage hint. */
   hint?: string;
+  /** @description Whether the property is required. */
+  is_required?: boolean;
+  /** @description The name of the property. */
+  name?: string;
 }
 
 interface StringManifestParameterProperty extends CommonManifestParameterProperty {
