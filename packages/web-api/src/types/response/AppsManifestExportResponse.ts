@@ -19,16 +19,52 @@ export type AppsManifestExportResponse = WebAPICallResult & {
 
 export interface Manifest {
   _metadata?: Metadata;
+  app_directory?: AppDirectory;
+  compliance?: Compliance;
+  datastores?: { [key: string]: Datastore };
   display_information?: DisplayInformation;
+  external_auth_providers?: ExternalAuthProviders;
   features?: Features;
   functions?: { [key: string]: Function };
+  mcp_servers?: { [key: string]: McpServer };
   oauth_config?: OauthConfig;
+  outgoing_domains?: string[];
   settings?: Settings;
 }
 
 export interface Metadata {
   major_version?: number;
   minor_version?: number;
+}
+
+export interface AppDirectory {
+  app_directory_categories?: string[];
+  direct_install_url?: string;
+  installation_landing_page?: string;
+  pricing?: string;
+  privacy_policy_url?: string;
+  support_email?: string;
+  support_url?: string;
+  supported_languages?: string[];
+  use_direct_install?: boolean;
+}
+
+export interface Compliance {
+  dod_srg_ilx?: string;
+  fedramp_authorization?: string;
+  itar_compliant?: string;
+}
+
+export interface Datastore {
+  attributes?: { [key: string]: Attribute };
+  primary_key?: string;
+  time_to_live_attribute?: string;
+}
+
+export interface Attribute {
+  items?: { [key: string]: string };
+  properties?: { [key: string]: string };
+  type?: string;
 }
 
 export interface DisplayInformation {
@@ -38,24 +74,111 @@ export interface DisplayInformation {
   name?: string;
 }
 
+export interface ExternalAuthProviders {
+  oauth2?: { [key: string]: Oauth2 };
+}
+
+export interface Oauth2 {
+  options?: Options;
+  provider_type?: string;
+}
+
+export interface Options {
+  authorization_url?: string;
+  authorization_url_extras?: { [key: string]: string };
+  client_id?: string;
+  identity_config?: IdentityConfig;
+  provider_name?: string;
+  scope?: string[];
+  token_url?: string;
+  token_url_config?: { [key: string]: string };
+  use_pkce?: boolean;
+}
+
+export interface IdentityConfig {
+  account_identifier?: string;
+  body?: { [key: string]: string };
+  headers?: { [key: string]: string };
+  http_method_type?: string;
+  url?: string;
+}
+
 export interface Features {
+  agent_view?: AgentView;
   app_home?: AppHome;
+  assistant_view?: AssistantView;
   bot_user?: BotUser;
+  code_channels?: CodeChannels;
+  rich_previews?: RichPreviews;
+  search?: Search;
   shortcuts?: Shortcut[];
   slash_commands?: SlashCommand[];
   unfurl_domains?: string[];
   user_connections?: UserConnections;
 }
 
+export interface AgentView {
+  actions?: Action[];
+  agent_description?: string;
+  suggested_prompts?: SuggestedPrompt[];
+}
+
+export interface Action {
+  description?: string;
+  name?: string;
+}
+
+export interface SuggestedPrompt {
+  message?: string;
+  title?: string;
+}
+
 export interface AppHome {
+  agent_tasks_enabled?: boolean;
   home_tab_enabled?: boolean;
   messages_tab_enabled?: boolean;
   messages_tab_read_only_enabled?: boolean;
 }
 
+export interface AssistantView {
+  actions?: Action[];
+  assistant_description?: string;
+  suggested_prompts?: SuggestedPrompt[];
+}
+
 export interface BotUser {
   always_online?: boolean;
   display_name?: string;
+}
+
+export interface CodeChannels {
+  enabled?: boolean;
+  slash_command_url?: string;
+  suppress_mention_ephemeral?: boolean;
+}
+
+export interface RichPreviews {
+  allow_same_origin?: boolean;
+  domain_allowlist?: string[];
+  entity_types?: string[];
+  is_active?: boolean;
+  slug?: Slug;
+}
+
+export interface Slug {
+  hide_display_id?: boolean;
+}
+
+export interface Search {
+  search_filters_function_callback_id?: string;
+  search_function_callback_id?: string;
+  slackbot_metadata?: SlackbotMetadata;
+}
+
+export interface SlackbotMetadata {
+  description?: string;
+  example_query?: string;
+  examples?: string[];
 }
 
 export interface Shortcut {
@@ -98,7 +221,17 @@ export interface PutParameter {
   type?: string;
 }
 
+export interface McpServer {
+  auth_provider_key?: string;
+  auth_type?: string;
+  description?: string;
+  headers?: { [key: string]: string };
+  icon_emoji?: string;
+  url?: string;
+}
+
 export interface OauthConfig {
+  is_enterprise_managed_auth_supported?: boolean;
   pkce_enabled?: boolean;
   redirect_urls?: string[];
   scopes?: Scopes;
@@ -107,7 +240,9 @@ export interface OauthConfig {
 
 export interface Scopes {
   bot?: string[];
+  bot_optional?: string[];
   user?: string[];
+  user_optional?: string[];
 }
 
 export interface Settings {
@@ -119,21 +254,33 @@ export interface Settings {
   function_runtime?: string;
   hermes_app_type?: string;
   interactivity?: Interactivity;
+  is_hosted?: boolean;
   is_mcp_enabled?: boolean;
   long_description?: string;
   org_deploy_enabled?: boolean;
+  siws_links?: SiwsLinks;
   socket_mode_enabled?: boolean;
   token_rotation_enabled?: boolean;
 }
 
 export interface EventSubscriptions {
   bot_events?: string[];
+  metadata_subscriptions?: MetadataSubscription[];
   request_url?: string;
   user_events?: string[];
+}
+
+export interface MetadataSubscription {
+  app_id?: string;
+  event_type?: string;
 }
 
 export interface Interactivity {
   is_enabled?: boolean;
   message_menu_options_url?: string;
   request_url?: string;
+}
+
+export interface SiwsLinks {
+  initiate_uri?: string;
 }
