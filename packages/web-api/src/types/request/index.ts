@@ -328,6 +328,7 @@ export type {
   SlackbotSkillsLibraryRemoveArguments,
   SlackbotSkillsListArguments,
   SlackbotSkillsUpdateArguments,
+  SlackbotTracesListArguments,
 } from './slackbot';
 export type {
   SlackListsAccessDeleteArguments,
