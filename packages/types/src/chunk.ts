@@ -1,5 +1,6 @@
 import type { URLSourceElement } from './block-kit/block-elements';
 import type { AnyBlock } from './block-kit/blocks';
+import type { SlackIcon } from './block-kit/composition-objects';
 
 /**
  * Base interface for streaming message chunks.
@@ -45,6 +46,8 @@ export interface TaskUpdateChunk extends Chunk {
   type: 'task_update';
   id: string;
   title: string;
+  hide_title?: boolean;
+  icon?: SlackIcon;
   status: 'pending' | 'in_progress' | 'complete' | 'error';
   details?: string;
   output?: string;
