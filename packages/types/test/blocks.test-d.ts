@@ -17,6 +17,7 @@ import type {
   LayoutItem,
   LayoutRow,
   TableBlock,
+  TaskCardBlock,
 } from '../src/index';
 
 // CardBlock
@@ -455,4 +456,35 @@ expectAssignable<TableBlock>({
 expectAssignable<KnownBlock>({
   type: 'table',
   rows: [[{ type: 'raw_number', value: 1, text: '1' }]],
+});
+
+// TaskCardBlock
+// -- sad path
+expectError<TaskCardBlock>({
+  type: 'task_card',
+  task_id: 'task_1',
+  title: 'Fetching weather data',
+  status: 'in_progress',
+  icon: { type: 'icon', name: 'sunny' }, // unknown icon name
+});
+// -- happy path
+expectAssignable<TaskCardBlock>({
+  type: 'task_card',
+  task_id: 'task_1',
+  title: 'Fetching weather data',
+  status: 'in_progress',
+  icon: { type: 'icon', name: 'globe' },
+  output: {
+    type: 'rich_text',
+    elements: [
+      {
+        type: 'rich_text_section',
+        elements: [{ type: 'text', text: 'Found weather data for Chicago from 2 sources' }],
+      },
+    ],
+  },
+  sources: [
+    { type: 'url', url: 'https://weather.com/', text: 'weather.com' },
+    { type: 'url', url: 'https://www.accuweather.com/', text: 'accuweather.com' },
+  ],
 });

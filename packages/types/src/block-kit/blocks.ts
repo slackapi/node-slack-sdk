@@ -31,6 +31,7 @@ import type {
   RawNumberElement,
   RawTextElement,
   SlackFileImageObject,
+  SlackIcon,
   TextObject,
   UrlImageObject,
 } from './composition-objects';
@@ -938,6 +939,11 @@ export interface TaskCardBlock extends Block {
    * @description Array of URL source elements used to generate a response.
    */
   sources?: URLSourceElement[];
+
+  /**
+   * @description Icon associated with the task.
+   */
+  icon?: SlackIcon;
 
   /**
    * @description The state of a task. Can be "pending", "in_progress", "complete", or "error".
