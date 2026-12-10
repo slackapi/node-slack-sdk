@@ -1,4 +1,4 @@
-import type { AuthProviderBlock } from '@slack/types';
+import type { AuthProviderBlock, PlainTextElement } from '@slack/types';
 
 import type { OptionalArgument } from '../helpers';
 
@@ -73,7 +73,20 @@ interface UserConnectionDisconnectedUserIDs {
 export type AppsUserConnectionBulkUpdateArguments = TokenOverridable &
   (UserConnectionConnectedUserIDs | UserConnectionDisconnectedUserIDs);
 
-export interface UserConnectionPrimaryProvider extends Omit<AuthProviderBlock, 'type' | 'block_id' | 'fallback'> {}
+export interface UserConnectionPrimaryProvider extends Omit<AuthProviderBlock, 'type' | 'block_id' | 'fallback'> {
+  /**
+   * @description Whether this provider is currently connected or disconnected. Slack records this state for the user,
+   * so an omitted value is rejected with `invalid_arguments` instead of defaulting to `false`.
+   */
+  is_connected: boolean;
+  /** @description Display name of the connected account, shown when `is_connected` is `true`. Maximum 75 characters. */
+  connected_identity?: PlainTextElement;
+  /**
+   * @description Additional context about the connection, such as an org, tenant, or workspace name. Maximum 75
+   * characters.
+   */
+  connected_context?: PlainTextElement;
+}
 
 interface UserConnectionTriggerID {
   /** @description The `trigger_id` from the `user_connection` interactive callback. Opens a new modal. */
