@@ -70,6 +70,7 @@ export type KnownBlock =
   | HeaderBlock
   | ImageBlock
   | InputBlock
+  | LayoutBlock
   | MarkdownBlock
   | RichTextBlock
   | SectionBlock
@@ -693,6 +694,98 @@ export interface InputBlock extends Block {
    * {@link https://docs.slack.dev/reference/interaction-payloads/block_actions-payload block_actions payload}. Defaults to `false`.
    */
   dispatch_action?: boolean;
+}
+
+/**
+ * @description Arranges other blocks into a grid of rows and side-by-side items.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/layout-block Layout block reference}.
+ */
+export interface LayoutBlock extends Block {
+  /**
+   * @description The type of block. For a layout block, `type` is always `layout`.
+   */
+  type: 'layout';
+  /**
+   * @description Describes the layout block. Maximum 150 characters. Shown above the grid only when
+   * `is_label_visible` is `true`, and carries no heading semantics. A layout block's contribution to the enclosing
+   * surface's block and character limits includes its `label` plus every nested child block, so a dense layout
+   * consumes proportionally more of the surface budget. Refer to accessibility considerations.
+   */
+  label: string;
+  /**
+   * @description Array of layout row objects. Minimum 1, maximum 5.
+   */
+  rows: LayoutRow[];
+  /**
+   * @description When set to `true`, renders the `label` as bold text above the grid. Defaults to `false`.
+   */
+  is_label_visible?: boolean;
+  /**
+   * @description One of `none` (default), `rows`, or `outer`. Refer to how items share space.
+   */
+  grid_lines?: 'none' | 'rows' | 'outer';
+  /**
+   * @description Stable top-level blocks rendered by clients that don't support layout blocks. Optional on input;
+   * always present on output, as an empty array when you supply none.
+   */
+  fallback?: (
+    | ContextBlock
+    | DividerBlock
+    | HeaderBlock
+    | ImageBlock
+    | RichTextBlock
+    | SectionBlock
+    | TableBlock
+    | VideoBlock
+  )[];
+}
+
+/**
+ * @description A single item within a {@link LayoutRow} of a {@link LayoutBlock}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/layout-block Layout block reference}.
+ */
+interface LayoutItem {
+  /**
+   * @description The child block rendered in this layout item. Must be an allowed child block type. Therefore, the
+   * number of child blocks per layout block allowed is 15 (5 layout rows × 3 layout items).
+   */
+  block:
+    | ActionsBlock
+    | AlertBlock
+    | CardBlock
+    | CarouselBlock
+    | ContainerBlock
+    | ContextBlock
+    | DataTableBlock
+    | DataVisualizationBlock
+    | DividerBlock
+    | FileBlock
+    | HeaderBlock
+    | ImageBlock
+    | InputBlock
+    | RichTextBlock
+    | SectionBlock
+    | TableBlock
+    | VideoBlock;
+  /**
+   * @description One of `narrow`, `standard` (default), or `wide`. Refer to how items share space.
+   */
+  width?: 'narrow' | 'standard' | 'wide';
+  /**
+   * @description One of `start`, `center`, or `end`. Omit for default fill behavior.
+   */
+  horizontal_alignment?: 'start' | 'center' | 'end';
+}
+
+/**
+ * @description A single row of a {@link LayoutBlock}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/layout-block Layout block reference}.
+ */
+interface LayoutRow {
+  /**
+   * @description Can be from 1–3 layout item objects, rendered horizontally in order.
+   */
+  items: LayoutItem[];
 }
 
 /**
