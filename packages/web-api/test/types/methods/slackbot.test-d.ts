@@ -360,3 +360,34 @@ expectAssignable<Parameters<typeof web.slackbot.skills.update>>([
     mcp_servers: [{ service_type: 'app', app_id: 'A1234' }],
   },
 ]);
+
+// slackbot.traces.list
+// -- sad path
+expectError(web.slackbot.traces.list()); // lacking argument
+expectError(web.slackbot.traces.list({})); // empty argument
+expectError(
+  web.slackbot.traces.list({
+    until: 1791244800, // missing since
+  }),
+);
+expectError(
+  web.slackbot.traces.list({
+    since: 1790985600,
+    until: '1791244800', // until is a number
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.slackbot.traces.list>>([
+  {
+    since: 1790985600,
+    until: 1791244800,
+  },
+]);
+expectAssignable<Parameters<typeof web.slackbot.traces.list>>([
+  {
+    since: 1790985600,
+    until: 1791244800,
+    limit: 1000,
+    cursor: 'dGVhbTpDMDYxRkE1UEI=',
+  },
+]);
