@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -55,6 +55,38 @@ expectAssignable<Parameters<typeof web.oauth.v2.access>>([
     redirect_uri: 'http://example.com',
   },
 ]);
+
+// oauth.v2.beginShortTokenRotation
+// -- sad path
+expectError(web.oauth.v2.beginShortTokenRotation()); // lacking argument
+expectError(web.oauth.v2.beginShortTokenRotation({})); // empty argument
+expectError(
+  web.oauth.v2.beginShortTokenRotation({
+    ...creds, // missing token
+  }),
+);
+expectError(
+  web.oauth.v2.beginShortTokenRotation({
+    client_id: 'C1234',
+    token: 'xoxp-12345-67890-1928471-abcdefg', // missing client_secret
+  }),
+);
+expectError(
+  web.oauth.v2.beginShortTokenRotation({
+    client_secret: '1234.567',
+    token: 'xoxp-12345-67890-1928471-abcdefg', // missing client_id
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.oauth.v2.beginShortTokenRotation>>([
+  {
+    token: 'xoxp-12345-67890-1928471-abcdefg',
+    ...creds,
+  },
+]);
+web.oauth.v2.beginShortTokenRotation({ token: 'xoxp-12345-67890-1928471-abcdefg', ...creds }).then((response) => {
+  expectType<string | undefined>(response.new_token);
+});
 
 // oauth.v2.exchange
 // -- sad path

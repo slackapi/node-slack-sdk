@@ -11,6 +11,15 @@ export interface OAuthV2AccessArguments extends OAuthCredentials, OAuthGrantRefr
   /** @description The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
   code_verifier?: string;
 }
+// https://docs.slack.dev/reference/methods/oauth.v2.beginShortTokenRotation
+export interface OAuthV2BeginShortTokenRotationArguments {
+  /** @description Issued when you created your application. Must be the app the token being rotated was issued to. */
+  client_id: string;
+  /** @description Issued when you created your application. */
+  client_secret: string;
+  /** @description The xoxp token being rotated. */
+  token: string;
+}
 // https://docs.slack.dev/reference/methods/oauth.v2.exchange
 export interface OAuthV2ExchangeArguments extends Pick<OAuthCredentials, 'client_id' | 'client_secret'> {
   /** @description The legacy xoxb or xoxp token being migrated. */
