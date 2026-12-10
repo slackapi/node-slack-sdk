@@ -31,6 +31,7 @@ import type {
   RawNumberElement,
   RawTextElement,
   SlackFileImageObject,
+  SlackIcon,
   TextObject,
   UrlImageObject,
 } from './composition-objects';
@@ -248,6 +249,11 @@ export interface CardBlock extends Block {
    * @description An array of {@link Button} elements displayed at the bottom of the card.
    */
   actions?: Button[];
+  /**
+   * @description A Slack icon to be rendered next to the card's title and subtitle. Mutually exclusive with `icon`,
+   * that is, only one of `icon` & `slack_icon` can be present as they render in the same location on the card.
+   */
+  slack_icon?: SlackIcon;
 }
 
 /**
@@ -948,6 +954,11 @@ export interface TaskCardBlock extends Block {
    * @description Array of URL source elements used to generate a response.
    */
   sources?: URLSourceElement[];
+
+  /**
+   * @description Icon associated with the task.
+   */
+  icon?: SlackIcon;
 
   /**
    * @description The state of a task. Can be "pending", "in_progress", "complete", or "error".
