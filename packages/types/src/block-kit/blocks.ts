@@ -744,7 +744,7 @@ export interface LayoutBlock extends Block {
  * @description A single item within a {@link LayoutRow} of a {@link LayoutBlock}.
  * @see {@link https://docs.slack.dev/reference/block-kit/blocks/layout-block Layout block reference}.
  */
-export interface LayoutItem {
+interface LayoutItem {
   /**
    * @description The child block rendered in this layout item. Must be an allowed child block type. Therefore, the
    * number of child blocks per layout block allowed is 15 (5 layout rows × 3 layout items).
@@ -781,7 +781,7 @@ export interface LayoutItem {
  * @description A single row of a {@link LayoutBlock}.
  * @see {@link https://docs.slack.dev/reference/block-kit/blocks/layout-block Layout block reference}.
  */
-export interface LayoutRow {
+interface LayoutRow {
   /**
    * @description Can be from 1–3 layout item objects, rendered horizontally in order.
    */
