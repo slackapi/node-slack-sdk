@@ -239,6 +239,11 @@ export interface CardBlock extends Block {
    * @description An array of {@link Button} elements displayed at the bottom of the card.
    */
   actions?: Button[];
+  /**
+   * @description A Slack icon to be rendered next to the card's title and subtitle. Mutually exclusive with `icon`,
+   * that is, only one of `icon` & `slack_icon` can be present as they render in the same location on the card.
+   */
+  slack_icon?: SlackIcon;
 }
 
 /**

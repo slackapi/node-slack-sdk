@@ -24,7 +24,13 @@ import type {
 // -- sad path
 expectError<CardBlock>({}); // missing type
 expectError<CardBlock>({ type: 'card', title: { type: 'plain_text', text: 'wrong type' } }); // title must be mrkdwn
+expectError<CardBlock>({ type: 'card', slack_icon: { type: 'icon', name: 'unknown' } }); // unknown icon name
 // -- happy path
+expectAssignable<CardBlock>({
+  type: 'card',
+  title: { type: 'mrkdwn', text: 'Deploys' },
+  slack_icon: { type: 'icon', name: 'rocket' },
+});
 expectAssignable<CardBlock>({ type: 'card' });
 expectAssignable<CardBlock>({
   type: 'card',
