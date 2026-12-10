@@ -145,6 +145,7 @@ export type {
 } from './agents';
 export type { APITestArguments } from './api';
 export type {
+  AppsAuthExternalDeleteArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
