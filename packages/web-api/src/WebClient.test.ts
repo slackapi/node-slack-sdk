@@ -1577,6 +1577,31 @@ describe('WebClient', () => {
       }
       scope.done();
     });
+    it('sends the token given to chatStream with every request', async () => {
+      const authorizations: string[] = [];
+      const scope = nock('https://slack.com')
+        .matchHeader('authorization', (value) => {
+          authorizations.push(value);
+          return true;
+        })
+        .post('/api/chat.startStream')
+        .reply(200, { ok: true, ts: '123.123' })
+        .post('/api/chat.appendStream')
+        .reply(200, { ok: true })
+        .post('/api/chat.stopStream')
+        .reply(200, { ok: true });
+      const streamer = new WebClient(token).chatStream({
+        token: 'xoxb-stream',
+        buffer_size: 1,
+        channel: 'C0123456789',
+        thread_ts: '123.000',
+      });
+      await streamer.append({ markdown_text: 'hello' });
+      await streamer.append({ markdown_text: 'world' });
+      await streamer.stop();
+      assert.deepStrictEqual([...new Set(authorizations)], ['Bearer xoxb-stream']);
+      scope.done();
+    });
     it('flushes chunks without buffered markdown_text', async () => {
       const scope = nock('https://slack.com')
         .post('/api/chat.startStream', {
