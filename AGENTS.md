@@ -108,9 +108,15 @@ Individual packages have their own `AGENTS.md` with package-specific guidance:
 
 Block Kit types are defined in the `@slack/types` package. See `packages/types/AGENTS.md` for detailed steps covering interface definition, discriminated union registration, barrel exports, and type tests.
 
+### Adding a New Web API Method
+
+Web API methods are added to the `@slack/web-api` package. See `packages/web-api/AGENTS.md` "Adding a New Slack API Method" for the files to touch, generating the response type from the `java-slack-sdk` samples, type tests, the changeset and the special cases.
+
 ## Pull Requests
 
 When opening a pull request, use the repository's PR template at `.github/PULL_REQUEST_TEMPLATE.md` as the PR body — the `gh` CLI does not populate it automatically, so pass the filled-in template explicitly (e.g. via `gh pr create --body-file`). Fill in every section.
+
+A pull request with a change that affects developers adds a changeset in `.changeset/` (`npm run changeset`) with each changed package and its semver bump. Docs, tests and CI changes usually don't need one. See `.github/maintainers_guide.md` "Updating Changesets".
 
 ## Common Pitfalls
 
