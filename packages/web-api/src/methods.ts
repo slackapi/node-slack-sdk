@@ -31,6 +31,7 @@ import type {
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,
+  AdminConversationsCreateForObjectsArguments,
   AdminConversationsDeleteArguments,
   AdminConversationsDisconnectSharedArguments,
   AdminConversationsEKMListOriginalConnectedChannelInfoArguments,
@@ -38,6 +39,7 @@ import type {
   AdminConversationsGetCustomRetentionArguments,
   AdminConversationsGetTeamsArguments,
   AdminConversationsInviteArguments,
+  AdminConversationsLinkObjectsArguments,
   AdminConversationsLookupArguments,
   AdminConversationsRemoveCustomRetentionArguments,
   AdminConversationsRenameArguments,
@@ -49,6 +51,7 @@ import type {
   AdminConversationsSetCustomRetentionArguments,
   AdminConversationsSetTeamsArguments,
   AdminConversationsUnarchiveArguments,
+  AdminConversationsUnlinkObjectsArguments,
   AdminEmojiAddAliasArguments,
   AdminEmojiAddArguments,
   AdminEmojiListArguments,
@@ -249,6 +252,7 @@ import type {
   SearchAllArguments,
   SearchFilesArguments,
   SearchMessagesArguments,
+  SlackbotFeedbackListArguments,
   SlackbotSkillSetsCreateArguments,
   SlackbotSkillSetsDeleteArguments,
   SlackbotSkillSetsInfoArguments,
@@ -265,6 +269,7 @@ import type {
   SlackbotSkillsLibraryRemoveArguments,
   SlackbotSkillsListArguments,
   SlackbotSkillsUpdateArguments,
+  SlackbotTracesListArguments,
   SlackListsAccessDeleteArguments,
   SlackListsAccessSetArguments,
   SlackListsCreateArguments,
@@ -349,6 +354,7 @@ import type {
   AdminConversationsBulkMoveResponse,
   AdminConversationsConvertToPrivateResponse,
   AdminConversationsConvertToPublicResponse,
+  AdminConversationsCreateForObjectsResponse,
   AdminConversationsCreateResponse,
   AdminConversationsDeleteResponse,
   AdminConversationsDisconnectSharedResponse,
@@ -357,6 +363,7 @@ import type {
   AdminConversationsGetCustomRetentionResponse,
   AdminConversationsGetTeamsResponse,
   AdminConversationsInviteResponse,
+  AdminConversationsLinkObjectsResponse,
   AdminConversationsLookupResponse,
   AdminConversationsRemoveCustomRetentionResponse,
   AdminConversationsRenameResponse,
@@ -368,6 +375,7 @@ import type {
   AdminConversationsSetCustomRetentionResponse,
   AdminConversationsSetTeamsResponse,
   AdminConversationsUnarchiveResponse,
+  AdminConversationsUnlinkObjectsResponse,
   AdminEmojiAddAliasResponse,
   AdminEmojiAddResponse,
   AdminEmojiListResponse,
@@ -566,6 +574,7 @@ import type {
   SearchAllResponse,
   SearchFilesResponse,
   SearchMessagesResponse,
+  SlackbotFeedbackListResponse,
   SlackbotSkillSetsCreateResponse,
   SlackbotSkillSetsDeleteResponse,
   SlackbotSkillSetsInfoResponse,
@@ -582,6 +591,7 @@ import type {
   SlackbotSkillsLibraryRemoveResponse,
   SlackbotSkillsListResponse,
   SlackbotSkillsUpdateResponse,
+  SlackbotTracesListResponse,
   SlackListsAccessDeleteResponse,
   SlackListsAccessSetResponse,
   SlackListsCreateResponse,
@@ -938,6 +948,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         'admin.conversations.create',
       ),
       /**
+       * @description Create a Salesforce channel for the corresponding object provided.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.createForObjects `admin.conversations.createForObjects` API reference}.
+       */
+      createForObjects: bindApiCall<
+        AdminConversationsCreateForObjectsArguments,
+        AdminConversationsCreateForObjectsResponse
+      >(this, 'admin.conversations.createForObjects'),
+      /**
        * @description Delete a public or private channel.
        * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.delete `admin.conversations.delete` API reference}.
        */
@@ -996,6 +1014,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       invite: bindApiCall<AdminConversationsInviteArguments, AdminConversationsInviteResponse>(
         this,
         'admin.conversations.invite',
+      ),
+      /**
+       * @description Link a Salesforce record to a channel.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.linkObjects `admin.conversations.linkObjects` API reference}.
+       */
+      linkObjects: bindApiCall<AdminConversationsLinkObjectsArguments, AdminConversationsLinkObjectsResponse>(
+        this,
+        'admin.conversations.linkObjects',
       ),
       /**
        * @description Returns channels on the given team using the filters.
@@ -1086,6 +1112,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       unarchive: bindApiCall<AdminConversationsUnarchiveArguments, AdminConversationsUnarchiveResponse>(
         this,
         'admin.conversations.unarchive',
+      ),
+      /**
+       * @description Unlink a Salesforce record from a channel.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.unlinkObjects `admin.conversations.unlinkObjects` API reference}.
+       */
+      unlinkObjects: bindApiCall<AdminConversationsUnlinkObjectsArguments, AdminConversationsUnlinkObjectsResponse>(
+        this,
+        'admin.conversations.unlinkObjects',
       ),
     },
     emoji: {
@@ -2551,6 +2585,13 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   };
 
   public readonly slackbot = {
+    feedback: {
+      /**
+       * @description List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.feedback.list `slackbot.feedback.list` API reference}.
+       */
+      list: bindApiCall<SlackbotFeedbackListArguments, SlackbotFeedbackListResponse>(this, 'slackbot.feedback.list'),
+    },
     skillSets: {
       /**
        * @description Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
@@ -2673,6 +2714,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/slackbot.skills.update `slackbot.skills.update` API reference}.
        */
       update: bindApiCall<SlackbotSkillsUpdateArguments, SlackbotSkillsUpdateResponse>(this, 'slackbot.skills.update'),
+    },
+    traces: {
+      /**
+       * @description List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept.
+       * Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a
+       * gap of a day or more between `until` and now.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.traces.list `slackbot.traces.list` API reference}.
+       */
+      list: bindApiCall<SlackbotTracesListArguments, SlackbotTracesListResponse>(this, 'slackbot.traces.list'),
     },
   };
 

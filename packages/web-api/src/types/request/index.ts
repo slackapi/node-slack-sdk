@@ -34,6 +34,7 @@ export type {
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,
+  AdminConversationsCreateForObjectsArguments,
   AdminConversationsDeleteArguments,
   AdminConversationsDisconnectSharedArguments,
   AdminConversationsEKMListOriginalConnectedChannelInfoArguments,
@@ -41,6 +42,7 @@ export type {
   AdminConversationsGetCustomRetentionArguments,
   AdminConversationsGetTeamsArguments,
   AdminConversationsInviteArguments,
+  AdminConversationsLinkObjectsArguments,
   AdminConversationsLookupArguments,
   AdminConversationsRemoveCustomRetentionArguments,
   AdminConversationsRenameArguments,
@@ -52,6 +54,7 @@ export type {
   AdminConversationsSetCustomRetentionArguments,
   AdminConversationsSetTeamsArguments,
   AdminConversationsUnarchiveArguments,
+  AdminConversationsUnlinkObjectsArguments,
 } from './admin/conversations';
 export type {
   AdminEmojiAddAliasArguments,
@@ -311,6 +314,7 @@ export type {
   SearchMessagesArguments,
 } from './search';
 export type {
+  SlackbotFeedbackListArguments,
   SlackbotSkillSetsCreateArguments,
   SlackbotSkillSetsDeleteArguments,
   SlackbotSkillSetsInfoArguments,
@@ -327,6 +331,7 @@ export type {
   SlackbotSkillsLibraryRemoveArguments,
   SlackbotSkillsListArguments,
   SlackbotSkillsUpdateArguments,
+  SlackbotTracesListArguments,
 } from './slackbot';
 export type {
   SlackListsAccessDeleteArguments,

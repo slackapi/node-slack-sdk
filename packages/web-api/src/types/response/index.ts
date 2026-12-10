@@ -31,6 +31,7 @@ export { AdminConversationsBulkDeleteResponse } from './AdminConversationsBulkDe
 export { AdminConversationsBulkMoveResponse } from './AdminConversationsBulkMoveResponse';
 export { AdminConversationsConvertToPrivateResponse } from './AdminConversationsConvertToPrivateResponse';
 export { AdminConversationsConvertToPublicResponse } from './AdminConversationsConvertToPublicResponse';
+export { AdminConversationsCreateForObjectsResponse } from './AdminConversationsCreateForObjectsResponse';
 export { AdminConversationsCreateResponse } from './AdminConversationsCreateResponse';
 export { AdminConversationsDeleteResponse } from './AdminConversationsDeleteResponse';
 export { AdminConversationsDisconnectSharedResponse } from './AdminConversationsDisconnectSharedResponse';
@@ -39,6 +40,7 @@ export { AdminConversationsGetConversationPrefsResponse } from './AdminConversat
 export { AdminConversationsGetCustomRetentionResponse } from './AdminConversationsGetCustomRetentionResponse';
 export { AdminConversationsGetTeamsResponse } from './AdminConversationsGetTeamsResponse';
 export { AdminConversationsInviteResponse } from './AdminConversationsInviteResponse';
+export { AdminConversationsLinkObjectsResponse } from './AdminConversationsLinkObjectsResponse';
 export { AdminConversationsLookupResponse } from './AdminConversationsLookupResponse';
 export { AdminConversationsRemoveCustomRetentionResponse } from './AdminConversationsRemoveCustomRetentionResponse';
 export { AdminConversationsRenameResponse } from './AdminConversationsRenameResponse';
@@ -50,6 +52,7 @@ export { AdminConversationsSetConversationPrefsResponse } from './AdminConversat
 export { AdminConversationsSetCustomRetentionResponse } from './AdminConversationsSetCustomRetentionResponse';
 export { AdminConversationsSetTeamsResponse } from './AdminConversationsSetTeamsResponse';
 export { AdminConversationsUnarchiveResponse } from './AdminConversationsUnarchiveResponse';
+export { AdminConversationsUnlinkObjectsResponse } from './AdminConversationsUnlinkObjectsResponse';
 export { AdminConversationsWhitelistAddResponse } from './AdminConversationsWhitelistAddResponse';
 export { AdminConversationsWhitelistListGroupsLinkedToChannelResponse } from './AdminConversationsWhitelistListGroupsLinkedToChannelResponse';
 export { AdminConversationsWhitelistRemoveResponse } from './AdminConversationsWhitelistRemoveResponse';
@@ -306,6 +309,7 @@ export { RtmStartResponse } from './RtmStartResponse';
 export { SearchAllResponse } from './SearchAllResponse';
 export { SearchFilesResponse } from './SearchFilesResponse';
 export { SearchMessagesResponse } from './SearchMessagesResponse';
+export { SlackbotFeedbackListResponse } from './SlackbotFeedbackListResponse';
 export { SlackbotSkillSetsCreateResponse } from './SlackbotSkillSetsCreateResponse';
 export { SlackbotSkillSetsDeleteResponse } from './SlackbotSkillSetsDeleteResponse';
 export { SlackbotSkillSetsInfoResponse } from './SlackbotSkillSetsInfoResponse';
@@ -322,6 +326,7 @@ export { SlackbotSkillsLibraryAddResponse } from './SlackbotSkillsLibraryAddResp
 export { SlackbotSkillsLibraryRemoveResponse } from './SlackbotSkillsLibraryRemoveResponse';
 export { SlackbotSkillsListResponse } from './SlackbotSkillsListResponse';
 export { SlackbotSkillsUpdateResponse } from './SlackbotSkillsUpdateResponse';
+export { SlackbotTracesListResponse } from './SlackbotTracesListResponse';
 export { SlackListsAccessDeleteResponse } from './SlackListsAccessDeleteResponse';
 export { SlackListsAccessSetResponse } from './SlackListsAccessSetResponse';
 export { SlackListsCreateResponse } from './SlackListsCreateResponse';
