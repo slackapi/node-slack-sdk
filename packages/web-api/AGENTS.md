@@ -229,7 +229,7 @@ npm run test:types --workspace=packages/web-api # tsd only
 ```
 
 - **Test framework**: `node:test` (built-in) with `node:assert/strict` for assertions
-- **Test runner**: `node --experimental-test-coverage --test-isolation=none --import tsx --test`
+- **Test runner**: `node --experimental-test-coverage --experimental-test-isolation=none --import tsx --test`
 - **Unit tests**: `*.test.{ts,js}` files alongside source (e.g., `src/WebClient.test.ts`)
 - **Type tests**: tsd (`*.test-d.ts` files in `test/types/`)
 - **Integration tests**: CommonJS, ESM, and TypeScript compatibility checks
