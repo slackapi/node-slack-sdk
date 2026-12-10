@@ -23,11 +23,11 @@ expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([
 
 // apps.auth.external.get
 // -- sad path
-expectError(web.apps.auth.external.get()); // lacking argument
-expectError(web.apps.auth.external.get({})); // empty argument
+expectError(web.apps.auth.external.get());
+expectError(web.apps.auth.external.get({}));
 expectError(
   web.apps.auth.external.get({
-    force_refresh: true, // missing external_token_id
+    force_refresh: true,
   }),
 );
 // -- happy path
