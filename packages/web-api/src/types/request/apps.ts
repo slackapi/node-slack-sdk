@@ -5,6 +5,18 @@ import type { OptionalArgument } from '../helpers';
 import type { AppID, CursorPaginationEnabled, OAuthCredentials, TokenOverridable } from './common';
 import type { Manifest } from './manifest';
 
+// https://docs.slack.dev/reference/methods/apps.auth.external.delete
+export type AppsAuthExternalDeleteArguments = OptionalArgument<
+  TokenOverridable & {
+    /** @description The id of the app whose tokens you want to delete */
+    app_id?: string;
+    /** @description The provider key of the provider whose tokens you want to delete */
+    provider_key?: string;
+    /** @description The id of the token that you want to delete */
+    external_token_id?: string;
+  }
+>;
+
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
 

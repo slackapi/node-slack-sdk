@@ -3,6 +3,24 @@ import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
 
+// apps.auth.external.delete
+// -- sad path
+expectError(
+  web.apps.auth.external.delete({
+    external_token_id: 12345, // external_token_id is a string
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([]); // no arg is fine
+expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([{}]); // all optional args
+expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([
+  {
+    app_id: 'A12345',
+    provider_key: 'google_provider',
+    external_token_id: 'Et12345ABCDE',
+  },
+]);
+
 // apps.connections.open
 // -- sad path
 // -- happy path
