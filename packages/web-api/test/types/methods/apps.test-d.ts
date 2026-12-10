@@ -7,12 +7,12 @@ const web = new WebClient('TOKEN');
 // -- sad path
 expectError(
   web.apps.auth.external.delete({
-    external_token_id: 12345, // external_token_id is a string
+    external_token_id: 12345,
   }),
 );
 // -- happy path
-expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([]); // no arg is fine
-expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([{}]); // all optional args
+expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([]);
+expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([{}]);
 expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([
   {
     app_id: 'A12345',
