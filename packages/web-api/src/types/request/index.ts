@@ -314,6 +314,7 @@ export type {
   SearchMessagesArguments,
 } from './search';
 export type {
+  SlackbotFeedbackListArguments,
   SlackbotSkillSetsCreateArguments,
   SlackbotSkillSetsDeleteArguments,
   SlackbotSkillSetsInfoArguments,
