@@ -142,61 +142,71 @@ export interface AlertBlock extends Block {
  */
 export interface AuthProviderBlock extends Block {
   /**
-   * @description The type of block. For an auth provider block, `type` is always `auth_provider`.
+   * @description The type of block. For an auth-provider block, `type` is always `auth_provider`.
    */
   type: 'auth_provider';
   /**
-   * @description Unique identifier for this provider within the app. Included in interaction payloads and used to
-   * derive the connect button `action_id` (`auth_provider_connect_<value>`). Maximum length for this field is 150
-   * characters.
+   * @description Unique identifier for this provider within the app. Sent as the `value` of the **Connect** button and
+   * the standalone **Disconnect** button in interaction payloads, which identifies the provider. Their `action_id`s are
+   * always `auth_provider_connect` and `auth_provider_disconnect`. A **Disconnect** folded into your `accessory`
+   * overflow menu arrives on that overflow's `action_id` instead. Maximum 150 characters.
    */
   value: string;
   /**
-   * @description Human-readable name of the provider in the form of a {@link PlainTextElement}.
-   * Maximum length for the text in this field is 75 characters.
+   * @description Human-readable name of the provider. Maximum 75 characters.
    */
   name: PlainTextElement;
   /**
-   * @description Whether this provider is currently connected. Slack records this state for the user.
+   * @description Whether this provider is currently connected or disconnected. Slack records this state for the user,
+   * so an omitted value would be indistinguishable from an explicit `false` and silently mark the user as disconnected.
    */
   is_connected: boolean;
   /**
-   * @description Brief description of what this connection enables in the form of a {@link PlainTextElement}.
-   * Maximum length for the text in this field is 150 characters.
+   * @description Brief description of what this connection enables. Shown only while the user isn't connected.
+   * Maximum 150 characters.
    */
   description?: PlainTextElement;
   /**
-   * @description URL for the provider icon image. Must be an HTTPS URL. Falls back to the app's avatar when absent.
-   * Maximum length for this field is 3000 characters.
+   * @description URL for the provider icon image. Must be HTTPs format. Falls back to the app's avatar when absent. If
+   * the image fails to load, Slack shows a default icon. Maximum 3,000 characters.
    */
   icon_url?: string;
   /**
-   * @description OAuth redirect URL opened when the user clicks Connect. Must be an HTTPS URL on a host listed in the
-   * app manifest's `features.user_connections.auth_hosts`. Maximum length for this field is 3000 characters.
+   * @description OAuth redirect URL opened when the user clicks **Connect**. Must be HTTPs format on a host listed in
+   * `features.user_connections.auth_hosts`, or
+   * {@link https://docs.slack.dev/authentication/standardized-auth#local-development localhost while you develop}.
+   * Maximum 3,000 characters.
    */
   auth_url?: string;
   /**
-   * @description URL opened when the user clicks Disconnect. Must be an HTTPS URL on a host listed in the app
-   * manifest's `features.user_connections.auth_hosts`. Maximum length for this field is 3000 characters.
+   * @description URL opened when the user clicks **Disconnect**. Must be HTTPs format on a host listed in
+   * `features.user_connections.auth_hosts`, or
+   * {@link https://docs.slack.dev/authentication/standardized-auth#local-development localhost while you develop}.
+   * Maximum 3,000 characters.
    */
   disconnect_url?: string;
   /**
-   * @description Display name of the connected account in the form of a {@link PlainTextElement}, shown when
-   * `is_connected` is `true`. Maximum length for the text in this field is 75 characters.
+   * @description Display name of the connected account, shown when `is_connected` is `true`. Slack keeps it for up to
+   * an hour to show your views and never saves it with a view, so send it every time you publish or update a view, and
+   * republish a Home tab to keep showing it. Maximum 75 characters.
    */
   connected_identity?: PlainTextElement;
   /**
-   * @description Additional context about the connection in the form of a {@link PlainTextElement}, e.g. the org or
-   * workspace name. Maximum length for the text in this field is 75 characters.
+   * @description Additional context about the connection, such as an org, tenant, or workspace name. Kept the same way
+   * as `connected_identity`. Maximum 75 characters.
    */
   connected_context?: PlainTextElement;
   /**
-   * @description An {@link Overflow} menu shown when connected, e.g. Disconnect or Re-authenticate.
+   * @description Overflow menu shown when connected (e.g., Switch accounts). Slack adds **Disconnect** as its first
+   * option, so up to four of your own options are shown. Picking **Disconnect** arrives on this overflow's `action_id`
+   * with a `selected_option.value` of `auth_provider_disconnect` and no provider `value`. Options of your own that use
+   * that value are dropped. Don't use `auth_provider_connect` or `auth_provider_disconnect` as the overflow's
+   * `action_id`.
    */
   accessory?: Overflow;
   /**
-   * @description An array of stable {@link KnownBlock} objects rendered by clients that don't recognize
-   * `auth_provider`, spliced into the parent blocks array.
+   * @description Stable blocks rendered by clients that don't recognize `auth_provider`, spliced into the parent blocks
+   * array.
    */
   fallback?: KnownBlock[];
 }
