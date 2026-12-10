@@ -120,6 +120,7 @@ import type {
   AgentsSessionsRenameArguments,
   AgentsSessionsSetStatusArguments,
   APITestArguments,
+  AppsAuthExternalDeleteArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
@@ -446,6 +447,7 @@ import type {
   AgentsSessionsRenameResponse,
   AgentsSessionsSetStatusResponse,
   ApiTestResponse,
+  AppsAuthExternalDeleteResponse,
   AppsConnectionsOpenResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
@@ -1727,6 +1729,18 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   };
 
   public readonly apps = {
+    auth: {
+      external: {
+        /**
+         * @description Delete external auth tokens only on the Slack side
+         * @see {@link https://docs.slack.dev/reference/methods/apps.auth.external.delete `apps.auth.external.delete` API reference}.
+         */
+        delete: bindApiCallWithOptionalArgument<AppsAuthExternalDeleteArguments, AppsAuthExternalDeleteResponse>(
+          this,
+          'apps.auth.external.delete',
+        ),
+      },
+    },
     connections: {
       /**
        * @description Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive
