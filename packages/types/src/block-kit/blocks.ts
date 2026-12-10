@@ -362,7 +362,7 @@ export interface ContextActionsBlock extends Block {
  * @description A single slice of a {@link DataVisualizationPieChart}.
  * @see {@link https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block Data visualization block reference}.
  */
-interface DataVisualizationPieSegment {
+export interface DataVisualizationPieSegment {
   /**
    * @description Display name for this slice, shown in the legend and on hover. Maximum of 20 characters.
    */
@@ -378,7 +378,7 @@ interface DataVisualizationPieSegment {
  * @description A single data point within a {@link DataVisualizationSeries}.
  * @see {@link https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block Data visualization block reference}.
  */
-interface DataVisualizationDataPoint {
+export interface DataVisualizationDataPoint {
   /**
    * @description The x-axis category this point belongs to. Must match one of the values in `axis_config.categories`.
    * Maximum of 20 characters.
@@ -411,7 +411,7 @@ export interface DataVisualizationSeries {
  * @description Axis configuration for a bar, area, or line {@link DataVisualizationBlock} chart.
  * @see {@link https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block Data visualization block reference}.
  */
-interface DataVisualizationAxisConfig {
+export interface DataVisualizationAxisConfig {
   /**
    * @description Category labels for the x-axis. Defines valid labels and their left-to-right display order. Each
    * category label has a maximum of 20 characters.

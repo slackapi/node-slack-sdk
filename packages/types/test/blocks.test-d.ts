@@ -6,8 +6,11 @@ import type {
   CarouselBlock,
   ContainerBlock,
   DataTableBlock,
+  DataVisualizationAxisConfig,
   DataVisualizationBlock,
   DataVisualizationChart,
+  DataVisualizationDataPoint,
+  DataVisualizationPieSegment,
   DataVisualizationSeries,
   KnownBlock,
   TableBlock,
@@ -258,6 +261,9 @@ expectAssignable<DataVisualizationBlock>({
     axis_config: { categories: ['Mon'], x_label: 'Day', y_label: 'Users' },
   },
 });
+expectAssignable<DataVisualizationAxisConfig>({ categories: ['Jan'], x_label: 'Month' });
+expectAssignable<DataVisualizationDataPoint>({ label: 'Jan', value: 1 });
+expectAssignable<DataVisualizationPieSegment>({ label: 'A', value: 1 });
 expectAssignable<DataVisualizationSeries>({ name: 'Q1', data: [{ label: 'Jan', value: 1 }] });
 expectAssignable<DataVisualizationChart>({ type: 'pie', segments: [{ label: 'A', value: 1 }] });
 expectAssignable<KnownBlock>({
