@@ -814,6 +814,45 @@ export interface RichTextBroadcastMention extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a link to a canvas.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/canvas-element Canvas element reference}.
+ */
+export interface RichTextCanvas extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "canvas".
+   */
+  type: 'canvas';
+  /**
+   * @description The ID of the canvas to link to.
+   */
+  file_id: string;
+  /**
+   * @description What the canvas is labeled.
+   */
+  label?: string;
+  /**
+   * @description Whether the title should be hidden.
+   */
+  hide_title?: boolean;
+  /**
+   * @description The section ID.
+   */
+  section_id?: string;
+  /**
+   * @description Title of the canvas.
+   */
+  text?: string;
+  /**
+   * @description URL of the canvas.
+   */
+  url?: string;
+  /**
+   * @description True when this canvas element was inserted as a skill invocation.
+   */
+  is_skill_invocation?: boolean;
+}
+
+/**
  * @description A hex color element for use in a rich text message.
  */
 export interface RichTextColor extends RichTextStyleable {
@@ -992,6 +1031,7 @@ export interface RichTextUsergroupMention extends RichTextStyleable {
  */
 export type RichTextElement =
   | RichTextBroadcastMention
+  | RichTextCanvas
   | RichTextColor
   | RichTextChannelMention
   | RichTextDate

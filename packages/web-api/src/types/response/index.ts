@@ -124,6 +124,7 @@ export { AgentsConversationsSetViewResponse } from './AgentsConversationsSetView
 export { AgentsSessionsRenameResponse } from './AgentsSessionsRenameResponse';
 export { AgentsSessionsSetStatusResponse } from './AgentsSessionsSetStatusResponse';
 export { ApiTestResponse } from './ApiTestResponse';
+export { AppsAuthExternalDeleteResponse } from './AppsAuthExternalDeleteResponse';
 export { AppsConnectionsOpenResponse } from './AppsConnectionsOpenResponse';
 export { AppsEventAuthorizationsListResponse } from './AppsEventAuthorizationsListResponse';
 export { AppsIconSetResponse } from './AppsIconSetResponse';
