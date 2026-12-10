@@ -126,6 +126,15 @@ expectAssignable<Parameters<typeof web.oauth.v2.completeShortTokenRotation>>([
     ...creds,
   },
 ]);
+web.oauth.v2
+  .completeShortTokenRotation({
+    token: 'xoxp-12345-67890-1928471-abcdefg',
+    new_token: 'xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn',
+    ...creds,
+  })
+  .then((response) => {
+    expectType<string | undefined>(response.token);
+  });
 
 // oauth.v2.exchange
 // -- sad path

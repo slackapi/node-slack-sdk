@@ -13,11 +13,6 @@ export type OauthV2CompleteShortTokenRotationResponse = WebAPICallResult & {
   needed?: string;
   ok?: boolean;
   provided?: string;
-  response_metadata?: ResponseMetadata;
   token?: string;
   warning?: string;
 };
-
-export interface ResponseMetadata {
-  messages?: string[];
-}
