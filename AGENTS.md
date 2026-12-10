@@ -79,6 +79,7 @@ npm run build --workspace=@slack/socket-mode
 3. **Build packages in dependency order** — see the dependency graph above.
 4. **Use Biome**, not ESLint or Prettier — config is in `biome.json` at repo root.
 5. **TypeScript 5.9.3**. The minimum supported Node.js version is the `engines.node` field in each package's `package.json`.
+6. **Never manually edit `docs/english/reference/`** — typedoc generates it from the doc comments in each package's `src/`. Change the doc comments and regenerate with `npm run docs`.
 
 ## Code Conventions
 

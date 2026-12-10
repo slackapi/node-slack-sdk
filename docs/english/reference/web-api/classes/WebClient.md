@@ -2,7 +2,7 @@
 
 # Class: WebClient
 
-Defined in: [packages/web-api/src/WebClient.ts:139](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L139)
+Defined in: [packages/web-api/src/WebClient.ts:146](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L146)
 
 A client for Slack's Web API
 
@@ -21,7 +21,7 @@ a convenience wrapper for calling the [WebClient#apiCall](#apicall) method using
 new WebClient(token?, webClientOptions?): WebClient;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:202](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L202)
+Defined in: [packages/web-api/src/WebClient.ts:209](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L209)
 
 #### Parameters
 
@@ -53,7 +53,7 @@ Configuration options.
 readonly admin: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:662](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L662)
+Defined in: [packages/web-api/src/methods.ts:701](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L701)
 
 #### analytics
 
@@ -1734,7 +1734,7 @@ Unpublish workflows within the team or enterprise.
 readonly agents: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1501](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1501)
+Defined in: [packages/web-api/src/methods.ts:1540](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1540)
 
 #### conversations
 
@@ -1914,7 +1914,7 @@ Set an agent session's lifecycle status, creating the session if needed.
 readonly api: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1593](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1593)
+Defined in: [packages/web-api/src/methods.ts:1632](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1632)
 
 #### test
 
@@ -1942,7 +1942,7 @@ Checks API calling code.
 readonly apps: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1630](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1630)
+Defined in: [packages/web-api/src/methods.ts:1691](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1691)
 
 #### connections
 
@@ -1991,6 +1991,52 @@ Each authorization represents an app installation that the event is visible to.
 ###### See
 
 [\`apps.event.authorizations.list\` API reference](https://docs.slack.dev/reference/methods/apps.event.authorizations.list).
+
+#### icon
+
+```ts
+icon: object;
+```
+
+##### icon.set
+
+```ts
+set: MethodWithRequiredArgument<AppsIconSetArguments, AppsIconSetResponse>;
+```
+
+###### Description
+
+Sets the app icon.
+
+###### See
+
+[\`apps.icon.set\` API reference](https://docs.slack.dev/reference/methods/apps.icon.set).
+
+#### managed
+
+```ts
+managed: object;
+```
+
+##### managed.permissions
+
+```ts
+permissions: object;
+```
+
+##### managed.permissions.set
+
+```ts
+set: MethodWithRequiredArgument<AppsManagedPermissionsSetArguments, AppsManagedPermissionsSetResponse>;
+```
+
+###### Description
+
+Set who can interact with a managed app.
+
+###### See
+
+[\`apps.managed.permissions.set\` API reference](https://docs.slack.dev/reference/methods/apps.managed.permissions.set).
 
 #### manifest
 
@@ -2148,7 +2194,41 @@ Updates the connection status between a user and an app.
 readonly assistant: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1601](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1601)
+Defined in: [packages/web-api/src/methods.ts:1640](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1640)
+
+#### search
+
+```ts
+search: object;
+```
+
+##### search.context
+
+```ts
+context: MethodWithRequiredArgument<AssistantSearchContextArguments, AssistantSearchContextResponse>;
+```
+
+###### Description
+
+Searches messages, files, channels and users across your Slack organization.
+
+###### See
+
+[\`assistant.search.context\` API reference](https://docs.slack.dev/reference/methods/assistant.search.context).
+
+##### search.info
+
+```ts
+info: Method<AssistantSearchInfoArguments, AssistantSearchInfoResponse>;
+```
+
+###### Description
+
+Returns search capabilities on a given team.
+
+###### See
+
+[\`assistant.search.info\` API reference](https://docs.slack.dev/reference/methods/assistant.search.info).
 
 #### threads
 
@@ -2156,7 +2236,7 @@ Defined in: [packages/web-api/src/methods.ts:1601](https://github.com/slackapi/n
 threads: object;
 ```
 
-##### threads.setStatus
+##### ~~threads.setStatus~~
 
 ```ts
 setStatus: MethodWithRequiredArgument<AssistantThreadsSetStatusArguments, AssistantThreadsSetStatusResponse>;
@@ -2165,6 +2245,11 @@ setStatus: MethodWithRequiredArgument<AssistantThreadsSetStatusArguments, Assist
 ###### Description
 
 Set loading status to indicate that the app is building a response.
+
+###### Deprecated
+
+Use `agents.sessions.setStatus` instead.
+See [replacing \`setStatus\` and \`setTitle\`](https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace).
 
 ###### See
 
@@ -2184,7 +2269,7 @@ Set suggested prompts for the user. Can suggest up to four prompts.
 
 [\`assistant.threads.setSuggestedPrompts\` API reference](https://docs.slack.dev/reference/methods/assistant.threads.setSuggestedPrompts).
 
-##### threads.setTitle
+##### ~~threads.setTitle~~
 
 ```ts
 setTitle: MethodWithRequiredArgument<AssistantThreadsSetTitleArguments, AssistantThreadsSetTitleResponse>;
@@ -2193,6 +2278,11 @@ setTitle: MethodWithRequiredArgument<AssistantThreadsSetTitleArguments, Assistan
 ###### Description
 
 Set the title of the thread. This is shown when a user views the app's chat history.
+
+###### Deprecated
+
+Use `agents.sessions.rename` instead.
+See [replacing \`setStatus\` and \`setTitle\`](https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace).
 
 ###### See
 
@@ -2210,7 +2300,7 @@ Set the title of the thread. This is shown when a user views the app's chat hist
 readonly auth: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1720](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1720)
+Defined in: [packages/web-api/src/methods.ts:1800](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1800)
 
 #### revoke
 
@@ -2264,7 +2354,7 @@ test: Method<AuthTestArguments, AuthTestResponse>;
 readonly blocks: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1759](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1759)
+Defined in: [packages/web-api/src/methods.ts:1839](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1839)
 
 #### validate
 
@@ -2292,12 +2382,14 @@ Validates blocks, messages, and views Block Kit JSON payloads.
 readonly bookmarks: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1736](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1736)
+Defined in: [packages/web-api/src/methods.ts:1816](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1816)
 
 #### add
 
 ```ts
-add: MethodWithRequiredArgument<BookmarksAddArguments, BookmarksAddResponse>;
+add: MethodWithRequiredArgument<
+  | BookmarksAddArguments
+| BookmarksAddFolderArguments, BookmarksAddResponse>;
 ```
 
 ##### Description
@@ -2362,7 +2454,7 @@ Remove bookmark from a channel.
 readonly bots: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1767](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1767)
+Defined in: [packages/web-api/src/methods.ts:1847](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1847)
 
 #### info
 
@@ -2390,7 +2482,7 @@ Gets information about a bot user.
 readonly calls: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1775](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1775)
+Defined in: [packages/web-api/src/methods.ts:1855](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1855)
 
 #### add
 
@@ -2486,7 +2578,7 @@ Updates information about a Call.
 readonly canvases: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1809](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1809)
+Defined in: [packages/web-api/src/methods.ts:1889](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1889)
 
 #### access
 
@@ -2610,7 +2702,7 @@ Find sections matching the provided criteria.
 readonly chat: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1854](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1854)
+Defined in: [packages/web-api/src/methods.ts:1934](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1934)
 
 #### appendStream
 
@@ -2812,7 +2904,7 @@ Updates a message.
 readonly conversations: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1933](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1933)
+Defined in: [packages/web-api/src/methods.ts:2013](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2013)
 
 #### acceptSharedInvite
 
@@ -3238,7 +3330,7 @@ Reverses conversation archival.
 readonly dialog: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2126](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2126)
+Defined in: [packages/web-api/src/methods.ts:2206](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2206)
 
 #### open
 
@@ -3266,7 +3358,7 @@ Open a dialog with a user.
 readonly dnd: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2134](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2134)
+Defined in: [packages/web-api/src/methods.ts:2214](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2214)
 
 #### endDnd
 
@@ -3350,7 +3442,7 @@ Retrieves the Do Not Disturb status for up to 50 users on a team.
 readonly emoji: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2162](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2162)
+Defined in: [packages/web-api/src/methods.ts:2242](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2242)
 
 #### list
 
@@ -3378,7 +3470,35 @@ Lists custom emoji for a team.
 readonly entity: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2170](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2170)
+Defined in: [packages/web-api/src/methods.ts:2250](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2250)
+
+#### acknowledgeCommentAction
+
+```ts
+acknowledgeCommentAction: MethodWithRequiredArgument<EntityAcknowledgeCommentActionArguments, EntityAcknowledgeCommentActionResponse>;
+```
+
+##### Description
+
+Acknowledge a comment post, edit, or delete on a Work Object.
+
+##### See
+
+[\`entity.acknowledgeCommentAction\` API reference](https://docs.slack.dev/reference/methods/entity.acknowledgeCommentAction).
+
+#### presentComments
+
+```ts
+presentComments: MethodWithRequiredArgument<EntityPresentCommentsArguments, EntityPresentCommentsResponse>;
+```
+
+##### Description
+
+Provide comments for work objects.
+
+##### See
+
+[\`entity.presentComments\` API reference](https://docs.slack.dev/reference/methods/entity.presentComments).
 
 #### presentDetails
 
@@ -3406,7 +3526,7 @@ Provide information about the entity to be displayed in the flexpane.
 readonly files: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2181](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2181)
+Defined in: [packages/web-api/src/methods.ts:2277](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2277)
 
 #### comments
 
@@ -3651,7 +3771,7 @@ as multiple file uploads property.
 readonly functions: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2284](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2284)
+Defined in: [packages/web-api/src/methods.ts:2380](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2380)
 
 #### completeError
 
@@ -3693,7 +3813,7 @@ Signal the successful completion of a Custom Function.
 readonly migration: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2303](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2303)
+Defined in: [packages/web-api/src/methods.ts:2399](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2399)
 
 #### exchange
 
@@ -3721,7 +3841,7 @@ For Enterprise Grid workspaces, map local user IDs to global user IDs.
 readonly oauth: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2311](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2311)
+Defined in: [packages/web-api/src/methods.ts:2407](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2407)
 
 #### ~~access~~
 
@@ -3775,6 +3895,26 @@ Exchanges a legacy access token for a new expiring access token and refresh toke
 
 [\`oauth.v2.exchange\` API reference](https://docs.slack.dev/reference/methods/oauth.v2.exchange).
 
+##### v2.user
+
+```ts
+user: object;
+```
+
+##### v2.user.access
+
+```ts
+access: Method<OAuthV2UserAccessArguments, OauthV2UserAccessResponse>;
+```
+
+###### Description
+
+Exchanges a temporary OAuth verifier code for a user access token.
+
+###### See
+
+[\`oauth.v2.user.access\` API reference](https://docs.slack.dev/reference/methods/oauth.v2.user.access).
+
 #### Inherited from
 
 [`Methods`](Methods.md).[`oauth`](Methods.md#oauth)
@@ -3787,7 +3927,7 @@ Exchanges a legacy access token for a new expiring access token and refresh toke
 readonly openid: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2332](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2332)
+Defined in: [packages/web-api/src/methods.ts:2438](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2438)
 
 #### connect
 
@@ -3835,7 +3975,7 @@ Get the identity of a user who has authorized [Sign in with Slack](https://docs.
 readonly pins: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2350](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2350)
+Defined in: [packages/web-api/src/methods.ts:2456](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2456)
 
 #### add
 
@@ -3891,7 +4031,7 @@ Un-pins an item from a channel.
 readonly reactions: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2368](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2368)
+Defined in: [packages/web-api/src/methods.ts:2474](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2474)
 
 #### add
 
@@ -3961,7 +4101,7 @@ Removes a reaction from an item.
 readonly reminders: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2393](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2393)
+Defined in: [packages/web-api/src/methods.ts:2499](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2499)
 
 #### add
 
@@ -4045,7 +4185,7 @@ Lists all reminders created by or for a given user.
 readonly rtm: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2421](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2421)
+Defined in: [packages/web-api/src/methods.ts:2527](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2527)
 
 #### connect
 
@@ -4073,7 +4213,7 @@ Starts a Real Time Messaging session.
 readonly search: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2429](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2429)
+Defined in: [packages/web-api/src/methods.ts:2535](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2535)
 
 #### all
 
@@ -4129,7 +4269,7 @@ Searches for messages matching a query.
 readonly slackApiUrl: string;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:143](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L143)
+Defined in: [packages/web-api/src/WebClient.ts:150](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L150)
 
 The base URL for reaching Slack's Web API. Consider changing this value for testing purposes.
 
@@ -4141,7 +4281,7 @@ The base URL for reaching Slack's Web API. Consider changing this value for test
 readonly slackbot: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2447](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2447)
+Defined in: [packages/web-api/src/methods.ts:2553](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2553)
 
 #### skills
 
@@ -4253,6 +4393,150 @@ Changes a Slackbot skill's instructions or metadata.
 
 [\`slackbot.skills.update\` API reference](https://docs.slack.dev/reference/methods/slackbot.skills.update).
 
+#### skillSets
+
+```ts
+skillSets: object;
+```
+
+##### skillSets.create
+
+```ts
+create: MethodWithRequiredArgument<SlackbotSkillSetsCreateArguments, SlackbotSkillSetsCreateResponse>;
+```
+
+###### Description
+
+Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
+
+###### See
+
+[\`slackbot.skillSets.create\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.create).
+
+##### skillSets.delete
+
+```ts
+delete: MethodWithRequiredArgument<SlackbotSkillSetsDeleteArguments, SlackbotSkillSetsDeleteResponse>;
+```
+
+###### Description
+
+Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.
+
+###### See
+
+[\`slackbot.skillSets.delete\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.delete).
+
+##### skillSets.info
+
+```ts
+info: MethodWithRequiredArgument<SlackbotSkillSetsInfoArguments, SlackbotSkillSetsInfoResponse>;
+```
+
+###### Description
+
+Returns one Slackbot skill set and the skills in it, in display order.
+
+###### See
+
+[\`slackbot.skillSets.info\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.info).
+
+##### skillSets.items
+
+```ts
+items: object;
+```
+
+##### skillSets.items.add
+
+```ts
+add: MethodWithRequiredArgument<SlackbotSkillSetsItemsAddArguments, SlackbotSkillSetsItemsAddResponse>;
+```
+
+###### Description
+
+Adds skills to a Slackbot skill set.
+
+###### See
+
+[\`slackbot.skillSets.items.add\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.items.add).
+
+##### skillSets.items.remove
+
+```ts
+remove: MethodWithRequiredArgument<SlackbotSkillSetsItemsRemoveArguments, SlackbotSkillSetsItemsRemoveResponse>;
+```
+
+###### Description
+
+Removes skills from a Slackbot skill set.
+
+###### See
+
+[\`slackbot.skillSets.items.remove\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.items.remove).
+
+##### skillSets.library
+
+```ts
+library: object;
+```
+
+##### skillSets.library.add
+
+```ts
+add: MethodWithRequiredArgument<SlackbotSkillSetsLibraryAddArguments, SlackbotSkillSetsLibraryAddResponse>;
+```
+
+###### Description
+
+Adds a Slackbot skill set to the caller's library.
+
+###### See
+
+[\`slackbot.skillSets.library.add\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.library.add).
+
+##### skillSets.library.remove
+
+```ts
+remove: MethodWithRequiredArgument<SlackbotSkillSetsLibraryRemoveArguments, SlackbotSkillSetsLibraryRemoveResponse>;
+```
+
+###### Description
+
+Removes a Slackbot skill set from the caller's library.
+
+###### See
+
+[\`slackbot.skillSets.library.remove\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove).
+
+##### skillSets.list
+
+```ts
+list: Method<SlackbotSkillSetsListArguments, SlackbotSkillSetsListResponse>;
+```
+
+###### Description
+
+Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.
+
+###### See
+
+[\`slackbot.skillSets.list\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.list).
+
+##### skillSets.update
+
+```ts
+update: MethodWithRequiredArgument<SlackbotSkillSetsUpdateArguments, SlackbotSkillSetsUpdateResponse>;
+```
+
+###### Description
+
+Changes a Slackbot skill set's display name or description.
+
+###### See
+
+[\`slackbot.skillSets.update\` API reference](https://docs.slack.dev/reference/methods/slackbot.skillSets.update).
+
 #### Inherited from
 
 [`Methods`](Methods.md).[`slackbot`](Methods.md#slackbot)
@@ -4265,7 +4549,7 @@ Changes a Slackbot skill's instructions or metadata.
 readonly slackLists: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2498](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2498)
+Defined in: [packages/web-api/src/methods.ts:2679](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2679)
 
 #### access
 
@@ -4465,7 +4749,7 @@ Update a list.
 readonly stars: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2808](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2808)
+Defined in: [packages/web-api/src/methods.ts:3009](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3009)
 
 #### ~~add~~
 
@@ -4479,7 +4763,7 @@ Save an item for later. Formerly known as adding a star.
 
 ##### Deprecated
 
-Stars can still be added but they can no longer be viewed or interacted with by end-users.
+Stars can still be added but they can no longer be viewed or interacted with by end-users. Use `todos.create` to save a message instead.
 See [our post on stars and the Later list](https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders).
 
 ##### See
@@ -4498,7 +4782,7 @@ List a user's saved items, formerly known as stars.
 
 ##### Deprecated
 
-Stars can still be listed but they can no longer be viewed or interacted with by end-users.
+Stars can still be listed but they can no longer be viewed or interacted with by end-users. Use `todos.list` instead.
 See [our post on stars and the Later list](https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders).
 
 ##### See
@@ -4517,7 +4801,7 @@ Remove a saved item from a user's saved items, formerly known as stars.
 
 ##### Deprecated
 
-Stars can still be removed but they can no longer be viewed or interacted with by end-users.
+Stars can still be removed but they can no longer be viewed or interacted with by end-users. Use `todos.update` to mark a to-do completed instead.
 See [our post on stars and the Later list](https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders).
 
 ##### See
@@ -4536,7 +4820,7 @@ See [our post on stars and the Later list](https://docs.slack.dev/changelog/2023
 readonly team: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2585](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2585)
+Defined in: [packages/web-api/src/methods.ts:2766](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2766)
 
 #### accessLogs
 
@@ -4694,13 +4978,71 @@ Retrieve a team's profile.
 
 ***
 
+### todos
+
+```ts
+readonly todos: object;
+```
+
+Defined in: [packages/web-api/src/methods.ts:2837](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2837)
+
+#### create
+
+```ts
+create: MethodWithRequiredArgument<TodosCreateArguments, TodosCreateResponse>;
+```
+
+##### Description
+
+Creates a to-do for the calling user, either a free-text to-do or one sourced from a Slack message.
+
+##### See
+
+[\`todos.create\` API reference](https://docs.slack.dev/reference/methods/todos.create).
+
+#### list
+
+```ts
+list: Method<TodosListArguments, TodosListResponse>;
+```
+
+##### Description
+
+Returns the user's to-dos, including messages and files they've saved to act on, manually created
+to-dos, and Salesforce task to-dos.
+
+##### See
+
+[\`todos.list\` API reference](https://docs.slack.dev/reference/methods/todos.list).
+
+#### update
+
+```ts
+update: MethodWithRequiredArgument<TodosUpdateArguments, TodosUpdateResponse>;
+```
+
+##### Description
+
+Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual
+to-do. A Salesforce task to-do can only be snoozed or woken with this method.
+
+##### See
+
+[\`todos.update\` API reference](https://docs.slack.dev/reference/methods/todos.update).
+
+#### Inherited from
+
+[`Methods`](Methods.md).[`todos`](Methods.md#todos)
+
+***
+
 ### token?
 
 ```ts
 readonly token?: string;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:148](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L148)
+Defined in: [packages/web-api/src/WebClient.ts:155](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L155)
 
 Authentication and authorization token for accessing Slack Web API (usually begins with `xoxp` or `xoxb`)
 
@@ -4712,7 +5054,7 @@ Authentication and authorization token for accessing Slack Web API (usually begi
 readonly tooling: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2656](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2656)
+Defined in: [packages/web-api/src/methods.ts:2857](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2857)
 
 #### tokens
 
@@ -4746,7 +5088,7 @@ Exchanges a refresh token for a new app configuration token.
 readonly usergroups: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2666](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2666)
+Defined in: [packages/web-api/src/methods.ts:2867](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2867)
 
 #### create
 
@@ -4864,7 +5206,7 @@ Update the list of users in a User Group.
 readonly users: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2709](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2709)
+Defined in: [packages/web-api/src/methods.ts:2910](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2910)
 
 #### conversations
 
@@ -5058,7 +5400,7 @@ Manually sets user presence.
 readonly views: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2779](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2779)
+Defined in: [packages/web-api/src/methods.ts:2980](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2980)
 
 #### open
 
@@ -5128,7 +5470,7 @@ Update an existing view.
 readonly workflows: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2832](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2832)
+Defined in: [packages/web-api/src/methods.ts:3033](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3033)
 
 #### featured
 
@@ -5260,7 +5602,7 @@ Defined in: node\_modules/eventemitter3/index.d.ts:45
 apiCall(method, options?): Promise<WebAPICallResult>;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:256](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L256)
+Defined in: [packages/web-api/src/WebClient.ts:264](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L264)
 
 Generic method for calling a Web API method
 
@@ -5294,7 +5636,7 @@ arguments for the Web API method
 chatStream(params): ChatStreamer;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:447](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L447)
+Defined in: [packages/web-api/src/WebClient.ts:455](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L455)
 
 Stream markdown text into a conversation.
 
@@ -5403,7 +5745,7 @@ listeners.
 filesUploadV2(options): Promise<WebAPICallResult & object>;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:468](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L468)
+Defined in: [packages/web-api/src/WebClient.ts:476](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L476)
 
 This wrapper method provides an easy way to upload files using the following endpoints:
 
@@ -5633,7 +5975,7 @@ Add a one-time listener for a given event.
 paginate(method, options?): AsyncIterable<WebAPICallResult>;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:342](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L342)
+Defined in: [packages/web-api/src/WebClient.ts:350](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L350)
 
 Iterate over the result pages of a cursor-paginated Web API method. This method can return two types of values,
 depending on which arguments are used. When up to two parameters are used, the return value is an async iterator
@@ -5677,7 +6019,7 @@ paginate(
 ): Promise<void>;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:343](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L343)
+Defined in: [packages/web-api/src/WebClient.ts:351](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L351)
 
 Iterate over the result pages of a cursor-paginated Web API method. This method can return two types of values,
 depending on which arguments are used. When up to two parameters are used, the return value is an async iterator
@@ -5728,7 +6070,7 @@ paginate<R, A>(
 ): Promise<A>;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:344](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L344)
+Defined in: [packages/web-api/src/WebClient.ts:352](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L352)
 
 Iterate over the result pages of a cursor-paginated Web API method. This method can return two types of values,
 depending on which arguments are used. When up to two parameters are used, the return value is an async iterator

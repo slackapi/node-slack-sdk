@@ -13,6 +13,23 @@ export interface AppsEventAuthorizationsListArguments extends TokenOverridable, 
   event_context: string;
 }
 
+// https://docs.slack.dev/reference/methods/apps.icon.set
+export interface AppsIconSetArguments extends AppID, TokenOverridable {
+  /** @description File contents via `multipart/form-data`. */
+  file?: Buffer;
+  /** @description URL of a publicly hosted image. */
+  url?: string;
+}
+
+// https://docs.slack.dev/reference/methods/apps.managed.permissions.set
+export interface AppsManagedPermissionsSetArguments extends AppID, TokenOverridable {
+  /**
+   * @description Who can interact with the app. Use `everyone` to allow all members, or `app_owner` to restrict access
+   * to the app's owner.
+   */
+  permissions: 'app_owner' | 'everyone';
+}
+
 // https://docs.slack.dev/reference/methods/apps.manifest.create
 export interface AppsManifestCreateArguments extends TokenOverridable {
   manifest: Manifest;
