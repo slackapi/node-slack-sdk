@@ -1,5 +1,40 @@
 import { expectAssignable, expectError } from 'tsd';
-import type { Button, RichTextInput, WorkflowButton } from '../src/index';
+import type { Button, RichTextBlock, RichTextCanvas, RichTextInput, WorkflowButton } from '../src/index';
+
+// RichTextCanvas
+// -- sad path
+expectError<RichTextCanvas>({}); // missing type and file_id
+expectError<RichTextCanvas>({ type: 'canvas' }); // missing required file_id
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_section', elements: [{ type: 'canvas', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_quote', elements: [{ type: 'canvas', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [{ type: 'rich_text_section', elements: [{ type: 'canvas', file_id: 'F123ABC456' }] }],
+    },
+  ],
+});
+expectAssignable<RichTextCanvas>({
+  type: 'canvas',
+  file_id: 'F123ABC456',
+  label: 'Project plan',
+  hide_title: false,
+  section_id: 'section_1',
+  style: { bold: true },
+  text: 'Project plan',
+  url: 'https://example.slack.com/docs/T123ABC456/F123ABC456',
+  is_skill_invocation: false,
+});
 
 // RichTextInput — happy paths
 expectAssignable<RichTextInput>({

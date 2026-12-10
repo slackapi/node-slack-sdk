@@ -233,6 +233,7 @@ import type {
   MigrationExchangeArguments,
   OAuthAccessArguments,
   OAuthV2AccessArguments,
+  OAuthV2BeginShortTokenRotationArguments,
   OAuthV2ExchangeArguments,
   OAuthV2UserAccessArguments,
   OpenIDConnectTokenArguments,
@@ -556,6 +557,7 @@ import type {
   MigrationExchangeResponse,
   OauthAccessResponse,
   OauthV2AccessResponse,
+  OauthV2BeginShortTokenRotationResponse,
   OauthV2ExchangeResponse,
   OauthV2UserAccessResponse,
   OpenIDConnectTokenResponse,
@@ -2465,6 +2467,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.access `oauth.v2.access` API reference}.
        */
       access: bindApiCall<OAuthV2AccessArguments, OauthV2AccessResponse>(this, 'oauth.v2.access'),
+      /**
+       * @description Call this to rotate the secret on an old API token with a short secret. Must be paired with a
+       * call to oauth.v2.completeShortTokenRotation to confirm the change.
+       * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.beginShortTokenRotation `oauth.v2.beginShortTokenRotation` API reference}.
+       */
+      beginShortTokenRotation: bindApiCall<
+        OAuthV2BeginShortTokenRotationArguments,
+        OauthV2BeginShortTokenRotationResponse
+      >(this, 'oauth.v2.beginShortTokenRotation'),
       /**
        * @description Exchanges a legacy access token for a new expiring access token and refresh token.
        * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.exchange `oauth.v2.exchange` API reference}.
