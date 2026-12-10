@@ -103,8 +103,16 @@ expectError(
 );
 expectError(
   web.oauth.v2.completeShortTokenRotation({
+    client_id: 'C1234',
     token: 'xoxp-12345-67890-1928471-abcdefg',
-    new_token: 'xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn', // missing client_id, client_secret
+    new_token: 'xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn', // missing client_secret
+  }),
+);
+expectError(
+  web.oauth.v2.completeShortTokenRotation({
+    client_secret: '1234.567',
+    token: 'xoxp-12345-67890-1928471-abcdefg',
+    new_token: 'xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn', // missing client_id
   }),
 );
 // -- happy path
