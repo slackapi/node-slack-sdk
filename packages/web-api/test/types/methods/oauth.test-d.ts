@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -84,6 +84,9 @@ expectAssignable<Parameters<typeof web.oauth.v2.beginShortTokenRotation>>([
     ...creds,
   },
 ]);
+web.oauth.v2.beginShortTokenRotation({ token: 'xoxp-12345-67890-1928471-abcdefg', ...creds }).then((response) => {
+  expectType<string | undefined>(response.new_token);
+});
 
 // oauth.v2.completeShortTokenRotation
 // -- sad path
