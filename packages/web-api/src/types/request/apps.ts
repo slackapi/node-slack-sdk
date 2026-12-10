@@ -75,30 +75,61 @@ export type AppsUserConnectionBulkUpdateArguments = TokenOverridable &
 
 export interface UserConnectionPrimaryProvider {
   /**
-   * @description Unique identifier for this provider within the app. Included in interaction payloads and used to
-   * derive the connect button `action_id` (`auth_provider_connect_<value>`).
+   * @description Unique identifier for this provider within the app. Sent as the `value` of the **Connect** button and
+   * the standalone **Disconnect** button in interaction payloads, which identifies the provider. Their `action_id`s are
+   * always `auth_provider_connect` and `auth_provider_disconnect`. A **Disconnect** folded into your `accessory`
+   * overflow menu arrives on that overflow's `action_id` instead. Maximum 150 characters.
    */
   value: string;
-  /** @description Human-readable name of the provider. */
+  /** @description Human-readable name of the provider. Maximum 75 characters. */
   name: PlainTextElement;
   /**
    * @description Whether this provider is currently connected or disconnected. Slack records this state for the user,
-   * so an omitted value would be indistinguishable from an explicit `false` and silently mark the user disconnected.
+   * so an omitted value would be indistinguishable from an explicit `false` and silently mark the user as disconnected.
    */
   is_connected: boolean;
-  /** @description Brief description of what this connection enables. */
+  /**
+   * @description Brief description of what this connection enables. Shown only while the user isn't connected.
+   * Maximum 150 characters.
+   */
   description?: PlainTextElement;
-  /** @description URL for the provider icon image. Must be HTTPs format. Falls back to the app's avatar when absent. */
+  /**
+   * @description URL for the provider icon image. Must be HTTPs format. Falls back to the app's avatar when absent. If
+   * the image fails to load, Slack shows a default icon. Maximum 3,000 characters.
+   */
   icon_url?: string;
-  /** @description OAuth redirect URL opened when the user clicks **Connect**. Must be HTTPs format. */
+  /**
+   * @description OAuth redirect URL opened when the user clicks **Connect**. Must be HTTPs format on a host listed in
+   * `features.user_connections.auth_hosts`, or
+   * {@link https://docs.slack.dev/authentication/standardized-auth#local-development localhost while you develop}.
+   * Maximum 3,000 characters.
+   */
   auth_url?: string;
-  /** @description URL opened when the user clicks **Disconnect**. Must be HTTPs format on a registered auth host. */
+  /**
+   * @description URL opened when the user clicks **Disconnect**. Must be HTTPs format on a host listed in
+   * `features.user_connections.auth_hosts`, or
+   * {@link https://docs.slack.dev/authentication/standardized-auth#local-development localhost while you develop}.
+   * Maximum 3,000 characters.
+   */
   disconnect_url?: string;
-  /** @description Display name of the connected account, shown when `is_connected` is `true`. */
+  /**
+   * @description Display name of the connected account, shown when `is_connected` is `true`. Slack keeps it for up to
+   * an hour to show your views and never saves it with a view, so send it every time you publish or update a view, and
+   * republish a Home tab to keep showing it. Maximum 75 characters.
+   */
   connected_identity?: PlainTextElement;
-  /** @description Additional context about the connection (e.g., org or workspace name). */
+  /**
+   * @description Additional context about the connection, such as an org, tenant, or workspace name. Kept the same way
+   * as `connected_identity`. Maximum 75 characters.
+   */
   connected_context?: PlainTextElement;
-  /** @description Overflow menu shown when connected (e.g., Disconnect, Re-authenticate). */
+  /**
+   * @description Overflow menu shown when connected (e.g., Switch accounts). Slack adds **Disconnect** as its first
+   * option, so up to four of your own options are shown. Picking **Disconnect** arrives on this overflow's `action_id`
+   * with a `selected_option.value` of `auth_provider_disconnect` and no provider `value`. Options of your own that use
+   * that value are dropped. Don't use `auth_provider_connect` or `auth_provider_disconnect` as the overflow's
+   * `action_id`.
+   */
   accessory?: Overflow;
 }
 
