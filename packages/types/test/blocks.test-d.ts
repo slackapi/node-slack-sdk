@@ -7,6 +7,8 @@ import type {
   ContainerBlock,
   DataTableBlock,
   DataVisualizationBlock,
+  DataVisualizationChart,
+  DataVisualizationSeries,
   KnownBlock,
   TableBlock,
 } from '../src/index';
@@ -185,6 +187,26 @@ expectError<DataVisualizationBlock>({
 expectError<DataVisualizationBlock>({
   type: 'data_visualization',
   title: 'Sales',
+  chart: { type: 'area', series: [{ name: 'Q1', data: [{ label: 'Jan', value: 1 }] }] }, // series chart missing axis_config
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'line', series: [{ name: 'Q1', data: [{ label: 'Jan', value: 1 }] }] }, // series chart missing axis_config
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'bar', series: [{ name: 'Q1', data: [{ label: 'Jan', value: 1 }] }], axis_config: {} }, // axis_config missing categories
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'line', series: [{ name: 'Q1', data: [{ label: 'Jan' }] }], axis_config: { categories: ['Jan'] } }, // data point missing value
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
   chart: { type: 'scatter', segments: [{ label: 'A', value: 1 }] }, // unknown chart type
 });
 // -- happy path
@@ -236,6 +258,8 @@ expectAssignable<DataVisualizationBlock>({
     axis_config: { categories: ['Mon'], x_label: 'Day', y_label: 'Users' },
   },
 });
+expectAssignable<DataVisualizationSeries>({ name: 'Q1', data: [{ label: 'Jan', value: 1 }] });
+expectAssignable<DataVisualizationChart>({ type: 'pie', segments: [{ label: 'A', value: 1 }] });
 expectAssignable<KnownBlock>({
   type: 'data_visualization',
   title: 'Trend',

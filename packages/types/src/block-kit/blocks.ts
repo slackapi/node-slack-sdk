@@ -394,7 +394,7 @@ interface DataVisualizationDataPoint {
  * @description A series of data points displayed in a bar, area, or line {@link DataVisualizationBlock} chart.
  * @see {@link https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block Data visualization block reference}.
  */
-interface DataVisualizationSeries {
+export interface DataVisualizationSeries {
   /**
    * @description Human-readable identifier displayed in the chart legend. Must be unique across all series in the
    * same chart. Maximum 20 characters.
@@ -502,6 +502,15 @@ interface DataVisualizationLineChart {
 }
 
 /**
+ * @description The chart-specific payload of a {@link DataVisualizationBlock}: a pie, bar, area, or line chart.
+ */
+export type DataVisualizationChart =
+  | DataVisualizationPieChart
+  | DataVisualizationBarChart
+  | DataVisualizationAreaChart
+  | DataVisualizationLineChart;
+
+/**
  * @description Displays a chart visualizing a dataset, such as a pie, bar, area, or line chart.
  * @see {@link https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block Data visualization block reference}.
  */
@@ -517,11 +526,7 @@ export interface DataVisualizationBlock extends Block {
   /**
    * @description The chart-specific payload. Must be one of the following: `pie`, `bar`, `area`, or `line`.
    */
-  chart:
-    | DataVisualizationPieChart
-    | DataVisualizationBarChart
-    | DataVisualizationAreaChart
-    | DataVisualizationLineChart;
+  chart: DataVisualizationChart;
 }
 
 /**
