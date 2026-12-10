@@ -314,6 +314,7 @@ export type {
   SearchMessagesArguments,
 } from './search';
 export type {
+  SlackbotFeedbackListArguments,
   SlackbotSkillSetsCreateArguments,
   SlackbotSkillSetsDeleteArguments,
   SlackbotSkillSetsInfoArguments,
@@ -330,6 +331,7 @@ export type {
   SlackbotSkillsLibraryRemoveArguments,
   SlackbotSkillsListArguments,
   SlackbotSkillsUpdateArguments,
+  SlackbotTracesListArguments,
 } from './slackbot';
 export type {
   SlackListsAccessDeleteArguments,

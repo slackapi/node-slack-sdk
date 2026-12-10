@@ -309,6 +309,7 @@ export { RtmStartResponse } from './RtmStartResponse';
 export { SearchAllResponse } from './SearchAllResponse';
 export { SearchFilesResponse } from './SearchFilesResponse';
 export { SearchMessagesResponse } from './SearchMessagesResponse';
+export { SlackbotFeedbackListResponse } from './SlackbotFeedbackListResponse';
 export { SlackbotSkillSetsCreateResponse } from './SlackbotSkillSetsCreateResponse';
 export { SlackbotSkillSetsDeleteResponse } from './SlackbotSkillSetsDeleteResponse';
 export { SlackbotSkillSetsInfoResponse } from './SlackbotSkillSetsInfoResponse';
@@ -325,6 +326,7 @@ export { SlackbotSkillsLibraryAddResponse } from './SlackbotSkillsLibraryAddResp
 export { SlackbotSkillsLibraryRemoveResponse } from './SlackbotSkillsLibraryRemoveResponse';
 export { SlackbotSkillsListResponse } from './SlackbotSkillsListResponse';
 export { SlackbotSkillsUpdateResponse } from './SlackbotSkillsUpdateResponse';
+export { SlackbotTracesListResponse } from './SlackbotTracesListResponse';
 export { SlackListsAccessDeleteResponse } from './SlackListsAccessDeleteResponse';
 export { SlackListsAccessSetResponse } from './SlackListsAccessSetResponse';
 export { SlackListsCreateResponse } from './SlackListsCreateResponse';

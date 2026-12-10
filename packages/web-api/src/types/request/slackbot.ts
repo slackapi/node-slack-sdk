@@ -2,6 +2,21 @@ import type { OptionalArgument } from '../helpers';
 
 import type { TokenOverridable } from './common';
 
+// https://docs.slack.dev/reference/methods/slackbot.feedback.list
+export interface SlackbotFeedbackListArguments extends TokenOverridable {
+  /**
+   * @description Start of the window in unix seconds, included. Must be within the last 30 days on the first page.
+   * Later pages with a `cursor` keep the same `since`.
+   */
+  since: number;
+  /** @description End of the window in unix seconds, included. */
+  until: number;
+  /** @description Maximum number of feedback items to return. Must be between 1 and 200 both inclusive. */
+  limit?: number;
+  /** @description Set `cursor` to `next_cursor` returned by the previous call to get the next page. */
+  cursor?: string;
+}
+
 // https://docs.slack.dev/reference/methods/slackbot.skillSets.create
 export interface SlackbotSkillSetsCreateArguments extends TokenOverridable {
   /** @description Human-readable label, 1 to 255 characters. Not unique. */
@@ -213,4 +228,22 @@ export interface SlackbotSkillsUpdateArguments extends TokenOverridable {
     app_id?: string;
     server_id?: string;
   }[];
+}
+
+// https://docs.slack.dev/reference/methods/slackbot.traces.list
+export interface SlackbotTracesListArguments extends TokenOverridable {
+  /**
+   * @description Start of the window in unix seconds, included. Must be within the last 30 days on the first page.
+   * Later pages with a `cursor` keep the same `since`.
+   */
+  since: number;
+  /** @description End of the window in unix seconds, included. */
+  until: number;
+  /**
+   * @description Maximum number of spans to return. Must be between 1 and 1,000 both inclusive. A trace's spans can
+   * be split across pages; OTel tools join them by `traceId`.
+   */
+  limit?: number;
+  /** @description Set `cursor` to `next_cursor` returned by the previous call to get the next page. */
+  cursor?: string;
 }

@@ -252,6 +252,7 @@ import type {
   SearchAllArguments,
   SearchFilesArguments,
   SearchMessagesArguments,
+  SlackbotFeedbackListArguments,
   SlackbotSkillSetsCreateArguments,
   SlackbotSkillSetsDeleteArguments,
   SlackbotSkillSetsInfoArguments,
@@ -268,6 +269,7 @@ import type {
   SlackbotSkillsLibraryRemoveArguments,
   SlackbotSkillsListArguments,
   SlackbotSkillsUpdateArguments,
+  SlackbotTracesListArguments,
   SlackListsAccessDeleteArguments,
   SlackListsAccessSetArguments,
   SlackListsCreateArguments,
@@ -572,6 +574,7 @@ import type {
   SearchAllResponse,
   SearchFilesResponse,
   SearchMessagesResponse,
+  SlackbotFeedbackListResponse,
   SlackbotSkillSetsCreateResponse,
   SlackbotSkillSetsDeleteResponse,
   SlackbotSkillSetsInfoResponse,
@@ -588,6 +591,7 @@ import type {
   SlackbotSkillsLibraryRemoveResponse,
   SlackbotSkillsListResponse,
   SlackbotSkillsUpdateResponse,
+  SlackbotTracesListResponse,
   SlackListsAccessDeleteResponse,
   SlackListsAccessSetResponse,
   SlackListsCreateResponse,
@@ -2581,6 +2585,13 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   };
 
   public readonly slackbot = {
+    feedback: {
+      /**
+       * @description List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.feedback.list `slackbot.feedback.list` API reference}.
+       */
+      list: bindApiCall<SlackbotFeedbackListArguments, SlackbotFeedbackListResponse>(this, 'slackbot.feedback.list'),
+    },
     skillSets: {
       /**
        * @description Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
@@ -2703,6 +2714,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/slackbot.skills.update `slackbot.skills.update` API reference}.
        */
       update: bindApiCall<SlackbotSkillsUpdateArguments, SlackbotSkillsUpdateResponse>(this, 'slackbot.skills.update'),
+    },
+    traces: {
+      /**
+       * @description List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept.
+       * Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a
+       * gap of a day or more between `until` and now.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.traces.list `slackbot.traces.list` API reference}.
+       */
+      list: bindApiCall<SlackbotTracesListArguments, SlackbotTracesListResponse>(this, 'slackbot.traces.list'),
     },
   };
 

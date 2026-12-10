@@ -3,6 +3,37 @@ import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
 
+// slackbot.feedback.list
+// -- sad path
+expectError(web.slackbot.feedback.list()); // lacking argument
+expectError(web.slackbot.feedback.list({})); // empty argument
+expectError(
+  web.slackbot.feedback.list({
+    since: 1790985600, // missing until
+  }),
+);
+expectError(
+  web.slackbot.feedback.list({
+    since: '1790985600', // since is a number
+    until: 1791244800,
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.slackbot.feedback.list>>([
+  {
+    since: 1790985600,
+    until: 1791244800,
+  },
+]);
+expectAssignable<Parameters<typeof web.slackbot.feedback.list>>([
+  {
+    since: 1790985600,
+    until: 1791244800,
+    limit: 200,
+    cursor: 'dGVhbTpDMDYxRkE1UEI=',
+  },
+]);
+
 // slackbot.skillSets.create
 // -- sad path
 expectError(web.slackbot.skillSets.create()); // lacking argument
@@ -327,5 +358,36 @@ expectAssignable<Parameters<typeof web.slackbot.skills.update>>([
     category: 'productivity',
     example_prompt: 'Run {skill} for today',
     mcp_servers: [{ service_type: 'app', app_id: 'A1234' }],
+  },
+]);
+
+// slackbot.traces.list
+// -- sad path
+expectError(web.slackbot.traces.list()); // lacking argument
+expectError(web.slackbot.traces.list({})); // empty argument
+expectError(
+  web.slackbot.traces.list({
+    until: 1791244800, // missing since
+  }),
+);
+expectError(
+  web.slackbot.traces.list({
+    since: 1790985600,
+    until: '1791244800', // until is a number
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.slackbot.traces.list>>([
+  {
+    since: 1790985600,
+    until: 1791244800,
+  },
+]);
+expectAssignable<Parameters<typeof web.slackbot.traces.list>>([
+  {
+    since: 1790985600,
+    until: 1791244800,
+    limit: 1000,
+    cursor: 'dGVhbTpDMDYxRkE1UEI=',
   },
 ]);

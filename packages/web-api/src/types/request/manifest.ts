@@ -872,6 +872,7 @@ type UserScope =
   | 'search:read.users'
   | 'skills:read'
   | 'skills:write'
+  | 'slackbot.metrics:read'
   | 'stars:read'
   | 'stars:write'
   | 'team.billing:read'
