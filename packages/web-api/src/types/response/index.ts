@@ -306,6 +306,7 @@ export { RtmStartResponse } from './RtmStartResponse';
 export { SearchAllResponse } from './SearchAllResponse';
 export { SearchFilesResponse } from './SearchFilesResponse';
 export { SearchMessagesResponse } from './SearchMessagesResponse';
+export { SlackbotFeedbackListResponse } from './SlackbotFeedbackListResponse';
 export { SlackbotSkillSetsCreateResponse } from './SlackbotSkillSetsCreateResponse';
 export { SlackbotSkillSetsDeleteResponse } from './SlackbotSkillSetsDeleteResponse';
 export { SlackbotSkillSetsInfoResponse } from './SlackbotSkillSetsInfoResponse';

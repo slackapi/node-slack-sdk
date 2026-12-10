@@ -249,6 +249,7 @@ import type {
   SearchAllArguments,
   SearchFilesArguments,
   SearchMessagesArguments,
+  SlackbotFeedbackListArguments,
   SlackbotSkillSetsCreateArguments,
   SlackbotSkillSetsDeleteArguments,
   SlackbotSkillSetsInfoArguments,
@@ -566,6 +567,7 @@ import type {
   SearchAllResponse,
   SearchFilesResponse,
   SearchMessagesResponse,
+  SlackbotFeedbackListResponse,
   SlackbotSkillSetsCreateResponse,
   SlackbotSkillSetsDeleteResponse,
   SlackbotSkillSetsInfoResponse,
@@ -2551,6 +2553,13 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   };
 
   public readonly slackbot = {
+    feedback: {
+      /**
+       * @description List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.feedback.list `slackbot.feedback.list` API reference}.
+       */
+      list: bindApiCall<SlackbotFeedbackListArguments, SlackbotFeedbackListResponse>(this, 'slackbot.feedback.list'),
+    },
     skillSets: {
       /**
        * @description Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.

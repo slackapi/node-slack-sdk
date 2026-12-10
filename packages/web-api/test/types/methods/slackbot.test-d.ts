@@ -3,6 +3,37 @@ import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
 
+// slackbot.feedback.list
+// -- sad path
+expectError(web.slackbot.feedback.list()); // lacking argument
+expectError(web.slackbot.feedback.list({})); // empty argument
+expectError(
+  web.slackbot.feedback.list({
+    since: 1790985600, // missing until
+  }),
+);
+expectError(
+  web.slackbot.feedback.list({
+    since: '1790985600', // since is a number
+    until: 1791244800,
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.slackbot.feedback.list>>([
+  {
+    since: 1790985600,
+    until: 1791244800,
+  },
+]);
+expectAssignable<Parameters<typeof web.slackbot.feedback.list>>([
+  {
+    since: 1790985600,
+    until: 1791244800,
+    limit: 200,
+    cursor: 'dGVhbTpDMDYxRkE1UEI=',
+  },
+]);
+
 // slackbot.skillSets.create
 // -- sad path
 expectError(web.slackbot.skillSets.create()); // lacking argument
