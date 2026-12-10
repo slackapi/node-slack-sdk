@@ -147,6 +147,8 @@ export type { APITestArguments } from './api';
 export type {
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
+  AppsIconSetArguments,
+  AppsManagedPermissionsSetArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -159,6 +161,8 @@ export type {
   UserConnectionPrimaryProvider,
 } from './apps';
 export type {
+  AssistantSearchContextArguments,
+  AssistantSearchInfoArguments,
   AssistantThreadsSetStatusArguments,
   AssistantThreadsSetSuggestedPromptsArguments,
   AssistantThreadsSetTitleArguments,
@@ -171,6 +175,7 @@ export type {
 export type { BlocksValidateArguments } from './blocks';
 export type {
   BookmarksAddArguments,
+  BookmarksAddFolderArguments,
   BookmarksEditArguments,
   BookmarksListArguments,
   BookmarksRemoveArguments,
@@ -247,7 +252,11 @@ export type {
   DndTeamInfoArguments,
 } from './dnd';
 export type { EmojiListArguments } from './emoji';
-export type { EntityPresentDetailsArguments } from './entity';
+export type {
+  EntityAcknowledgeCommentActionArguments,
+  EntityPresentCommentsArguments,
+  EntityPresentDetailsArguments,
+} from './entity';
 export type {
   FilesCommentsDeleteArguments,
   FilesCompleteUploadExternalArguments,
@@ -274,6 +283,7 @@ export type {
   OAuthAccessArguments,
   OAuthV2AccessArguments,
   OAuthV2ExchangeArguments,
+  OAuthV2UserAccessArguments,
 } from './oauth';
 export type {
   OpenIDConnectTokenArguments,
@@ -304,6 +314,15 @@ export type {
   SearchMessagesArguments,
 } from './search';
 export type {
+  SlackbotSkillSetsCreateArguments,
+  SlackbotSkillSetsDeleteArguments,
+  SlackbotSkillSetsInfoArguments,
+  SlackbotSkillSetsItemsAddArguments,
+  SlackbotSkillSetsItemsRemoveArguments,
+  SlackbotSkillSetsLibraryAddArguments,
+  SlackbotSkillSetsLibraryRemoveArguments,
+  SlackbotSkillSetsListArguments,
+  SlackbotSkillSetsUpdateArguments,
   SlackbotSkillsCreateArguments,
   SlackbotSkillsDeleteArguments,
   SlackbotSkillsInfoArguments,
@@ -341,6 +360,11 @@ export type {
   TeamPreferencesListArguments,
   TeamProfileGetArguments,
 } from './team';
+export type {
+  TodosCreateArguments,
+  TodosListArguments,
+  TodosUpdateArguments,
+} from './todos';
 export type { ToolingTokensRotateArguments } from './tooling';
 export type {
   UsergroupsCreateArguments,

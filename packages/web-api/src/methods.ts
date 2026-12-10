@@ -122,6 +122,8 @@ import type {
   APITestArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
+  AppsIconSetArguments,
+  AppsManagedPermissionsSetArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -131,6 +133,8 @@ import type {
   AppsUserConnectionBulkUpdateArguments,
   AppsUserConnectionRequestAuthArguments,
   AppsUserConnectionUpdateArguments,
+  AssistantSearchContextArguments,
+  AssistantSearchInfoArguments,
   AssistantThreadsSetStatusArguments,
   AssistantThreadsSetSuggestedPromptsArguments,
   AssistantThreadsSetTitleArguments,
@@ -139,6 +143,7 @@ import type {
   AuthTestArguments,
   BlocksValidateArguments,
   BookmarksAddArguments,
+  BookmarksAddFolderArguments,
   BookmarksEditArguments,
   BookmarksListArguments,
   BookmarksRemoveArguments,
@@ -204,6 +209,8 @@ import type {
   DndSetSnoozeArguments,
   DndTeamInfoArguments,
   EmojiListArguments,
+  EntityAcknowledgeCommentActionArguments,
+  EntityPresentCommentsArguments,
   EntityPresentDetailsArguments,
   FilesCommentsDeleteArguments,
   FilesCompleteUploadExternalArguments,
@@ -226,6 +233,7 @@ import type {
   OAuthAccessArguments,
   OAuthV2AccessArguments,
   OAuthV2ExchangeArguments,
+  OAuthV2UserAccessArguments,
   OpenIDConnectTokenArguments,
   OpenIDConnectUserInfoArguments,
   PinsAddArguments,
@@ -244,6 +252,15 @@ import type {
   SearchAllArguments,
   SearchFilesArguments,
   SearchMessagesArguments,
+  SlackbotSkillSetsCreateArguments,
+  SlackbotSkillSetsDeleteArguments,
+  SlackbotSkillSetsInfoArguments,
+  SlackbotSkillSetsItemsAddArguments,
+  SlackbotSkillSetsItemsRemoveArguments,
+  SlackbotSkillSetsLibraryAddArguments,
+  SlackbotSkillSetsLibraryRemoveArguments,
+  SlackbotSkillSetsListArguments,
+  SlackbotSkillSetsUpdateArguments,
   SlackbotSkillsCreateArguments,
   SlackbotSkillsDeleteArguments,
   SlackbotSkillsInfoArguments,
@@ -274,6 +291,9 @@ import type {
   TeamIntegrationLogsArguments,
   TeamPreferencesListArguments,
   TeamProfileGetArguments,
+  TodosCreateArguments,
+  TodosListArguments,
+  TodosUpdateArguments,
   ToolingTokensRotateArguments,
   UsergroupsCreateArguments,
   UsergroupsDisableArguments,
@@ -424,6 +444,8 @@ import type {
   ApiTestResponse,
   AppsConnectionsOpenResponse,
   AppsEventAuthorizationsListResponse,
+  AppsIconSetResponse,
+  AppsManagedPermissionsSetResponse,
   AppsManifestCreateResponse,
   AppsManifestDeleteResponse,
   AppsManifestExportResponse,
@@ -433,6 +455,8 @@ import type {
   AppsUserConnectionBulkUpdateResponse,
   AppsUserConnectionRequestAuthResponse,
   AppsUserConnectionUpdateResponse,
+  AssistantSearchContextResponse,
+  AssistantSearchInfoResponse,
   AssistantThreadsSetStatusResponse,
   AssistantThreadsSetSuggestedPromptsResponse,
   AssistantThreadsSetTitleResponse,
@@ -506,6 +530,8 @@ import type {
   DndSetSnoozeResponse,
   DndTeamInfoResponse,
   EmojiListResponse,
+  EntityAcknowledgeCommentActionResponse,
+  EntityPresentCommentsResponse,
   EntityPresentDetailsResponse,
   FilesCommentsDeleteResponse,
   FilesCompleteUploadExternalResponse,
@@ -527,6 +553,7 @@ import type {
   OauthAccessResponse,
   OauthV2AccessResponse,
   OauthV2ExchangeResponse,
+  OauthV2UserAccessResponse,
   OpenIDConnectTokenResponse,
   OpenIDConnectUserInfoResponse,
   PinsAddResponse,
@@ -545,6 +572,15 @@ import type {
   SearchAllResponse,
   SearchFilesResponse,
   SearchMessagesResponse,
+  SlackbotSkillSetsCreateResponse,
+  SlackbotSkillSetsDeleteResponse,
+  SlackbotSkillSetsInfoResponse,
+  SlackbotSkillSetsItemsAddResponse,
+  SlackbotSkillSetsItemsRemoveResponse,
+  SlackbotSkillSetsLibraryAddResponse,
+  SlackbotSkillSetsLibraryRemoveResponse,
+  SlackbotSkillSetsListResponse,
+  SlackbotSkillSetsUpdateResponse,
   SlackbotSkillsCreateResponse,
   SlackbotSkillsDeleteResponse,
   SlackbotSkillsInfoResponse,
@@ -576,6 +612,9 @@ import type {
   TeamIntegrationLogsResponse,
   TeamPreferencesListResponse,
   TeamProfileGetResponse,
+  TodosCreateResponse,
+  TodosListResponse,
+  TodosUpdateResponse,
   ToolingTokensRotateResponse,
   UsergroupsCreateResponse,
   UsergroupsDisableResponse,
@@ -1629,9 +1668,29 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   };
 
   public readonly assistant = {
+    search: {
+      /**
+       * @description Searches messages, files, channels and users across your Slack organization.
+       * @see {@link https://docs.slack.dev/reference/methods/assistant.search.context `assistant.search.context` API reference}.
+       */
+      context: bindApiCall<AssistantSearchContextArguments, AssistantSearchContextResponse>(
+        this,
+        'assistant.search.context',
+      ),
+      /**
+       * @description Returns search capabilities on a given team.
+       * @see {@link https://docs.slack.dev/reference/methods/assistant.search.info `assistant.search.info` API reference}.
+       */
+      info: bindApiCallWithOptionalArgument<AssistantSearchInfoArguments, AssistantSearchInfoResponse>(
+        this,
+        'assistant.search.info',
+      ),
+    },
     threads: {
       /**
        * @description Set loading status to indicate that the app is building a response.
+       * @deprecated Use `agents.sessions.setStatus` instead.
+       * See {@link https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace replacing `setStatus` and `setTitle`}.
        * @see {@link https://docs.slack.dev/reference/methods/assistant.threads.setStatus `assistant.threads.setStatus` API reference}.
        */
       setStatus: bindApiCall<AssistantThreadsSetStatusArguments, AssistantThreadsSetStatusResponse>(
@@ -1648,6 +1707,8 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       >(this, 'assistant.threads.setSuggestedPrompts'),
       /**
        * @description Set the title of the thread. This is shown when a user views the app's chat history.
+       * @deprecated Use `agents.sessions.rename` instead.
+       * See {@link https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace replacing `setStatus` and `setTitle`}.
        * @see {@link https://docs.slack.dev/reference/methods/assistant.threads.setTitle `assistant.threads.setTitle` API reference}.
        */
       setTitle: bindApiCall<AssistantThreadsSetTitleArguments, AssistantThreadsSetTitleResponse>(
@@ -1679,6 +1740,25 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         list: bindApiCall<AppsEventAuthorizationsListArguments, AppsEventAuthorizationsListResponse>(
           this,
           'apps.event.authorizations.list',
+        ),
+      },
+    },
+    icon: {
+      /**
+       * @description Sets the app icon.
+       * @see {@link https://docs.slack.dev/reference/methods/apps.icon.set `apps.icon.set` API reference}.
+       */
+      set: bindApiCall<AppsIconSetArguments, AppsIconSetResponse>(this, 'apps.icon.set'),
+    },
+    managed: {
+      permissions: {
+        /**
+         * @description Set who can interact with a managed app.
+         * @see {@link https://docs.slack.dev/reference/methods/apps.managed.permissions.set `apps.managed.permissions.set` API reference}.
+         */
+        set: bindApiCall<AppsManagedPermissionsSetArguments, AppsManagedPermissionsSetResponse>(
+          this,
+          'apps.managed.permissions.set',
         ),
       },
     },
@@ -1768,7 +1848,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
      * @description Add bookmark to a channel.
      * @see {@link https://docs.slack.dev/reference/methods/bookmarks.add `bookmarks.add` API reference}.
      */
-    add: bindApiCall<BookmarksAddArguments, BookmarksAddResponse>(this, 'bookmarks.add'),
+    add: bindApiCall<BookmarksAddArguments | BookmarksAddFolderArguments, BookmarksAddResponse>(this, 'bookmarks.add'),
     /**
      * @description Edit bookmark.
      * @see {@link https://docs.slack.dev/reference/methods/bookmarks.edit `bookmarks.edit` API reference}.
@@ -2199,6 +2279,22 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
 
   public readonly entity = {
     /**
+     * @description Acknowledge a comment post, edit, or delete on a Work Object.
+     * @see {@link https://docs.slack.dev/reference/methods/entity.acknowledgeCommentAction `entity.acknowledgeCommentAction` API reference}.
+     */
+    acknowledgeCommentAction: bindApiCall<
+      EntityAcknowledgeCommentActionArguments,
+      EntityAcknowledgeCommentActionResponse
+    >(this, 'entity.acknowledgeCommentAction'),
+    /**
+     * @description Provide comments for work objects.
+     * @see {@link https://docs.slack.dev/reference/methods/entity.presentComments `entity.presentComments` API reference}.
+     */
+    presentComments: bindApiCall<EntityPresentCommentsArguments, EntityPresentCommentsResponse>(
+      this,
+      'entity.presentComments',
+    ),
+    /**
      * @description Provide information about the entity to be displayed in the flexpane.
      * @see {@link https://docs.slack.dev/reference/methods/entity.presentDetails}
      */
@@ -2356,6 +2452,16 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.exchange `oauth.v2.exchange` API reference}.
        */
       exchange: bindApiCall<OAuthV2ExchangeArguments, OauthV2ExchangeResponse>(this, 'oauth.v2.exchange'),
+      user: {
+        /**
+         * @description Exchanges a temporary OAuth verifier code for a user access token.
+         * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.user.access `oauth.v2.user.access` API reference}.
+         */
+        access: bindApiCallWithOptionalArgument<OAuthV2UserAccessArguments, OauthV2UserAccessResponse>(
+          this,
+          'oauth.v2.user.access',
+        ),
+      },
     },
   };
 
@@ -2475,6 +2581,81 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   };
 
   public readonly slackbot = {
+    skillSets: {
+      /**
+       * @description Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.create `slackbot.skillSets.create` API reference}.
+       */
+      create: bindApiCall<SlackbotSkillSetsCreateArguments, SlackbotSkillSetsCreateResponse>(
+        this,
+        'slackbot.skillSets.create',
+      ),
+      /**
+       * @description Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.delete `slackbot.skillSets.delete` API reference}.
+       */
+      delete: bindApiCall<SlackbotSkillSetsDeleteArguments, SlackbotSkillSetsDeleteResponse>(
+        this,
+        'slackbot.skillSets.delete',
+      ),
+      /**
+       * @description Returns one Slackbot skill set and the skills in it, in display order.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.info `slackbot.skillSets.info` API reference}.
+       */
+      info: bindApiCall<SlackbotSkillSetsInfoArguments, SlackbotSkillSetsInfoResponse>(this, 'slackbot.skillSets.info'),
+      items: {
+        /**
+         * @description Adds skills to a Slackbot skill set.
+         * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.items.add `slackbot.skillSets.items.add` API reference}.
+         */
+        add: bindApiCall<SlackbotSkillSetsItemsAddArguments, SlackbotSkillSetsItemsAddResponse>(
+          this,
+          'slackbot.skillSets.items.add',
+        ),
+        /**
+         * @description Removes skills from a Slackbot skill set.
+         * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.items.remove `slackbot.skillSets.items.remove` API reference}.
+         */
+        remove: bindApiCall<SlackbotSkillSetsItemsRemoveArguments, SlackbotSkillSetsItemsRemoveResponse>(
+          this,
+          'slackbot.skillSets.items.remove',
+        ),
+      },
+      library: {
+        /**
+         * @description Adds a Slackbot skill set to the caller's library.
+         * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.library.add `slackbot.skillSets.library.add` API reference}.
+         */
+        add: bindApiCall<SlackbotSkillSetsLibraryAddArguments, SlackbotSkillSetsLibraryAddResponse>(
+          this,
+          'slackbot.skillSets.library.add',
+        ),
+        /**
+         * @description Removes a Slackbot skill set from the caller's library.
+         * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove `slackbot.skillSets.library.remove` API reference}.
+         */
+        remove: bindApiCall<SlackbotSkillSetsLibraryRemoveArguments, SlackbotSkillSetsLibraryRemoveResponse>(
+          this,
+          'slackbot.skillSets.library.remove',
+        ),
+      },
+      /**
+       * @description Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.list `slackbot.skillSets.list` API reference}.
+       */
+      list: bindApiCallWithOptionalArgument<SlackbotSkillSetsListArguments, SlackbotSkillSetsListResponse>(
+        this,
+        'slackbot.skillSets.list',
+      ),
+      /**
+       * @description Changes a Slackbot skill set's display name or description.
+       * @see {@link https://docs.slack.dev/reference/methods/slackbot.skillSets.update `slackbot.skillSets.update` API reference}.
+       */
+      update: bindApiCall<SlackbotSkillSetsUpdateArguments, SlackbotSkillSetsUpdateResponse>(
+        this,
+        'slackbot.skillSets.update',
+      ),
+    },
     skills: {
       /**
        * @description Creates a skill from markdown instructions, or turns an existing canvas the caller owns into a skill.
@@ -2683,6 +2864,26 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
     },
   };
 
+  public readonly todos = {
+    /**
+     * @description Creates a to-do for the calling user, either a free-text to-do or one sourced from a Slack message.
+     * @see {@link https://docs.slack.dev/reference/methods/todos.create `todos.create` API reference}.
+     */
+    create: bindApiCall<TodosCreateArguments, TodosCreateResponse>(this, 'todos.create'),
+    /**
+     * @description Returns the user's to-dos, including messages and files they've saved to act on, manually created
+     * to-dos, and Salesforce task to-dos.
+     * @see {@link https://docs.slack.dev/reference/methods/todos.list `todos.list` API reference}.
+     */
+    list: bindApiCallWithOptionalArgument<TodosListArguments, TodosListResponse>(this, 'todos.list'),
+    /**
+     * @description Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual
+     * to-do. A Salesforce task to-do can only be snoozed or woken with this method.
+     * @see {@link https://docs.slack.dev/reference/methods/todos.update `todos.update` API reference}.
+     */
+    update: bindApiCall<TodosUpdateArguments, TodosUpdateResponse>(this, 'todos.update'),
+  };
+
   public readonly tooling = {
     tokens: {
       /**
@@ -2833,26 +3034,26 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   // Deprecated methods
   // ------------------
   // TODO: breaking changes for future majors:
-  // - stars.* methods are marked as deprecated; once Later has APIs, these will see an official sunsetting timeline
+  // - stars.* methods are marked as deprecated in favor of todos.*; these will see an official sunsetting timeline
 
   public readonly stars = {
     /**
      * @description Save an item for later. Formerly known as adding a star.
-     * @deprecated Stars can still be added but they can no longer be viewed or interacted with by end-users.
+     * @deprecated Stars can still be added but they can no longer be viewed or interacted with by end-users. Use `todos.create` to save a message instead.
      * See {@link https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders our post on stars and the Later list}.
      * @see {@link https://docs.slack.dev/reference/methods/stars.add `stars.add` API reference}.
      */
     add: bindApiCall<StarsAddRemoveArguments, StarsAddResponse>(this, 'stars.add'),
     /**
      * @description List a user's saved items, formerly known as stars.
-     * @deprecated Stars can still be listed but they can no longer be viewed or interacted with by end-users.
+     * @deprecated Stars can still be listed but they can no longer be viewed or interacted with by end-users. Use `todos.list` instead.
      * See {@link https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders our post on stars and the Later list}.
      * @see {@link https://docs.slack.dev/reference/methods/stars.list `stars.list` API reference}.
      */
     list: bindApiCall<StarsListArguments, StarsListResponse>(this, 'stars.list'),
     /**
      * @description Remove a saved item from a user's saved items, formerly known as stars.
-     * @deprecated Stars can still be removed but they can no longer be viewed or interacted with by end-users.
+     * @deprecated Stars can still be removed but they can no longer be viewed or interacted with by end-users. Use `todos.update` to mark a to-do completed instead.
      * See {@link https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders our post on stars and the Later list}.
      * @see {@link https://docs.slack.dev/reference/methods/stars.remove `stars.remove` API reference}.
      */

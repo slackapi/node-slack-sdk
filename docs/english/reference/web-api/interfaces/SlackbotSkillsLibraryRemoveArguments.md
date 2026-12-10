@@ -2,7 +2,7 @@
 
 # Interface: SlackbotSkillsLibraryRemoveArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:60](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L60)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:145](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L145)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackbot.ts:60](https://github.c
 skill_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:62](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L62)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:147](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L147)
 
 #### Description
 

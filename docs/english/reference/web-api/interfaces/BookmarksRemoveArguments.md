@@ -2,7 +2,7 @@
 
 # Interface: BookmarksRemoveArguments
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:31](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L31)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:39](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L39)
 
 ## Extends
 

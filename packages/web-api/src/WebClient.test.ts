@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import zlib from 'node:zlib';
 import type { ContextActionsBlock } from '@slack/types';
@@ -8,6 +9,8 @@ import sinon from 'sinon';
 import {
   ErrorCode,
   SlackError,
+  WebAPIFileUploadInvalidArgumentsError,
+  WebAPIFileUploadReadFileDataError,
   WebAPIHTTPError,
   WebAPIPlatformError,
   WebAPIRateLimitedError,
@@ -495,6 +498,24 @@ describe('WebClient', () => {
         assert.strictEqual(error.statusCode, 500);
         assert.ok(error.headers);
         assert.deepStrictEqual(error.body, body);
+        scope.done();
+      }
+    });
+
+    it('should fail with WebAPIHTTPError without following a redirect', async () => {
+      const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, { ok: true });
+      const scope = nock('https://slack.com')
+        .post('/api/method')
+        .reply(302, '', { Location: 'https://elsewhere.example/' });
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      try {
+        await client.apiCall('method');
+        assert.fail('expected error to be thrown');
+      } catch (error) {
+        assert.ok(error instanceof WebAPIHTTPError);
+        assert.strictEqual(error.statusCode, 302);
+        assert.strictEqual(error.headers.location, 'https://elsewhere.example/');
+        assert.strictEqual(redirectTarget.isDone(), false);
         scope.done();
       }
     });
@@ -1240,6 +1261,42 @@ describe('WebClient', () => {
       await client.apiCall('method');
       assert.ok(fetchCalled);
     });
+
+    it('should call the fetch function without the WebClient as its `this`', async () => {
+      let receivedThis: unknown = 'not called';
+      const strictFetch = async function (this: unknown): Promise<Response> {
+        receivedThis = this;
+        if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: strictFetch as FetchFunction, retryConfig: { retries: 0 } });
+      await client.apiCall('method');
+      assert.ok(receivedThis === undefined || receivedThis === globalThis);
+    });
+  });
+
+  describe('readable stream arguments', () => {
+    it('should send a readable stream as a multipart file part', async () => {
+      let sentBody: unknown;
+      const customFetch: FetchFunction = async (_url, init) => {
+        sentBody = init?.body;
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: customFetch, retryConfig: { retries: 0 } });
+      await client.users.setPhoto({ image: fs.createReadStream('./test/fixtures/test-png.png') });
+
+      assert.ok(sentBody instanceof FormData, 'stream arguments must be sent as multipart/form-data');
+      const part = sentBody.get('image');
+      assert.ok(part instanceof Blob, 'stream argument must be sent as a file part');
+      assert.equal((part as File).name, 'test-png.png');
+      assert.deepEqual(Buffer.from(await part.arrayBuffer()), fs.readFileSync('./test/fixtures/test-png.png'));
+    });
   });
 
   it('should throw an error if the response has no retry info', async () => {
@@ -1875,6 +1932,41 @@ describe('WebClient', () => {
       // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
       const res = await client.getAllFileUploads(entryWithFileUploadsAndSingleFile);
       assert.strictEqual(res.length, 5);
+    });
+    it('rejects when a file_uploads stream errors while the top level file is read', async () => {
+      const slowFile = new Readable({ read() {} });
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const options = {
+        file: slowFile,
+        filename: 'slow.txt',
+        channel_id: 'C1234',
+        file_uploads: [{ file: missingFile, filename: 'missing.txt' }],
+      };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), (err: unknown) => {
+        assert.ok(err instanceof WebAPIFileUploadReadFileDataError);
+        assert.strictEqual((err.cause as NodeJS.ErrnoException).code, 'ENOENT');
+        return true;
+      });
+    });
+    it('rejects a file_uploads entry with a top-level-only channel_id without crashing on its unread stream', async () => {
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const options = {
+        channel_id: 'C1234',
+        file_uploads: [{ file: missingFile, filename: 'missing.txt', channel_id: 'C1234' }],
+      };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), WebAPIFileUploadInvalidArgumentsError);
+      await closed;
+    });
+    it('rejects invalid top level channels without crashing on the unread file stream', async () => {
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const options = { file: missingFile, filename: 'missing.txt', channels: 'C1234,C5678' };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), WebAPIFileUploadInvalidArgumentsError);
+      await closed;
     });
     it('handles multiple files with a single channel_id, initial_comment and/or thread_ts', async () => {
       const validPattern = {

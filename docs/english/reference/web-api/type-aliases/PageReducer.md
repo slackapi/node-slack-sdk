@@ -6,7 +6,7 @@
 type PageReducer<A> = (accumulator, page, index) => A;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:97](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L97)
+Defined in: [packages/web-api/src/WebClient.ts:104](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L104)
 
 ## Type Parameters
 

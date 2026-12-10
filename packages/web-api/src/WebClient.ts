@@ -1,12 +1,19 @@
 import { basename } from 'node:path';
 import { stringify as qsStringify } from 'node:querystring';
+import { Readable } from 'node:stream';
 import zlib from 'node:zlib';
 
 import pQueue from 'p-queue';
 import pRetry, { AbortError } from 'p-retry';
 import { ChatStreamer, type ChatStreamerOptions } from './chat-stream';
 import { SlackError, WebAPIHTTPError, WebAPIPlatformError, WebAPIRateLimitedError, WebAPIRequestError } from './errors';
-import { getAllFileUploadsToComplete, getFileUploadJob, getMultipleFileUploadJobs } from './file-upload';
+import {
+  getAllFileUploadsToComplete,
+  getFileDataAsStream,
+  getFileUploadJob,
+  getMultipleFileUploadJobs,
+  handleUnreadFileStreamErrors,
+} from './file-upload';
 import delay from './helpers';
 import { getUserAgent } from './instrument';
 import { getLogger, type Logger, LogLevel } from './logger';
@@ -241,7 +248,8 @@ export class WebClient extends Methods {
 
     if (this.token && !headers.Authorization) headers.Authorization = `Bearer ${this.token}`;
 
-    this.fetchFn = fetch ?? globalThis.fetch;
+    const resolvedFetch = fetch ?? globalThis.fetch;
+    this.fetchFn = (input, init) => resolvedFetch(input, init);
     this.timeout = timeout;
     this.defaultHeaders = { 'User-Agent': getUserAgent(), Accept: 'application/json', ...headers };
 
@@ -564,18 +572,20 @@ export class WebClient extends Methods {
    * @returns An array of file upload entries
    */
   private async getAllFileUploads(options: FilesUploadV2Arguments): Promise<FileUploadV2Job[]> {
-    let fileUploads: FileUploadV2Job[] = [];
+    handleUnreadFileStreamErrors(options);
+
+    const fileUploads: Promise<FileUploadV2Job | FileUploadV2Job[]>[] = [];
 
     // add single file data to uploads if file or content exists at the top level
     if ('file' in options || 'content' in options) {
-      fileUploads.push(await getFileUploadJob(options, this.logger));
+      fileUploads.push(getFileUploadJob(options, this.logger));
     }
 
     // add multiple files data when file_uploads is supplied
     if ('file_uploads' in options) {
-      fileUploads = fileUploads.concat(await getMultipleFileUploadJobs(options, this.logger));
+      fileUploads.push(getMultipleFileUploadJobs(options, this.logger));
     }
-    return fileUploads;
+    return (await Promise.all(fileUploads)).flat();
   }
 
   /**
@@ -587,6 +597,15 @@ export class WebClient extends Methods {
     headers: Record<string, string>,
     parseResponse: (response: FetchResponse) => Promise<T>,
   ): Promise<T> {
+    // Read stream arguments (e.g. users.setPhoto `image`) into buffers once, so they are sent as multipart file
+    // parts and can be resent on retries. The stream's path or name is kept for the upload filename.
+    for (const [key, value] of Object.entries(body)) {
+      if (value instanceof Readable) {
+        const { name, path } = value as Readable & { name?: unknown; path?: unknown };
+        body[key] = Object.assign(await getFileDataAsStream(value), { name, path });
+      }
+    }
+
     const task = () =>
       this.requestQueue.add(async () => {
         // apps.event.authorizations.list will reject HTTP requests that send token in the body
@@ -610,7 +629,7 @@ export class WebClient extends Methods {
             method: 'POST',
             headers: allHeaders,
             body: serializedBody,
-            redirect: 'error',
+            redirect: 'manual',
             signal,
           });
           this.logger.debug('http response received');
