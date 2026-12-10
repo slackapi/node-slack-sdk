@@ -305,6 +305,7 @@ export interface ContainerBlock extends Block {
     | HeaderBlock
     | ImageBlock
     | InputBlock
+    | LayoutBlock
     | RichTextBlock
     | SectionBlock
     | TableBlock
