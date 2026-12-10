@@ -2,7 +2,7 @@
 
 # Interface: OAuthAccessArguments
 
-Defined in: [packages/web-api/src/types/request/oauth.ts:4](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L4)
+Defined in: [packages/web-api/src/types/request/oauth.ts:5](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L5)
 
 ## Extends
 
@@ -89,7 +89,7 @@ first step and must match the originally submitted URI.
 single_channel?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/oauth.ts:6](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L6)
+Defined in: [packages/web-api/src/types/request/oauth.ts:7](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L7)
 
 #### Description
 

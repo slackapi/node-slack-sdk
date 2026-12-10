@@ -97,8 +97,12 @@ export default class FileInstallationStore implements InstallationStore {
   }
 
   public async deleteInstallation(query: InstallationQuery<boolean>, logger?: Logger): Promise<void> {
-    const { enterpriseId, teamId, userId } = query;
-    const installationDir = this.getInstallationDir(enterpriseId, teamId);
+    const { enterpriseId, teamId, userId, isEnterpriseInstall } = query;
+    const installationDir = this.getInstallationDir(enterpriseId, teamId, isEnterpriseInstall);
+
+    if (isEnterpriseInstall && enterpriseId === undefined) {
+      throw new Error('enterpriseId is required to delete data of an enterprise installation');
+    }
 
     if (logger !== undefined) {
       logger.info(`Deleting installations in ${installationDir} with the following query: ${JSON.stringify(query)}`);
