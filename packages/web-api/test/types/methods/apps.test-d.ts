@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -42,6 +42,9 @@ expectAssignable<Parameters<typeof web.apps.auth.external.get>>([
     force_refresh: true,
   },
 ]);
+web.apps.auth.external.get({ external_token_id: 'Et12345ABCDE' }).then((response) => {
+  expectType<string | undefined>(response.external_token);
+});
 
 // apps.connections.open
 // -- sad path
