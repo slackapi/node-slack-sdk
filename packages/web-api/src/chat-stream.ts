@@ -52,6 +52,7 @@ export class ChatStreamer {
     };
     this.state = 'starting';
     this.streamArgs = args;
+    this.token = args.token;
   }
 
   /**
