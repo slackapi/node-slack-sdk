@@ -16,7 +16,7 @@ Instructions for AI coding agents working on this repository.
 | [`@slack/web-api`](https://www.npmjs.com/package/@slack/web-api) | `packages/web-api` | Core Web API client (most complex package) |
 | [`@slack/types`](https://www.npmjs.com/package/@slack/types) | `packages/types` | Shared Slack platform TypeScript types (Block Kit, events, etc.) |
 | [`@slack/logger`](https://www.npmjs.com/package/@slack/logger) | `packages/logger` | Logging utility used by other packages |
-| [`@slack/webhook`](https://www.npmjs.com/package/@slack/webhook) | `packages/webhook` | Incoming webhook client |
+| [`@slack/webhook`](https://www.npmjs.com/package/@slack/webhook) | `packages/webhook` | Incoming webhook and webhook trigger client |
 | [`@slack/oauth`](https://www.npmjs.com/package/@slack/oauth) | `packages/oauth` | OAuth flow handling and token management |
 | [`@slack/socket-mode`](https://www.npmjs.com/package/@slack/socket-mode) | `packages/socket-mode` | WebSocket-based real-time event client |
 | [`@slack/cli-hooks`](https://www.npmjs.com/package/@slack/cli-hooks) | `packages/cli-hooks` | CLI integration hooks for Slack CLI |
@@ -79,6 +79,7 @@ npm run build --workspace=@slack/socket-mode
 3. **Build packages in dependency order** — see the dependency graph above.
 4. **Use Biome**, not ESLint or Prettier — config is in `biome.json` at repo root.
 5. **TypeScript 5.9.3**. The minimum supported Node.js version is the `engines.node` field in each package's `package.json`.
+6. **Never manually edit `docs/english/reference/`** — typedoc generates it from the doc comments in each package's `src/`. Change the doc comments and regenerate with `npm run docs`.
 
 ## Code Conventions
 
@@ -109,7 +110,7 @@ Block Kit types are defined in the `@slack/types` package. See `packages/types/A
 
 ## Pull Requests
 
-When opening a pull request, use the repository's PR template at `.github/pull_request_template.md` as the PR body — the `gh` CLI does not populate it automatically, so pass the filled-in template explicitly (e.g. via `gh pr create --body-file`). Fill in every section.
+When opening a pull request, use the repository's PR template at `.github/PULL_REQUEST_TEMPLATE.md` as the PR body — the `gh` CLI does not populate it automatically, so pass the filled-in template explicitly (e.g. via `gh pr create --body-file`). Fill in every section.
 
 ## Common Pitfalls
 

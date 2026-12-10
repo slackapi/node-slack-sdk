@@ -2,7 +2,7 @@
 
 # Interface: AssistantThreadsSetSuggestedPromptsArguments
 
-Defined in: [packages/web-api/src/types/request/assistant.ts:31](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L31)
+Defined in: [packages/web-api/src/types/request/assistant.ts:98](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L98)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/assistant.ts:31](https://github.
 channel_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/assistant.ts:33](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L33)
+Defined in: [packages/web-api/src/types/request/assistant.ts:100](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L100)
 
 #### Description
 
@@ -30,7 +30,7 @@ Channel ID containing the assistant thread.
 prompts: AssistantPrompt[];
 ```
 
-Defined in: [packages/web-api/src/types/request/assistant.ts:35](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L35)
+Defined in: [packages/web-api/src/types/request/assistant.ts:102](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L102)
 
 #### Description
 
@@ -41,10 +41,10 @@ Prompt suggestions that appear when opening assistant thread.
 ### thread\_ts?
 
 ```ts
-optional thread_ts?: string;
+thread_ts?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/assistant.ts:37](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L37)
+Defined in: [packages/web-api/src/types/request/assistant.ts:104](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L104)
 
 #### Description
 
@@ -55,10 +55,10 @@ Message timestamp of the thread.
 ### title?
 
 ```ts
-optional title?: string;
+title?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/assistant.ts:39](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L39)
+Defined in: [packages/web-api/src/types/request/assistant.ts:106](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/assistant.ts#L106)
 
 #### Description
 
@@ -69,7 +69,7 @@ Title for the prompts.
 ### token?
 
 ```ts
-optional token?: string;
+token?: string;
 ```
 
 Defined in: [packages/web-api/src/types/request/common.ts:43](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L43)
@@ -80,6 +80,4 @@ Overridable authentication token bearing required scopes.
 
 #### Inherited from
 
-```ts
-TokenOverridable.token
-```
+`TokenOverridable.token`
