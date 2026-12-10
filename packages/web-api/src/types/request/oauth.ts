@@ -12,7 +12,11 @@ export interface OAuthV2AccessArguments extends OAuthCredentials, OAuthGrantRefr
   code_verifier?: string;
 }
 // https://docs.slack.dev/reference/methods/oauth.v2.beginShortTokenRotation
-export interface OAuthV2BeginShortTokenRotationArguments extends Pick<OAuthCredentials, 'client_id' | 'client_secret'> {
+export interface OAuthV2BeginShortTokenRotationArguments {
+  /** @description Issued when you created your application. Must be the app the token being rotated was issued to. */
+  client_id: string;
+  /** @description Issued when you created your application. */
+  client_secret: string;
   /** @description The xoxp token being rotated. */
   token: string;
 }
