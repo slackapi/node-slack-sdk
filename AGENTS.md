@@ -84,7 +84,7 @@ npm run build --workspace=@slack/socket-mode
 ## Code Conventions
 
 - **Formatting**: configured in `biome.json`
-- **Test files**: `*.test.{ts,js}` using `node:test` + `node:assert/strict`; coverage via `--experimental-test-coverage --experimental-test-isolation=none`, so all of a package's test files run in one process and coverage doesn't change between runs
+- **Test files**: `*.test.{ts,js}` using `node:test` + `node:assert/strict`; coverage via `--experimental-test-coverage --experimental-test-isolation=none`, so all of a package's test files run in one process and coverage doesn't change between runs. `npm run test:coverage` needs Node.js 22.8 or later for that flag, while `npm test` runs on every supported version
 - **Type tests**: `*.test-d.ts` using tsd
 - **CI matrix**: the tested Node versions and operating systems are defined in `.github/workflows/ci-build.yml` (the `matrix` block).
 
