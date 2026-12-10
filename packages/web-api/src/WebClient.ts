@@ -1,13 +1,19 @@
 import { basename } from 'node:path';
 import { stringify as qsStringify } from 'node:querystring';
-import { TextDecoder } from 'node:util';
+import { Readable } from 'node:stream';
 import zlib from 'node:zlib';
 
 import pQueue from 'p-queue';
 import pRetry, { AbortError } from 'p-retry';
 import { ChatStreamer, type ChatStreamerOptions } from './chat-stream';
 import { SlackError, WebAPIHTTPError, WebAPIPlatformError, WebAPIRateLimitedError, WebAPIRequestError } from './errors';
-import { getAllFileUploadsToComplete, getFileUploadJob, getMultipleFileUploadJobs } from './file-upload';
+import {
+  getAllFileUploadsToComplete,
+  getFileDataAsStream,
+  getFileUploadJob,
+  getMultipleFileUploadJobs,
+  handleUnreadFileStreamErrors,
+} from './file-upload';
 import delay from './helpers';
 import { getUserAgent } from './instrument';
 import { getLogger, type Logger, LogLevel } from './logger';
@@ -242,7 +248,8 @@ export class WebClient extends Methods {
 
     if (this.token && !headers.Authorization) headers.Authorization = `Bearer ${this.token}`;
 
-    this.fetchFn = fetch ?? globalThis.fetch;
+    const resolvedFetch = fetch ?? globalThis.fetch;
+    this.fetchFn = (input, init) => resolvedFetch(input, init);
     this.timeout = timeout;
     this.defaultHeaders = { 'User-Agent': getUserAgent(), Accept: 'application/json', ...headers };
 
@@ -272,15 +279,15 @@ export class WebClient extends Methods {
     if (options.token) headers.Authorization = `Bearer ${options.token}`;
 
     const url = this.deriveRequestUrl(method);
-    const response = await this.makeRequest(
+    const { response, result } = await this.makeRequest(
       url,
       {
         team_id: this.teamId,
         ...options,
       },
       headers,
+      async (response) => ({ response, result: await this.buildResult(response) }),
     );
-    const result = await this.buildResult(response);
     this.logger.debug(`http request result: ${JSON.stringify(redact(result))}`);
 
     // log warnings in response metadata
@@ -544,17 +551,14 @@ export class WebClient extends Methods {
           const headers: Record<string, string> = {};
           if (options.token) headers.Authorization = `Bearer ${options.token}`;
 
-          const uploadRes = await this.makeRequest(
+          const responseBody = await this.makeRequest(
             upload_url,
             {
               body,
             },
             headers,
+            (response) => response.text(),
           );
-          if (uploadRes.status !== 200) {
-            return Promise.reject(Error(`Failed to upload file (id:${file_id}, filename: ${filename})`));
-          }
-          const responseBody = await uploadRes.text();
           const returnData = { ok: true, body: responseBody } as WebAPICallResult;
           return Promise.resolve(returnData);
         }
@@ -568,28 +572,40 @@ export class WebClient extends Methods {
    * @returns An array of file upload entries
    */
   private async getAllFileUploads(options: FilesUploadV2Arguments): Promise<FileUploadV2Job[]> {
-    let fileUploads: FileUploadV2Job[] = [];
+    handleUnreadFileStreamErrors(options);
+
+    const fileUploads: Promise<FileUploadV2Job | FileUploadV2Job[]>[] = [];
 
     // add single file data to uploads if file or content exists at the top level
     if ('file' in options || 'content' in options) {
-      fileUploads.push(await getFileUploadJob(options, this.logger));
+      fileUploads.push(getFileUploadJob(options, this.logger));
     }
 
     // add multiple files data when file_uploads is supplied
     if ('file_uploads' in options) {
-      fileUploads = fileUploads.concat(await getMultipleFileUploadJobs(options, this.logger));
+      fileUploads.push(getMultipleFileUploadJobs(options, this.logger));
     }
-    return fileUploads;
+    return (await Promise.all(fileUploads)).flat();
   }
 
   /**
    * Low-level function to make a single API request. handles queuing, retries, and http-level errors
    */
-  private async makeRequest(
+  private async makeRequest<T>(
     url: string,
     body: Record<string, unknown>,
-    headers: Record<string, string> = {},
-  ): Promise<FetchResponse> {
+    headers: Record<string, string>,
+    parseResponse: (response: FetchResponse) => Promise<T>,
+  ): Promise<T> {
+    // Read stream arguments (e.g. users.setPhoto `image`) into buffers once, so they are sent as multipart file
+    // parts and can be resent on retries. The stream's path or name is kept for the upload filename.
+    for (const [key, value] of Object.entries(body)) {
+      if (value instanceof Readable) {
+        const { name, path } = value as Readable & { name?: unknown; path?: unknown };
+        body[key] = Object.assign(await getFileDataAsStream(value), { name, path });
+      }
+    }
+
     const task = () =>
       this.requestQueue.add(async () => {
         // apps.event.authorizations.list will reject HTTP requests that send token in the body
@@ -613,7 +629,7 @@ export class WebClient extends Methods {
             method: 'POST',
             headers: allHeaders,
             body: serializedBody,
-            redirect: 'error',
+            redirect: 'manual',
             signal,
           });
           this.logger.debug('http response received');
@@ -659,7 +675,7 @@ export class WebClient extends Methods {
             );
           }
 
-          return response;
+          return await parseResponse(response);
         } catch (error) {
           if (error instanceof AbortError) {
             throw error;
@@ -672,7 +688,7 @@ export class WebClient extends Methods {
           throw new WebAPIRequestError(error instanceof Error ? error : new Error(String(error)));
         }
       });
-    return pRetry(task, this.retryConfig) as Promise<FetchResponse>;
+    return pRetry(task, this.retryConfig) as Promise<T>;
   }
 
   /**
@@ -771,8 +787,8 @@ export class WebClient extends Methods {
 
     // admin.analytics.getFile returns a gzip binary response that can be unzipped
     if (isGzipResponse) {
+      const buffer = Buffer.from(await response.arrayBuffer());
       try {
-        const buffer = Buffer.from(await response.arrayBuffer());
         const unzippedData = await new Promise((resolve, reject) => {
           zlib.unzip(buffer, (err, buf) => {
             if (err) {
@@ -795,11 +811,6 @@ export class WebClient extends Methods {
       } catch (err) {
         data = { ok: false, error: err };
       }
-    } else if (!isGzipResponse && response.url.endsWith('/admin.analytics.getFile')) {
-      // if it isn't a Gzip response but is from the admin.analytics.getFile request,
-      // decode the ArrayBuffer to JSON read the error
-      const buffer = await response.arrayBuffer();
-      data = JSON.parse(new TextDecoder().decode(buffer));
     } else {
       const text = await response.text();
       try {

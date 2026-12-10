@@ -105,6 +105,14 @@ expectError(
     type: 'link',
   }),
 );
+expectError(
+  web.bookmarks.add({
+    channel_id: 'C1234',
+    title: 'Runbooks',
+    type: 'local_folder',
+    link: 'example.com', // folders have no link
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.bookmarks.add>>([
   {
@@ -112,6 +120,22 @@ expectAssignable<Parameters<typeof web.bookmarks.add>>([
     title: 'test',
     channel_id: 'C1234',
     link: 'example.com',
+  },
+]);
+expectAssignable<Parameters<typeof web.bookmarks.add>>([
+  {
+    channel_id: 'C1234',
+    title: 'Runbooks',
+    type: 'local_folder',
+  },
+]);
+expectAssignable<Parameters<typeof web.bookmarks.add>>([
+  {
+    channel_id: 'C1234',
+    title: 'Incident runbook',
+    type: 'link',
+    link: 'https://example.com/runbooks/incidents',
+    parent_id: 'Bk123ABC4DEF',
   },
 ]);
 
@@ -145,6 +169,12 @@ expectError(web.bookmarks.list({})); // empty argument
 expectAssignable<Parameters<typeof web.bookmarks.list>>([
   {
     channel_id: 'C1234',
+  },
+]);
+expectAssignable<Parameters<typeof web.bookmarks.list>>([
+  {
+    channel_id: 'C1234',
+    include_folders: true,
   },
 ]);
 

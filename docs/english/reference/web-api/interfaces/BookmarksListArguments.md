@@ -2,11 +2,12 @@
 
 # Interface: BookmarksListArguments
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:28](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L28)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:33](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L33)
 
 ## Extends
 
-- `ChannelID`.`TokenOverridable`
+- `ChannelID`
+- `TokenOverridable`
 
 ## Properties
 
@@ -24,16 +25,28 @@ Encoded channel ID.
 
 #### Inherited from
 
+`ChannelID.channel_id`
+
+***
+
+### include\_folders?
+
 ```ts
-ChannelID.channel_id
+include_folders?: boolean;
 ```
+
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:35](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L35)
+
+#### Description
+
+Set to `true` to include folders in the results.
 
 ***
 
 ### token?
 
 ```ts
-optional token?: string;
+token?: string;
 ```
 
 Defined in: [packages/web-api/src/types/request/common.ts:43](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L43)
@@ -44,6 +57,4 @@ Overridable authentication token bearing required scopes.
 
 #### Inherited from
 
-```ts
-TokenOverridable.token
-```
+`TokenOverridable.token`

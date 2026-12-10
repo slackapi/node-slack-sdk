@@ -2,11 +2,12 @@
 
 # Interface: OAuthV2AccessArguments
 
-Defined in: [packages/web-api/src/types/request/oauth.ts:9](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L9)
+Defined in: [packages/web-api/src/types/request/oauth.ts:10](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L10)
 
 ## Extends
 
-- `OAuthCredentials`.`OAuthGrantRefresh`
+- `OAuthCredentials`
+- `OAuthGrantRefresh`
 
 ## Properties
 
@@ -24,9 +25,7 @@ Issued when you created your application.
 
 #### Inherited from
 
-```ts
-OAuthCredentials.client_id
-```
+`OAuthCredentials.client_id`
 
 ***
 
@@ -44,16 +43,14 @@ Issued when you created your application.
 
 #### Inherited from
 
-```ts
-OAuthCredentials.client_secret
-```
+`OAuthCredentials.client_secret`
 
 ***
 
 ### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [packages/web-api/src/types/request/common.ts:142](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L142)
@@ -64,16 +61,28 @@ The `code` parameter returned via the OAuth callback.
 
 #### Inherited from
 
+`OAuthCredentials.code`
+
+***
+
+### code\_verifier?
+
 ```ts
-OAuthCredentials.code
+code_verifier?: string;
 ```
+
+Defined in: [packages/web-api/src/types/request/oauth.ts:12](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/oauth.ts#L12)
+
+#### Description
+
+The code_verifier param used to generate the code_challenge originally. Used for PKCE.
 
 ***
 
 ### grant\_type?
 
 ```ts
-optional grant_type?: "authorization_code" | "refresh_token";
+grant_type?: "refresh_token" | "authorization_code";
 ```
 
 Defined in: [packages/web-api/src/types/request/common.ts:152](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L152)
@@ -84,16 +93,14 @@ The `grant_type` param as described in the OAuth spec.
 
 #### Inherited from
 
-```ts
-OAuthGrantRefresh.grant_type
-```
+`OAuthGrantRefresh.grant_type`
 
 ***
 
 ### redirect\_uri?
 
 ```ts
-optional redirect_uri?: string;
+redirect_uri?: string;
 ```
 
 Defined in: [packages/web-api/src/types/request/common.ts:147](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L147)
@@ -105,16 +112,14 @@ first step and must match the originally submitted URI.
 
 #### Inherited from
 
-```ts
-OAuthCredentials.redirect_uri
-```
+`OAuthCredentials.redirect_uri`
 
 ***
 
 ### refresh\_token?
 
 ```ts
-optional refresh_token?: string;
+refresh_token?: string;
 ```
 
 Defined in: [packages/web-api/src/types/request/common.ts:154](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L154)
@@ -125,6 +130,4 @@ The `refresh_token` param as described in the OAuth spec.
 
 #### Inherited from
 
-```ts
-OAuthGrantRefresh.refresh_token
-```
+`OAuthGrantRefresh.refresh_token`
