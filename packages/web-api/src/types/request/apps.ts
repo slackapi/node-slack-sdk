@@ -17,6 +17,14 @@ export type AppsAuthExternalDeleteArguments = OptionalArgument<
   }
 >;
 
+// https://docs.slack.dev/reference/methods/apps.auth.external.get
+export interface AppsAuthExternalGetArguments extends TokenOverridable {
+  /** @description The id of the token you want to get the token for */
+  external_token_id: string;
+  /** @description Always refresh existing token before returning even when the token has not expired */
+  force_refresh?: boolean;
+}
+
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
 
