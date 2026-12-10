@@ -295,28 +295,6 @@ expectAssignable<Parameters<typeof web.admin.conversations.invite>>([
   },
 ]);
 
-// admin.conversations.lookup
-// -- sad path
-expectError(web.admin.conversations.lookup()); // lacking argument
-expectError(web.admin.conversations.lookup({})); // empty argument
-expectError(
-  web.admin.conversations.lookup({
-    team_ids: [], // missing last_message_activity_before
-  }),
-);
-expectError(
-  web.admin.conversations.lookup({
-    last_message_activity_before: 1969, // missing team_ids
-  }),
-);
-// -- happy path
-expectAssignable<Parameters<typeof web.admin.conversations.lookup>>([
-  {
-    team_ids: ['T1234'],
-    last_message_activity_before: 10,
-  },
-]);
-
 // admin.conversations.linkObjects
 // -- sad path
 expectError(web.admin.conversations.linkObjects()); // lacking argument
@@ -348,6 +326,28 @@ expectAssignable<Parameters<typeof web.admin.conversations.linkObjects>>([
     channel: 'C1234',
     record_id: '0019000000DmehKAAR',
     salesforce_org_id: '00DGC00000024hsuWY',
+  },
+]);
+
+// admin.conversations.lookup
+// -- sad path
+expectError(web.admin.conversations.lookup()); // lacking argument
+expectError(web.admin.conversations.lookup({})); // empty argument
+expectError(
+  web.admin.conversations.lookup({
+    team_ids: [], // missing last_message_activity_before
+  }),
+);
+expectError(
+  web.admin.conversations.lookup({
+    last_message_activity_before: 1969, // missing team_ids
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.lookup>>([
+  {
+    team_ids: ['T1234'],
+    last_message_activity_before: 10,
   },
 ]);
 

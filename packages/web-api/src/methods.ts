@@ -1012,20 +1012,20 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         'admin.conversations.invite',
       ),
       /**
-       * @description Returns channels on the given team using the filters.
-       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.lookup `admin.conversations.lookup` API reference}.
-       */
-      lookup: bindApiCall<AdminConversationsLookupArguments, AdminConversationsLookupResponse>(
-        this,
-        'admin.conversations.lookup',
-      ),
-      /**
        * @description Link a Salesforce record to a channel.
        * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.linkObjects `admin.conversations.linkObjects` API reference}.
        */
       linkObjects: bindApiCall<AdminConversationsLinkObjectsArguments, AdminConversationsLinkObjectsResponse>(
         this,
         'admin.conversations.linkObjects',
+      ),
+      /**
+       * @description Returns channels on the given team using the filters.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.lookup `admin.conversations.lookup` API reference}.
+       */
+      lookup: bindApiCall<AdminConversationsLookupArguments, AdminConversationsLookupResponse>(
+        this,
+        'admin.conversations.lookup',
       ),
       /**
        * @description Remove a conversation's retention policy.
