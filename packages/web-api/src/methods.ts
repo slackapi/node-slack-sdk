@@ -2465,7 +2465,8 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         OauthV2BeginShortTokenRotationResponse
       >(this, 'oauth.v2.beginShortTokenRotation'),
       /**
-       * @description Finishes rotating the secret on an API token with a short secret.
+       * @description Call this to finish rotating the secret on an old API token with a short secret. Must be paired
+       * with a call to oauth.v2.beginShortTokenRotation to start the process.
        * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.completeShortTokenRotation `oauth.v2.completeShortTokenRotation` API reference}.
        */
       completeShortTokenRotation: bindApiCall<
