@@ -14,8 +14,6 @@ import type {
   DataVisualizationSeries,
   KnownBlock,
   LayoutBlock,
-  LayoutItem,
-  LayoutRow,
   TableBlock,
   TaskCardBlock,
 } from '../src/index';
@@ -420,8 +418,6 @@ expectAssignable<LayoutBlock>({
     },
   ],
 });
-expectAssignable<LayoutItem>({ block: { type: 'divider' }, width: 'wide', horizontal_alignment: 'center' });
-expectAssignable<LayoutRow>({ items: [{ block: { type: 'divider' } }] });
 expectAssignable<KnownBlock>({
   type: 'layout',
   label: 'Deal stage and amount',
