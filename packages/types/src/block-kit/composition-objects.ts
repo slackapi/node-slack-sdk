@@ -189,7 +189,8 @@ export interface ActionCellElement {
    */
   element: Button;
   /**
-   * @description A raw_text or raw_number cell.
+   * @description A `raw_text` or `raw_number` cell that displays in place of the button on clients that don't support
+   * action cells.
    */
   fallback?: RawTextElement | RawNumberElement;
 }
