@@ -2,7 +2,7 @@
 
 # Interface: PlainTextOption
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:87
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:88
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: packages/types/dist/block-kit/composition-objects.d.ts:87
 description?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:78
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:79
 
 #### Description
 
@@ -35,7 +35,7 @@ Maximum length for the `text` within this field is 75 characters.
 text: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:92
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:93
 
 #### Description
 
@@ -50,7 +50,7 @@ overflow, select and multi-select menus. Maximum length for the `text` in this f
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:73
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:74
 
 #### Description
 
@@ -69,7 +69,7 @@ Maximum length for this field is 3000 characters.
 value?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:68
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:69
 
 #### Description
 

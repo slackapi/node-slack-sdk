@@ -2,7 +2,7 @@
 
 # Interface: RichTextPreformatted
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:941
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1179
 
 ## Description
 
@@ -39,11 +39,26 @@ while `1` renders a border.
 elements: (RichTextLink | RichTextText)[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:949
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1187
 
 #### Description
 
 An array of either [RichTextLink](RichTextLink.md) or [RichTextText](RichTextText.md) comprising the preformatted text.
+
+***
+
+### language?
+
+```ts
+language?: string;
+```
+
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1192
+
+#### Description
+
+The language of the code block, used for syntax highlighting (e.g., `"python"`, `"javascript"`,
+`"json"`).
 
 ***
 
@@ -53,7 +68,7 @@ An array of either [RichTextLink](RichTextLink.md) or [RichTextText](RichTextTex
 type: "rich_text_preformatted";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:945
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1183
 
 #### Description
 

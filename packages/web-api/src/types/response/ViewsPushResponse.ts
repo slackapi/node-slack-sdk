@@ -191,6 +191,7 @@ export interface InitialValueElement {
   border?: number;
   elements?: FluffyElement[];
   indent?: number;
+  language?: string;
   offset?: number;
   style?: string;
   type?: string;
@@ -200,6 +201,7 @@ export interface FluffyElement {
   border?: number;
   elements?: TentacledElement[];
   indent?: number;
+  language?: string;
   offset?: number;
   style?: string;
   type?: string;

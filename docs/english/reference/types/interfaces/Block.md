@@ -2,7 +2,7 @@
 
 # Interface: Block
 
-Defined in: [block-kit/blocks.ts:38](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L38)
+Defined in: [block-kit/blocks.ts:40](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L40)
 
 ## Extended by
 
@@ -14,11 +14,13 @@ Defined in: [block-kit/blocks.ts:38](https://github.com/slackapi/node-slack-sdk/
 - [`ContainerBlock`](ContainerBlock.md)
 - [`ContextBlock`](ContextBlock.md)
 - [`ContextActionsBlock`](ContextActionsBlock.md)
+- [`DataVisualizationBlock`](DataVisualizationBlock.md)
 - [`DataTableBlock`](DataTableBlock.md)
 - [`DividerBlock`](DividerBlock.md)
 - [`FileBlock`](FileBlock.md)
 - [`HeaderBlock`](HeaderBlock.md)
 - [`InputBlock`](InputBlock.md)
+- [`LayoutBlock`](LayoutBlock.md)
 - [`MarkdownBlock`](MarkdownBlock.md)
 - [`RichTextBlock`](RichTextBlock.md)
 - [`SectionBlock`](SectionBlock.md)
@@ -35,7 +37,7 @@ Defined in: [block-kit/blocks.ts:38](https://github.com/slackapi/node-slack-sdk/
 block_id?: string;
 ```
 
-Defined in: [block-kit/blocks.ts:50](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L50)
+Defined in: [block-kit/blocks.ts:52](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L52)
 
 #### Description
 
@@ -53,7 +55,7 @@ a message. If a message is updated, use a new `block_id`.
 type: string;
 ```
 
-Defined in: [block-kit/blocks.ts:42](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L42)
+Defined in: [block-kit/blocks.ts:44](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L44)
 
 #### Description
 

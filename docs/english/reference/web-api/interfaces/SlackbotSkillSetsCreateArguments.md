@@ -2,7 +2,7 @@
 
 # Interface: SlackbotSkillSetsCreateArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:6](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L6)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:21](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L21)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackbot.ts:6](https://github.co
 description?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:10](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L10)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:25](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L25)
 
 #### Description
 
@@ -30,7 +30,7 @@ What the skill set is for. Max 2,000 characters.
 display_name: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:8](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L8)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:23](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L23)
 
 #### Description
 

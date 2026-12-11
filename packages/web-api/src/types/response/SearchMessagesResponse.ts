@@ -247,6 +247,7 @@ export interface Accessory {
   initial_time?: string;
   initial_user?: string;
   initial_users?: string[];
+  language?: string;
   max_selected_items?: number;
   min_query_length?: number;
   offset?: number;
@@ -289,6 +290,7 @@ export interface AccessoryElement {
   border?: number;
   elements?: PurpleElement[];
   indent?: number;
+  language?: string;
   offset?: number;
   style?: string;
   type?: ActionType;

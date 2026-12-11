@@ -2,7 +2,7 @@
 
 # Interface: SlackbotSkillSetsDeleteArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:14](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L14)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:29](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L29)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackbot.ts:14](https://github.c
 skill_set_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:16](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L16)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:31](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L31)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: AppsUserConnectionUpdateArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:126](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L126)
+Defined in: [packages/web-api/src/types/request/apps.ts:131](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L131)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/apps.ts:126](https://github.com/
 status: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:130](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L130)
+Defined in: [packages/web-api/src/types/request/apps.ts:135](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L135)
 
 #### Description
 
@@ -48,7 +48,7 @@ Overridable authentication token bearing required scopes.
 user_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:128](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L128)
+Defined in: [packages/web-api/src/types/request/apps.ts:133](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L133)
 
 #### Description
 
