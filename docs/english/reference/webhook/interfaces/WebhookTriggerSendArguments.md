@@ -2,7 +2,7 @@
 
 # Interface: WebhookTriggerSendArguments
 
-Defined in: [packages/webhook/src/WebhookTrigger.ts:119](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L119)
+Defined in: [packages/webhook/src/WebhookTrigger.ts:137](https://github.com/slackapi/node-slack-sdk/blob/main/packages/webhook/src/WebhookTrigger.ts#L137)
 
 ## Indexable
 

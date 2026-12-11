@@ -6,15 +6,29 @@ import type {
   CarouselBlock,
   ContainerBlock,
   DataTableBlock,
+  DataVisualizationAxisConfig,
+  DataVisualizationBlock,
+  DataVisualizationChart,
+  DataVisualizationDataPoint,
+  DataVisualizationPieSegment,
+  DataVisualizationSeries,
   KnownBlock,
+  LayoutBlock,
   TableBlock,
+  TaskCardBlock,
 } from '../src/index';
 
 // CardBlock
 // -- sad path
 expectError<CardBlock>({}); // missing type
 expectError<CardBlock>({ type: 'card', title: { type: 'plain_text', text: 'wrong type' } }); // title must be mrkdwn
+expectError<CardBlock>({ type: 'card', slack_icon: { type: 'icon', name: 'unknown' } }); // unknown icon name
 // -- happy path
+expectAssignable<CardBlock>({
+  type: 'card',
+  title: { type: 'mrkdwn', text: 'Deploys' },
+  slack_icon: { type: 'icon', name: 'rocket' },
+});
 expectAssignable<CardBlock>({ type: 'card' });
 expectAssignable<CardBlock>({
   type: 'card',
@@ -134,6 +148,12 @@ expectError<ContainerBlock>({ type: 'container' }); // missing required child_bl
 // -- happy path
 expectAssignable<ContainerBlock>({
   type: 'container',
+  child_blocks: [
+    { type: 'layout', label: 'Deal summary', rows: [{ items: [{ block: { type: 'rich_text', elements: [] } }] }] },
+  ],
+});
+expectAssignable<ContainerBlock>({
+  type: 'container',
   title: { type: 'plain_text', text: 'My Container' },
   child_blocks: [{ type: 'divider' }],
 });
@@ -165,6 +185,109 @@ expectAssignable<KnownBlock>({
   type: 'container',
   title: { type: 'plain_text', text: 'Known' },
   child_blocks: [{ type: 'divider' }],
+});
+
+// DataVisualizationBlock
+// -- sad path
+expectError<DataVisualizationBlock>({}); // missing type, title and chart
+expectError<DataVisualizationBlock>({ type: 'data_visualization', title: 'Sales' }); // missing required chart
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'pie' }, // pie chart missing required segments
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'bar', series: [{ name: 'Q1', data: [{ label: 'Jan', value: 1 }] }] }, // series chart missing axis_config
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'area', series: [{ name: 'Q1', data: [{ label: 'Jan', value: 1 }] }] }, // series chart missing axis_config
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'line', series: [{ name: 'Q1', data: [{ label: 'Jan', value: 1 }] }] }, // series chart missing axis_config
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'bar', series: [{ name: 'Q1', data: [{ label: 'Jan', value: 1 }] }], axis_config: {} }, // axis_config missing categories
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'line', series: [{ name: 'Q1', data: [{ label: 'Jan' }] }], axis_config: { categories: ['Jan'] } }, // data point missing value
+});
+expectError<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Sales',
+  chart: { type: 'scatter', segments: [{ label: 'A', value: 1 }] }, // unknown chart type
+});
+// -- happy path
+expectAssignable<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Revenue by region',
+  chart: {
+    type: 'pie',
+    segments: [
+      { label: 'North', value: 40 },
+      { label: 'South', value: 60 },
+    ],
+  },
+});
+expectAssignable<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Quarterly revenue',
+  block_id: 'viz_1',
+  chart: {
+    type: 'bar',
+    series: [
+      {
+        name: 'Product A',
+        data: [
+          { label: 'Q1', value: 10 },
+          { label: 'Q2', value: 20 },
+        ],
+      },
+      {
+        name: 'Product B',
+        data: [
+          { label: 'Q1', value: 5 },
+          { label: 'Q2', value: -3 },
+        ],
+      },
+    ],
+    axis_config: { categories: ['Q1', 'Q2'], x_label: 'Quarter', y_label: 'Revenue' },
+  },
+});
+expectAssignable<DataVisualizationBlock>({
+  type: 'data_visualization',
+  title: 'Daily active users',
+  chart: {
+    type: 'area',
+    series: [
+      { name: 'Free tier', data: [{ label: 'Mon', value: 12000 }] },
+      { name: 'Paid tier', data: [{ label: 'Mon', value: 4500 }] },
+    ],
+    axis_config: { categories: ['Mon'], x_label: 'Day', y_label: 'Users' },
+  },
+});
+expectAssignable<DataVisualizationAxisConfig>({ categories: ['Jan'], x_label: 'Month' });
+expectAssignable<DataVisualizationDataPoint>({ label: 'Jan', value: 1 });
+expectAssignable<DataVisualizationPieSegment>({ label: 'A', value: 1 });
+expectAssignable<DataVisualizationSeries>({ name: 'Q1', data: [{ label: 'Jan', value: 1 }] });
+expectAssignable<DataVisualizationChart>({ type: 'pie', segments: [{ label: 'A', value: 1 }] });
+expectAssignable<KnownBlock>({
+  type: 'data_visualization',
+  title: 'Trend',
+  chart: {
+    type: 'line',
+    series: [{ name: 'Users', data: [{ label: 'Mon', value: 1 }] }],
+    axis_config: { categories: ['Mon'] },
+  },
 });
 
 // DataTableBlock
@@ -270,6 +393,103 @@ expectAssignable<KnownBlock>({
   rows: [[{ type: 'raw_text', text: 'Header' }], [{ type: 'raw_text', text: 'Value' }]],
 });
 
+// LayoutBlock
+// -- sad path
+expectError<LayoutBlock>({}); // missing type, label and rows
+expectError<LayoutBlock>({ type: 'layout', rows: [] }); // missing required label
+expectError<LayoutBlock>({ type: 'layout', label: 'Deal stage and amount' }); // missing required rows
+expectError<LayoutBlock>({ type: 'layout', label: 'Deal stage and amount', rows: [{}] }); // row missing items
+expectError<LayoutBlock>({ type: 'layout', label: 'Deal stage and amount', rows: [{ items: [{}] }] }); // item missing block
+expectError<LayoutBlock>({
+  type: 'layout',
+  label: 'Deal stage and amount',
+  rows: [{ items: [{ block: { type: 'markdown', text: '**Stage**' } }] }], // markdown is not an allowed child block
+});
+expectError<LayoutBlock>({
+  type: 'layout',
+  label: 'Deal stage and amount',
+  rows: [{ items: [{ block: { type: 'divider' }, width: 'full' }] }], // unknown width
+});
+expectError<LayoutBlock>({
+  type: 'layout',
+  label: 'Deal stage and amount',
+  rows: [{ items: [{ block: { type: 'divider' }, horizontal_alignment: 'left' }] }], // unknown horizontal_alignment
+});
+expectError<LayoutBlock>({
+  type: 'layout',
+  label: 'Deal stage and amount',
+  rows: [{ items: [{ block: { type: 'divider' } }] }],
+  grid_lines: 'columns', // unknown grid_lines
+});
+// -- happy path
+expectAssignable<LayoutBlock>({
+  type: 'layout',
+  block_id: 'deal_summary_layout',
+  label: 'Deal summary for Borant Corp',
+  is_label_visible: true,
+  rows: [
+    {
+      items: [
+        { block: { type: 'section', text: { type: 'mrkdwn', text: '*Stage*\nNegotiation' } } },
+        { block: { type: 'section', text: { type: 'mrkdwn', text: '*Amount*\n$125,000' } } },
+        { block: { type: 'section', text: { type: 'mrkdwn', text: '*Close*\n2026-08-15' } } },
+      ],
+    },
+    {
+      items: [
+        {
+          block: {
+            type: 'section',
+            text: { type: 'mrkdwn', text: '*Next Steps*\nSchedule sponsor meeting and finalize agreement' },
+          },
+        },
+      ],
+    },
+    {
+      items: [
+        {
+          width: 'narrow',
+          horizontal_alignment: 'end',
+          block: {
+            type: 'actions',
+            elements: [
+              { type: 'button', text: { type: 'plain_text', text: 'View in Salesforce' }, style: 'primary' },
+              { type: 'button', text: { type: 'plain_text', text: 'Update Stage' }, style: 'danger' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<LayoutBlock>({
+  type: 'layout',
+  label: 'Deal summary for Borant Corp',
+  rows: [{ items: [{ block: { type: 'section', text: { type: 'mrkdwn', text: '*Stage*\nNegotiation' } } }] }],
+  grid_lines: 'rows',
+  fallback: [
+    {
+      type: 'section',
+      text: {
+        type: 'mrkdwn',
+        text: '*Deal summary for Borant Corp*\nStage: Negotiation · Amount: $125,000 · Close: 2026-10-15',
+      },
+    },
+  ],
+});
+expectAssignable<KnownBlock>({
+  type: 'layout',
+  label: 'Deal stage and amount',
+  rows: [
+    {
+      items: [
+        { block: { type: 'section', text: { type: 'mrkdwn', text: '*Stage*\nNegotiation' } } },
+        { block: { type: 'section', text: { type: 'mrkdwn', text: '*Amount*\n$125,000' } } },
+      ],
+    },
+  ],
+});
+
 // TableBlock
 // -- sad path
 expectError<TableBlock>({}); // missing type and rows
@@ -315,4 +535,35 @@ expectAssignable<TableBlock>({
 expectAssignable<KnownBlock>({
   type: 'table',
   rows: [[{ type: 'raw_number', value: 1, text: '1' }]],
+});
+
+// TaskCardBlock
+// -- sad path
+expectError<TaskCardBlock>({
+  type: 'task_card',
+  task_id: 'task_1',
+  title: 'Fetching weather data',
+  status: 'in_progress',
+  icon: { type: 'icon', name: 'sunny' }, // unknown icon name
+});
+// -- happy path
+expectAssignable<TaskCardBlock>({
+  type: 'task_card',
+  task_id: 'task_1',
+  title: 'Fetching weather data',
+  status: 'in_progress',
+  icon: { type: 'icon', name: 'globe' },
+  output: {
+    type: 'rich_text',
+    elements: [
+      {
+        type: 'rich_text_section',
+        elements: [{ type: 'text', text: 'Found weather data for Chicago from 2 sources' }],
+      },
+    ],
+  },
+  sources: [
+    { type: 'url', url: 'https://weather.com/', text: 'weather.com' },
+    { type: 'url', url: 'https://www.accuweather.com/', text: 'accuweather.com' },
+  ],
 });

@@ -11,6 +11,7 @@ import {
   WebhookTriggerRequestError,
 } from './errors';
 import { addAppMetadata } from './instrument';
+import { LogLevel } from './logger';
 import { rapidRetryPolicy } from './retry-policies';
 import { WebhookTrigger } from './WebhookTrigger';
 
@@ -44,6 +45,68 @@ describe('WebhookTrigger', () => {
       // biome-ignore lint/suspicious/noExplicitAny: exercising the runtime guard with invalid input
       assert.throws(() => new WebhookTrigger(undefined as any), /URL is required/);
       assert.throws(() => new WebhookTrigger(''), /URL is required/);
+    });
+
+    it('should warn when URL contains /services/', () => {
+      const warnings: string[] = [];
+      const logger = {
+        debug() {},
+        info() {},
+        warn(...msg: string[]) {
+          warnings.push(msg.join(' '));
+        },
+        error() {},
+        setLevel() {},
+        getLevel() {
+          return LogLevel.WARN;
+        },
+        setName() {},
+      };
+      new WebhookTrigger('https://hooks.slack.com/services/T000/B000/abc', { logger });
+      assert.strictEqual(warnings.length, 1);
+      assert.ok(warnings[0].includes('IncomingWebhook'));
+    });
+
+    it('should not warn when URL contains /triggers/', () => {
+      const warnings: string[] = [];
+      const logger = {
+        debug() {},
+        info() {},
+        warn(...msg: string[]) {
+          warnings.push(msg.join(' '));
+        },
+        error() {},
+        setLevel() {},
+        getLevel() {
+          return LogLevel.WARN;
+        },
+        setName() {},
+      };
+      new WebhookTrigger('https://hooks.slack.com/triggers/T000/abc', { logger });
+      assert.strictEqual(warnings.length, 0);
+    });
+
+    it('should use a given logger as-is and ignore logLevel', () => {
+      const calls: string[] = [];
+      const logger = {
+        debug() {},
+        info() {},
+        warn(...msg: string[]) {
+          calls.push(msg.join(' '));
+        },
+        error() {},
+        setLevel() {
+          calls.push('setLevel');
+        },
+        getLevel() {
+          return LogLevel.WARN;
+        },
+        setName() {
+          calls.push('setName');
+        },
+      };
+      new WebhookTrigger(url, { logger, logLevel: LogLevel.ERROR });
+      assert.deepStrictEqual(calls, ['The logLevel given to WebhookTrigger was ignored as you also gave logger']);
     });
   });
 
@@ -151,6 +214,36 @@ describe('WebhookTrigger', () => {
           assert.strictEqual(error.code, ErrorCode.HTTPError);
           assert.strictEqual(error.statusCode, 401);
           assert.deepStrictEqual(JSON.parse(error.body), { ok: false, error: 'invalid_auth' });
+        }
+        scope.done();
+      });
+    });
+
+    describe('fetch', () => {
+      it('should call the fetch function without the trigger as its receiver', async () => {
+        function receiverCheckedFetch(this: unknown): Promise<Response> {
+          if (this !== undefined && this !== globalThis) {
+            return Promise.reject(new TypeError('Illegal invocation'));
+          }
+          return Promise.resolve(Response.json({ ok: true }));
+        }
+        const trigger = new WebhookTrigger(url, { fetch: receiverCheckedFetch });
+        const result = await trigger.send({ key: 'value' });
+        assert.strictEqual(result.ok, true);
+      });
+
+      it('should reject with an HTTPError without following a redirect', async () => {
+        const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, { ok: true });
+        const scope = nock('https://hooks.slack.com')
+          .post(/triggers/)
+          .reply(302, '', { Location: 'https://elsewhere.example/' });
+        try {
+          await trigger.send({ key: 'value' });
+          assert.fail('expected rejection');
+        } catch (error) {
+          assert.ok(error instanceof WebhookTriggerHTTPError);
+          assert.strictEqual(error.statusCode, 302);
+          assert.strictEqual(redirectTarget.isDone(), false);
         }
         scope.done();
       });

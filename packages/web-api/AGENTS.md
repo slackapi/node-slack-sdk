@@ -42,13 +42,17 @@ The core Slack Web API client. Wraps every Slack API method with typed request a
 
 ## Adding a New Slack API Method
 
-This is the most common contribution. Follow these steps in order.
+This is the most common contribution. The steps below are the usual path, in order. Copy the most recent method commit (`git log --oneline --grep 'feat(web-api): add .* method'`) rather than older code. When a method doesn't fit the pattern (see [Special Cases](#special-cases)), follow its closest sibling and say why in the pull request.
+
+Everywhere a method is listed (`src/methods.ts`, `src/types/request/<namespace>.ts`, `src/types/request/index.ts` and the `test-d.ts` file), add it in sorted order by method name. Don't re-sort existing lines.
 
 ### Step 1: Look Up the API Method Documentation
 
 Reference: `https://docs.slack.dev/reference/methods/{method.name}`
 
 For example, for `chat.appendStream`: https://docs.slack.dev/reference/methods/chat.appendStream
+
+The page gives the arguments, their descriptions and the tokens and scopes the method accepts. Leave out arguments the page doesn't list. When a live response disagrees with the page, follow the live response and note the difference in the pull request.
 
 ### Step 2: Generate Response Types
 
@@ -85,6 +89,32 @@ All generated files extend `WebAPICallResult` and have all properties optional.
 
 **Note**: If the JSON sample doesn't exist yet in `java-slack-sdk`, the API method has not been added to that project yet. The maintainers need to add it there first before it can be added here.
 
+#### Generating from an unmerged `java-slack-sdk` branch
+
+The script runs `git pull origin main` in `tmp/java-slack-sdk`, so it only sees samples that have merged. To generate from a `java-slack-sdk` branch that adds the method's sample, link that checkout and run the generator directly:
+
+```bash
+mkdir -p tmp && ln -sfn <path to the java-slack-sdk checkout> tmp/java-slack-sdk
+(cd scripts && npm install && ruby ./code_generator.rb)
+npm run lint:fix
+```
+
+`tmp/`, `scripts/node_modules` and `scripts/package-lock.json` are ignored by git.
+
+#### Keeping only your response type
+
+The generator rewrites every response file, and some unrelated ones drift from the samples between runs. Keep your new `*Response.ts` and its line in `index.ts`, and restore the files you didn't mean to change:
+
+```bash
+git checkout -- $(git status --short packages/web-api/src/types/response | awk '$1=="M"{print $2}' | grep -v '/index.ts$')
+```
+
+Keep an existing response file only when your change is meant to update it. The diff to `index.ts` should be the one added export line.
+
+#### Merge order
+
+`index.ts` is rebuilt from the samples on `java-slack-sdk`'s `main`. If this package's pull request merges before the `java-slack-sdk` one that adds the sample, the next regeneration drops the export. Merge the `java-slack-sdk` pull request first, or both together, and link it from this one.
+
 ### Step 3: Add Request Argument Types
 
 File: `src/types/request/<namespace>.ts`
@@ -101,6 +131,12 @@ Create an interface/type for the method's arguments. Reuse mixins from `src/type
 | `LocaleAware`               | Optional `include_locale`                    |
 
 Also reuse namespace-specific mixins from the same file (e.g., `Channel`, `ChannelAndTS`, `AsUser` in `chat.ts`).
+
+- `admin.*` argument types live in `src/types/request/admin/<namespace>.ts`.
+- When every argument is optional, wrap the type in `OptionalArgument<...>` from `../helpers`, like `TodosListArguments`.
+- Type an argument with a fixed set of values as a union of its string values.
+- Prefer flat arguments: when the docs say "one of `file` or `url`", make both optional fields on one interface (like `AppsIconSetArguments`) rather than a union of interfaces.
+- Each `@description` is the argument's description from the docs page.
 
 **Example** — `ChatAppendStreamArguments` from `src/types/request/chat.ts`:
 
@@ -169,6 +205,8 @@ public readonly chat = {
 - `bindApiCall` — for methods with **required** arguments (most methods)
 - `bindApiCallWithOptionalArgument` — for methods where **all arguments are optional**
 
+The `@description` is the method's description from the docs page, minus any sentence about something the SDK already does for the caller. Biome's `organizeImports` sorts the import lists, so `npm run lint:fix` puts new imports in place.
+
 ### Step 6: Add Type Tests
 
 File: `test/types/methods/<namespace>.test-d.ts`
@@ -201,16 +239,64 @@ expectAssignable<Parameters<typeof web.chat.appendStream>>([
 ]);
 ```
 
+`admin.*` tests go in `test/types/methods/admin.<namespace>.test-d.ts`. The usual cases:
+
+- **Some arguments required:** sad paths for no argument, `{}`, each required argument missing, and an empty required array; a happy path that passes every argument.
+- **Every argument optional:** happy paths for no argument, `{}` and every argument; a sad path for an invalid value, such as a string outside an enum's union.
+
+Add a case only for a new shape. A method that reuses another method's argument type needs no copy of its tests.
+
+### Step 7: Add a Changeset
+
+File: `.changeset/<method-slug>.md` at the repository root (or run `npm run changeset`):
+
+```txt
+---
+"@slack/web-api": minor
+---
+
+feat(web-api): add [`chat.appendStream`](https://docs.slack.dev/reference/methods/chat.appendStream) method
+```
+
+### Step 8: Validate
+
+Build the internal packages `web-api` depends on, then run its tests. `npm test` builds the package, runs the tsd type tests and runs the unit tests:
+
+```bash
+npm run build --workspace=packages/logger
+npm run build --workspace=packages/types
+npm test --workspace=packages/web-api
+npm run lint
+```
+
+`npm run docs` rewrites `docs/english/reference/` in CI, so don't commit its output in a method pull request.
+
 ### Checklist
 
 - [ ] Looked up method docs at `https://docs.slack.dev/reference/methods/{method.name}`
-- [ ] Generated response types via `scripts/generate-web-api-types.sh` (or created manually if unavailable)
+- [ ] Generated the response type from the `java-slack-sdk` sample and kept only its file and `index.ts` line
 - [ ] Added request argument type in `src/types/request/<namespace>.ts`
 - [ ] Exported new request type from `src/types/request/index.ts`
 - [ ] Imported argument + response types in `src/methods.ts`
 - [ ] Added method binding with `bindApiCall` in appropriate namespace
 - [ ] Added sad/happy path type tests in `test/types/methods/<namespace>.test-d.ts`
+- [ ] Added a changeset in `.changeset/`
 - [ ] Verified: `npm test --workspace=packages/web-api`
+
+### Pull Requests for New Methods
+
+Open one pull request per method, titled `feat(web-api): add <method> method`, using `.github/PULL_REQUEST_TEMPLATE.md`. Link the `java-slack-sdk` pull request the response type comes from, and say that the generator ran and unrelated drift was left out. When several methods are added together, stack their pull requests in sorted method order, each based on the one before, since they edit the same lines.
+
+When you have a token with the method's scopes, call it live before opening the pull request (an Enterprise org admin's user token for `admin.*` methods): after `npm run build`, load `packages/web-api/dist/index.js` from your checkout and call the method with each argument, both forms of a list argument, pagination through `next_cursor`, and a documented error. For a method that changes data, create throwaway resources first and remove them after. A method that needs state a test workspace can't make (a `trigger_id`, a manager app) can still show its request shape: a documented error past argument validation, like `invalid_trigger_id`, means the payload was accepted. Say in the pull request what was called and what came back, without workspace names, IDs or people.
+
+### Special Cases
+
+- **List and object arguments.** `WebClient` sends any argument that isn't a string, number, boolean or binary data as a JSON string, so an array goes out as `["a","b"]`, not `a,b`. Confirm in the live check that the method accepts the JSON form, and say in the pull request if it doesn't.
+- **File uploads.** Only `Buffer` values (and streams, which are read into buffers first, like `users.setPhoto`'s `image`) are sent as `multipart/form-data`. Type a file argument as `Buffer`, like `AppsIconSetArguments`'s `file`. `files.upload` is retired and `files.uploadV2` is a helper over several methods, so neither is a pattern for a new upload method.
+- **`admin.*` and Enterprise-only methods.** Their argument types and type tests live in the `admin` files above. They take an org admin's user token, so their live check needs an Enterprise org.
+- **Tokens other than a bot token.** `TokenOverridable` gives every method an optional `token`. A method that takes a configuration token or an app-level token uses the same field, and its `@description` says which token it needs.
+- **Deprecated and retired methods.** Keep the binding and add a `@deprecated` tag that names the replacement, like `assistant.threads.setStatus`. Removing a method or argument is a breaking change that waits for a major version.
+- **A method with no `java-slack-sdk` sample yet.** Add the method and its sample there first, then generate from that branch (see [Generating from an unmerged `java-slack-sdk` branch](#generating-from-an-unmerged-java-slack-sdk-branch)). Don't write a `*Response.ts` by hand.
 
 ## Code Generation
 
@@ -229,7 +315,7 @@ npm run test:types --workspace=packages/web-api # tsd only
 ```
 
 - **Test framework**: `node:test` (built-in) with `node:assert/strict` for assertions
-- **Test runner**: `node --experimental-test-coverage --import tsx --test`
+- **Test runner**: `node --experimental-test-coverage --experimental-test-isolation=none --import tsx --test`
 - **Unit tests**: `*.test.{ts,js}` files alongside source (e.g., `src/WebClient.test.ts`)
 - **Type tests**: tsd (`*.test-d.ts` files in `test/types/`)
 - **Integration tests**: CommonJS, ESM, and TypeScript compatibility checks

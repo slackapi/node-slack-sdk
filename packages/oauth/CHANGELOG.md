@@ -1,5 +1,35 @@
 # @slack/oauth
 
+## 4.0.1
+
+### Patch Changes
+
+- 1edd7e6: fix(oauth): delete org-wide installations from `FileInstallationStore` by honoring `isEnterpriseInstall` in `deleteInstallation`, as `fetchInstallation` already does
+- Updated dependencies [acb7343]
+- Updated dependencies [6b8c465]
+- Updated dependencies [9b4f046]
+- Updated dependencies [12cff67]
+- Updated dependencies [7611ffa]
+- Updated dependencies [feb3eed]
+- Updated dependencies [b1f4041]
+- Updated dependencies [8f7bf08]
+- Updated dependencies [811120f]
+- Updated dependencies [4c162e2]
+- Updated dependencies [fd4b4a7]
+- Updated dependencies [e3b9e9e]
+- Updated dependencies [9aff56c]
+- Updated dependencies [292e0ea]
+- Updated dependencies [0c10fb6]
+- Updated dependencies [20fc181]
+- Updated dependencies [8fd532c]
+- Updated dependencies [16d168c]
+- Updated dependencies [5f4ed40]
+- Updated dependencies [b85a7ec]
+- Updated dependencies [45ec25d]
+- Updated dependencies [eec5888]
+- Updated dependencies [5e3e21c]
+  - @slack/web-api@8.7.0
+
 ## 4.0.0
 
 ### Major Changes

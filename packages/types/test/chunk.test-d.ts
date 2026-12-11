@@ -1,5 +1,5 @@
 import { expectAssignable, expectError } from 'tsd';
-import type { AnyChunk, BlocksChunk } from '../src/index';
+import type { AnyChunk, BlocksChunk, TaskUpdateChunk } from '../src/index';
 
 // BlocksChunk
 // -- sad path
@@ -30,3 +30,26 @@ expectAssignable<BlocksChunk>({
 
 // BlocksChunk is assignable to AnyChunk
 expectAssignable<AnyChunk>({ type: 'blocks', blocks: [] });
+
+// TaskUpdateChunk
+// -- sad path
+expectError<TaskUpdateChunk>({
+  type: 'task_update',
+  id: 'unique_task_id',
+  title: 'Remind Sandra how amazing she is',
+  status: 'in_progress',
+  icon: { type: 'icon', name: 'unknown' },
+}); // unknown icon name
+
+// -- happy path
+expectAssignable<TaskUpdateChunk>({
+  type: 'task_update',
+  id: 'unique_task_id',
+  title: 'Remind Sandra how amazing she is',
+  hide_title: false,
+  icon: { type: 'icon', name: 'sparkle' },
+  status: 'in_progress',
+  details: 'wow such good details',
+  output: 'amazing output here',
+  sources: [{ type: 'url', text: 'Example.com', url: 'https://example.com' }],
+});

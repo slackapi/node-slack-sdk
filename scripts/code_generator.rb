@@ -3,10 +3,46 @@
 # prerequisites
 #   npm install quicktype
 
+require 'json'
 require 'open3'
 
 index_file = __dir__ + '/../packages/web-api/src/types/response/index.ts'
 File.truncate(index_file, 0)
+
+# The java-slack-sdk sample recorder masks each ID as "<letter>00000000" and each
+# timestamp as "0000000000.000000", and the samples write each map as a key and its
+# twin with a trailing underscore, like "0000000000" and "0000000000_" or
+# "datastore" and "datastore_". quicktype reads a placeholder repeated across a
+# sample as an enum or a literal type, and reads an object with word keys as a
+# class instead of a map, so these placeholders are blanked and the keys of an
+# object whose keys are all map keys renumbered.
+module SampleNormalizer
+  PLACEHOLDER_VALUE = /\A(?:[A-Z]0{8}|0{10}\.0{6})\z/
+  PLACEHOLDER_KEY = /\A0{10}_*\z/
+
+  def self.normalize(node)
+    case node
+    when Hash
+      map = node.keys.all? { |key| map_key?(node, key) }
+      node.each_with_index.to_h do |(key, value), index|
+        [map ? format('%010d', index) : key, normalize(value)]
+      end
+    when Array
+      node.map { |value| normalize(value) }
+    when String
+      node.match?(PLACEHOLDER_VALUE) ? '' : node
+    else
+      node
+    end
+  end
+
+  def self.map_key?(node, key)
+    return true if key.match?(PLACEHOLDER_KEY)
+
+    base = key.delete_suffix('_')
+    node.key?(base) && node.key?("#{base}_")
+  end
+end
 
 class TsWriter
 
@@ -91,7 +127,7 @@ Dir.glob(__dir__ + '/../tmp/java-slack-sdk/json-logs/samples/api/*').sort.each d
 
     root_class_name << 'Response'
     typedef_filepath = __dir__ + "/../packages/web-api/src/types/response/#{root_class_name}.ts"
-    input_json = json_file.read
+    input_json = JSON.generate(SampleNormalizer.normalize(JSON.parse(json_file.read)))
     ts_writer.write(root_class_name, json_path, typedef_filepath, input_json)
     ts_writer.append_to_index(root_class_name, index_file)
   end

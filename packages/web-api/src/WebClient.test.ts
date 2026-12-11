@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import zlib from 'node:zlib';
 import type { ContextActionsBlock } from '@slack/types';
@@ -8,6 +9,8 @@ import sinon from 'sinon';
 import {
   ErrorCode,
   SlackError,
+  WebAPIFileUploadInvalidArgumentsError,
+  WebAPIFileUploadReadFileDataError,
   WebAPIHTTPError,
   WebAPIPlatformError,
   WebAPIRateLimitedError,
@@ -495,6 +498,24 @@ describe('WebClient', () => {
         assert.strictEqual(error.statusCode, 500);
         assert.ok(error.headers);
         assert.deepStrictEqual(error.body, body);
+        scope.done();
+      }
+    });
+
+    it('should fail with WebAPIHTTPError without following a redirect', async () => {
+      const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, { ok: true });
+      const scope = nock('https://slack.com')
+        .post('/api/method')
+        .reply(302, '', { Location: 'https://elsewhere.example/' });
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      try {
+        await client.apiCall('method');
+        assert.fail('expected error to be thrown');
+      } catch (error) {
+        assert.ok(error instanceof WebAPIHTTPError);
+        assert.strictEqual(error.statusCode, 302);
+        assert.strictEqual(error.headers.location, 'https://elsewhere.example/');
+        assert.strictEqual(redirectTarget.isDone(), false);
         scope.done();
       }
     });
@@ -1065,6 +1086,60 @@ describe('WebClient', () => {
       assert.strictEqual(resp.ok, true);
       scope.done();
     });
+    it('retries a request whose response body is interrupted', async () => {
+      let attempts = 0;
+      const flakyFetch: FetchFunction = async () => {
+        attempts += 1;
+        return attempts === 1 ? responseInterruptedMidBody() : new Response(JSON.stringify({ ok: true }));
+      };
+      const client = new WebClient(token, { fetch: flakyFetch, retryConfig: rapidRetryPolicy });
+      const resp = await client.apiCall('method');
+      assert.strictEqual(resp.ok, true);
+      assert.strictEqual(attempts, 2);
+    });
+    it('retries a request whose gzip response body is interrupted', async () => {
+      const fileData = [{ date: '2024-01-01', user_id: 'U123', messages_posted: 5 }];
+      const gzipped = zlib.gzipSync(Buffer.from(JSON.stringify(fileData[0])));
+      let attempts = 0;
+      const flakyFetch: FetchFunction = async () => {
+        attempts += 1;
+        return attempts === 1
+          ? responseInterruptedMidBody('application/gzip')
+          : new Response(gzipped, { headers: { 'content-type': 'application/gzip' } });
+      };
+      const client = new WebClient(token, { fetch: flakyFetch, retryConfig: rapidRetryPolicy });
+      const resp = await client.apiCall('admin.analytics.getFile', { type: 'member' });
+      assert.deepStrictEqual(resp.file_data, fileData);
+      assert.strictEqual(attempts, 2);
+    });
+    it('does not retry a request whose response body is not JSON', async () => {
+      const scope = nock('https://slack.com').post('/api/admin.analytics.getFile').reply(200, 'not json');
+      const client = new WebClient(token, { retryConfig: rapidRetryPolicy });
+      try {
+        await client.apiCall('admin.analytics.getFile', { type: 'member' });
+        assert.fail('expected error to be thrown');
+      } catch (error) {
+        assert.ok(error instanceof WebAPIPlatformError);
+        assert.strictEqual(error.data.error, 'not json');
+      }
+      scope.done();
+    });
+    it('should produce a WebAPIRequestError with original when the response body is interrupted', async () => {
+      const client = new WebClient(token, {
+        fetch: async () => responseInterruptedMidBody(),
+        retryConfig: { retries: 0 },
+      });
+      try {
+        await client.apiCall('method');
+        assert.fail('expected error to be thrown');
+      } catch (error) {
+        assert.ok(error instanceof WebAPIRequestError);
+        assert.strictEqual(error.code, ErrorCode.RequestError);
+        assert.ok(error.original instanceof TypeError);
+        assert.strictEqual(error.original.message, 'terminated');
+        assert.strictEqual(error.cause, error.original);
+      }
+    });
   });
 
   describe('has rate limit handling', () => {
@@ -1185,6 +1260,42 @@ describe('WebClient', () => {
       const client = new WebClient(token, { fetch: customFetch, retryConfig: { retries: 0 } });
       await client.apiCall('method');
       assert.ok(fetchCalled);
+    });
+
+    it('should call the fetch function without the WebClient as its `this`', async () => {
+      let receivedThis: unknown = 'not called';
+      const strictFetch = async function (this: unknown): Promise<Response> {
+        receivedThis = this;
+        if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: strictFetch as FetchFunction, retryConfig: { retries: 0 } });
+      await client.apiCall('method');
+      assert.ok(receivedThis === undefined || receivedThis === globalThis);
+    });
+  });
+
+  describe('readable stream arguments', () => {
+    it('should send a readable stream as a multipart file part', async () => {
+      let sentBody: unknown;
+      const customFetch: FetchFunction = async (_url, init) => {
+        sentBody = init?.body;
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: customFetch, retryConfig: { retries: 0 } });
+      await client.users.setPhoto({ image: fs.createReadStream('./test/fixtures/test-png.png') });
+
+      assert.ok(sentBody instanceof FormData, 'stream arguments must be sent as multipart/form-data');
+      const part = sentBody.get('image');
+      assert.ok(part instanceof Blob, 'stream argument must be sent as a file part');
+      assert.equal((part as File).name, 'test-png.png');
+      assert.deepEqual(Buffer.from(await part.arrayBuffer()), fs.readFileSync('./test/fixtures/test-png.png'));
     });
   });
 
@@ -1464,6 +1575,31 @@ describe('WebClient', () => {
       } catch (error) {
         assert.strictEqual((error as Error).message, 'failed to stop stream: stream state is completed');
       }
+      scope.done();
+    });
+    it('sends the token given to chatStream with every request', async () => {
+      const authorizations: string[] = [];
+      const scope = nock('https://slack.com')
+        .matchHeader('authorization', (value) => {
+          authorizations.push(value);
+          return true;
+        })
+        .post('/api/chat.startStream')
+        .reply(200, { ok: true, ts: '123.123' })
+        .post('/api/chat.appendStream')
+        .reply(200, { ok: true })
+        .post('/api/chat.stopStream')
+        .reply(200, { ok: true });
+      const streamer = new WebClient(token).chatStream({
+        token: 'xoxb-stream',
+        buffer_size: 1,
+        channel: 'C0123456789',
+        thread_ts: '123.000',
+      });
+      await streamer.append({ markdown_text: 'hello' });
+      await streamer.append({ markdown_text: 'world' });
+      await streamer.stop();
+      assert.deepStrictEqual([...new Set(authorizations)], ['Bearer xoxb-stream']);
       scope.done();
     });
     it('flushes chunks without buffered markdown_text', async () => {
@@ -1822,6 +1958,41 @@ describe('WebClient', () => {
       const res = await client.getAllFileUploads(entryWithFileUploadsAndSingleFile);
       assert.strictEqual(res.length, 5);
     });
+    it('rejects when a file_uploads stream errors while the top level file is read', async () => {
+      const slowFile = new Readable({ read() {} });
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const options = {
+        file: slowFile,
+        filename: 'slow.txt',
+        channel_id: 'C1234',
+        file_uploads: [{ file: missingFile, filename: 'missing.txt' }],
+      };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), (err: unknown) => {
+        assert.ok(err instanceof WebAPIFileUploadReadFileDataError);
+        assert.strictEqual((err.cause as NodeJS.ErrnoException).code, 'ENOENT');
+        return true;
+      });
+    });
+    it('rejects a file_uploads entry with a top-level-only channel_id without crashing on its unread stream', async () => {
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const options = {
+        channel_id: 'C1234',
+        file_uploads: [{ file: missingFile, filename: 'missing.txt', channel_id: 'C1234' }],
+      };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), WebAPIFileUploadInvalidArgumentsError);
+      await closed;
+    });
+    it('rejects invalid top level channels without crashing on the unread file stream', async () => {
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const options = { file: missingFile, filename: 'missing.txt', channels: 'C1234,C5678' };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), WebAPIFileUploadInvalidArgumentsError);
+      await closed;
+    });
     it('handles multiple files with a single channel_id, initial_comment and/or thread_ts', async () => {
       const validPattern = {
         initial_comment: 'Here are the files!',
@@ -2050,4 +2221,14 @@ function parseUserAgentIntoMetadata(userAgent: string) {
     },
     {} as Record<string, string | undefined>,
   );
+}
+
+function responseInterruptedMidBody(contentType = 'application/json'): Response {
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode('{"ok":'));
+      controller.error(new TypeError('terminated'));
+    },
+  });
+  return new Response(body, { status: 200, headers: { 'content-type': contentType } });
 }
