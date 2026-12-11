@@ -262,7 +262,7 @@ export class WebClient extends Methods {
    * @param options - arguments for the Web API method
    */
   public async apiCall(method: string, options: Record<string, unknown> = {}): Promise<WebAPICallResult> {
-    this.logger.debug(`apiCall('${isSecretUrl(method) ? '[[REDACTED]]' : method}') start`);
+    this.logger.debug(`apiCall('${redactUrl(method)}') start`);
 
     warnDeprecations(method, this.logger);
     warnIfFallbackIsMissing(method, this.logger, options);
@@ -324,7 +324,7 @@ export class WebClient extends Methods {
     if ('ok' in result && result.ok === false) {
       throw new WebAPIPlatformError(result as WebAPICallResult & { error: string });
     }
-    this.logger.debug(`apiCall('${isSecretUrl(method) ? '[[REDACTED]]' : method}') end`);
+    this.logger.debug(`apiCall('${redactUrl(method)}') end`);
     return result;
   }
 
@@ -614,7 +614,7 @@ export class WebClient extends Methods {
           body.token = undefined;
         }
 
-        this.logger.debug(`http request url: ${isSecretUrl(url) ? '[[REDACTED]]' : url}`);
+        this.logger.debug(`http request url: ${redactUrl(url)}`);
         this.logger.debug(`http request body: ${JSON.stringify(redact(body))}`);
 
         const { serializedBody, contentHeaders } = this.serializeBody(body);
@@ -654,12 +654,12 @@ export class WebClient extends Methods {
               // resume the request queue and throw a non-abort error to signal a retry
               this.requestQueue.start();
               // TODO: We may want to have more detailed info such as team_id, params except tokens, and so on.
-              throw new Error(`A rate limit was exceeded (url: ${url}, retry-after: ${retrySec})`);
+              throw new Error(`A rate limit was exceeded (url: ${redactUrl(url)}, retry-after: ${retrySec})`);
             }
             // TODO: turn this into some CodedError
             throw new AbortError(
               new Error(
-                `Retry header did not contain a valid timeout (url: ${url}, retry-after header: ${response.headers.get('retry-after')})`,
+                `Retry header did not contain a valid timeout (url: ${redactUrl(url)}, retry-after header: ${response.headers.get('retry-after')})`,
               ),
             );
           }
@@ -1016,4 +1016,13 @@ function redact(body: object): Record<string, unknown> {
     }
     return accumulator;
   }, initialValue);
+}
+
+/**
+ * Replaces a URL that carries its own secret with a placeholder, so it can be logged or included in an error
+ * @param url
+ * @returns
+ */
+function redactUrl(url: string): string {
+  return isSecretUrl(url) ? '[[REDACTED]]' : url;
 }

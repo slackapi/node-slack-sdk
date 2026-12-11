@@ -221,6 +221,40 @@ describe('WebClient', () => {
       );
     });
 
+    it('should redact absolute webhook request URLs in rate limit warnings', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-rate-limit-path')
+        .reply(429, {}, { 'retry-after': '0' });
+      const client = new WebClient(undefined, { logger, retryConfig: { retries: 0 } });
+      await assert.rejects(
+        client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-rate-limit-path'),
+        (err: Error) => !err.message.includes('secret-rate-limit-path'),
+      );
+      scope.done();
+
+      const warnCalls = (logger.warn as sinon.SinonStub).getCalls();
+      assert.ok(
+        warnCalls.some((call) => call.args.join(' ').includes('A rate limit was exceeded (url: [[REDACTED]]')),
+        'expected the rate limit warning to redact the webhook url',
+      );
+      assert.ok(
+        warnCalls.every((call) => !call.args.join(' ').includes('secret-rate-limit-path')),
+        'expected raw webhook request url to not appear in any warning',
+      );
+    });
+
+    it('should redact absolute webhook request URLs in rate limit errors without a valid retry-after header', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-rate-limit-path')
+        .reply(429, {}, { 'retry-after': 'notanumber' });
+      const client = new WebClient(undefined, { logger });
+      await assert.rejects(
+        client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-rate-limit-path'),
+        (err: Error) => err.message.includes('url: [[REDACTED]]') && !err.message.includes('secret-rate-limit-path'),
+      );
+      scope.done();
+    });
+
     it('should redact tokens in API response bodies in debug logs', async () => {
       const scope = nock('https://slack.com')
         .post('/api/oauth.v2.access')
