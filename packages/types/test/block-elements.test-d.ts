@@ -4,6 +4,7 @@ import type {
   RichTextAttachmentMention,
   RichTextBlock,
   RichTextCanvas,
+  RichTextCanvasUserMention,
   RichTextInput,
   WorkflowButton,
 } from '../src/index';
@@ -88,6 +89,35 @@ expectAssignable<RichTextCanvas>({
   text: 'Project plan',
   url: 'https://example.slack.com/docs/T123ABC456/F123ABC456',
   is_skill_invocation: false,
+});
+
+// RichTextCanvasUserMention
+// -- sad path
+expectError<RichTextCanvasUserMention>({ type: 'canvas_user_mention' }); // missing required user_id
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_section', elements: [{ type: 'canvas_user_mention', user_id: 'U123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_quote', elements: [{ type: 'canvas_user_mention', user_id: 'U123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [{ type: 'rich_text_section', elements: [{ type: 'canvas_user_mention', user_id: 'U123ABC456' }] }],
+    },
+  ],
+});
+expectAssignable<RichTextCanvasUserMention>({
+  type: 'canvas_user_mention',
+  user_id: 'U123ABC456',
+  thread_id: '1712345678.123456',
+  style: { bold: true },
 });
 
 // RichTextInput — happy paths
