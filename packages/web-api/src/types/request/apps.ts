@@ -30,6 +30,9 @@ export interface AppsCollaboratorsAddArguments extends AppID, TokenOverridable {
   user_id: string;
 }
 
+// https://docs.slack.dev/reference/methods/apps.collaborators.list
+export interface AppsCollaboratorsListArguments extends AppID, TokenOverridable, CursorPaginationEnabled {}
+
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
 
