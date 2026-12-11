@@ -142,6 +142,20 @@ web.apps.connectManager({ app_id: 'A12345' }).then((response) => {
 expectAssignable<Parameters<typeof web.apps.connections.open>>([{}]); // all optional args
 expectAssignable<Parameters<typeof web.apps.connections.open>>([]); // no arg is fine
 
+// apps.disconnectManager
+// -- sad path
+expectError(web.apps.disconnectManager());
+expectError(web.apps.disconnectManager({}));
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.disconnectManager>>([
+  {
+    app_id: 'A12345',
+  },
+]);
+web.apps.disconnectManager({ app_id: 'A12345' }).then((response) => {
+  expectType<boolean>(response.ok);
+});
+
 // apps.event.authorizations.list
 // -- sad path
 expectError(web.apps.event.authorizations.list()); // lacking argument
