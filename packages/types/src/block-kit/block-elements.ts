@@ -1315,6 +1315,11 @@ export interface RichTextPreformatted extends RichTextBorderable {
    * @description An array of either {@link RichTextLink} or {@link RichTextText} comprising the preformatted text.
    */
   elements: (RichTextText | RichTextLink)[];
+  /**
+   * @description The language of the code block, used for syntax highlighting (e.g., `"python"`, `"javascript"`,
+   * `"json"`).
+   */
+  language?: string;
 }
 
 /**
