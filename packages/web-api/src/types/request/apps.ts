@@ -31,7 +31,16 @@ export interface AppsCollaboratorsAddArguments extends AppID, TokenOverridable {
 }
 
 // https://docs.slack.dev/reference/methods/apps.collaborators.list
-export interface AppsCollaboratorsListArguments extends AppID, TokenOverridable, CursorPaginationEnabled {}
+export interface AppsCollaboratorsListArguments extends AppID, TokenOverridable {
+  /**
+   * @description Set `cursor` to `next_cursor` returned by the previous call to list items in the next page.
+   */
+  cursor?: string;
+  /**
+   * @description The maximum number of items to return. Must be between 1 - 1000 both inclusive. Default is `100`.
+   */
+  limit?: number;
+}
 
 // https://docs.slack.dev/reference/methods/apps.collaborators.remove
 export interface AppsCollaboratorsRemoveArguments extends AppID, TokenOverridable {
