@@ -800,6 +800,65 @@ export interface WorkflowButton extends Actionable, Confirmable {
 }
 
 /**
+ * @description Renders as a rich app attachment or entity reference.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/attachment-mention-element Attachment mention element reference}.
+ */
+export interface RichTextAttachmentMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "attachment_mention".
+   */
+  type: 'attachment_mention';
+  /**
+   * @description The URL of the app attachment or entity to reference.
+   */
+  url: string;
+  /**
+   * @description Fallback text if attachment not found.
+   */
+  text?: string;
+  /**
+   * @description The app ID that produced the unfurl. Used to fetch the app's profile for use in rendering.
+   */
+  app_id?: string;
+  /**
+   * @description The Work Object entity ID when the attachment is a Work Object.
+   */
+  entity_id?: string;
+  /**
+   * @description An optional override of the icon URL. This will typically be used for adding the Work Object product
+   * icon, which can be different from the app's icon.
+   */
+  icon_url?: string;
+  /**
+   * @description The encoded channel ID where this attachment lives.
+   */
+  channel_id?: string;
+  /**
+   * @description The encoded message timestamp where this attachment lives.
+   */
+  ts?: string;
+  /**
+   * @description Whether the work object supports full size preview.
+   */
+  full_size_preview_enabled?: boolean;
+  /**
+   * @description An optional icon name identifier for the attachment (e.g., sf-account, sf-record, sf-list for
+   * Salesforce attachments).
+   */
+  icon_name?: string;
+  /**
+   * @description An optional type identifier for the referenced object (e.g., list_view, record for Salesforce
+   * attachments).
+   */
+  reference_object_type?: string;
+  /**
+   * @description The product name for the Work Object (e.g., Google Docs, Google Sheets). Used to determine
+   * per-product click behavior preferences when the attachment is not available.
+   */
+  product_name?: string;
+}
+
+/**
  * @description A broadcast mention element for use in a rich text message.
  */
 export interface RichTextBroadcastMention extends RichTextStyleable {
@@ -1030,6 +1089,7 @@ export interface RichTextUsergroupMention extends RichTextStyleable {
  * @description Union of rich text sub-elements for use within rich text blocks.
  */
 export type RichTextElement =
+  | RichTextAttachmentMention
   | RichTextBroadcastMention
   | RichTextCanvas
   | RichTextColor

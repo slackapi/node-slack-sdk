@@ -1,5 +1,59 @@
 import { expectAssignable, expectError } from 'tsd';
-import type { Button, RichTextBlock, RichTextCanvas, RichTextInput, WorkflowButton } from '../src/index';
+import type {
+  Button,
+  RichTextAttachmentMention,
+  RichTextBlock,
+  RichTextCanvas,
+  RichTextInput,
+  WorkflowButton,
+} from '../src/index';
+
+// RichTextAttachmentMention
+// -- sad path
+expectError<RichTextAttachmentMention>({ type: 'attachment_mention' }); // missing required url
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    { type: 'rich_text_section', elements: [{ type: 'attachment_mention', url: 'https://example.com/attachment' }] },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    { type: 'rich_text_quote', elements: [{ type: 'attachment_mention', url: 'https://example.com/attachment' }] },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [{ type: 'attachment_mention', url: 'https://example.com/attachment' }],
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextAttachmentMention>({
+  type: 'attachment_mention',
+  url: 'https://example.com/attachment',
+  text: 'Example attachment',
+  app_id: 'A123ABC456',
+  entity_id: 'E123ABC456',
+  icon_url: 'https://example.com/icon.png',
+  channel_id: 'C123ABC456',
+  ts: '1712345678.123456',
+  full_size_preview_enabled: true,
+  icon_name: 'sf-record',
+  reference_object_type: 'record',
+  product_name: 'Google Docs',
+  style: { bold: true },
+});
 
 // RichTextCanvas
 // -- sad path
