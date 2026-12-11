@@ -431,6 +431,12 @@ interface ManifestSettings {
   /** @description A boolean that specifies whether or not {@link https://docs.slack.dev/ai/slack-mcp-server/developing MCP} is enabled for the app. */
   is_mcp_enabled?: boolean;
   /**
+   * @description A subgroup of settings that describe how a
+   * {@link https://docs.slack.dev/app-management/add-to-slack managed app} installs. Only the manager app can set them,
+   * with its user or bot token, and the app's users can't change or remove them.
+   */
+  managed_app_settings?: ManifestManagedAppSettings;
+  /**
    * @description A boolean that specifies whether or not
    * {@link https://docs.slack.dev/enterprise/organization-ready-apps organization-wide deployment} is enabled. Must be
    * `true` if the manifest includes `functions`, `workflows`, `datastores`, `types`, `outgoing_domains`, or `events`. It
@@ -510,6 +516,22 @@ interface ManifestInteractivity {
    * length is 3500 characters.
    */
   request_url?: string; // can be absent when enabling Socket Mode
+}
+
+interface ManifestManagedAppSettings {
+  /**
+   * @description A string containing the full `https` URL of the managed app's page on the platform that manages it.
+   * Slack shows it on the app's settings banner and app card, to send users back to that platform.
+   */
+  external_app_management_url?: string;
+  /**
+   * @description A boolean that specifies whether or not the managed app's install buttons are hidden on its app
+   * settings page. When `true`, Slack also hides the app's tokens and credentials and makes its redirect URLs
+   * read-only. Refer to
+   * {@link https://docs.slack.dev/app-management/add-to-slack/technical-considerations#managed-app-settings managed app settings}
+   * for details.
+   */
+  is_install_from_slack_disabled?: boolean;
 }
 
 interface ManifestSiwsLinks {
