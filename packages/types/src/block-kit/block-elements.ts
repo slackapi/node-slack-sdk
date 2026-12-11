@@ -912,6 +912,25 @@ export interface RichTextCanvas extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as an inline preview of a message inside a canvas message.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element Canvas message unfurl element reference}.
+ */
+export interface RichTextCanvasMessageUnfurl extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "canvas_message_unfurl".
+   */
+  type: 'canvas_message_unfurl';
+  /**
+   * @description The timestamp of the root message.
+   */
+  root_message_ts: string;
+  /**
+   * @description The channel the root message was posted in.
+   */
+  root_message_channel: string;
+}
+
+/**
  * @description Renders as a user mention in canvas content.
  * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element Canvas user mention element reference}.
  */
@@ -1146,6 +1165,7 @@ export type RichTextElement =
   | RichTextAttachmentMention
   | RichTextBroadcastMention
   | RichTextCanvas
+  | RichTextCanvasMessageUnfurl
   | RichTextCanvasUserMention
   | RichTextColor
   | RichTextChannelMention

@@ -4,6 +4,7 @@ import type {
   RichTextAttachmentMention,
   RichTextBlock,
   RichTextCanvas,
+  RichTextCanvasMessageUnfurl,
   RichTextCanvasUserMention,
   RichTextInput,
   RichTextMessageMention,
@@ -90,6 +91,53 @@ expectAssignable<RichTextCanvas>({
   text: 'Project plan',
   url: 'https://example.slack.com/docs/T123ABC456/F123ABC456',
   is_skill_invocation: false,
+});
+
+// RichTextCanvasMessageUnfurl
+// -- sad path
+expectError<RichTextCanvasMessageUnfurl>({ type: 'canvas_message_unfurl', root_message_channel: 'CABCDEFGHI' }); // missing required root_message_ts
+expectError<RichTextCanvasMessageUnfurl>({ type: 'canvas_message_unfurl', root_message_ts: '1783613573' }); // missing required root_message_channel
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [{ type: 'canvas_message_unfurl', root_message_ts: '1783613573', root_message_channel: 'CABCDEFGHI' }],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_quote',
+      elements: [{ type: 'canvas_message_unfurl', root_message_ts: '1783613573', root_message_channel: 'CABCDEFGHI' }],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            { type: 'canvas_message_unfurl', root_message_ts: '1783613573', root_message_channel: 'CABCDEFGHI' },
+          ],
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextCanvasMessageUnfurl>({
+  type: 'canvas_message_unfurl',
+  root_message_ts: '1783613573',
+  root_message_channel: 'CABCDEFGHI',
+  style: { bold: true },
 });
 
 // RichTextCanvasUserMention
