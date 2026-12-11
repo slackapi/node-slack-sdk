@@ -145,6 +145,33 @@ describe('WebClient', () => {
       );
     });
 
+    it('should redact GovSlack incoming webhook URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack-gov.com')
+        .post('/api/oauth.v2.access')
+        .reply(200, {
+          ok: true,
+          incoming_webhook: {
+            url: 'https://hooks.slack-gov.com/services/T12345/B12345/secret-gov-webhook-path',
+          },
+        });
+      const client = new WebClient(undefined, {
+        logLevel: LogLevel.DEBUG,
+        logger,
+        slackApiUrl: 'https://slack-gov.com/api/',
+      });
+      await client.apiCall('oauth.v2.access', { code: 'test-code' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected GovSlack webhook url to be redacted');
+      assert.ok(
+        !resultLog.args[0].includes('secret-gov-webhook-path'),
+        'expected raw GovSlack webhook url to not appear in logs',
+      );
+    });
+
     it('should redact WebSocket URLs in API response bodies in debug logs', async () => {
       const scope = nock('https://slack.com')
         .post('/api/apps.connections.open')
@@ -158,6 +185,22 @@ describe('WebClient', () => {
       assert.ok(resultLog, 'expected a debug log for the http request result');
       assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected websocket url to be redacted');
       assert.ok(!resultLog.args[0].includes('secret-ticket'), 'expected raw websocket ticket to not appear in logs');
+    });
+
+    it('should redact webhook URLs in API request bodies in debug logs', async () => {
+      const scope = nock('https://slack.com').post('/api/chat.postMessage').reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('chat.postMessage', {
+        channel: 'C12345',
+        response_url: 'https://hooks.slack.com/actions/T12345/12345/secret-response-path',
+      });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const bodyLog = debugCalls.find((call) => call.args[0].includes('http request body'));
+      assert.ok(bodyLog, 'expected a debug log for the http request body');
+      assert.ok(bodyLog.args[0].includes('"response_url":"[[REDACTED]]"'), 'expected response_url to be redacted');
+      assert.ok(!bodyLog.args[0].includes('secret-response-path'), 'expected raw response_url to not appear in logs');
     });
 
     it('should redact tokens in API response bodies in debug logs', async () => {
