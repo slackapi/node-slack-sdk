@@ -1,4 +1,4 @@
-export default function defaultRenderHtmlForInstallPath(addToSlackUrl: string): string {
+export function defaultRenderHtmlForInstallPath(addToSlackUrl: string): string {
   return `<html>
 <head>
 <link rel="icon" href="data:,">
@@ -16,3 +16,5 @@ body {
 </body>
 </html>`;
 }
+
+export default defaultRenderHtmlForInstallPath;

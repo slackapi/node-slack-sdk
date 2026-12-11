@@ -23,7 +23,7 @@ export {
   defaultCallbackSuccess,
 } from './callback-options';
 // Callback handlers for the `/slack/install` path
-export { default as defaultRenderHtmlForInstallPath } from './default-render-html-for-install-path';
+export { defaultRenderHtmlForInstallPath } from './default-render-html-for-install-path';
 export { InstallPathOptions } from './install-path-options';
 
 // InstallationStore and StateStore interfaces

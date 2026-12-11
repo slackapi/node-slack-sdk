@@ -8,7 +8,7 @@ interface DevDatabase {
 }
 
 // Default Install Store. Should only be used for development
-export default class MemoryInstallationStore implements InstallationStore {
+export class MemoryInstallationStore implements InstallationStore {
   public devDB: DevDatabase = {};
 
   public async storeInstallation(installation: Installation, logger?: Logger): Promise<void> {
@@ -85,3 +85,5 @@ export default class MemoryInstallationStore implements InstallationStore {
     }
   }
 }
+
+export default MemoryInstallationStore;

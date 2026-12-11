@@ -11,7 +11,7 @@ export interface FileInstallationOptions {
   clientId?: string;
 }
 
-export default class FileInstallationStore implements InstallationStore {
+export class FileInstallationStore implements InstallationStore {
   private baseDir: string;
 
   private historicalDataEnabled: boolean;
@@ -143,3 +143,5 @@ function writeToFile(filePath: string, data: string): void {
 function deleteFile(filePath: string): void {
   fs.unlinkSync(path.resolve(filePath));
 }
+
+export default FileInstallationStore;
