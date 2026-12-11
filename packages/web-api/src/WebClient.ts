@@ -969,7 +969,10 @@ export function buildThreadTsWarningMessage(method: string): string {
  * @returns
  */
 function isSecretUrl(value: unknown): boolean {
-  return typeof value === 'string' && /^(https:\/\/hooks\.slack(-gov)?\.com\/|wss:\/\/)/.test(value);
+  return (
+    typeof value === 'string' &&
+    ['https://hooks.slack.com/', 'https://hooks.slack-gov.com/', 'wss://'].some((prefix) => value.startsWith(prefix))
+  );
 }
 
 /**
