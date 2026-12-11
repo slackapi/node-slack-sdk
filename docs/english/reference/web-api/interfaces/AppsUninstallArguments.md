@@ -2,7 +2,7 @@
 
 # Interface: AppsUninstallArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:134](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L134)
+Defined in: [packages/web-api/src/types/request/apps.ts:139](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L139)
 
 ## Extends
 

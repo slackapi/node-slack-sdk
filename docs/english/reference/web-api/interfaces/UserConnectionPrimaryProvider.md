@@ -2,7 +2,11 @@
 
 # Interface: UserConnectionPrimaryProvider
 
-Defined in: [packages/web-api/src/types/request/apps.ts:76](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L76)
+Defined in: [packages/web-api/src/types/request/apps.ts:95](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L95)
+
+## Extends
+
+- `Omit`\<[`AuthProviderBlock`](AuthProviderBlock.md), `"type"` \| `"block_id"` \| `"fallback"`\>
 
 ## Properties
 
@@ -12,11 +16,19 @@ Defined in: [packages/web-api/src/types/request/apps.ts:76](https://github.com/s
 accessory?: Overflow;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:102](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L102)
+Defined in: packages/types/dist/block-kit/blocks.d.ts:132
 
 #### Description
 
-Overflow menu shown when connected (e.g., Disconnect, Re-authenticate).
+Overflow menu shown when connected (e.g., Switch accounts). Slack adds **Disconnect** as its first
+option, so up to four of your own options are shown. Picking **Disconnect** arrives on this overflow's `action_id`
+with a `selected_option.value` of `auth_provider_disconnect` and no provider `value`. Options of your own that use
+that value are dropped. Don't use `auth_provider_connect` or `auth_provider_disconnect` as the overflow's
+`action_id`.
+
+#### Inherited from
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`accessory`](AuthProviderBlock.md#accessory)
 
 ***
 
@@ -26,11 +38,18 @@ Overflow menu shown when connected (e.g., Disconnect, Re-authenticate).
 auth_url?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:94](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L94)
+Defined in: packages/types/dist/block-kit/blocks.d.ts:106
 
 #### Description
 
-OAuth redirect URL opened when the user clicks **Connect**. Must be HTTPs format.
+OAuth redirect URL opened when the user clicks **Connect**. Must be HTTPs format on a host listed in
+`features.user_connections.auth_hosts`, or
+[localhost while you develop](https://docs.slack.dev/authentication/standardized-auth#local-development).
+Maximum 3,000 characters.
+
+#### Inherited from
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`auth_url`](AuthProviderBlock.md#auth_url)
 
 ***
 
@@ -40,11 +59,16 @@ OAuth redirect URL opened when the user clicks **Connect**. Must be HTTPs format
 connected_context?: PlainTextElement;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:100](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L100)
+Defined in: [packages/web-api/src/types/request/apps.ts:107](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L107)
 
 #### Description
 
-Additional context about the connection (e.g., org or workspace name).
+Additional context about the connection, such as an org, tenant, or workspace name. Maximum 75
+characters.
+
+#### Overrides
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`connected_context`](AuthProviderBlock.md#connected_context)
 
 ***
 
@@ -54,11 +78,15 @@ Additional context about the connection (e.g., org or workspace name).
 connected_identity?: PlainTextElement;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:98](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L98)
+Defined in: [packages/web-api/src/types/request/apps.ts:102](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L102)
 
 #### Description
 
-Display name of the connected account, shown when `is_connected` is `true`.
+Display name of the connected account, shown when `is_connected` is `true`. Maximum 75 characters.
+
+#### Overrides
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`connected_identity`](AuthProviderBlock.md#connected_identity)
 
 ***
 
@@ -68,11 +96,16 @@ Display name of the connected account, shown when `is_connected` is `true`.
 description?: PlainTextElement;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:90](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L90)
+Defined in: packages/types/dist/block-kit/blocks.d.ts:94
 
 #### Description
 
-Brief description of what this connection enables.
+Brief description of what this connection enables. Shown only while the user isn't connected.
+Maximum 150 characters.
+
+#### Inherited from
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`description`](AuthProviderBlock.md#description)
 
 ***
 
@@ -82,11 +115,18 @@ Brief description of what this connection enables.
 disconnect_url?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:96](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L96)
+Defined in: packages/types/dist/block-kit/blocks.d.ts:113
 
 #### Description
 
-URL opened when the user clicks **Disconnect**. Must be HTTPs format on a registered auth host.
+URL opened when the user clicks **Disconnect**. Must be HTTPs format on a host listed in
+`features.user_connections.auth_hosts`, or
+[localhost while you develop](https://docs.slack.dev/authentication/standardized-auth#local-development).
+Maximum 3,000 characters.
+
+#### Inherited from
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`disconnect_url`](AuthProviderBlock.md#disconnect_url)
 
 ***
 
@@ -96,11 +136,16 @@ URL opened when the user clicks **Disconnect**. Must be HTTPs format on a regist
 icon_url?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:92](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L92)
+Defined in: packages/types/dist/block-kit/blocks.d.ts:99
 
 #### Description
 
-URL for the provider icon image. Must be HTTPs format. Falls back to the app's avatar when absent.
+URL for the provider icon image. Must be HTTPs format. Falls back to the app's avatar when absent. If
+the image fails to load, Slack shows a default icon. Maximum 3,000 characters.
+
+#### Inherited from
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`icon_url`](AuthProviderBlock.md#icon_url)
 
 ***
 
@@ -110,12 +155,16 @@ URL for the provider icon image. Must be HTTPs format. Falls back to the app's a
 is_connected: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:88](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L88)
+Defined in: [packages/web-api/src/types/request/apps.ts:100](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L100)
 
 #### Description
 
 Whether this provider is currently connected or disconnected. Slack records this state for the user,
-so an omitted value would be indistinguishable from an explicit `false` and silently mark the user disconnected.
+so an omitted value is rejected with `invalid_arguments` instead of defaulting to `false`.
+
+#### Overrides
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`is_connected`](AuthProviderBlock.md#is_connected)
 
 ***
 
@@ -125,11 +174,15 @@ so an omitted value would be indistinguishable from an explicit `false` and sile
 name: PlainTextElement;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:83](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L83)
+Defined in: packages/types/dist/block-kit/blocks.d.ts:84
 
 #### Description
 
-Human-readable name of the provider.
+Human-readable name of the provider. Maximum 75 characters.
+
+#### Inherited from
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`name`](AuthProviderBlock.md#name)
 
 ***
 
@@ -139,9 +192,15 @@ Human-readable name of the provider.
 value: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:81](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L81)
+Defined in: packages/types/dist/block-kit/blocks.d.ts:80
 
 #### Description
 
-Unique identifier for this provider within the app. Included in interaction payloads and used to
-derive the connect button `action_id` (`auth_provider_connect_<value>`).
+Unique identifier for this provider within the app. Sent as the `value` of the **Connect** button and
+the standalone **Disconnect** button in interaction payloads, which identifies the provider. Their `action_id`s are
+always `auth_provider_connect` and `auth_provider_disconnect`. A **Disconnect** folded into your `accessory`
+overflow menu arrives on that overflow's `action_id` instead. Maximum 150 characters.
+
+#### Inherited from
+
+[`AuthProviderBlock`](AuthProviderBlock.md).[`value`](AuthProviderBlock.md#value)

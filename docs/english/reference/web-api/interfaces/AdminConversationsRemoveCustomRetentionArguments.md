@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsRemoveCustomRetentionArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:133](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L133)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:173](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L173)
 
 ## Extends
 

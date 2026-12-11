@@ -2,7 +2,7 @@
 
 # Interface: SlackFileImageObject
 
-Defined in: [block-kit/composition-objects.ts:249](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L249)
+Defined in: [block-kit/composition-objects.ts:271](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L271)
 
 ## Description
 
@@ -16,7 +16,7 @@ Object for image which contains a slack_file.
 slack_file: SlackFile;
 ```
 
-Defined in: [block-kit/composition-objects.ts:253](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L253)
+Defined in: [block-kit/composition-objects.ts:275](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L275)
 
 #### Description
 

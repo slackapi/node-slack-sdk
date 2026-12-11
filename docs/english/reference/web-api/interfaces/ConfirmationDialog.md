@@ -2,7 +2,7 @@
 
 # Interface: ConfirmationDialog
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:46
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:47
 
 ## Description
 
@@ -24,7 +24,7 @@ Defines a dialog that adds a confirmation step to interactive elements.
 confirm?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:29
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:30
 
 #### Description
 
@@ -43,7 +43,7 @@ Maximum length for the `text` in this field is 30 characters.
 deny?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:34
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:35
 
 #### Description
 
@@ -62,7 +62,7 @@ Maximum length for the `text` in this field is 30 characters.
 style?: ColorScheme;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:40
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:41
 
 #### Description
 
@@ -84,7 +84,7 @@ text:
   | MrkdwnElement;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:24
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:25
 
 #### Description
 
@@ -103,7 +103,7 @@ dialog. Maximum length for the `text` in this field is 300 characters.
 title?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:19
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:20
 
 #### Description
 

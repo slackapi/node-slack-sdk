@@ -2,7 +2,7 @@
 
 # Interface: PlainTextOption
 
-Defined in: [block-kit/composition-objects.ts:96](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L96)
+Defined in: [block-kit/composition-objects.ts:98](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L98)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [block-kit/composition-objects.ts:96](https://github.com/slackapi/no
 description?: PlainTextElement;
 ```
 
-Defined in: [block-kit/composition-objects.ts:85](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L85)
+Defined in: [block-kit/composition-objects.ts:87](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L87)
 
 #### Description
 
@@ -35,7 +35,7 @@ Maximum length for the `text` within this field is 75 characters.
 text: PlainTextElement;
 ```
 
-Defined in: [block-kit/composition-objects.ts:101](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L101)
+Defined in: [block-kit/composition-objects.ts:103](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L103)
 
 #### Description
 
@@ -50,7 +50,7 @@ overflow, select and multi-select menus. Maximum length for the `text` in this f
 url?: string;
 ```
 
-Defined in: [block-kit/composition-objects.ts:80](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L80)
+Defined in: [block-kit/composition-objects.ts:82](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L82)
 
 #### Description
 
@@ -69,7 +69,7 @@ Maximum length for this field is 3000 characters.
 value?: string;
 ```
 
-Defined in: [block-kit/composition-objects.ts:75](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L75)
+Defined in: [block-kit/composition-objects.ts:77](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L77)
 
 #### Description
 

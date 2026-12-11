@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsSetTeamsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:208](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L208)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:248](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L248)
 
 ## Extends
 
@@ -35,7 +35,7 @@ Encoded channel ID.
 org_channel?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:210](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L210)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:250](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L250)
 
 #### Description
 
@@ -49,7 +49,7 @@ Set to `true` if channel has to be converted to an org channel. Defaults to `fal
 target_team_ids?: string[];
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:215](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L215)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:255](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L255)
 
 #### Description
 
@@ -64,7 +64,7 @@ Not required if the channel is being shared org-wide.
 team_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:220](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L220)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:260](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L260)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextLink
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:818
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:950
 
 ## Description
 
@@ -88,7 +88,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:826
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:958
 
 #### Description
 
@@ -102,7 +102,7 @@ The text to link.
 type: "link";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:822
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:954
 
 #### Description
 
@@ -116,7 +116,7 @@ The type of element. In this case `type` is always `link`.
 unsafe?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:830
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:962
 
 #### Description
 
@@ -130,7 +130,7 @@ TODO: ?
 url: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:834
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:966
 
 #### Description
 

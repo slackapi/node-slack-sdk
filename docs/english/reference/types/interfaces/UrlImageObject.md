@@ -2,7 +2,7 @@
 
 # Interface: UrlImageObject
 
-Defined in: [block-kit/composition-objects.ts:239](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L239)
+Defined in: [block-kit/composition-objects.ts:261](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L261)
 
 ## Description
 
@@ -16,7 +16,7 @@ Object for image which contains a image_url.
 image_url: string;
 ```
 
-Defined in: [block-kit/composition-objects.ts:243](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L243)
+Defined in: [block-kit/composition-objects.ts:265](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L265)
 
 #### Description
 

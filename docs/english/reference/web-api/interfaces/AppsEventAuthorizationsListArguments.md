@@ -2,7 +2,7 @@
 
 # Interface: AppsEventAuthorizationsListArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:12](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L12)
+Defined in: [packages/web-api/src/types/request/apps.ts:31](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L31)
 
 ## Extends
 
@@ -41,7 +41,7 @@ Default value fetches the first "page" of the collection.
 event_context: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:13](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L13)
+Defined in: [packages/web-api/src/types/request/apps.ts:32](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L32)
 
 ***
 

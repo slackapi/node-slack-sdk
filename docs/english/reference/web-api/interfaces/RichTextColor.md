@@ -2,7 +2,7 @@
 
 # Interface: RichTextColor
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:726
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:858
 
 ## Description
 
@@ -88,7 +88,7 @@ A limited style object for styling rich text `text` elements.
 type: "color";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:730
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:862
 
 #### Description
 
@@ -102,7 +102,7 @@ The type of element. In this case `type` is always `color`.
 value: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:734
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:866
 
 #### Description
 

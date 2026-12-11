@@ -2,7 +2,7 @@
 
 # Interface: CardBlock
 
-Defined in: [block-kit/blocks.ts:207](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L207)
+Defined in: [block-kit/blocks.ts:221](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L221)
 
 ## Description
 
@@ -24,7 +24,7 @@ Displays content in a card. At least one of `hero_image`, `title`, `actions`, or
 actions?: Button[];
 ```
 
-Defined in: [block-kit/blocks.ts:238](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L238)
+Defined in: [block-kit/blocks.ts:252](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L252)
 
 #### Description
 
@@ -38,7 +38,7 @@ An array of [Button](Button.md) elements displayed at the bottom of the card.
 block_id?: string;
 ```
 
-Defined in: [block-kit/blocks.ts:50](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L50)
+Defined in: [block-kit/blocks.ts:52](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L52)
 
 #### Description
 
@@ -60,7 +60,7 @@ a message. If a message is updated, use a new `block_id`.
 body?: MrkdwnElement;
 ```
 
-Defined in: [block-kit/blocks.ts:234](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L234)
+Defined in: [block-kit/blocks.ts:248](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L248)
 
 #### Description
 
@@ -75,7 +75,7 @@ Maximum length for the text in this field is 200 characters.
 hero_image?: ImageElement;
 ```
 
-Defined in: [block-kit/blocks.ts:215](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L215)
+Defined in: [block-kit/blocks.ts:229](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L229)
 
 #### Description
 
@@ -89,11 +89,26 @@ A top banner image for the card in the form of an [ImageElement](../type-aliases
 icon?: ImageElement;
 ```
 
-Defined in: [block-kit/blocks.ts:219](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L219)
+Defined in: [block-kit/blocks.ts:233](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L233)
 
 #### Description
 
 A small icon displayed next to the title and subtitle in the form of an [ImageElement](../type-aliases/ImageElement.md).
+
+***
+
+### slack\_icon?
+
+```ts
+slack_icon?: SlackIcon;
+```
+
+Defined in: [block-kit/blocks.ts:257](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L257)
+
+#### Description
+
+A Slack icon to be rendered next to the card's title and subtitle. Mutually exclusive with `icon`,
+that is, only one of `icon` & `slack_icon` can be present as they render in the same location on the card.
 
 ***
 
@@ -103,7 +118,7 @@ A small icon displayed next to the title and subtitle in the form of an [ImageEl
 subtitle?: MrkdwnElement;
 ```
 
-Defined in: [block-kit/blocks.ts:229](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L229)
+Defined in: [block-kit/blocks.ts:243](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L243)
 
 #### Description
 
@@ -118,7 +133,7 @@ Maximum length for the text in this field is 150 characters.
 title?: MrkdwnElement;
 ```
 
-Defined in: [block-kit/blocks.ts:224](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L224)
+Defined in: [block-kit/blocks.ts:238](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L238)
 
 #### Description
 
@@ -133,7 +148,7 @@ Maximum length for the text in this field is 150 characters.
 type: "card";
 ```
 
-Defined in: [block-kit/blocks.ts:211](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L211)
+Defined in: [block-kit/blocks.ts:225](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L225)
 
 #### Description
 
