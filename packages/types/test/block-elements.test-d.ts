@@ -8,6 +8,7 @@ import type {
   RichTextCanvasUserMention,
   RichTextInput,
   RichTextMessageMention,
+  RichTextWorkflowMention,
   RichTextWorkObjectMention,
   WorkflowButton,
 } from '../src/index';
@@ -340,6 +341,89 @@ expectAssignable<RichTextWorkObjectMention>({
   icon_url: 'https://example.com/icon.png',
   full_size_preview_enabled: true,
   product_name: 'Example product',
+  style: { bold: true },
+});
+
+// RichTextWorkflowMention
+// -- sad path
+expectError<RichTextWorkflowMention>({
+  type: 'workflow_mention',
+  function_trigger_id: 'Ft123ABC456',
+  text: 'Run workflow',
+}); // missing required workflow_id
+expectError<RichTextWorkflowMention>({
+  type: 'workflow_mention',
+  workflow_id: 'Wf123ABC456',
+  text: 'Run workflow',
+}); // missing required function_trigger_id
+expectError<RichTextWorkflowMention>({
+  type: 'workflow_mention',
+  workflow_id: 'Wf123ABC456',
+  function_trigger_id: 'Ft123ABC456',
+}); // missing required text
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [
+        {
+          type: 'workflow_mention',
+          workflow_id: 'Wf123ABC456',
+          function_trigger_id: 'Ft123ABC456',
+          text: 'Run workflow',
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_quote',
+      elements: [
+        {
+          type: 'workflow_mention',
+          workflow_id: 'Wf123ABC456',
+          function_trigger_id: 'Ft123ABC456',
+          text: 'Run workflow',
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'workflow_mention',
+              workflow_id: 'Wf123ABC456',
+              function_trigger_id: 'Ft123ABC456',
+              text: 'Run workflow',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextWorkflowMention>({
+  type: 'workflow_mention',
+  workflow_id: 'Wf123ABC456',
+  function_trigger_id: 'Ft123ABC456',
+  text: 'Run workflow',
+  url: 'https://example.com/workflow',
+  channel_id: 'C123ABC456',
+  ts: '1720710212.123456',
   style: { bold: true },
 });
 
