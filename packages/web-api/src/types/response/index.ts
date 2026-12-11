@@ -128,6 +128,7 @@ export { AppsAuthExternalDeleteResponse } from './AppsAuthExternalDeleteResponse
 export { AppsAuthExternalGetResponse } from './AppsAuthExternalGetResponse';
 export { AppsCollaboratorsAddResponse } from './AppsCollaboratorsAddResponse';
 export { AppsCollaboratorsListResponse } from './AppsCollaboratorsListResponse';
+export { AppsCollaboratorsRemoveResponse } from './AppsCollaboratorsRemoveResponse';
 export { AppsConnectionsOpenResponse } from './AppsConnectionsOpenResponse';
 export { AppsEventAuthorizationsListResponse } from './AppsEventAuthorizationsListResponse';
 export { AppsIconSetResponse } from './AppsIconSetResponse';
