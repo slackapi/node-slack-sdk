@@ -135,6 +135,7 @@ export { AppsDisconnectManagerResponse } from './AppsDisconnectManagerResponse';
 export { AppsEventAuthorizationsListResponse } from './AppsEventAuthorizationsListResponse';
 export { AppsIconSetResponse } from './AppsIconSetResponse';
 export { AppsManagedPermissionsSetResponse } from './AppsManagedPermissionsSetResponse';
+export { AppsManagedTeamAccessRevokeResponse } from './AppsManagedTeamAccessRevokeResponse';
 export { AppsManifestCreateResponse } from './AppsManifestCreateResponse';
 export { AppsManifestDeleteResponse } from './AppsManifestDeleteResponse';
 export { AppsManifestExportResponse } from './AppsManifestExportResponse';

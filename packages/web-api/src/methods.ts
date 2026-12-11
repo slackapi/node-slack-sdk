@@ -131,6 +131,7 @@ import type {
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
   AppsManagedPermissionsSetArguments,
+  AppsManagedTeamAccessRevokeArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -464,6 +465,7 @@ import type {
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
   AppsManagedPermissionsSetResponse,
+  AppsManagedTeamAccessRevokeResponse,
   AppsManifestCreateResponse,
   AppsManifestDeleteResponse,
   AppsManifestExportResponse,
@@ -1833,6 +1835,17 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         set: bindApiCall<AppsManagedPermissionsSetArguments, AppsManagedPermissionsSetResponse>(
           this,
           'apps.managed.permissions.set',
+        ),
+      },
+      teamAccess: {
+        /**
+         * @description Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and
+         * only the workspace grants named in `team_ids` are removed.
+         * @see {@link https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke `apps.managed.teamAccess.revoke` API reference}.
+         */
+        revoke: bindApiCall<AppsManagedTeamAccessRevokeArguments, AppsManagedTeamAccessRevokeResponse>(
+          this,
+          'apps.managed.teamAccess.revoke',
         ),
       },
     },
