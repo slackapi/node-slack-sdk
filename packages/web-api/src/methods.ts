@@ -122,6 +122,7 @@ import type {
   APITestArguments,
   AppsAuthExternalDeleteArguments,
   AppsAuthExternalGetArguments,
+  AppsCollaboratorsAddArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
@@ -450,6 +451,7 @@ import type {
   ApiTestResponse,
   AppsAuthExternalDeleteResponse,
   AppsAuthExternalGetResponse,
+  AppsCollaboratorsAddResponse,
   AppsConnectionsOpenResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
@@ -1747,6 +1749,13 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
          */
         get: bindApiCall<AppsAuthExternalGetArguments, AppsAuthExternalGetResponse>(this, 'apps.auth.external.get'),
       },
+    },
+    collaborators: {
+      /**
+       * @description Add a collaborator to a managed app
+       * @see {@link https://docs.slack.dev/reference/methods/apps.collaborators.add `apps.collaborators.add` API reference}.
+       */
+      add: bindApiCall<AppsCollaboratorsAddArguments, AppsCollaboratorsAddResponse>(this, 'apps.collaborators.add'),
     },
     connections: {
       /**

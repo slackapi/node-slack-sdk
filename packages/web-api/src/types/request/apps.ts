@@ -24,6 +24,12 @@ export interface AppsAuthExternalGetArguments extends TokenOverridable {
   force_refresh?: boolean;
 }
 
+// https://docs.slack.dev/reference/methods/apps.collaborators.add
+export interface AppsCollaboratorsAddArguments extends AppID, TokenOverridable {
+  /** @description The ID of the user to add as a collaborator. */
+  user_id: string;
+}
+
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
 
