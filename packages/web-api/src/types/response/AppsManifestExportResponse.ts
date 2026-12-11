@@ -23,6 +23,7 @@ export interface Manifest {
   compliance?: Compliance;
   datastores?: { [key: string]: Datastore };
   display_information?: DisplayInformation;
+  events?: { [key: string]: Event };
   external_auth_providers?: ExternalAuthProviders;
   features?: Features;
   functions?: { [key: string]: Function };
@@ -31,6 +32,7 @@ export interface Manifest {
   outgoing_domains?: string[];
   settings?: Settings;
   types?: { [key: string]: Type };
+  workflows?: { [key: string]: Workflow };
 }
 
 export interface Metadata {
@@ -63,12 +65,12 @@ export interface Datastore {
 }
 
 export interface Attribute {
-  items?: Items;
-  properties?: { [key: string]: Items };
+  items?: Property;
+  properties?: { [key: string]: Property };
   type?: string;
 }
 
-export interface Items {
+export interface Property {
   type?: string;
 }
 
@@ -77,6 +79,37 @@ export interface DisplayInformation {
   description?: string;
   long_description?: string;
   name?: string;
+}
+
+export interface Event {
+  additionalProperties?: boolean;
+  choices?: Choice[];
+  default?: { [key: string]: string } | string;
+  description?: string;
+  examples?: Array<{ [key: string]: string } | string>;
+  hint?: string;
+  is_hidden?: boolean;
+  is_required?: boolean;
+  nullable?: boolean;
+  properties?: { [key: string]: Property };
+  render_condition?: RenderCondition;
+  required?: string[];
+  title?: string;
+  type?: string;
+}
+
+export interface Choice {
+  description?: string;
+  hint?: string;
+  is_hidden?: boolean;
+  title?: string;
+  value?: { [key: string]: string } | string;
+}
+
+export interface RenderCondition {
+  conditions?: { [key: string]: string }[];
+  is_required?: boolean;
+  operator?: string;
 }
 
 export interface ExternalAuthProviders {
@@ -193,8 +226,13 @@ export interface SlackbotMetadata {
 export interface Shortcut {
   callback_id?: string;
   description?: string;
+  inputs?: { [key: string]: InputClass | string };
   name?: string;
   type?: string;
+}
+
+export interface InputClass {
+  value?: string;
 }
 
 export interface SlashCommand {
@@ -301,4 +339,18 @@ export interface Type {
   is_required?: boolean;
   title?: string;
   type?: string;
+}
+
+export interface Workflow {
+  description?: string;
+  input_parameters?: { [key: string]: PutParameter };
+  steps?: Step[];
+  suggested_triggers?: Shortcut[];
+  title?: string;
+}
+
+export interface Step {
+  function_id?: string;
+  id?: string;
+  inputs?: { [key: string]: InputClass | string };
 }
