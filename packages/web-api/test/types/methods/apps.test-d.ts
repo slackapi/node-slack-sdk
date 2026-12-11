@@ -46,6 +46,31 @@ web.apps.auth.external.get({ external_token_id: 'Et12345ABCDE' }).then((response
   expectType<string | undefined>(response.external_token);
 });
 
+// apps.collaborators.add
+// -- sad path
+expectError(web.apps.collaborators.add());
+expectError(web.apps.collaborators.add({}));
+expectError(
+  web.apps.collaborators.add({
+    app_id: 'A12345',
+  }),
+);
+expectError(
+  web.apps.collaborators.add({
+    user_id: 'U12345',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.collaborators.add>>([
+  {
+    app_id: 'A12345',
+    user_id: 'U12345',
+  },
+]);
+web.apps.collaborators.add({ app_id: 'A12345', user_id: 'U12345' }).then((response) => {
+  expectType<boolean>(response.ok);
+});
+
 // apps.connections.open
 // -- sad path
 // -- happy path

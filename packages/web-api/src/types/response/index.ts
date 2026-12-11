@@ -126,6 +126,7 @@ export { AgentsSessionsSetStatusResponse } from './AgentsSessionsSetStatusRespon
 export { ApiTestResponse } from './ApiTestResponse';
 export { AppsAuthExternalDeleteResponse } from './AppsAuthExternalDeleteResponse';
 export { AppsAuthExternalGetResponse } from './AppsAuthExternalGetResponse';
+export { AppsCollaboratorsAddResponse } from './AppsCollaboratorsAddResponse';
 export { AppsConnectionsOpenResponse } from './AppsConnectionsOpenResponse';
 export { AppsEventAuthorizationsListResponse } from './AppsEventAuthorizationsListResponse';
 export { AppsIconSetResponse } from './AppsIconSetResponse';
