@@ -268,6 +268,22 @@ expectAssignable<RichTextPreformatted>({
   language: 'python',
 });
 
+// RichTextStyleable
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [
+        { type: 'text', text: 'Hello', style: { client_highlight: true, highlight: true, unlink: true } },
+        { type: 'canvas', file_id: 'F123ABC456', style: { highlight: true } },
+        { type: 'user', user_id: 'U123ABC456', style: { unlink: true } },
+      ],
+    },
+  ],
+});
+
 // RichTextWorkObjectMention
 // -- sad path
 expectError<RichTextWorkObjectMention>({
