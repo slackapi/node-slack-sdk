@@ -224,6 +224,38 @@ expectAssignable<Parameters<typeof web.apps.managed.permissions.set>>([
   },
 ]);
 
+// apps.managed.teamAccess.revoke
+// -- sad path
+expectError(web.apps.managed.teamAccess.revoke());
+expectError(web.apps.managed.teamAccess.revoke({}));
+expectError(
+  web.apps.managed.teamAccess.revoke({
+    app_id: 'A12345',
+  }),
+);
+expectError(
+  web.apps.managed.teamAccess.revoke({
+    team_ids: ['T00000001', 'T00000002'],
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.managed.teamAccess.revoke>>([
+  {
+    app_id: 'A12345',
+    team_ids: ['T00000001', 'T00000002'],
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.managed.teamAccess.revoke>>([
+  {
+    app_id: 'A12345',
+    team_ids: ['T00000001', 'T00000002'],
+    exclude_future_workspaces: true,
+  },
+]);
+web.apps.managed.teamAccess.revoke({ app_id: 'A12345', team_ids: ['T00000001'] }).then((response) => {
+  expectType<boolean>(response.ok);
+});
+
 // apps.manifest.create
 // -- sad path
 expectError(web.apps.manifest.create()); // lacking argument
