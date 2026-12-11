@@ -97,6 +97,31 @@ web.apps.collaborators.list({ app_id: 'A12345' }).then((response) => {
   expectType<string | undefined>(response.collaborators?.[0]?.user_id);
 });
 
+// apps.collaborators.remove
+// -- sad path
+expectError(web.apps.collaborators.remove());
+expectError(web.apps.collaborators.remove({}));
+expectError(
+  web.apps.collaborators.remove({
+    app_id: 'A12345',
+  }),
+);
+expectError(
+  web.apps.collaborators.remove({
+    user_id: 'U12345',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.collaborators.remove>>([
+  {
+    app_id: 'A12345',
+    user_id: 'U12345',
+  },
+]);
+web.apps.collaborators.remove({ app_id: 'A12345', user_id: 'U12345' }).then((response) => {
+  expectType<string[] | undefined>(response.warnings);
+});
+
 // apps.connections.open
 // -- sad path
 // -- happy path

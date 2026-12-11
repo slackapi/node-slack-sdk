@@ -42,6 +42,12 @@ export interface AppsCollaboratorsListArguments extends AppID, TokenOverridable 
   limit?: number;
 }
 
+// https://docs.slack.dev/reference/methods/apps.collaborators.remove
+export interface AppsCollaboratorsRemoveArguments extends AppID, TokenOverridable {
+  /** @description The ID of the user to remove as a collaborator. */
+  user_id: string;
+}
+
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
 

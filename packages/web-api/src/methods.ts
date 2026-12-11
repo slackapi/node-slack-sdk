@@ -124,6 +124,7 @@ import type {
   AppsAuthExternalGetArguments,
   AppsCollaboratorsAddArguments,
   AppsCollaboratorsListArguments,
+  AppsCollaboratorsRemoveArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
@@ -454,6 +455,7 @@ import type {
   AppsAuthExternalGetResponse,
   AppsCollaboratorsAddResponse,
   AppsCollaboratorsListResponse,
+  AppsCollaboratorsRemoveResponse,
   AppsConnectionsOpenResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
@@ -1763,6 +1765,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/apps.collaborators.list `apps.collaborators.list` API reference}.
        */
       list: bindApiCall<AppsCollaboratorsListArguments, AppsCollaboratorsListResponse>(this, 'apps.collaborators.list'),
+      /**
+       * @description Remove a collaborator from a managed app
+       * @see {@link https://docs.slack.dev/reference/methods/apps.collaborators.remove `apps.collaborators.remove` API reference}.
+       */
+      remove: bindApiCall<AppsCollaboratorsRemoveArguments, AppsCollaboratorsRemoveResponse>(
+        this,
+        'apps.collaborators.remove',
+      ),
     },
     connections: {
       /**
