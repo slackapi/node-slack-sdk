@@ -800,6 +800,65 @@ export interface WorkflowButton extends Actionable, Confirmable {
 }
 
 /**
+ * @description Renders as a rich app attachment or entity reference.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/attachment-mention-element Attachment mention element reference}.
+ */
+export interface RichTextAttachmentMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "attachment_mention".
+   */
+  type: 'attachment_mention';
+  /**
+   * @description The URL of the app attachment or entity to reference.
+   */
+  url: string;
+  /**
+   * @description Fallback text if attachment not found.
+   */
+  text?: string;
+  /**
+   * @description The app ID that produced the unfurl. Used to fetch the app's profile for use in rendering.
+   */
+  app_id?: string;
+  /**
+   * @description The Work Object entity ID when the attachment is a Work Object.
+   */
+  entity_id?: string;
+  /**
+   * @description An optional override of the icon URL. This will typically be used for adding the Work Object product
+   * icon, which can be different from the app's icon.
+   */
+  icon_url?: string;
+  /**
+   * @description The encoded channel ID where this attachment lives.
+   */
+  channel_id?: string;
+  /**
+   * @description The encoded message timestamp where this attachment lives.
+   */
+  ts?: string;
+  /**
+   * @description Whether the work object supports full size preview.
+   */
+  full_size_preview_enabled?: boolean;
+  /**
+   * @description An optional icon name identifier for the attachment (e.g., sf-account, sf-record, sf-list for
+   * Salesforce attachments).
+   */
+  icon_name?: string;
+  /**
+   * @description An optional type identifier for the referenced object (e.g., list_view, record for Salesforce
+   * attachments).
+   */
+  reference_object_type?: string;
+  /**
+   * @description The product name for the Work Object (e.g., Google Docs, Google Sheets). Used to determine
+   * per-product click behavior preferences when the attachment is not available.
+   */
+  product_name?: string;
+}
+
+/**
  * @description A broadcast mention element for use in a rich text message.
  */
 export interface RichTextBroadcastMention extends RichTextStyleable {
@@ -850,6 +909,25 @@ export interface RichTextCanvas extends RichTextStyleable {
    * @description True when this canvas element was inserted as a skill invocation.
    */
   is_skill_invocation?: boolean;
+}
+
+/**
+ * @description Renders as a user mention in canvas content.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element Canvas user mention element reference}.
+ */
+export interface RichTextCanvasUserMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "canvas_user_mention".
+   */
+  type: 'canvas_user_mention';
+  /**
+   * @description The ID of the user to mention within canvas content.
+   */
+  user_id: string;
+  /**
+   * @description The ID of the thread.
+   */
+  thread_id?: string;
 }
 
 /**
@@ -971,6 +1049,41 @@ export interface RichTextLink extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a link to a Slack message.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element Message mention element reference}.
+ */
+export interface RichTextMessageMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "message_mention".
+   */
+  type: 'message_mention';
+  /**
+   * @description The ID of the channel containing the message.
+   */
+  channel_id: string;
+  /**
+   * @description The timestamp of the message to link to.
+   */
+  message_ts: string;
+  /**
+   * @description ID of the author of the message.
+   */
+  author_id?: string;
+  /**
+   * @description Timestamp of when the message mention occurred.
+   */
+  thread_ts?: string;
+  /**
+   * @description Text representing the message.
+   */
+  text?: string;
+  /**
+   * @description URL of the message.
+   */
+  url?: string;
+}
+
+/**
  * @description A workspace or team mention element for use in a rich text message.
  */
 export interface RichTextTeamMention extends RichTextStyleable {
@@ -1030,13 +1143,16 @@ export interface RichTextUsergroupMention extends RichTextStyleable {
  * @description Union of rich text sub-elements for use within rich text blocks.
  */
 export type RichTextElement =
+  | RichTextAttachmentMention
   | RichTextBroadcastMention
   | RichTextCanvas
+  | RichTextCanvasUserMention
   | RichTextColor
   | RichTextChannelMention
   | RichTextDate
   | RichTextEmoji
   | RichTextLink
+  | RichTextMessageMention
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention
