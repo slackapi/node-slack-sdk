@@ -8,6 +8,7 @@ import type {
   RichTextCanvasUserMention,
   RichTextInput,
   RichTextMessageMention,
+  RichTextWorkObjectMention,
   WorkflowButton,
 } from '../src/index';
 
@@ -244,6 +245,102 @@ expectAssignable<RichTextMessageMention>({
   style: { bold: true },
   text: 'Example message',
   url: 'https://example.slack.com/archives/C123ABC456/p1720710212123456',
+});
+
+// RichTextWorkObjectMention
+// -- sad path
+expectError<RichTextWorkObjectMention>({
+  type: 'work_object_mention',
+  app_id: 'A123ABC456',
+  text: 'Work object',
+  url: 'https://example.com/work-object',
+}); // missing required entity_id
+expectError<RichTextWorkObjectMention>({
+  type: 'work_object_mention',
+  entity_id: 'E123ABC456',
+  text: 'Work object',
+  url: 'https://example.com/work-object',
+}); // missing required app_id
+expectError<RichTextWorkObjectMention>({
+  type: 'work_object_mention',
+  entity_id: 'E123ABC456',
+  app_id: 'A123ABC456',
+  url: 'https://example.com/work-object',
+}); // missing required text
+expectError<RichTextWorkObjectMention>({
+  type: 'work_object_mention',
+  entity_id: 'E123ABC456',
+  app_id: 'A123ABC456',
+  text: 'Work object',
+}); // missing required url
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [
+        {
+          type: 'work_object_mention',
+          entity_id: 'E123ABC456',
+          app_id: 'A123ABC456',
+          text: 'Work object',
+          url: 'https://example.com/work-object',
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_quote',
+      elements: [
+        {
+          type: 'work_object_mention',
+          entity_id: 'E123ABC456',
+          app_id: 'A123ABC456',
+          text: 'Work object',
+          url: 'https://example.com/work-object',
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'work_object_mention',
+              entity_id: 'E123ABC456',
+              app_id: 'A123ABC456',
+              text: 'Work object',
+              url: 'https://example.com/work-object',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextWorkObjectMention>({
+  type: 'work_object_mention',
+  entity_id: 'E123ABC456',
+  app_id: 'A123ABC456',
+  text: 'Work object',
+  url: 'https://example.com/work-object',
+  icon_url: 'https://example.com/icon.png',
+  full_size_preview_enabled: true,
+  product_name: 'Example product',
+  style: { bold: true },
 });
 
 // WorkflowButton happy path
