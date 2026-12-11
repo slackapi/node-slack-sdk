@@ -295,7 +295,8 @@ export interface ContainerBlock extends Block {
    */
   subtitle?: TextObject;
   /**
-   * @description An array of child blocks. Maximum 10 blocks.
+   * @description An array of child blocks. Maximum 10 blocks. Nesting layout and container blocks is limited to 2
+   * levels of recursion.
    */
   child_blocks: (
     | ActionsBlock
@@ -305,6 +306,7 @@ export interface ContainerBlock extends Block {
     | HeaderBlock
     | ImageBlock
     | InputBlock
+    | LayoutBlock
     | RichTextBlock
     | SectionBlock
     | TableBlock
