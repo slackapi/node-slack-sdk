@@ -121,6 +121,7 @@ import type {
   AgentsSessionsSetStatusArguments,
   APITestArguments,
   AppsAuthExternalDeleteArguments,
+  AppsAuthExternalGetArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
@@ -233,6 +234,8 @@ import type {
   MigrationExchangeArguments,
   OAuthAccessArguments,
   OAuthV2AccessArguments,
+  OAuthV2BeginShortTokenRotationArguments,
+  OAuthV2CompleteShortTokenRotationArguments,
   OAuthV2ExchangeArguments,
   OAuthV2UserAccessArguments,
   OpenIDConnectTokenArguments,
@@ -446,6 +449,7 @@ import type {
   AgentsSessionsSetStatusResponse,
   ApiTestResponse,
   AppsAuthExternalDeleteResponse,
+  AppsAuthExternalGetResponse,
   AppsConnectionsOpenResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
@@ -556,6 +560,8 @@ import type {
   MigrationExchangeResponse,
   OauthAccessResponse,
   OauthV2AccessResponse,
+  OauthV2BeginShortTokenRotationResponse,
+  OauthV2CompleteShortTokenRotationResponse,
   OauthV2ExchangeResponse,
   OauthV2UserAccessResponse,
   OpenIDConnectTokenResponse,
@@ -1735,6 +1741,11 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           this,
           'apps.auth.external.delete',
         ),
+        /**
+         * @description Get the access token for the provided token ID
+         * @see {@link https://docs.slack.dev/reference/methods/apps.auth.external.get `apps.auth.external.get` API reference}.
+         */
+        get: bindApiCall<AppsAuthExternalGetArguments, AppsAuthExternalGetResponse>(this, 'apps.auth.external.get'),
       },
     },
     connections: {
@@ -2465,6 +2476,24 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.access `oauth.v2.access` API reference}.
        */
       access: bindApiCall<OAuthV2AccessArguments, OauthV2AccessResponse>(this, 'oauth.v2.access'),
+      /**
+       * @description Call this to rotate the secret on an old API token with a short secret. Must be paired with a
+       * call to oauth.v2.completeShortTokenRotation to confirm the change.
+       * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.beginShortTokenRotation `oauth.v2.beginShortTokenRotation` API reference}.
+       */
+      beginShortTokenRotation: bindApiCall<
+        OAuthV2BeginShortTokenRotationArguments,
+        OauthV2BeginShortTokenRotationResponse
+      >(this, 'oauth.v2.beginShortTokenRotation'),
+      /**
+       * @description Call this to finish rotating the secret on an old API token with a short secret. Must be paired
+       * with a call to oauth.v2.beginShortTokenRotation to start the process.
+       * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.completeShortTokenRotation `oauth.v2.completeShortTokenRotation` API reference}.
+       */
+      completeShortTokenRotation: bindApiCall<
+        OAuthV2CompleteShortTokenRotationArguments,
+        OauthV2CompleteShortTokenRotationResponse
+      >(this, 'oauth.v2.completeShortTokenRotation'),
       /**
        * @description Exchanges a legacy access token for a new expiring access token and refresh token.
        * @see {@link https://docs.slack.dev/reference/methods/oauth.v2.exchange `oauth.v2.exchange` API reference}.

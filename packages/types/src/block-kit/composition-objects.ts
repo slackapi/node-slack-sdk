@@ -1,5 +1,7 @@
 // This file contains objects documented here: https://docs.slack.dev/reference/block-kit/composition-objects
 
+import type { Button } from './block-elements';
+
 /**
  * Re-usable labels for common color schemes present in Slack. `danger` displays with a red background (red text on
  * mobile), while `primary` displays with a green background (green text on mobile).
@@ -181,6 +183,26 @@ export interface MrkdwnElement {
 }
 
 /**
+ * @description Defines a data table cell containing a button element.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/data-table-block#schema-action-cell Action cell reference}.
+ */
+export interface ActionCellElement {
+  /**
+   * @description The type of cell. In this case `type` is always `action_cell`.
+   */
+  type: 'action_cell';
+  /**
+   * @description A button element.
+   */
+  element: Button;
+  /**
+   * @description A `raw_text` or `raw_number` cell that displays in place of the button on clients that don't support
+   * action cells.
+   */
+  fallback?: RawTextElement | RawNumberElement;
+}
+
+/**
  * @description Defines an object containing a numeric value.
  */
 export interface RawNumberElement {
@@ -282,3 +304,77 @@ interface SlackFileViaId {
  * @see {@link https://docs.slack.dev/reference/block-kit/composition-objects/slack-file-object Slack File object reference}.
  */
 export type SlackFile = SlackFileViaUrl | SlackFileViaId;
+
+/**
+ * @description Defines an object containing Slack icon information to be used in a card block.
+ * @see {@link https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object Slack icon object reference}.
+ */
+export interface SlackIcon {
+  /**
+   * @description Always `icon`.
+   */
+  type: 'icon';
+  /**
+   * @description One of the following: `archive`, `book`, `bookmark`, `bot`, `bug`, `calendar`, `call`, `caret-left`,
+   * `caret-right`, `check`, `clipboard`, `code`, `comment`, `compass`, `copy`, `cube`, `download`, `edit`, `email`,
+   * `eye-closed`, `eye-open`, `file`, `flag`, `folder`, `gear`, `globe`, `heart`, `help`, `image`, `info`, `key`,
+   * `lightbulb`, `link`, `map`, `mobile`, `new-window`, `pin`, `plus`, `refine`, `refresh`, `rocket`, `save`,
+   * `screen`, `share`, `sparkle`, `star`, `star-filled`, `tag`, `thumbs-down`, `thumbs-up`, `trash`, `upload`, `user`,
+   * `warning`
+   */
+  name:
+    | 'archive'
+    | 'book'
+    | 'bookmark'
+    | 'bot'
+    | 'bug'
+    | 'calendar'
+    | 'call'
+    | 'caret-left'
+    | 'caret-right'
+    | 'check'
+    | 'clipboard'
+    | 'code'
+    | 'comment'
+    | 'compass'
+    | 'copy'
+    | 'cube'
+    | 'download'
+    | 'edit'
+    | 'email'
+    | 'eye-closed'
+    | 'eye-open'
+    | 'file'
+    | 'flag'
+    | 'folder'
+    | 'gear'
+    | 'globe'
+    | 'heart'
+    | 'help'
+    | 'image'
+    | 'info'
+    | 'key'
+    | 'lightbulb'
+    | 'link'
+    | 'map'
+    | 'mobile'
+    | 'new-window'
+    | 'pin'
+    | 'plus'
+    | 'refine'
+    | 'refresh'
+    | 'rocket'
+    | 'save'
+    | 'screen'
+    | 'share'
+    | 'sparkle'
+    | 'star'
+    | 'star-filled'
+    | 'tag'
+    | 'thumbs-down'
+    | 'thumbs-up'
+    | 'trash'
+    | 'upload'
+    | 'user'
+    | 'warning';
+}

@@ -26,11 +26,13 @@ import type {
   WorkflowButton,
 } from './block-elements';
 import type {
+  ActionCellElement,
   MrkdwnElement,
   PlainTextElement,
   RawNumberElement,
   RawTextElement,
   SlackFileImageObject,
+  SlackIcon,
   TextObject,
   UrlImageObject,
 } from './composition-objects';
@@ -70,6 +72,7 @@ export type KnownBlock =
   | HeaderBlock
   | ImageBlock
   | InputBlock
+  | LayoutBlock
   | MarkdownBlock
   | RichTextBlock
   | SectionBlock
@@ -247,6 +250,11 @@ export interface CardBlock extends Block {
    * @description An array of {@link Button} elements displayed at the bottom of the card.
    */
   actions?: Button[];
+  /**
+   * @description A Slack icon to be rendered next to the card's title and subtitle. Mutually exclusive with `icon`,
+   * that is, only one of `icon` & `slack_icon` can be present as they render in the same location on the card.
+   */
+  slack_icon?: SlackIcon;
 }
 
 /**
@@ -288,7 +296,8 @@ export interface ContainerBlock extends Block {
    */
   subtitle?: TextObject;
   /**
-   * @description An array of child blocks. Maximum 10 blocks.
+   * @description An array of child blocks. Maximum 10 blocks. Nesting layout and container blocks is limited to 2
+   * levels of recursion.
    */
   child_blocks: (
     | ActionsBlock
@@ -298,6 +307,7 @@ export interface ContainerBlock extends Block {
     | HeaderBlock
     | ImageBlock
     | InputBlock
+    | LayoutBlock
     | RichTextBlock
     | SectionBlock
     | TableBlock
@@ -551,7 +561,7 @@ export interface DataTableBlock extends Block {
   /**
    * @description An array consisting of table rows.
    */
-  rows: (RawTextElement | RawNumberElement | RichTextBlock)[][];
+  rows: (ActionCellElement | RawTextElement | RawNumberElement | RichTextBlock)[][];
   /**
    * @description A caption for the table; used as the value for the HTML caption element.
    */
@@ -693,6 +703,98 @@ export interface InputBlock extends Block {
    * {@link https://docs.slack.dev/reference/interaction-payloads/block_actions-payload block_actions payload}. Defaults to `false`.
    */
   dispatch_action?: boolean;
+}
+
+/**
+ * @description Arranges other blocks into a grid of rows and side-by-side items.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/layout-block Layout block reference}.
+ */
+export interface LayoutBlock extends Block {
+  /**
+   * @description The type of block. For a layout block, `type` is always `layout`.
+   */
+  type: 'layout';
+  /**
+   * @description Describes the layout block. Maximum 150 characters. Shown above the grid only when
+   * `is_label_visible` is `true`, and carries no heading semantics. A layout block's contribution to the enclosing
+   * surface's block and character limits includes its `label` plus every nested child block, so a dense layout
+   * consumes proportionally more of the surface budget. Refer to accessibility considerations.
+   */
+  label: string;
+  /**
+   * @description Array of layout row objects. Minimum 1, maximum 5.
+   */
+  rows: LayoutRow[];
+  /**
+   * @description When set to `true`, renders the `label` as bold text above the grid. Defaults to `false`.
+   */
+  is_label_visible?: boolean;
+  /**
+   * @description One of `none` (default), `rows`, or `outer`. Refer to how items share space.
+   */
+  grid_lines?: 'none' | 'rows' | 'outer';
+  /**
+   * @description Stable top-level blocks rendered by clients that don't support layout blocks. Optional on input;
+   * always present on output, as an empty array when you supply none.
+   */
+  fallback?: (
+    | ContextBlock
+    | DividerBlock
+    | HeaderBlock
+    | ImageBlock
+    | RichTextBlock
+    | SectionBlock
+    | TableBlock
+    | VideoBlock
+  )[];
+}
+
+/**
+ * @description A single item within a {@link LayoutRow} of a {@link LayoutBlock}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/layout-block Layout block reference}.
+ */
+interface LayoutItem {
+  /**
+   * @description The child block rendered in this layout item. Must be an allowed child block type. Therefore, the
+   * number of child blocks per layout block allowed is 15 (5 layout rows × 3 layout items).
+   */
+  block:
+    | ActionsBlock
+    | AlertBlock
+    | CardBlock
+    | CarouselBlock
+    | ContainerBlock
+    | ContextBlock
+    | DataTableBlock
+    | DataVisualizationBlock
+    | DividerBlock
+    | FileBlock
+    | HeaderBlock
+    | ImageBlock
+    | InputBlock
+    | RichTextBlock
+    | SectionBlock
+    | TableBlock
+    | VideoBlock;
+  /**
+   * @description One of `narrow`, `standard` (default), or `wide`. Refer to how items share space.
+   */
+  width?: 'narrow' | 'standard' | 'wide';
+  /**
+   * @description One of `start`, `center`, or `end`. Omit for default fill behavior.
+   */
+  horizontal_alignment?: 'start' | 'center' | 'end';
+}
+
+/**
+ * @description A single row of a {@link LayoutBlock}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/layout-block Layout block reference}.
+ */
+interface LayoutRow {
+  /**
+   * @description Can be from 1–3 layout item objects, rendered horizontally in order.
+   */
+  items: LayoutItem[];
 }
 
 /**
@@ -855,6 +957,11 @@ export interface TaskCardBlock extends Block {
    * @description Array of URL source elements used to generate a response.
    */
   sources?: URLSourceElement[];
+
+  /**
+   * @description Icon associated with the task.
+   */
+  icon?: SlackIcon;
 
   /**
    * @description The state of a task. Can be "pending", "in_progress", "complete", or "error".

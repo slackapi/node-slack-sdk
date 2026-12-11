@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -20,6 +20,31 @@ expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([
     external_token_id: 'Et12345ABCDE',
   },
 ]);
+
+// apps.auth.external.get
+// -- sad path
+expectError(web.apps.auth.external.get());
+expectError(web.apps.auth.external.get({}));
+expectError(
+  web.apps.auth.external.get({
+    force_refresh: true,
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.auth.external.get>>([
+  {
+    external_token_id: 'Et12345ABCDE',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.auth.external.get>>([
+  {
+    external_token_id: 'Et12345ABCDE',
+    force_refresh: true,
+  },
+]);
+web.apps.auth.external.get({ external_token_id: 'Et12345ABCDE' }).then((response) => {
+  expectType<string | undefined>(response.external_token);
+});
 
 // apps.connections.open
 // -- sad path
