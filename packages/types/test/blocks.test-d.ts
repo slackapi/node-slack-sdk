@@ -148,6 +148,12 @@ expectError<ContainerBlock>({ type: 'container' }); // missing required child_bl
 // -- happy path
 expectAssignable<ContainerBlock>({
   type: 'container',
+  child_blocks: [
+    { type: 'layout', label: 'Deal summary', rows: [{ items: [{ block: { type: 'rich_text', elements: [] } }] }] },
+  ],
+});
+expectAssignable<ContainerBlock>({
+  type: 'container',
   title: { type: 'plain_text', text: 'My Container' },
   child_blocks: [{ type: 'divider' }],
 });
