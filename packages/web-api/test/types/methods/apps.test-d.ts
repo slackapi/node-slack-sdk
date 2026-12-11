@@ -71,6 +71,32 @@ web.apps.collaborators.add({ app_id: 'A12345', user_id: 'U12345' }).then((respon
   expectType<boolean>(response.ok);
 });
 
+// apps.collaborators.list
+// -- sad path
+expectError(web.apps.collaborators.list());
+expectError(web.apps.collaborators.list({}));
+expectError(
+  web.apps.collaborators.list({
+    cursor: 'dXNlcjpVMDYxTkZUVDI=',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.collaborators.list>>([
+  {
+    app_id: 'A12345',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.collaborators.list>>([
+  {
+    app_id: 'A12345',
+    cursor: 'dXNlcjpVMDYxTkZUVDI=',
+    limit: 50,
+  },
+]);
+web.apps.collaborators.list({ app_id: 'A12345' }).then((response) => {
+  expectType<string | undefined>(response.collaborators?.[0]?.user_id);
+});
+
 // apps.connections.open
 // -- sad path
 // -- happy path

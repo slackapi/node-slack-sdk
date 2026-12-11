@@ -127,6 +127,7 @@ export { ApiTestResponse } from './ApiTestResponse';
 export { AppsAuthExternalDeleteResponse } from './AppsAuthExternalDeleteResponse';
 export { AppsAuthExternalGetResponse } from './AppsAuthExternalGetResponse';
 export { AppsCollaboratorsAddResponse } from './AppsCollaboratorsAddResponse';
+export { AppsCollaboratorsListResponse } from './AppsCollaboratorsListResponse';
 export { AppsConnectionsOpenResponse } from './AppsConnectionsOpenResponse';
 export { AppsEventAuthorizationsListResponse } from './AppsEventAuthorizationsListResponse';
 export { AppsIconSetResponse } from './AppsIconSetResponse';

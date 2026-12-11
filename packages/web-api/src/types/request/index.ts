@@ -148,6 +148,7 @@ export type {
   AppsAuthExternalDeleteArguments,
   AppsAuthExternalGetArguments,
   AppsCollaboratorsAddArguments,
+  AppsCollaboratorsListArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
