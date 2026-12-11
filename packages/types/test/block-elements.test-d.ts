@@ -269,6 +269,16 @@ expectAssignable<RichTextPreformatted>({
 });
 
 // RichTextStyleable
+// -- sad path
+expectError<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [{ type: 'text', text: 'Hello', style: { highlight: 'yes' } }], // highlight must be a boolean
+    },
+  ],
+});
 // -- happy path
 expectAssignable<RichTextBlock>({
   type: 'rich_text',
