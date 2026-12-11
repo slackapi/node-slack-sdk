@@ -48,6 +48,12 @@ export interface AppsCollaboratorsRemoveArguments extends AppID, TokenOverridabl
   user_id: string;
 }
 
+// https://docs.slack.dev/reference/methods/apps.connectManager
+export interface AppsConnectManagerArguments extends TokenOverridable {
+  /** @description The ID of the app to connect to the calling manager app. */
+  app_id: string;
+}
+
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
 

@@ -151,6 +151,7 @@ export type {
   AppsCollaboratorsListArguments,
   AppsCollaboratorsRemoveArguments,
   AppsConnectionsOpenArguments,
+  AppsConnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
   AppsManagedPermissionsSetArguments,
