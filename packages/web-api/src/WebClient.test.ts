@@ -118,6 +118,48 @@ describe('WebClient', () => {
       assert.strictEqual((logger.setName as sinon.SinonStub).called, false);
     });
 
+    it('should redact incoming webhook URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/oauth.v2.access')
+        .reply(200, {
+          ok: true,
+          incoming_webhook: {
+            channel: '#general',
+            channel_id: 'C12345',
+            configuration_url: 'https://example.slack.com/services/B12345',
+            url: 'https://hooks.slack.com/services/T12345/B12345/secret-webhook-path',
+          },
+        });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('oauth.v2.access', { code: 'test-code' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected webhook url to be redacted');
+      assert.ok(!resultLog.args[0].includes('secret-webhook-path'), 'expected raw webhook url to not appear in logs');
+      assert.ok(
+        resultLog.args[0].includes('https://example.slack.com/services/B12345'),
+        'expected non-secret configuration_url to remain in logs',
+      );
+    });
+
+    it('should redact WebSocket URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/apps.connections.open')
+        .reply(200, { ok: true, url: 'wss://wss-primary.slack.com/link/?ticket=secret-ticket&app_id=A12345' });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('apps.connections.open');
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected websocket url to be redacted');
+      assert.ok(!resultLog.args[0].includes('secret-ticket'), 'expected raw websocket ticket to not appear in logs');
+    });
+
     it('should redact tokens in API response bodies in debug logs', async () => {
       const scope = nock('https://slack.com')
         .post('/api/oauth.v2.access')

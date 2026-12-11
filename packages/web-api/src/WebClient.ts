@@ -963,6 +963,16 @@ export function buildThreadTsWarningMessage(method: string): string {
 }
 
 /**
+ * Checks if a value is a URL that carries its own secret, such as an incoming webhook URL or a WebSocket URL with
+ * its connection ticket
+ * @param value
+ * @returns
+ */
+function isSecretUrl(value: unknown): boolean {
+  return typeof value === 'string' && /^(https:\/\/hooks\.slack(-gov)?\.com\/|wss:\/\/)/.test(value);
+}
+
+/**
  * Takes an object and redacts specific items
  * @param body
  * @returns
@@ -979,6 +989,10 @@ function redact(body: object): Record<string, unknown> {
 
     // redact possible tokens
     if (key.match(/.*token.*/) !== null || key.match(/[Aa]uthorization/)) {
+      serializedValue = '[[REDACTED]]';
+    }
+
+    if (isSecretUrl(value)) {
       serializedValue = '[[REDACTED]]';
     }
 
