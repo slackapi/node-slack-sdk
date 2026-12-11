@@ -2,7 +2,7 @@
 
 # Interface: RichTextUserMention
 
-Defined in: [block-kit/block-elements.ts:965](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L965)
+Defined in: [block-kit/block-elements.ts:1136](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1136)
 
 ## Description
 
@@ -88,7 +88,7 @@ A limited style object for styling rich text `text` elements.
 type: "user";
 ```
 
-Defined in: [block-kit/block-elements.ts:969](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L969)
+Defined in: [block-kit/block-elements.ts:1140](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1140)
 
 #### Description
 
@@ -102,7 +102,7 @@ The type of element. In this case `type` is always `user`.
 user_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:973](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L973)
+Defined in: [block-kit/block-elements.ts:1144](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1144)
 
 #### Description
 

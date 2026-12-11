@@ -2,7 +2,7 @@
 
 # Interface: MrkdwnOption
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:80
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:81
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: packages/types/dist/block-kit/composition-objects.d.ts:80
 description?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:78
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:79
 
 #### Description
 
@@ -35,7 +35,7 @@ Maximum length for the `text` within this field is 75 characters.
 text: MrkdwnElement;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:85
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:86
 
 #### Description
 
@@ -50,7 +50,7 @@ radio buttons and checkboxes. Maximum length for the `text` in this field is 75 
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:73
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:74
 
 #### Description
 
@@ -69,7 +69,7 @@ Maximum length for this field is 3000 characters.
 value?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:68
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:69
 
 #### Description
 

@@ -6,6 +6,6 @@
 type ConversationType = "im" | "mpim" | "private" | "public";
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:7
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:8
 
 The conversation type as available within the Slack UI.

@@ -2,7 +2,7 @@
 
 # Interface: InputBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:372
+Defined in: packages/types/dist/block-kit/blocks.d.ts:545
 
 ## Description
 
@@ -48,7 +48,7 @@ a message. If a message is updated, use a new `block_id`.
 dispatch_action?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:400
+Defined in: packages/types/dist/block-kit/blocks.d.ts:573
 
 #### Description
 
@@ -63,7 +63,7 @@ A boolean that indicates whether or not the use of elements in this block should
 element: InputBlockElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:395
+Defined in: packages/types/dist/block-kit/blocks.d.ts:568
 
 #### Description
 
@@ -77,7 +77,7 @@ A block element.
 hint?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:386
+Defined in: packages/types/dist/block-kit/blocks.d.ts:559
 
 #### Description
 
@@ -92,7 +92,7 @@ An optional hint that appears below an input element in a lighter grey. It must 
 label: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:381
+Defined in: packages/types/dist/block-kit/blocks.d.ts:554
 
 #### Description
 
@@ -107,7 +107,7 @@ Maximum length for the text in this field is 2000 characters.
 optional?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:391
+Defined in: packages/types/dist/block-kit/blocks.d.ts:564
 
 #### Description
 
@@ -122,7 +122,7 @@ Defaults to `false`.
 type: "input";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:376
+Defined in: packages/types/dist/block-kit/blocks.d.ts:549
 
 #### Description
 

@@ -13,11 +13,13 @@ type KnownBlock =
   | ContextBlock
   | ContextActionsBlock
   | DataTableBlock
+  | DataVisualizationBlock
   | DividerBlock
   | FileBlock
   | HeaderBlock
   | ImageBlock
   | InputBlock
+  | LayoutBlock
   | MarkdownBlock
   | RichTextBlock
   | SectionBlock

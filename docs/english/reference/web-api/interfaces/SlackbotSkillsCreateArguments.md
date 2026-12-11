@@ -2,7 +2,7 @@
 
 # Interface: SlackbotSkillsCreateArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:91](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L91)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:106](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L106)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackbot.ts:91](https://github.c
 canvas_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:97](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L97)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:112](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L112)
 
 #### Description
 
@@ -42,7 +42,7 @@ category?:
   | "team_management";
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:101](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L101)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:116](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L116)
 
 #### Description
 
@@ -56,7 +56,7 @@ One of the skill categories.
 description?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:99](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L99)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:114](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L114)
 
 #### Description
 
@@ -70,7 +70,7 @@ When Slackbot should use the skill. Max 400 characters.
 display_name: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:93](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L93)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:108](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L108)
 
 #### Description
 
@@ -84,7 +84,7 @@ Human-readable label. Max 255 characters; not unique.
 example_prompt?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:115](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L115)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:130](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L130)
 
 #### Description
 
@@ -98,7 +98,7 @@ Max 200 characters. May contain `{skill}`, which becomes the skill mention.
 instructions?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:95](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L95)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:110](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L110)
 
 #### Description
 
@@ -112,7 +112,7 @@ Markdown body of the skill. Send exactly one of `instructions` or `canvas_id`.
 mcp_servers?: object[];
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:120](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L120)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:135](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L135)
 
 #### app\_id?
 

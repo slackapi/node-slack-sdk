@@ -6,4 +6,4 @@
 type AppsUserConnectionBulkUpdateArguments = TokenOverridable & (UserConnectionConnectedUserIDs | UserConnectionDisconnectedUserIDs);
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:73](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L73)
+Defined in: [packages/web-api/src/types/request/apps.ts:92](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L92)

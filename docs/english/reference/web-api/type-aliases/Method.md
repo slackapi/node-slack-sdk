@@ -6,7 +6,7 @@
 type Method<MethodArguments, MethodResult> = (options?) => Promise<MethodResult>;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:650](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L650)
+Defined in: [packages/web-api/src/methods.ts:668](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L668)
 
 ## Type Parameters
 

@@ -2,7 +2,7 @@
 
 # Interface: DataTableBlock
 
-Defined in: [block-kit/blocks.ts:364](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L364)
+Defined in: [block-kit/blocks.ts:556](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L556)
 
 ## Description
 
@@ -24,7 +24,7 @@ Displays rich tables that support pagination, sorting, filtering, and interactiv
 block_id?: string;
 ```
 
-Defined in: [block-kit/blocks.ts:50](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L50)
+Defined in: [block-kit/blocks.ts:52](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L52)
 
 #### Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 caption: string;
 ```
 
-Defined in: [block-kit/blocks.ts:376](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L376)
+Defined in: [block-kit/blocks.ts:568](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L568)
 
 #### Description
 
@@ -60,7 +60,7 @@ A caption for the table; used as the value for the HTML caption element.
 page_size?: number;
 ```
 
-Defined in: [block-kit/blocks.ts:380](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L380)
+Defined in: [block-kit/blocks.ts:572](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L572)
 
 #### Description
 
@@ -74,7 +74,7 @@ Number of rows per page. Min `1`, Max `100`. Defaults to `5` if omitted.
 row_header_column_index?: number;
 ```
 
-Defined in: [block-kit/blocks.ts:384](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L384)
+Defined in: [block-kit/blocks.ts:576](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L576)
 
 #### Description
 
@@ -87,11 +87,12 @@ The 0-based index of the column that uniquely identifies each row (the row heade
 ```ts
 rows: (
   | RichTextBlock
+  | ActionCellElement
   | RawTextElement
   | RawNumberElement)[][];
 ```
 
-Defined in: [block-kit/blocks.ts:372](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L372)
+Defined in: [block-kit/blocks.ts:564](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L564)
 
 #### Description
 
@@ -105,7 +106,7 @@ An array consisting of table rows.
 type: "data_table";
 ```
 
-Defined in: [block-kit/blocks.ts:368](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L368)
+Defined in: [block-kit/blocks.ts:560](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L560)
 
 #### Description
 

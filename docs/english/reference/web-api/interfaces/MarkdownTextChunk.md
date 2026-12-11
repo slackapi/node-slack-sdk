@@ -2,7 +2,7 @@
 
 # Interface: MarkdownTextChunk
 
-Defined in: packages/types/dist/chunk.d.ts:23
+Defined in: packages/types/dist/chunk.d.ts:24
 
 Used for streaming text content with markdown formatting support.
 https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming
@@ -19,7 +19,7 @@ https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming
 text: string;
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:25
+Defined in: packages/types/dist/chunk.d.ts:26
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: packages/types/dist/chunk.d.ts:25
 type: "markdown_text";
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:24
+Defined in: packages/types/dist/chunk.d.ts:25
 
 #### Overrides
 

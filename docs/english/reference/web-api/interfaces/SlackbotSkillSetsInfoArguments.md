@@ -2,7 +2,7 @@
 
 # Interface: SlackbotSkillSetsInfoArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:20](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L20)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:35](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L35)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackbot.ts:20](https://github.c
 skill_set_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:22](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L22)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:37](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L37)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: TaskCardBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:513
+Defined in: packages/types/dist/block-kit/blocks.d.ts:749
 
 ## Description
 
@@ -46,11 +46,25 @@ a message. If a message is updated, use a new `block_id`.
 details?: RichTextBlock;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:529
+Defined in: packages/types/dist/block-kit/blocks.d.ts:765
 
 #### Description
 
 Details of the task in the form of a single "rich_text" entity.
+
+***
+
+### icon?
+
+```ts
+icon?: SlackIcon;
+```
+
+Defined in: packages/types/dist/block-kit/blocks.d.ts:777
+
+#### Description
+
+Icon associated with the task.
 
 ***
 
@@ -60,7 +74,7 @@ Details of the task in the form of a single "rich_text" entity.
 output?: RichTextBlock;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:533
+Defined in: packages/types/dist/block-kit/blocks.d.ts:769
 
 #### Description
 
@@ -74,7 +88,7 @@ Output of the task in the form of a single "rich_text" entity.
 sources?: URLSourceElement[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:537
+Defined in: packages/types/dist/block-kit/blocks.d.ts:773
 
 #### Description
 
@@ -88,7 +102,7 @@ Array of URL source elements used to generate a response.
 status: "error" | "pending" | "in_progress" | "complete";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:541
+Defined in: packages/types/dist/block-kit/blocks.d.ts:781
 
 #### Description
 
@@ -102,7 +116,7 @@ The state of a task. Can be "pending", "in_progress", "complete", or "error".
 task_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:521
+Defined in: packages/types/dist/block-kit/blocks.d.ts:757
 
 #### Description
 
@@ -116,7 +130,7 @@ ID for the task.
 title: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:525
+Defined in: packages/types/dist/block-kit/blocks.d.ts:761
 
 #### Description
 
@@ -130,7 +144,7 @@ Title of the task in plain text.
 type: "task_card";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:517
+Defined in: packages/types/dist/block-kit/blocks.d.ts:753
 
 #### Description
 

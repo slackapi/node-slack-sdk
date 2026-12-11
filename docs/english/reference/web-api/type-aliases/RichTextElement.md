@@ -4,19 +4,26 @@
 
 ```ts
 type RichTextElement = 
+  | RichTextAttachmentMention
   | RichTextBroadcastMention
+  | RichTextCanvas
+  | RichTextCanvasMessageUnfurl
+  | RichTextCanvasUserMention
   | RichTextColor
   | RichTextChannelMention
   | RichTextDate
   | RichTextEmoji
   | RichTextLink
+  | RichTextMessageMention
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention
-  | RichTextUsergroupMention;
+  | RichTextUsergroupMention
+  | RichTextWorkObjectMention
+  | RichTextWorkflowMention;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:891
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1129
 
 ## Description
 

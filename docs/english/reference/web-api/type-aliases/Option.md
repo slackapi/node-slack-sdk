@@ -8,7 +8,7 @@ type Option =
   | PlainTextOption;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:99
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:100
 
 ## Description
 

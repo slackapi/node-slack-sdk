@@ -1,5 +1,39 @@
 # @slack/web-api
 
+## 8.8.0
+
+### Minor Changes
+
+- a3c6462: feat(web-api): add [`admin.conversations.createForObjects`](https://docs.slack.dev/reference/methods/admin.conversations.createForObjects), [`admin.conversations.linkObjects`](https://docs.slack.dev/reference/methods/admin.conversations.linkObjects) and [`admin.conversations.unlinkObjects`](https://docs.slack.dev/reference/methods/admin.conversations.unlinkObjects) methods
+- 42d8f37: feat(web-api): add [`apps.auth.external.delete`](https://docs.slack.dev/reference/methods/apps.auth.external.delete) method
+- cc6d2dc: feat(web-api): add [`apps.auth.external.get`](https://docs.slack.dev/reference/methods/apps.auth.external.get) method
+- 2da19e6: Adds `events` and `workflows` to the [`apps.manifest.export`](https://docs.slack.dev/reference/methods/apps.manifest.export) response type, regenerated from the latest java-slack-sdk samples.
+- 5344ff6: feat(web-api): add [`oauth.v2.beginShortTokenRotation`](https://docs.slack.dev/reference/methods/oauth.v2.beginShortTokenRotation) method
+- 85ed7cc: feat(web-api): add [`oauth.v2.completeShortTokenRotation`](https://docs.slack.dev/reference/methods/oauth.v2.completeShortTokenRotation) method
+- 0b0c378: feat(web-api): add [`slackbot.feedback.list`](https://docs.slack.dev/reference/methods/slackbot.feedback.list) method
+- 95e65c6: feat(web-api): add [`slackbot.traces.list`](https://docs.slack.dev/reference/methods/slackbot.traces.list) method
+
+### Patch Changes
+
+- 3b050db: fix(web-api): use the `token` passed to `chatStream` for the requests that start, append to, and stop the stream
+- cc2449f: docs(web-api): derive `UserConnectionPrimaryProvider` from the `AuthProviderBlock` type of `@slack/types`, so the `primary_provider` field descriptions of [`apps.user.connection.requestAuth`](https://docs.slack.dev/reference/methods/apps.user.connection.requestAuth) match the [`auth_provider`](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block) block reference, where the **Connect** and **Disconnect** buttons use the fixed `auth_provider_connect` and `auth_provider_disconnect` action IDs and send the provider as their `value`
+- Updated dependencies [8a08b6c]
+- Updated dependencies [537e25b]
+- Updated dependencies [1256030]
+- Updated dependencies [65a2378]
+- Updated dependencies [7f950fd]
+- Updated dependencies [4e2ef3d]
+- Updated dependencies [19faf56]
+- Updated dependencies [b19a9de]
+- Updated dependencies [51e2909]
+- Updated dependencies [812f5d5]
+- Updated dependencies [6afed79]
+- Updated dependencies [f1319e1]
+- Updated dependencies [8bb1a82]
+- Updated dependencies [813e5d2]
+- Updated dependencies [368c39f]
+  - @slack/types@3.4.0
+
 ## 8.7.0
 
 ### Minor Changes

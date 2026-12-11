@@ -2,7 +2,7 @@
 
 # Interface: CarouselBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:170
+Defined in: packages/types/dist/block-kit/blocks.d.ts:185
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 elements: CardBlock[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:178
+Defined in: packages/types/dist/block-kit/blocks.d.ts:193
 
 #### Description
 
@@ -60,7 +60,7 @@ An array of [CardBlock](CardBlock.md) elements. Minimum 1, maximum 10 cards.
 type: "carousel";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:174
+Defined in: packages/types/dist/block-kit/blocks.d.ts:189
 
 #### Description
 

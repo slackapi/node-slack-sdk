@@ -1,5 +1,28 @@
 # @slack/types
 
+## 3.4.0
+
+### Minor Changes
+
+- 8a08b6c: feat(types): add the [`attachment_mention`](https://docs.slack.dev/reference/block-kit/block-elements/attachment-mention-element) rich text element
+- 1256030: feat(types): add the rich text [`canvas`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-element) element
+- 65a2378: feat(types): add the [`canvas_message_unfurl`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element) rich text element
+- 7f950fd: feat(types): add the [`canvas_user_mention`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element) rich text element
+- 4e2ef3d: feat(types): support `action_cell` cells in [`data_table`](https://docs.slack.dev/reference/block-kit/blocks/data-table-block) block rows with the new `ActionCellElement` type
+- 19faf56: feat: add `DataVisualizationBlock` type for the [`data_visualization`](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block) Block Kit block
+- b19a9de: feat(types): add the [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block) block
+- 51e2909: feat(types): add the [`message_mention`](https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element) rich text element
+- 812f5d5: feat(types): add the [Slack icon](https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object) composition object, the `slack_icon` field of the [`card`](https://docs.slack.dev/reference/block-kit/blocks/card-block) block, and the `icon` field of the [`task_card`](https://docs.slack.dev/reference/block-kit/blocks/task-card-block) block
+- f1319e1: feat(types): add the `language` field to the [`rich_text_preformatted`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element) element for syntax highlighting
+- 8bb1a82: feat(types): add the `hide_title` and `icon` fields to the [`task_update`](https://docs.slack.dev/reference/methods/chat.appendStream#task_update-chunks) streaming chunk
+- 813e5d2: feat(types): add the [`work_object_mention`](https://docs.slack.dev/reference/block-kit/block-elements/work-object-mention-element) rich text element
+- 368c39f: feat(types): add the [`workflow_mention`](https://docs.slack.dev/reference/block-kit/block-elements/workflow-mention-element) rich text element
+
+### Patch Changes
+
+- 537e25b: docs(types): match the `AuthProviderBlock` field descriptions to the [`auth_provider`](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block) block reference, where the **Connect** and **Disconnect** buttons use the fixed `auth_provider_connect` and `auth_provider_disconnect` action IDs and send the provider as their `value`
+- 6afed79: fix(types): allow a [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block) block as a [`container`](https://docs.slack.dev/reference/block-kit/blocks/container-block) child block
+
 ## 3.3.1
 
 ### Patch Changes
