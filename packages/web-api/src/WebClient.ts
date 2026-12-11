@@ -262,7 +262,7 @@ export class WebClient extends Methods {
    * @param options - arguments for the Web API method
    */
   public async apiCall(method: string, options: Record<string, unknown> = {}): Promise<WebAPICallResult> {
-    this.logger.debug(`apiCall('${method}') start`);
+    this.logger.debug(`apiCall('${isSecretUrl(method) ? '[[REDACTED]]' : method}') start`);
 
     warnDeprecations(method, this.logger);
     warnIfFallbackIsMissing(method, this.logger, options);
@@ -324,7 +324,7 @@ export class WebClient extends Methods {
     if ('ok' in result && result.ok === false) {
       throw new WebAPIPlatformError(result as WebAPICallResult & { error: string });
     }
-    this.logger.debug(`apiCall('${method}') end`);
+    this.logger.debug(`apiCall('${isSecretUrl(method) ? '[[REDACTED]]' : method}') end`);
     return result;
   }
 
@@ -614,7 +614,7 @@ export class WebClient extends Methods {
           body.token = undefined;
         }
 
-        this.logger.debug(`http request url: ${url}`);
+        this.logger.debug(`http request url: ${isSecretUrl(url) ? '[[REDACTED]]' : url}`);
         this.logger.debug(`http request body: ${JSON.stringify(redact(body))}`);
 
         const { serializedBody, contentHeaders } = this.serializeBody(body);

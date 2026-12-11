@@ -203,6 +203,24 @@ describe('WebClient', () => {
       assert.ok(!bodyLog.args[0].includes('secret-response-path'), 'expected raw response_url to not appear in logs');
     });
 
+    it('should redact absolute webhook request URLs in debug logs', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-request-path')
+        .reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-request-path', { text: 'hello' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const urlLog = debugCalls.find((call) => call.args[0].startsWith('http request url'));
+      assert.ok(urlLog, 'expected a debug log for the http request url');
+      assert.strictEqual(urlLog.args[0], 'http request url: [[REDACTED]]');
+      assert.ok(
+        debugCalls.every((call) => !call.args.join(' ').includes('secret-request-path')),
+        'expected raw webhook request url to not appear in any debug log',
+      );
+    });
+
     it('should redact tokens in API response bodies in debug logs', async () => {
       const scope = nock('https://slack.com')
         .post('/api/oauth.v2.access')
