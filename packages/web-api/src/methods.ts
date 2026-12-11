@@ -121,6 +121,7 @@ import type {
   AgentsSessionsSetStatusArguments,
   APITestArguments,
   AppsAuthExternalDeleteArguments,
+  AppsAuthExternalGetArguments,
   AppsConnectionsOpenArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
@@ -448,6 +449,7 @@ import type {
   AgentsSessionsSetStatusResponse,
   ApiTestResponse,
   AppsAuthExternalDeleteResponse,
+  AppsAuthExternalGetResponse,
   AppsConnectionsOpenResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
@@ -1739,6 +1741,11 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           this,
           'apps.auth.external.delete',
         ),
+        /**
+         * @description Get the access token for the provided token ID
+         * @see {@link https://docs.slack.dev/reference/methods/apps.auth.external.get `apps.auth.external.get` API reference}.
+         */
+        get: bindApiCall<AppsAuthExternalGetArguments, AppsAuthExternalGetResponse>(this, 'apps.auth.external.get'),
       },
     },
     connections: {
