@@ -427,6 +427,20 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: managed app settings
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Managed' },
+      settings: {
+        managed_app_settings: {
+          external_app_management_url: 'https://example.com/apps/A0123456789',
+          is_install_from_slack_disabled: true,
+        },
+      },
+    },
+  },
+]);
 // -- happy path: datastores and outgoing domains
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
