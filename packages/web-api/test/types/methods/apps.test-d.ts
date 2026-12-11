@@ -256,6 +256,42 @@ web.apps.managed.teamAccess.revoke({ app_id: 'A12345', team_ids: ['T00000001'] }
   expectType<boolean>(response.ok);
 });
 
+// apps.managedInstall
+// -- sad path
+expectError(web.apps.managedInstall());
+expectError(web.apps.managedInstall({}));
+expectError(
+  web.apps.managedInstall({
+    team_id: 'T00000001',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.managedInstall>>([
+  {
+    app_id: 'A12345',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.managedInstall>>([
+  {
+    app_id: 'A12345',
+    team_id: 'E00000001',
+    exclude_future_workspaces: true,
+    bot_scopes: ['chat:write'],
+    user_scopes: ['users:read'],
+    request_approval: true,
+    approval_request_reason: 'Install the reporting app',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.managedInstall>>([
+  {
+    app_id: 'A12345',
+    team_ids: ['T00000001', 'T00000002'],
+  },
+]);
+web.apps.managedInstall({ app_id: 'A12345' }).then((response) => {
+  expectType<string | undefined>(response.api_access_tokens?.bot_access_token);
+});
+
 // apps.manifest.create
 // -- sad path
 expectError(web.apps.manifest.create()); // lacking argument
