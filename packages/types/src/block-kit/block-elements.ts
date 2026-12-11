@@ -1198,6 +1198,41 @@ export interface RichTextWorkObjectMention extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a link to a workflow.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/workflow-mention-element Workflow mention element reference}.
+ */
+export interface RichTextWorkflowMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "workflow_mention".
+   */
+  type: 'workflow_mention';
+  /**
+   * @description The ID of the workflow to link to.
+   */
+  workflow_id: string;
+  /**
+   * @description The ID of the function trigger for the workflow.
+   */
+  function_trigger_id: string;
+  /**
+   * @description The display text for the workflow link.
+   */
+  text: string;
+  /**
+   * @description URL of the workflow.
+   */
+  url?: string;
+  /**
+   * @description The encoded channel ID where this workflow mention lives.
+   */
+  channel_id?: string;
+  /**
+   * @description The encoded message timestamp where this workflow mention lives.
+   */
+  ts?: string;
+}
+
+/**
  * @description Union of rich text sub-elements for use within rich text blocks.
  */
 export type RichTextElement =
@@ -1216,7 +1251,8 @@ export type RichTextElement =
   | RichTextText
   | RichTextUserMention
   | RichTextUsergroupMention
-  | RichTextWorkObjectMention;
+  | RichTextWorkObjectMention
+  | RichTextWorkflowMention;
 
 /**
  * @description A section block within a rich text field.
