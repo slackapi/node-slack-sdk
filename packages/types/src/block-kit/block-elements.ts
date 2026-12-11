@@ -912,6 +912,25 @@ export interface RichTextCanvas extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a user mention in canvas content.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element Canvas user mention element reference}.
+ */
+export interface RichTextCanvasUserMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "canvas_user_mention".
+   */
+  type: 'canvas_user_mention';
+  /**
+   * @description The ID of the user to mention within canvas content.
+   */
+  user_id: string;
+  /**
+   * @description The ID of the thread.
+   */
+  thread_id?: string;
+}
+
+/**
  * @description A hex color element for use in a rich text message.
  */
 export interface RichTextColor extends RichTextStyleable {
@@ -1127,6 +1146,7 @@ export type RichTextElement =
   | RichTextAttachmentMention
   | RichTextBroadcastMention
   | RichTextCanvas
+  | RichTextCanvasUserMention
   | RichTextColor
   | RichTextChannelMention
   | RichTextDate
