@@ -1030,6 +1030,41 @@ export interface RichTextLink extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a link to a Slack message.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element Message mention element reference}.
+ */
+export interface RichTextMessageMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "message_mention".
+   */
+  type: 'message_mention';
+  /**
+   * @description The ID of the channel containing the message.
+   */
+  channel_id: string;
+  /**
+   * @description The timestamp of the message to link to.
+   */
+  message_ts: string;
+  /**
+   * @description ID of the author of the message.
+   */
+  author_id?: string;
+  /**
+   * @description Timestamp of when the message mention occurred.
+   */
+  thread_ts?: string;
+  /**
+   * @description Text representing the message.
+   */
+  text?: string;
+  /**
+   * @description URL of the message.
+   */
+  url?: string;
+}
+
+/**
  * @description A workspace or team mention element for use in a rich text message.
  */
 export interface RichTextTeamMention extends RichTextStyleable {
@@ -1097,6 +1132,7 @@ export type RichTextElement =
   | RichTextDate
   | RichTextEmoji
   | RichTextLink
+  | RichTextMessageMention
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention

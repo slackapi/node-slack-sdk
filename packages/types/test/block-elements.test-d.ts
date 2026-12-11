@@ -5,6 +5,7 @@ import type {
   RichTextBlock,
   RichTextCanvas,
   RichTextInput,
+  RichTextMessageMention,
   WorkflowButton,
 } from '../src/index';
 
@@ -116,6 +117,55 @@ expectError<RichTextInput>({
 expectError<RichTextInput>({
   type: 'rich_text_input',
   max_lines: '16',
+});
+
+// RichTextMessageMention
+// -- sad path
+expectError<RichTextMessageMention>({ type: 'message_mention', message_ts: '1720710212.123456' }); // missing required channel_id
+expectError<RichTextMessageMention>({ type: 'message_mention', channel_id: 'C123ABC456' }); // missing required message_ts
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [{ type: 'message_mention', channel_id: 'C123ABC456', message_ts: '1720710212.123456' }],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_quote',
+      elements: [{ type: 'message_mention', channel_id: 'C123ABC456', message_ts: '1720710212.123456' }],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [{ type: 'message_mention', channel_id: 'C123ABC456', message_ts: '1720710212.123456' }],
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextMessageMention>({
+  type: 'message_mention',
+  channel_id: 'C123ABC456',
+  message_ts: '1720710212.123456',
+  author_id: 'U123ABC456',
+  thread_ts: '1720710212.123456',
+  style: { bold: true },
+  text: 'Example message',
+  url: 'https://example.slack.com/archives/C123ABC456/p1720710212123456',
 });
 
 // WorkflowButton happy path
