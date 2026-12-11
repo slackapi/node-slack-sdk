@@ -1159,6 +1159,45 @@ export interface RichTextUsergroupMention extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a Work Object reference.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/work-object-mention-element Work object mention element reference}.
+ */
+export interface RichTextWorkObjectMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "work_object_mention".
+   */
+  type: 'work_object_mention';
+  /**
+   * @description The ID of the Work Object entity.
+   */
+  entity_id: string;
+  /**
+   * @description The ID of the app associated with the Work Object.
+   */
+  app_id: string;
+  /**
+   * @description The display text for the Work Object reference.
+   */
+  text: string;
+  /**
+   * @description The URL of the Work Object.
+   */
+  url: string;
+  /**
+   * @description Optional product icon URL for the Work Object.
+   */
+  icon_url?: string;
+  /**
+   * @description Whether the Work Object supports full size preview.
+   */
+  full_size_preview_enabled?: boolean;
+  /**
+   * @description The product name for the Work Object. Used to determine per-product click behavior preferences.
+   */
+  product_name?: string;
+}
+
+/**
  * @description Union of rich text sub-elements for use within rich text blocks.
  */
 export type RichTextElement =
@@ -1176,7 +1215,8 @@ export type RichTextElement =
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention
-  | RichTextUsergroupMention;
+  | RichTextUsergroupMention
+  | RichTextWorkObjectMention;
 
 /**
  * @description A section block within a rich text field.
