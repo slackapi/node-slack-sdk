@@ -11,6 +11,7 @@ import type {
   RichTextCanvasUserMention,
   RichTextInput,
   RichTextMessageMention,
+  RichTextPreformatted,
   RichTextWorkflowMention,
   RichTextWorkObjectMention,
   StaticSelect,
@@ -250,6 +251,25 @@ expectAssignable<RichTextMessageMention>({
   style: { bold: true },
   text: 'Example message',
   url: 'https://example.slack.com/archives/C123ABC456/p1720710212123456',
+});
+
+// RichTextPreformatted
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_preformatted',
+      elements: [{ type: 'text', text: 'print("Hello world")' }],
+      border: 0,
+      language: 'python',
+    },
+  ],
+});
+expectAssignable<RichTextPreformatted>({
+  type: 'rich_text_preformatted',
+  elements: [{ type: 'text', text: 'print("Hello world")' }],
+  language: 'python',
 });
 
 // RichTextWorkObjectMention
