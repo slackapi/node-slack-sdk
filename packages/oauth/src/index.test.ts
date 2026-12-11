@@ -10,7 +10,10 @@ describe('index', () => {
       "const esm = await import('./dist/index.js');",
       'console.log(JSON.stringify(names.filter((name) => !(name in esm))));',
     ].join('\n');
-    const missing = execFileSync(process.execPath, ['--input-type=module', '--eval', script], { encoding: 'utf8' });
+    const missing = execFileSync(process.execPath, ['--input-type=module', '--eval', script], {
+      cwd: new URL('..', import.meta.url),
+      encoding: 'utf8',
+    });
     assert.deepStrictEqual(JSON.parse(missing), []);
   });
 });
