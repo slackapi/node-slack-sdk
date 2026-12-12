@@ -297,6 +297,83 @@ describe('WebClient', () => {
       assert.ok(!resultLog.args[0].includes('xoxe.xoxp-secret-token'), 'expected raw user token to not appear in logs');
       assert.ok(!resultLog.args[0].includes('xoxe-secret-token'), 'expected raw user token to not appear in logs');
     });
+
+    it('should redact OAuth secrets in API request bodies in debug logs', async () => {
+      const scope = nock('https://slack.com').post('/api/oauth.v2.user.access').reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('oauth.v2.user.access', {
+        client_id: '12345.67890',
+        client_secret: 'super-secret-client-secret',
+        assertion: 'eyJhbGciOiJSUzI1NiJ9.secret-jwt-payload.signature',
+        code_verifier: 'secret-pkce-code-verifier',
+        code: 'secret-oauth-code',
+      });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const bodyLog = debugCalls.find((call) => call.args[0].includes('http request body'));
+      assert.ok(bodyLog, 'expected a debug log for the http request body');
+      assert.ok(bodyLog.args[0].includes('12345.67890'), 'expected non-secret client_id to remain in logs');
+      assert.ok(bodyLog.args[0].includes('"client_secret":"[[REDACTED]]"'), 'expected client_secret to be redacted');
+      assert.ok(bodyLog.args[0].includes('"assertion":"[[REDACTED]]"'), 'expected assertion to be redacted');
+      assert.ok(bodyLog.args[0].includes('"code_verifier":"[[REDACTED]]"'), 'expected code_verifier to be redacted');
+      assert.ok(bodyLog.args[0].includes('"code":"[[REDACTED]]"'), 'expected code to be redacted');
+      assert.ok(
+        !bodyLog.args[0].includes('super-secret-client-secret'),
+        'expected raw client_secret to not appear in logs',
+      );
+      assert.ok(
+        !bodyLog.args[0].includes('eyJhbGciOiJSUzI1NiJ9.secret-jwt-payload.signature'),
+        'expected raw assertion JWT to not appear in logs',
+      );
+      assert.ok(
+        !bodyLog.args[0].includes('secret-pkce-code-verifier'),
+        'expected raw code_verifier to not appear in logs',
+      );
+      assert.ok(!bodyLog.args[0].includes('secret-oauth-code'), 'expected raw code to not appear in logs');
+    });
+
+    it('should redact signing_secret in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/apps.manifest.create')
+        .reply(200, {
+          ok: true,
+          app_id: 'A12345',
+          credentials: {
+            client_id: '12345.67890',
+            client_secret: 'super-secret-client-secret',
+            signing_secret: 'super-secret-signing-secret',
+          },
+        });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('apps.manifest.create', { manifest: '{}' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('12345.67890'), 'expected non-secret client_id to remain in logs');
+      assert.ok(
+        resultLog.args[0].includes('"signing_secret":"[[REDACTED]]"'),
+        'expected signing_secret to be redacted',
+      );
+      assert.ok(
+        !resultLog.args[0].includes('super-secret-signing-secret'),
+        'expected raw signing_secret to not appear in logs',
+      );
+    });
+
+    it('should keep non-string code values readable in debug logs', async () => {
+      const scope = nock('https://slack.com').post('/api/chat.postMessage').reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('chat.postMessage', { style: { code: true } });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const bodyLog = debugCalls.find((c) => c.args[0].startsWith('http request body:'));
+      assert.ok(bodyLog, 'expected a debug log for the http request body');
+      assert.ok(bodyLog.args[0].includes('"code":true'), 'expected boolean code flag to remain in logs');
+    });
   });
 
   describe('has an option to override the timeout value', () => {
