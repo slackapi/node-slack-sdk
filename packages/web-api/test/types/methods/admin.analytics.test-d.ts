@@ -32,6 +32,29 @@ web.admin.analytics.channels.activity().then((response) => {
   expectType<number | undefined>(response.channels?.[0]?.message_count);
 });
 
+// admin.analytics.channels.metadata
+// -- sad path
+expectError(
+  web.admin.analytics.channels.metadata({
+    privacy: 'archived', // invalid privacy
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.analytics.channels.metadata>>([]); // no arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.channels.metadata>>([{}]); // empty arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.channels.metadata>>([
+  {
+    team_id: 'T1234567890',
+    privacy: 'all',
+    query: 'launch',
+    cursor: 'Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA=',
+    limit: 100,
+  },
+]);
+web.admin.analytics.channels.metadata().then((response) => {
+  expectType<string | undefined>(response.channels?.[0]?.name);
+});
+
 // admin.analytics.getFile
 // -- sad path
 expectError(web.admin.analytics.getFile()); // lacking argument

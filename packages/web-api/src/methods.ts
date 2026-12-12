@@ -3,6 +3,7 @@ import { EventEmitter } from 'eventemitter3';
 // Request, followed by response, types
 import type {
   AdminAnalyticsChannelsActivityArguments,
+  AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
@@ -335,6 +336,7 @@ import type {
 } from './types/request/index';
 import type {
   AdminAnalyticsChannelsActivityResponse,
+  AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
@@ -736,6 +738,16 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           AdminAnalyticsChannelsActivityArguments,
           AdminAnalyticsChannelsActivityResponse
         >(this, 'admin.analytics.channels.activity'),
+        /**
+         * @description Retrieves metadata for each channel of an organization or workspace: name, topic, purpose,
+         * sharing, and member counts as of the latest day with analytics data. Sorted by channel ID, with optional
+         * search by name.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata `admin.analytics.channels.metadata` API reference}.
+         */
+        metadata: bindApiCallWithOptionalArgument<
+          AdminAnalyticsChannelsMetadataArguments,
+          AdminAnalyticsChannelsMetadataResponse
+        >(this, 'admin.analytics.channels.metadata'),
       },
       /**
        * @description Retrieve analytics data for a given date, presented as a compressed JSON file.
