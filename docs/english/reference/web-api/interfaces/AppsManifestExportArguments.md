@@ -2,7 +2,7 @@
 
 # Interface: AppsManifestExportArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:61](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L61)
+Defined in: [packages/web-api/src/types/request/apps.ts:85](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L85)
 
 ## Extends
 

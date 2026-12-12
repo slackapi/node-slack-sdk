@@ -1,5 +1,25 @@
 # @slack/web-api
 
+## 8.9.0
+
+### Minor Changes
+
+- 390d959: feat(web-api): add [`admin.analytics.channels.activity`](https://docs.slack.dev/reference/methods/admin.analytics.channels.activity) method
+- 3292b84: feat(web-api): add [`admin.analytics.channels.metadata`](https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata) method
+- dda9e45: feat(web-api): add [`apps.collaborators.add`](https://docs.slack.dev/reference/methods/apps.collaborators.add) method
+- 0348e94: feat(web-api): add [`apps.collaborators.list`](https://docs.slack.dev/reference/methods/apps.collaborators.list) method
+- 711a3b5: feat(web-api): add [`apps.collaborators.remove`](https://docs.slack.dev/reference/methods/apps.collaborators.remove) method
+- c472ce8: feat: add `settings.managed_app_settings` to the app manifest types
+- c960171: Adds the `language` of `rich_text_preformatted` elements to the response types that carry message blocks, regenerated from the latest java-slack-sdk samples.
+
+### Patch Changes
+
+- b62b7e0: docs(web-api): point the [`admin.analytics.getFile`](https://docs.slack.dev/reference/methods/admin.analytics.getFile) method reference link at its own page, and name the `admin.usergroups.*` methods in their reference links, and close the code spans on the `search.*` reference links
+- b515e7f: fix(web-api): let ES modules import `retryPolicies` by name on Node.js 20 and 22, where `import { retryPolicies } from '@slack/web-api'` threw `SyntaxError: Named export 'retryPolicies' not found`.
+- 694ef60: fix(web-api): redact incoming webhook URLs and WebSocket URLs, such as the `apps.connections.open` URL with its connection ticket, from debug logs
+- Updated dependencies [dfe2172]
+  - @slack/types@3.5.0
+
 ## 8.8.0
 
 ### Minor Changes
