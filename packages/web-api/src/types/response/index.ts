@@ -1,4 +1,5 @@
 export { AdminAnalyticsChannelsActivityResponse } from './AdminAnalyticsChannelsActivityResponse';
+export { AdminAnalyticsChannelsMetadataResponse } from './AdminAnalyticsChannelsMetadataResponse';
 export {
   AdminAnalyticsGetFileResponse,
   AdminAnalyticsMemberDetails,
