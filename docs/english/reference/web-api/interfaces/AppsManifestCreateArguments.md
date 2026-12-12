@@ -2,7 +2,7 @@
 
 # Interface: AppsManifestCreateArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:53](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L53)
+Defined in: [packages/web-api/src/types/request/apps.ts:77](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L77)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/apps.ts:53](https://github.com/s
 manifest: Manifest;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:54](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L54)
+Defined in: [packages/web-api/src/types/request/apps.ts:78](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L78)
 
 ***
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextStyleable
 
-Defined in: packages/types/dist/block-kit/extensions.d.ts:71
+Defined in: packages/types/dist/block-kit/extensions.d.ts:93
 
 ## Description
 
@@ -33,60 +33,10 @@ For use styling Rich Text sub-elements.
 ### style?
 
 ```ts
-style?: object;
+style?: RichTextStyle;
 ```
 
-Defined in: packages/types/dist/block-kit/extensions.d.ts:75
-
-#### bold?
-
-```ts
-bold?: boolean;
-```
-
-##### Description
-
-When `true`, boldens the text in this element. Defaults to `false`.
-
-#### code?
-
-```ts
-code?: boolean;
-```
-
-##### Description
-
-When `true`, the text is preformatted in an inline code style. Defaults to `false.
-
-#### italic?
-
-```ts
-italic?: boolean;
-```
-
-##### Description
-
-When `true`, italicizes the text in this element. Defaults to `false`.
-
-#### strike?
-
-```ts
-strike?: boolean;
-```
-
-##### Description
-
-When `true`, strikes through the text in this element. Defaults to `false`.
-
-#### underline?
-
-```ts
-underline?: boolean;
-```
-
-##### Description
-
-When `true`, underlines the text in this element. Defaults to `false`.
+Defined in: packages/types/dist/block-kit/extensions.d.ts:97
 
 #### Description
 

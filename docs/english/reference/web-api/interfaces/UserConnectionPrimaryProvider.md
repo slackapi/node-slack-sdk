@@ -2,7 +2,7 @@
 
 # Interface: UserConnectionPrimaryProvider
 
-Defined in: [packages/web-api/src/types/request/apps.ts:95](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L95)
+Defined in: [packages/web-api/src/types/request/apps.ts:119](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L119)
 
 ## Extends
 
@@ -59,7 +59,7 @@ Maximum 3,000 characters.
 connected_context?: PlainTextElement;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:107](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L107)
+Defined in: [packages/web-api/src/types/request/apps.ts:131](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L131)
 
 #### Description
 
@@ -78,7 +78,7 @@ characters.
 connected_identity?: PlainTextElement;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:102](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L102)
+Defined in: [packages/web-api/src/types/request/apps.ts:126](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L126)
 
 #### Description
 
@@ -155,7 +155,7 @@ the image fails to load, Slack shows a default icon. Maximum 3,000 characters.
 is_connected: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:100](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L100)
+Defined in: [packages/web-api/src/types/request/apps.ts:124](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L124)
 
 #### Description
 

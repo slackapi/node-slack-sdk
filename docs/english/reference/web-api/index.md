@@ -1,4 +1,4 @@
-# @slack/web-api v8.8.0
+# @slack/web-api v8.9.0
 
 ## Enumerations
 
@@ -135,6 +135,9 @@
 - [AppRateLimitedEvent](interfaces/AppRateLimitedEvent.md)
 - [AppRequestedEvent](interfaces/AppRequestedEvent.md)
 - [AppsAuthExternalGetArguments](interfaces/AppsAuthExternalGetArguments.md)
+- [AppsCollaboratorsAddArguments](interfaces/AppsCollaboratorsAddArguments.md)
+- [AppsCollaboratorsListArguments](interfaces/AppsCollaboratorsListArguments.md)
+- [AppsCollaboratorsRemoveArguments](interfaces/AppsCollaboratorsRemoveArguments.md)
 - [AppsEventAuthorizationsListArguments](interfaces/AppsEventAuthorizationsListArguments.md)
 - [AppsIconSetArguments](interfaces/AppsIconSetArguments.md)
 - [AppsManagedPermissionsSetArguments](interfaces/AppsManagedPermissionsSetArguments.md)
@@ -407,6 +410,7 @@
 - [RichTextPreformatted](interfaces/RichTextPreformatted.md)
 - [RichTextQuote](interfaces/RichTextQuote.md)
 - [RichTextSection](interfaces/RichTextSection.md)
+- [RichTextStyle](interfaces/RichTextStyle.md)
 - [RichTextStyleable](interfaces/RichTextStyleable.md)
 - [RichTextTeamMention](interfaces/RichTextTeamMention.md)
 - [RichTextText](interfaces/RichTextText.md)
@@ -528,6 +532,10 @@
 ## Type Aliases
 
 - [ActionsBlockElement](type-aliases/ActionsBlockElement.md)
+- [AdminAnalyticsChannelsActivityArguments](type-aliases/AdminAnalyticsChannelsActivityArguments.md)
+- [AdminAnalyticsChannelsActivityResponse](type-aliases/AdminAnalyticsChannelsActivityResponse.md)
+- [AdminAnalyticsChannelsMetadataArguments](type-aliases/AdminAnalyticsChannelsMetadataArguments.md)
+- [AdminAnalyticsChannelsMetadataResponse](type-aliases/AdminAnalyticsChannelsMetadataResponse.md)
 - [AdminAnalyticsGetFileArguments](type-aliases/AdminAnalyticsGetFileArguments.md)
 - [AdminAnalyticsGetFileResponse](type-aliases/AdminAnalyticsGetFileResponse.md)
 - [AdminAppsActivitiesListArguments](type-aliases/AdminAppsActivitiesListArguments.md)
@@ -680,6 +688,9 @@
 - [AppsAuthExternalDeleteArguments](type-aliases/AppsAuthExternalDeleteArguments.md)
 - [AppsAuthExternalDeleteResponse](type-aliases/AppsAuthExternalDeleteResponse.md)
 - [AppsAuthExternalGetResponse](type-aliases/AppsAuthExternalGetResponse.md)
+- [AppsCollaboratorsAddResponse](type-aliases/AppsCollaboratorsAddResponse.md)
+- [AppsCollaboratorsListResponse](type-aliases/AppsCollaboratorsListResponse.md)
+- [AppsCollaboratorsRemoveResponse](type-aliases/AppsCollaboratorsRemoveResponse.md)
 - [AppsConnectionsOpenArguments](type-aliases/AppsConnectionsOpenArguments.md)
 - [AppsConnectionsOpenResponse](type-aliases/AppsConnectionsOpenResponse.md)
 - [AppsEventAuthorizationsListResponse](type-aliases/AppsEventAuthorizationsListResponse.md)

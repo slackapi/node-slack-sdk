@@ -1,4 +1,4 @@
-# @slack/types v3.4.0
+# @slack/types v3.5.0
 
 ## Enumerations
 
@@ -199,6 +199,7 @@
 - [RichTextPreformatted](interfaces/RichTextPreformatted.md)
 - [RichTextQuote](interfaces/RichTextQuote.md)
 - [RichTextSection](interfaces/RichTextSection.md)
+- [RichTextStyle](interfaces/RichTextStyle.md)
 - [RichTextStyleable](interfaces/RichTextStyleable.md)
 - [RichTextTeamMention](interfaces/RichTextTeamMention.md)
 - [RichTextText](interfaces/RichTextText.md)

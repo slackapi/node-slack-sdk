@@ -1,5 +1,13 @@
 # @slack/webhook
 
+## 8.1.2
+
+### Patch Changes
+
+- 7e6796e: fix(webhook): let ES modules import `retryPolicies` by name on Node.js 20 and 22, where `import { retryPolicies } from '@slack/webhook'` threw `SyntaxError: Named export 'retryPolicies' not found`.
+- Updated dependencies [dfe2172]
+  - @slack/types@3.5.0
+
 ## 8.1.1
 
 ### Patch Changes

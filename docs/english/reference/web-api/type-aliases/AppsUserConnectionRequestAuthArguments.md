@@ -6,7 +6,7 @@
 type AppsUserConnectionRequestAuthArguments = TokenOverridable & (UserConnectionTriggerID | UserConnectionUserID) & object;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:124](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L124)
+Defined in: [packages/web-api/src/types/request/apps.ts:148](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L148)
 
 ## Type Declaration
 
