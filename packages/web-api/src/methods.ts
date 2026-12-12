@@ -726,7 +726,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
     analytics: {
       /**
        * @description Retrieve analytics data for a given date, presented as a compressed JSON file.
-       * @see {@link https://docs.slack.dev/reference/methods/api.test `api.test` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.getFile `admin.analytics.getFile` API reference}.
        */
       getFile: bindApiCall<AdminAnalyticsGetFileArguments, AdminAnalyticsGetFileResponse>(
         this,
@@ -1378,7 +1378,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
     usergroups: {
       /**
        * @description Add up to one hundred default channels to an IDP group.
-       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addChannels `admin.teams.usergroups.addChannels` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addChannels `admin.usergroups.addChannels` API reference}.
        */
       addChannels: bindApiCall<AdminUsergroupsAddChannelsArguments, AdminUsergroupsAddChannelsResponse>(
         this,
@@ -1386,7 +1386,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       ),
       /**
        * @description Associate one or more default workspaces with an organization-wide IDP group.
-       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addTeams `admin.teams.usergroups.addTeams` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addTeams `admin.usergroups.addTeams` API reference}.
        */
       addTeams: bindApiCall<AdminUsergroupsAddTeamsArguments, AdminUsergroupsAddTeamsResponse>(
         this,
@@ -1394,7 +1394,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       ),
       /**
        * @description List the channels linked to an org-level IDP group (user group).
-       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.listChannels `admin.teams.usergroups.listChannels` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.listChannels `admin.usergroups.listChannels` API reference}.
        */
       listChannels: bindApiCall<AdminUsergroupsListChannelsArguments, AdminUsergroupsListChannelsResponse>(
         this,
@@ -1402,7 +1402,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       ),
       /**
        * @description Remove one or more default channels from an org-level IDP group (user group).
-       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.removeChannels `admin.teams.usergroups.removeChannels` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.removeChannels `admin.usergroups.removeChannels` API reference}.
        */
       removeChannels: bindApiCall<AdminUsergroupsRemoveChannelsArguments, AdminUsergroupsRemoveChannelsResponse>(
         this,
