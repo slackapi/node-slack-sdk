@@ -2,6 +2,7 @@ import { EventEmitter } from 'eventemitter3';
 
 // Request, followed by response, types
 import type {
+  AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsGetFileArguments,
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
@@ -333,6 +334,7 @@ import type {
   WorkflowsFeaturedSetArguments,
 } from './types/request/index';
 import type {
+  AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsGetFileResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
@@ -724,6 +726,17 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
 
   public readonly admin = {
     analytics: {
+      channels: {
+        /**
+         * @description Retrieves activity metrics for each channel of an organization or workspace for one day. Returns
+         * the same metrics as the channel analytics dashboard, sorted by channel ID.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.channels.activity `admin.analytics.channels.activity` API reference}.
+         */
+        activity: bindApiCallWithOptionalArgument<
+          AdminAnalyticsChannelsActivityArguments,
+          AdminAnalyticsChannelsActivityResponse
+        >(this, 'admin.analytics.channels.activity'),
+      },
       /**
        * @description Retrieve analytics data for a given date, presented as a compressed JSON file.
        * @see {@link https://docs.slack.dev/reference/methods/api.test `api.test` API reference}.

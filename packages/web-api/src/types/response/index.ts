@@ -1,3 +1,4 @@
+export { AdminAnalyticsChannelsActivityResponse } from './AdminAnalyticsChannelsActivityResponse';
 export {
   AdminAnalyticsGetFileResponse,
   AdminAnalyticsMemberDetails,
