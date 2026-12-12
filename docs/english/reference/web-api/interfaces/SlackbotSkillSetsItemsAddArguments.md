@@ -2,7 +2,7 @@
 
 # Interface: SlackbotSkillSetsItemsAddArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:26](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L26)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:41](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L41)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackbot.ts:26](https://github.c
 skill_ids: string[];
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:33](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L33)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:48](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L48)
 
 #### Description
 
@@ -31,7 +31,7 @@ Successful items are not rolled back if other items fail.
 skill_set_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:28](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L28)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:43](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L43)
 
 #### Description
 

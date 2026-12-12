@@ -2,7 +2,7 @@
 
 # Interface: CardBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:133
+Defined in: packages/types/dist/block-kit/blocks.d.ts:143
 
 ## Description
 
@@ -24,7 +24,7 @@ Displays content in a card. At least one of `hero_image`, `title`, `actions`, or
 actions?: Button[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:164
+Defined in: packages/types/dist/block-kit/blocks.d.ts:174
 
 #### Description
 
@@ -60,7 +60,7 @@ a message. If a message is updated, use a new `block_id`.
 body?: MrkdwnElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:160
+Defined in: packages/types/dist/block-kit/blocks.d.ts:170
 
 #### Description
 
@@ -75,7 +75,7 @@ Maximum length for the text in this field is 200 characters.
 hero_image?: ImageElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:141
+Defined in: packages/types/dist/block-kit/blocks.d.ts:151
 
 #### Description
 
@@ -89,11 +89,26 @@ A top banner image for the card in the form of an [ImageElement](../type-aliases
 icon?: ImageElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:145
+Defined in: packages/types/dist/block-kit/blocks.d.ts:155
 
 #### Description
 
 A small icon displayed next to the title and subtitle in the form of an [ImageElement](../type-aliases/ImageElement.md).
+
+***
+
+### slack\_icon?
+
+```ts
+slack_icon?: SlackIcon;
+```
+
+Defined in: packages/types/dist/block-kit/blocks.d.ts:179
+
+#### Description
+
+A Slack icon to be rendered next to the card's title and subtitle. Mutually exclusive with `icon`,
+that is, only one of `icon` & `slack_icon` can be present as they render in the same location on the card.
 
 ***
 
@@ -103,7 +118,7 @@ A small icon displayed next to the title and subtitle in the form of an [ImageEl
 subtitle?: MrkdwnElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:155
+Defined in: packages/types/dist/block-kit/blocks.d.ts:165
 
 #### Description
 
@@ -118,7 +133,7 @@ Maximum length for the text in this field is 150 characters.
 title?: MrkdwnElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:150
+Defined in: packages/types/dist/block-kit/blocks.d.ts:160
 
 #### Description
 
@@ -133,7 +148,7 @@ Maximum length for the text in this field is 150 characters.
 type: "card";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:137
+Defined in: packages/types/dist/block-kit/blocks.d.ts:147
 
 #### Description
 

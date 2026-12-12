@@ -6,7 +6,7 @@
 type PageAccumulator<R> = R extends (accumulator, page, index) => infer A ? A : never;
 ```
 
-Defined in: [packages/web-api/src/WebClient.ts:104](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L104)
+Defined in: [packages/web-api/src/WebClient.ts:106](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L106)
 
 ## Type Parameters
 

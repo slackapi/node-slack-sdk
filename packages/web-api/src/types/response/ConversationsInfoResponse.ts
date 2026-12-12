@@ -90,6 +90,7 @@ export interface OriginLink {
 
 export interface CodeChannel {
   context_bar_items?: ContextBarItem[];
+  pr_status?: string;
 }
 
 export interface ContextBarItem {

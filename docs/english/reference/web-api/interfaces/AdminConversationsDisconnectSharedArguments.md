@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsDisconnectSharedArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:99](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L99)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:121](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L121)
 
 ## Extends
 
@@ -35,7 +35,7 @@ Encoded channel ID.
 leaving_team_ids?: string[];
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:101](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L101)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:123](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L123)
 
 #### Description
 

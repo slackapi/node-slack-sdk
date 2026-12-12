@@ -2,7 +2,7 @@
 
 # Interface: RichTextInput
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:957
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1200
 
 ## Description
 
@@ -86,7 +86,7 @@ Defaults to `false`.
 initial_value?: RichTextBlock;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:965
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1208
 
 #### Description
 
@@ -100,7 +100,7 @@ Initial contents of the input when it is loaded.
 max_lines?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:974
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1217
 
 #### Description
 
@@ -115,7 +115,7 @@ Defaults to `8` when not specified.
 min_lines?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:969
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1212
 
 #### Description
 
@@ -148,7 +148,7 @@ length for the `text` field in this object is 150 characters.
 type: "rich_text_input";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:961
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1204
 
 #### Description
 

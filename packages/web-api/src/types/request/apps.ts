@@ -1,9 +1,52 @@
-import type { Overflow, PlainTextElement } from '@slack/types';
+import type { AuthProviderBlock, PlainTextElement } from '@slack/types';
 
 import type { OptionalArgument } from '../helpers';
 
 import type { AppID, CursorPaginationEnabled, OAuthCredentials, TokenOverridable } from './common';
 import type { Manifest } from './manifest';
+
+// https://docs.slack.dev/reference/methods/apps.auth.external.delete
+export type AppsAuthExternalDeleteArguments = OptionalArgument<
+  Partial<AppID> &
+    TokenOverridable & {
+      /** @description The provider key of the provider whose tokens you want to delete */
+      provider_key?: string;
+      /** @description The id of the token that you want to delete */
+      external_token_id?: string;
+    }
+>;
+
+// https://docs.slack.dev/reference/methods/apps.auth.external.get
+export interface AppsAuthExternalGetArguments extends TokenOverridable {
+  /** @description The id of the token you want to get the token for */
+  external_token_id: string;
+  /** @description Always refresh existing token before returning even when the token has not expired */
+  force_refresh?: boolean;
+}
+
+// https://docs.slack.dev/reference/methods/apps.collaborators.add
+export interface AppsCollaboratorsAddArguments extends AppID, TokenOverridable {
+  /** @description The ID of the user to add as a collaborator. */
+  user_id: string;
+}
+
+// https://docs.slack.dev/reference/methods/apps.collaborators.list
+export interface AppsCollaboratorsListArguments extends AppID, TokenOverridable {
+  /**
+   * @description Set `cursor` to `next_cursor` returned by the previous call to list items in the next page.
+   */
+  cursor?: string;
+  /**
+   * @description The maximum number of items to return. Must be between 1 - 1000 both inclusive. Default is `100`.
+   */
+  limit?: number;
+}
+
+// https://docs.slack.dev/reference/methods/apps.collaborators.remove
+export interface AppsCollaboratorsRemoveArguments extends AppID, TokenOverridable {
+  /** @description The ID of the user to remove as a collaborator. */
+  user_id: string;
+}
 
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
@@ -73,33 +116,19 @@ interface UserConnectionDisconnectedUserIDs {
 export type AppsUserConnectionBulkUpdateArguments = TokenOverridable &
   (UserConnectionConnectedUserIDs | UserConnectionDisconnectedUserIDs);
 
-export interface UserConnectionPrimaryProvider {
-  /**
-   * @description Unique identifier for this provider within the app. Included in interaction payloads and used to
-   * derive the connect button `action_id` (`auth_provider_connect_<value>`).
-   */
-  value: string;
-  /** @description Human-readable name of the provider. */
-  name: PlainTextElement;
+export interface UserConnectionPrimaryProvider extends Omit<AuthProviderBlock, 'type' | 'block_id' | 'fallback'> {
   /**
    * @description Whether this provider is currently connected or disconnected. Slack records this state for the user,
-   * so an omitted value would be indistinguishable from an explicit `false` and silently mark the user disconnected.
+   * so an omitted value is rejected with `invalid_arguments` instead of defaulting to `false`.
    */
   is_connected: boolean;
-  /** @description Brief description of what this connection enables. */
-  description?: PlainTextElement;
-  /** @description URL for the provider icon image. Must be HTTPs format. Falls back to the app's avatar when absent. */
-  icon_url?: string;
-  /** @description OAuth redirect URL opened when the user clicks **Connect**. Must be HTTPs format. */
-  auth_url?: string;
-  /** @description URL opened when the user clicks **Disconnect**. Must be HTTPs format on a registered auth host. */
-  disconnect_url?: string;
-  /** @description Display name of the connected account, shown when `is_connected` is `true`. */
+  /** @description Display name of the connected account, shown when `is_connected` is `true`. Maximum 75 characters. */
   connected_identity?: PlainTextElement;
-  /** @description Additional context about the connection (e.g., org or workspace name). */
+  /**
+   * @description Additional context about the connection, such as an org, tenant, or workspace name. Maximum 75
+   * characters.
+   */
   connected_context?: PlainTextElement;
-  /** @description Overflow menu shown when connected (e.g., Disconnect, Re-authenticate). */
-  accessory?: Overflow;
 }
 
 interface UserConnectionTriggerID {

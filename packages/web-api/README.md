@@ -379,6 +379,6 @@ If you get stuck, we're here to help. The following are the best ways to get ass
 
 - [Issue Tracker](http://github.com/slackapi/node-slack-sdk/issues) for questions, feature requests, bug reports and
   general discussion related to these packages. Try searching before you create a new issue.
-- [Email us](mailto:feedback@slack.com): `feedback@slack.com`
+- [Contact us](https://slack.com/help/requests/new) through the Slack help center
 - [Community Slack](https://community.slack.com/): a Slack community for developers
   building all kinds of Slack apps. You can find the maintainers and users of these packages in **#lang-javascript**.

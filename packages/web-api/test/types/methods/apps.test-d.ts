@@ -1,7 +1,126 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
+
+// apps.auth.external.delete
+// -- sad path
+expectError(
+  web.apps.auth.external.delete({
+    external_token_id: 12345,
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([]);
+expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([{}]);
+expectAssignable<Parameters<typeof web.apps.auth.external.delete>>([
+  {
+    app_id: 'A12345',
+    provider_key: 'google_provider',
+    external_token_id: 'Et12345ABCDE',
+  },
+]);
+
+// apps.auth.external.get
+// -- sad path
+expectError(web.apps.auth.external.get());
+expectError(web.apps.auth.external.get({}));
+expectError(
+  web.apps.auth.external.get({
+    force_refresh: true,
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.auth.external.get>>([
+  {
+    external_token_id: 'Et12345ABCDE',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.auth.external.get>>([
+  {
+    external_token_id: 'Et12345ABCDE',
+    force_refresh: true,
+  },
+]);
+web.apps.auth.external.get({ external_token_id: 'Et12345ABCDE' }).then((response) => {
+  expectType<string | undefined>(response.external_token);
+});
+
+// apps.collaborators.add
+// -- sad path
+expectError(web.apps.collaborators.add());
+expectError(web.apps.collaborators.add({}));
+expectError(
+  web.apps.collaborators.add({
+    app_id: 'A12345',
+  }),
+);
+expectError(
+  web.apps.collaborators.add({
+    user_id: 'U12345',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.collaborators.add>>([
+  {
+    app_id: 'A12345',
+    user_id: 'U12345',
+  },
+]);
+web.apps.collaborators.add({ app_id: 'A12345', user_id: 'U12345' }).then((response) => {
+  expectType<boolean>(response.ok);
+});
+
+// apps.collaborators.list
+// -- sad path
+expectError(web.apps.collaborators.list());
+expectError(web.apps.collaborators.list({}));
+expectError(
+  web.apps.collaborators.list({
+    cursor: 'dXNlcjpVMDYxTkZUVDI=',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.collaborators.list>>([
+  {
+    app_id: 'A12345',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.collaborators.list>>([
+  {
+    app_id: 'A12345',
+    cursor: 'dXNlcjpVMDYxTkZUVDI=',
+    limit: 50,
+  },
+]);
+web.apps.collaborators.list({ app_id: 'A12345' }).then((response) => {
+  expectType<string | undefined>(response.collaborators?.[0]?.user_id);
+});
+
+// apps.collaborators.remove
+// -- sad path
+expectError(web.apps.collaborators.remove());
+expectError(web.apps.collaborators.remove({}));
+expectError(
+  web.apps.collaborators.remove({
+    app_id: 'A12345',
+  }),
+);
+expectError(
+  web.apps.collaborators.remove({
+    user_id: 'U12345',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.collaborators.remove>>([
+  {
+    app_id: 'A12345',
+    user_id: 'U12345',
+  },
+]);
+web.apps.collaborators.remove({ app_id: 'A12345', user_id: 'U12345' }).then((response) => {
+  expectType<string[] | undefined>(response.warnings);
+});
 
 // apps.connections.open
 // -- sad path
@@ -133,6 +252,30 @@ expectError(
     },
   }),
 );
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Agent' },
+      mcp_servers: {
+        // auth_type is required
+        dashboards: { url: 'https://example.com/mcp' },
+      },
+    },
+  }),
+);
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Search' },
+      features: {
+        search: {
+          // search_function_callback_id is required
+          search_filters_function_callback_id: 'search_filters',
+        },
+      },
+    },
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
@@ -143,7 +286,7 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
-// -- happy path: agent_view, optional scopes, agent events, and metadata subscriptions
+// -- happy path: agent_view, the App Home Tasks tab, optional scopes, agent events, and metadata subscriptions
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
     manifest: {
@@ -153,6 +296,9 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
           agent_description: 'Helps you get things done',
           suggested_prompts: [{ title: 'Summarize', message: 'Summarize this channel' }],
           actions: [{ name: 'summarize', description: 'Summarize the current view' }],
+        },
+        app_home: {
+          agent_tasks_enabled: false,
         },
       },
       oauth_config: {
@@ -171,6 +317,360 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: assistant_view actions
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Assistant' },
+      features: {
+        assistant_view: {
+          assistant_description: 'Helps you get things done',
+          actions: [{ name: 'summarize', description: 'Summarize the current view' }],
+        },
+      },
+    },
+  },
+]);
+// -- happy path: mcp_servers
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      mcp_servers: {
+        dashboards: {
+          url: 'https://example.com/mcp',
+          auth_type: 'dynamic_client_registration',
+          description: 'Query dashboards and metrics',
+          headers: { 'X-Team': 'example' },
+          icon_emoji: ':bar_chart:',
+          auth_provider_key: 'google',
+        },
+      },
+      settings: {
+        is_mcp_enabled: true,
+      },
+    },
+  },
+]);
+// -- happy path: rich_previews and search
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Search' },
+      features: {
+        rich_previews: {
+          allow_same_origin: false,
+          domain_allowlist: ['example.com'],
+          entity_types: ['slack#/entities/task'],
+          is_active: true,
+          slug: { hide_display_id: true },
+        },
+        search: {
+          search_filters_function_callback_id: 'search_filters',
+          search_function_callback_id: 'search',
+          slackbot_metadata: {
+            description: 'Searches the example knowledge base',
+            examples: ['Find the onboarding guide'],
+            example_query: 'onboarding guide',
+          },
+        },
+      },
+    },
+  },
+]);
+// -- happy path: oauth_config, documented scopes and token rotation
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      oauth_config: {
+        is_enterprise_managed_auth_supported: false,
+        pkce_enabled: true,
+        scopes: {
+          bot: ['assistant:write', 'canvases:write', 'lists:write', 'search:read.public'],
+          user: ['search:read.im', 'todos:read'],
+        },
+        token_management_enabled: true,
+      },
+      settings: {
+        app_level_token_rotation_enabled: true,
+        token_rotation_enabled: true,
+      },
+    },
+  },
+]);
+// -- happy path: documented Events API events
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Agent' },
+      settings: {
+        event_subscriptions: {
+          bot_events: ['agent_session_stopped', 'function_executed', 'message.session'],
+          user_events: ['user_guest_status_changed'],
+        },
+      },
+    },
+  },
+]);
+// -- happy path: hosted settings and SIWS links
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Hosted' },
+      settings: {
+        function_runtime: 'slack',
+        is_hosted: true,
+        org_deploy_enabled: true,
+        siws_links: { initiate_uri: 'https://example.com/siws' },
+      },
+    },
+  },
+]);
+// -- happy path: managed app settings
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Managed' },
+      settings: {
+        managed_app_settings: {
+          external_app_management_url: 'https://example.com/apps/A0123456789',
+          is_install_from_slack_disabled: true,
+        },
+      },
+    },
+  },
+]);
+// -- happy path: datastores and outgoing domains
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Drafts' },
+      datastores: {
+        drafts: {
+          primary_key: 'id',
+          time_to_live_attribute: 'expire_ts',
+          attributes: {
+            id: { type: 'string' },
+            expire_ts: { type: 'slack#/types/timestamp' },
+            tags: { type: 'array', items: { type: 'string' } },
+          },
+        },
+      },
+      outgoing_domains: ['api.example.com'],
+      settings: {
+        function_runtime: 'slack',
+        org_deploy_enabled: true,
+      },
+    },
+  },
+]);
+// -- sad path: a datastore without a primary_key
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Drafts' },
+      datastores: {
+        drafts: {
+          attributes: { id: { type: 'string' } },
+        },
+      },
+    },
+  }),
+);
+// -- happy path: function parameters
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Time Off' },
+      functions: {
+        review_request: {
+          title: 'Review request',
+          description: 'Asks the approver to review a request',
+          input_parameters: {
+            properties: {
+              approver: {
+                type: 'slack#/types/user_id',
+                name: 'approver',
+                is_required: true,
+              },
+            },
+            required: ['approver'],
+          },
+          output_parameters: { properties: {} },
+        },
+      },
+    },
+  },
+]);
+// -- sad path: a function parameter with a string is_required
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Time Off' },
+      functions: {
+        review_request: {
+          title: 'Review request',
+          description: 'Asks the approver to review a request',
+          input_parameters: {
+            properties: {
+              approver: { type: 'slack#/types/user_id', is_required: 'yes' },
+            },
+          },
+          output_parameters: { properties: {} },
+        },
+      },
+    },
+  }),
+);
+// -- happy path: external auth providers
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          github: {
+            provider_type: 'CUSTOM',
+            options: {
+              client_id: 'Your Client ID',
+              provider_name: 'GitHub',
+              authorization_url: 'https://github.com/login/oauth/authorize',
+              token_url: 'https://github.com/login/oauth/access_token',
+              scope: ['read:user'],
+              identity_config: {
+                url: 'https://api.github.com/user',
+                account_identifier: '$.login',
+                headers: { Accept: 'application/vnd.github+json' },
+                http_method_type: 'GET',
+              },
+              use_pkce: true,
+              token_url_config: { use_basic_auth_scheme: false },
+            },
+          },
+          google: {
+            provider_type: 'SLACK_PROVIDED',
+            options: {
+              client_id: 'Your Client ID',
+              scope: ['https://www.googleapis.com/auth/userinfo.email'],
+            },
+          },
+        },
+      },
+    },
+  },
+]);
+// -- happy path: external auth provider scope groups, app aware redirects and a null identity config
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          github: {
+            provider_type: 'CUSTOM',
+            options: {
+              client_id: 'Your Client ID',
+              provider_name: 'GitHub',
+              authorization_url: 'https://github.com/login/oauth/authorize',
+              token_url: 'https://github.com/login/oauth/access_token',
+              scope: ['read:user'],
+              scope_groups: { repositories: { scope: ['repo'] } },
+              identity_config: null,
+              use_app_aware_redirect_callback: true,
+            },
+          },
+        },
+      },
+    },
+  },
+]);
+// -- sad path: an external auth provider without a client_id
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          google: {
+            provider_type: 'SLACK_PROVIDED',
+            options: { scope: [] },
+          },
+        },
+      },
+    },
+  }),
+);
+// -- sad path: an external auth provider scope group without its scope
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      display_information: { name: 'Connected' },
+      external_auth_providers: {
+        oauth2: {
+          github: {
+            provider_type: 'CUSTOM',
+            options: { client_id: 'Your Client ID', scope: [], scope_groups: { repositories: {} } },
+          },
+        },
+      },
+    },
+  }),
+);
+// -- happy path: Slack Marketplace and compliance
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      _metadata: { major_version: 2 },
+      app_directory: {
+        app_directory_categories: ['Productivity'],
+        use_direct_install: true,
+        direct_install_url: 'https://example.com/slack/install',
+        installation_landing_page: 'https://example.com/slack',
+        privacy_policy_url: 'https://example.com/privacy',
+        support_url: 'https://example.com/support',
+        support_email: 'support@example.com',
+        supported_languages: ['English'],
+        pricing: 'Free',
+      },
+      display_information: { name: 'Listed' },
+      compliance: {
+        fedramp_authorization: 'Moderate',
+        dod_srg_ilx: 'IL4',
+        itar_compliant: 'Yes',
+      },
+    },
+  },
+]);
+// -- happy path: compliance values from string variables
+declare const certification: string;
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Listed' },
+      compliance: {
+        fedramp_authorization: certification,
+        dod_srg_ilx: certification,
+        itar_compliant: certification,
+      },
+    },
+  },
+]);
+// -- sad path: an app directory listing without its pricing
+expectError(
+  web.apps.manifest.create({
+    manifest: {
+      app_directory: {
+        installation_landing_page: 'https://example.com/slack',
+        privacy_policy_url: 'https://example.com/privacy',
+        support_url: 'https://example.com/support',
+        support_email: 'support@example.com',
+        supported_languages: ['English'],
+      },
+      display_information: { name: 'Listed' },
+    },
+  }),
+);
 // -- happy path: code_channels
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {
@@ -180,6 +680,7 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
         code_channels: {
           enabled: true,
           slash_command_url: 'https://example.com/slack/code-channel-commands',
+          suppress_mention_ephemeral: false,
         },
       },
       oauth_config: {

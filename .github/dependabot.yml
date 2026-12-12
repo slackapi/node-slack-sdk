@@ -2,6 +2,10 @@ version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/packages/cli-hooks"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     groups:
       dev-mocha:
         dependency-type: "development"
@@ -13,10 +17,14 @@ updates:
       - "javascript"
       - "pkg:cli-hooks"
     schedule:
-      interval: "weekly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/packages/cli-test"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     groups:
       dev-sinon:
         dependency-type: "development"
@@ -38,10 +46,14 @@ updates:
       - "javascript"
       - "pkg:cli-test"
     schedule:
-      interval: "weekly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/packages/logger"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     groups:
       dev-sinon:
         dependency-type: "development"
@@ -72,10 +84,14 @@ updates:
       - "javascript"
       - "pkg:logger"
     schedule:
-      interval: "weekly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/packages/oauth"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     groups:
       slack:
         patterns:
@@ -104,10 +120,14 @@ updates:
       - "javascript"
       - "pkg:oauth"
     schedule:
-      interval: "weekly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/packages/socket-mode"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     groups:
       slack:
         patterns:
@@ -141,21 +161,29 @@ updates:
       - "javascript"
       - "pkg:socket-mode"
     schedule:
-      interval: "weekly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/packages/types"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     labels:
       - "dependencies"
       - "javascript"
       - "pkg:types"
     schedule:
-      interval: "weekly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directories:
       - "/packages/web-api"
       - "/packages/web-api/test/integration-tests/**"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     groups:
       slack:
         patterns:
@@ -196,10 +224,14 @@ updates:
       - "javascript"
       - "pkg:web-api"
     schedule:
-      interval: "weekly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/packages/webhook"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     groups:
       dev-chai:
         dependency-type: "development"
@@ -231,11 +263,15 @@ updates:
       - "javascript"
       - "pkg:webhook"
     schedule:
-      interval: "weekly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directories:
       - "/examples/*"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     groups:
       slack:
         patterns:
@@ -250,18 +286,26 @@ updates:
       - "dependencies"
       - "javascript"
     schedule:
-      interval: "monthly"
+      interval: "daily"
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "slackapi/*"
     labels:
       - "dependencies"
       - "github_actions"
     schedule:
-      interval: "monthly"
+      interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "@slack/*"
     ignore:
       # nock 15 requires Node.js 22.20 or later. Pick it back up when Node.js 20 support is dropped (see #2805).
       - dependency-name: "nock"
@@ -279,4 +323,4 @@ updates:
       - "dependencies"
       - "javascript"
     schedule:
-      interval: "weekly"
+      interval: "daily"

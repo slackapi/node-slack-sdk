@@ -2,7 +2,7 @@
 
 # Interface: RawTextElement
 
-Defined in: [block-kit/composition-objects.ts:198](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L198)
+Defined in: [block-kit/composition-objects.ts:220](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L220)
 
 ## Description
 
@@ -20,7 +20,7 @@ Defines an object containing some text.
 text: string;
 ```
 
-Defined in: [block-kit/composition-objects.ts:206](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L206)
+Defined in: [block-kit/composition-objects.ts:228](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L228)
 
 #### Description
 
@@ -34,7 +34,7 @@ The text for the block. The minimum length is 1 character.
 type: "raw_text";
 ```
 
-Defined in: [block-kit/composition-objects.ts:202](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L202)
+Defined in: [block-kit/composition-objects.ts:224](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L224)
 
 #### Description
 

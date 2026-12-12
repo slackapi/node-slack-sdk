@@ -11,26 +11,27 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   changelog:
     name: Changelog
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: changeset
     outputs:
       hasChangesets: ${{ steps.changesets.outputs.has-changesets }}
       releaseExists: ${{ steps.published.outputs.exists }}
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
       - name: Checkout repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
       - name: Install dependencies
-        run: npm ci --verbose
+        run: npm ci --ignore-scripts --verbose
 
       - name: Build packages
         run: |
@@ -47,15 +48,28 @@ jobs:
           npm run build --workspace=@slack/rtm-api
           npm run build --workspace=@slack/socket-mode
 
+      - name: Gather credentials
+        id: credentials
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Create or update release PR
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           commit-message: "chore: release"
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.credentials.outputs.token }}
           pr-draft: create
           pr-title: "chore: release"
           version-script: npm run version
+        env:
+          npm_config_ignore_scripts: true
 
       - name: Check if publish is needed
         id: published
@@ -73,47 +87,34 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  publish:
-    name: Publish
-    needs: changelog
+  pack:
+    name: Pack
     if: needs.changelog.outputs.hasChangesets == 'false' && needs.changelog.outputs.releaseExists == 'false'
     runs-on: ubuntu-latest
-    environment: publish
+    needs: changelog
     outputs:
-      actionUrl: ${{ steps.release.outputs.action_url }}
-      message: ${{ steps.release.outputs.message }}
-      published: ${{ steps.changesets.outputs.published }}
+      packDirArtifactId: ${{ steps.pack.outputs.pack-dir-artifact-id }}
     permissions:
-      contents: write
-      id-token: write # OIDC: https://docs.npmjs.com/trusted-publishers
+      contents: read
     steps:
-      - name: Gather credentials
-        id: credentials
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
-          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
-          permission-contents: write
-
       - name: Checkout repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true
-          token: ${{ steps.credentials.outputs.token }}
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
         run: npm ci --verbose
 
       - name: Build packages
         run: |
+          # Build standalone packages
+          npm run build --workspace=@slack/cli-test
+
           # Build base dependencies
           npm run build --workspace=@slack/logger
           npm run build --workspace=@slack/types
@@ -127,20 +128,63 @@ jobs:
           npm run build --workspace=@slack/rtm-api
           npm run build --workspace=@slack/socket-mode
 
+      - name: Pack packages
+        id: pack
+        uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        env:
+          npm_config_ignore_scripts: true
+
+  publish:
+    name: Publish
+    needs: pack
+    runs-on: ubuntu-latest
+    environment: publish
+    outputs:
+      actionUrl: ${{ steps.release.outputs.action_url }}
+      message: ${{ steps.release.outputs.message }}
+      published: ${{ steps.changesets.outputs.published }}
+    permissions:
+      contents: read
+      id-token: write # OIDC: https://docs.npmjs.com/trusted-publishers
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --verbose
+
+      - name: Gather credentials
+        id: credentials
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+
       - name: Publish to npm and create GitHub releases
         id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           create-github-releases: true
           github-token: ${{ steps.credentials.outputs.token }}
-          publish-script: npm run changeset -- publish
+          pack-dir-artifact-id: ${{ needs.pack.outputs.packDirArtifactId }}
 
       - name: Get publication details
         if: steps.changesets.outputs.published == 'true'
         id: release
         run: |
           echo "message=$(echo "$PUBLISHED_PACKAGES" | jq -r '[.[] | "\(.name)@\(.version)"] | join(", ")')" >> "$GITHUB_OUTPUT"
-          echo "action_url=$(echo "$PUBLISHED_PACKAGES" | jq -r '[.[] | "https://github.com/${{ github.repository }}/releases/tag/\(.name)@\(.version)"] | join(", ")')" >> "$GITHUB_OUTPUT"
+          echo "action_url=$(echo "$PUBLISHED_PACKAGES" | jq -r '[.[] | "https://github.com/${{ github.repository }}/releases/tag/\("\(.name)@\(.version)" | gsub("@"; "%40"))"] | join(", ")')" >> "$GITHUB_OUTPUT"
         env:
           PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.published-packages }}
 

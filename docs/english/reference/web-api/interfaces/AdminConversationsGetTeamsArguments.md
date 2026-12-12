@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsGetTeamsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:116](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L116)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:138](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L138)
 
 ## Extends
 
