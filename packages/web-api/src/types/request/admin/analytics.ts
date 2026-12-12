@@ -1,3 +1,5 @@
+import type { OptionalArgument } from '../../helpers';
+
 import type { TokenOverridable } from '../common';
 
 interface Date {
@@ -39,6 +41,76 @@ export interface PublicChannelWithMetadata extends TypeChannel {
 }
 // when type=public_channel, either date must be provided, or metadata_only must be set to true, but not both
 type PublicChannelArgs = PublicChannelWithDate | PublicChannelWithMetadata;
+
+// https://docs.slack.dev/reference/methods/admin.analytics.channels.activity
+export type AdminAnalyticsChannelsActivityArguments = OptionalArgument<
+  TokenOverridable & {
+    /**
+     * @description The day to report on, as `YYYY-MM-DD` in UTC. Each metric counts that day's activity. Defaults to
+     * the most recent day with data. The response's `available_date_range` gives the earliest and latest days you can
+     * request.
+     */
+    date?: string;
+    /**
+     * @description Workspace ID to scope the results to. With an organization-level token, omit it for
+     * organization-wide results. A workspace-level token may only pass its own workspace.
+     */
+    team_id?: string;
+    /**
+     * @description Which channels to include: `public` (the default), `private`, or `all`. `private` and `all` need
+     * permission to view private channel analytics.
+     */
+    privacy?: 'public' | 'private' | 'all';
+    /**
+     * @description Comma-separated list of channel IDs to return, up to 500. Use `admin.analytics.channels.metadata`,
+     * which supports searching by name, to find them. Every ID must be a channel in the token's organization or
+     * workspace: a channel of another organization returns `invalid_auth`, and an ID that is not a channel returns
+     * `invalid_arguments`. Channels outside `team_id` or `privacy` are left out of the results. Omit to return every
+     * channel.
+     */
+    channel_ids?: string | string[];
+    /**
+     * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+     * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+     */
+    cursor?: string;
+    /**
+     * @description Maximum number of channels to return. Max allowed is 500. A page can hold fewer, even none, before
+     * the last one; keep paging while `response_metadata.next_cursor` is present.
+     */
+    limit?: number;
+  }
+>;
+
+// https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata
+export type AdminAnalyticsChannelsMetadataArguments = OptionalArgument<
+  TokenOverridable & {
+    /**
+     * @description Workspace ID to scope the results to. With an organization-level token, omit it for
+     * organization-wide results. A workspace-level token may only pass its own workspace.
+     */
+    team_id?: string;
+    /**
+     * @description Which channels to include: `public` (the default), `private`, or `all`. `private` and `all` need
+     * permission to view private channel analytics.
+     */
+    privacy?: 'public' | 'private' | 'all';
+    /**
+     * @description Space-delimited search terms matched against channel names. Only matching channels are returned.
+     */
+    query?: string;
+    /**
+     * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+     * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+     */
+    cursor?: string;
+    /**
+     * @description Maximum number of channels to return. Max allowed is 500. A page can hold fewer, even none, before
+     * the last one; keep paging while `response_metadata.next_cursor` is present.
+     */
+    limit?: number;
+  }
+>;
 
 // https://docs.slack.dev/reference/methods/admin.analytics.getFile
 export type AdminAnalyticsGetFileArguments = TokenOverridable & (MemberArgs | PublicChannelArgs);

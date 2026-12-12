@@ -1,4 +1,8 @@
-export type { AdminAnalyticsGetFileArguments } from './admin/analytics';
+export type {
+  AdminAnalyticsChannelsActivityArguments,
+  AdminAnalyticsChannelsMetadataArguments,
+  AdminAnalyticsGetFileArguments,
+} from './admin/analytics';
 export type {
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
