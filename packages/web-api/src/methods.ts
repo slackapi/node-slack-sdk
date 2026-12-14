@@ -2,6 +2,8 @@ import { EventEmitter } from 'eventemitter3';
 
 // Request, followed by response, types
 import type {
+  AdminAnalyticsChannelsActivityArguments,
+  AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
@@ -337,6 +339,8 @@ import type {
   WorkflowsFeaturedSetArguments,
 } from './types/request/index';
 import type {
+  AdminAnalyticsChannelsActivityResponse,
+  AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
@@ -732,9 +736,30 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
 
   public readonly admin = {
     analytics: {
+      channels: {
+        /**
+         * @description Retrieves activity metrics for each channel of an organization or workspace for one day. Returns
+         * the same metrics as the channel analytics dashboard, sorted by channel ID.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.channels.activity `admin.analytics.channels.activity` API reference}.
+         */
+        activity: bindApiCallWithOptionalArgument<
+          AdminAnalyticsChannelsActivityArguments,
+          AdminAnalyticsChannelsActivityResponse
+        >(this, 'admin.analytics.channels.activity'),
+        /**
+         * @description Retrieves metadata for each channel of an organization or workspace: name, topic, purpose,
+         * sharing, and member counts as of the latest day with analytics data. Sorted by channel ID, with optional
+         * search by name.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata `admin.analytics.channels.metadata` API reference}.
+         */
+        metadata: bindApiCallWithOptionalArgument<
+          AdminAnalyticsChannelsMetadataArguments,
+          AdminAnalyticsChannelsMetadataResponse
+        >(this, 'admin.analytics.channels.metadata'),
+      },
       /**
        * @description Retrieve analytics data for a given date, presented as a compressed JSON file.
-       * @see {@link https://docs.slack.dev/reference/methods/api.test `api.test` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.getFile `admin.analytics.getFile` API reference}.
        */
       getFile: bindApiCall<AdminAnalyticsGetFileArguments, AdminAnalyticsGetFileResponse>(
         this,
@@ -1386,7 +1411,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
     usergroups: {
       /**
        * @description Add up to one hundred default channels to an IDP group.
-       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addChannels `admin.teams.usergroups.addChannels` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addChannels `admin.usergroups.addChannels` API reference}.
        */
       addChannels: bindApiCall<AdminUsergroupsAddChannelsArguments, AdminUsergroupsAddChannelsResponse>(
         this,
@@ -1394,7 +1419,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       ),
       /**
        * @description Associate one or more default workspaces with an organization-wide IDP group.
-       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addTeams `admin.teams.usergroups.addTeams` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addTeams `admin.usergroups.addTeams` API reference}.
        */
       addTeams: bindApiCall<AdminUsergroupsAddTeamsArguments, AdminUsergroupsAddTeamsResponse>(
         this,
@@ -1402,7 +1427,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       ),
       /**
        * @description List the channels linked to an org-level IDP group (user group).
-       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.listChannels `admin.teams.usergroups.listChannels` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.listChannels `admin.usergroups.listChannels` API reference}.
        */
       listChannels: bindApiCall<AdminUsergroupsListChannelsArguments, AdminUsergroupsListChannelsResponse>(
         this,
@@ -1410,7 +1435,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       ),
       /**
        * @description Remove one or more default channels from an org-level IDP group (user group).
-       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.removeChannels `admin.teams.usergroups.removeChannels` API reference}.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.removeChannels `admin.usergroups.removeChannels` API reference}.
        */
       removeChannels: bindApiCall<AdminUsergroupsRemoveChannelsArguments, AdminUsergroupsRemoveChannelsResponse>(
         this,
@@ -2677,17 +2702,17 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
   public readonly search = {
     /**
      * @description Searches for messages and files matching a query.
-     * @see {@link https://docs.slack.dev/reference/methods/search.all search.all` API reference}.
+     * @see {@link https://docs.slack.dev/reference/methods/search.all `search.all` API reference}.
      */
     all: bindApiCall<SearchAllArguments, SearchAllResponse>(this, 'search.all'),
     /**
      * @description Searches for files matching a query.
-     * @see {@link https://docs.slack.dev/reference/methods/search.files search.files` API reference}.
+     * @see {@link https://docs.slack.dev/reference/methods/search.files `search.files` API reference}.
      */
     files: bindApiCall<SearchFilesArguments, SearchFilesResponse>(this, 'search.files'),
     /**
      * @description Searches for messages matching a query.
-     * @see {@link https://docs.slack.dev/reference/methods/search.messages search.messages` API reference}.
+     * @see {@link https://docs.slack.dev/reference/methods/search.messages `search.messages` API reference}.
      */
     messages: bindApiCall<SearchMessagesArguments, SearchMessagesResponse>(this, 'search.messages'),
   };
