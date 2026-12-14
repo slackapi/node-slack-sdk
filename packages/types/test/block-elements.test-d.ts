@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import type {
   Button,
   RichTextAttachmentMention,
@@ -7,6 +7,7 @@ import type {
   RichTextCanvasMessageUnfurl,
   RichTextCanvasUserMention,
   RichTextCitation,
+  RichTextElement,
   RichTextInput,
   RichTextMessageMention,
   RichTextPreformatted,
@@ -227,6 +228,8 @@ expectError<RichTextCitation>({
   details: { citation_type: 'memory', memory_id: 'M123ABC456' },
   style: { bold: true },
 }); // style is not a citation field
+declare const richTextElement: RichTextElement;
+expectType<boolean | undefined>(richTextElement.style?.bold); // style stays readable on the union
 // -- happy path
 expectAssignable<RichTextBlock>({
   type: 'rich_text',

@@ -983,6 +983,10 @@ export interface RichTextCitation {
    * @description Indicates whether the citation is a Slack URL.
    */
   is_slack_url?: boolean;
+  /**
+   * @description Citations don't accept a style.
+   */
+  style?: never;
 }
 
 /**
