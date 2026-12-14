@@ -18,9 +18,16 @@ export type FunctionsWorkflowsStepsListResponse = WebAPICallResult & {
 };
 
 export interface StepsVersion {
+  inputs?: { [key: string]: Input };
   is_deleted?: boolean;
   step_id?: string;
   title?: string;
   workflow_id?: string;
   workflow_version_created?: string;
+}
+
+export interface Input {
+  hidden?: boolean;
+  locked?: boolean;
+  value?: string;
 }
