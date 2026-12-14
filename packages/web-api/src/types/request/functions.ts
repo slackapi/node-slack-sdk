@@ -33,3 +33,23 @@ export interface FunctionsWorkflowsStepsListArguments extends TokenOverridable {
    */
   workflow_app_id?: string;
 }
+
+// https://docs.slack.dev/reference/methods/functions.workflows.steps.responses.export
+export interface FunctionsWorkflowsStepsResponsesExportArguments extends TokenOverridable {
+  /**
+   * @description The ID of the OpenForm step to export.
+   */
+  step_id: string;
+  /**
+   * @description The workflow ID, starts with Wf*
+   */
+  workflow_id?: string;
+  /**
+   * @description The workflow encoded ID or workflow reference
+   */
+  workflow?: string;
+  /**
+   * @description The app tied to the workflow reference.
+   */
+  workflow_app_id?: string;
+}
