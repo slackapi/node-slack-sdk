@@ -95,7 +95,7 @@ export interface AppsManagedTeamAccessRevokeArguments extends TokenOverridable {
    * that grants workspaces created later. A workspace the app has no grant on is accepted and ignored, so the same
    * request can safely be sent again.
    */
-  team_ids: string[];
+  team_ids: [string, ...string[]];
   /**
    * @description Set to `true` to also stop the app being granted automatically on workspaces created later. An
    * org-wide `apps.managedInstall` marks the app for that, and revoking workspaces does not undo it, so an app revoked
