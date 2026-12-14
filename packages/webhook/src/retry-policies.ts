@@ -32,10 +32,10 @@ export const rapidRetryPolicy: RetryOptions = {
   maxTimeout: 1,
 };
 
-const policies = {
+export const retryPolicies = {
   tenRetriesInAboutThirtyMinutes,
   fiveRetriesInFiveMinutes,
   rapidRetryPolicy,
 };
 
-export default policies;
+export default retryPolicies;

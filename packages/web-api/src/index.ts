@@ -18,7 +18,7 @@ export { addAppMetadata } from './instrument';
 
 export { Logger, LogLevel } from './logger';
 
-export { default as retryPolicies, RetryOptions } from './retry-policies';
+export { RetryOptions, retryPolicies } from './retry-policies';
 
 export * from './types/request/index';
 export * from './types/response/index';
