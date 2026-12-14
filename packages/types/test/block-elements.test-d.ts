@@ -13,6 +13,7 @@ import type {
   RichTextListRecord,
   RichTextMessageMention,
   RichTextPreformatted,
+  RichTextSalesforceDataField,
   RichTextSection,
   RichTextWorkflowMention,
   RichTextWorkObjectMention,
@@ -460,6 +461,52 @@ expectAssignable<RichTextPreformatted>({
   type: 'rich_text_preformatted',
   elements: [{ type: 'text', text: 'print("Hello world")' }],
   language: 'python',
+});
+
+// RichTextSalesforceDataField
+// -- sad path
+expectError<RichTextSalesforceDataField>({ type: 'salesforce_data_field' }); // missing required salesforce_record_id
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [{ type: 'salesforce_data_field', salesforce_record_id: '001ABC456DEF789' }],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_quote',
+      elements: [{ type: 'salesforce_data_field', salesforce_record_id: '001ABC456DEF789' }],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [{ type: 'salesforce_data_field', salesforce_record_id: '001ABC456DEF789' }],
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextSalesforceDataField>({
+  type: 'salesforce_data_field',
+  salesforce_record_id: '001ABC456DEF789',
+  salesforce_field_label: 'Account Name',
+  salesforce_field_api_name: 'Name',
+  salesforce_include_field_label: true,
+  style: { bold: true },
 });
 
 // RichTextStyleable
