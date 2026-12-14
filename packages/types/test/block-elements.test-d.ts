@@ -8,10 +8,14 @@ import type {
   RichTextCanvasUserMention,
   RichTextCitation,
   RichTextElement,
+  RichTextFile,
   RichTextInput,
+  RichTextListRecord,
   RichTextMessageMention,
   RichTextPreformatted,
+  RichTextSalesforceDataField,
   RichTextSection,
+  RichTextTag,
   RichTextWorkflowMention,
   RichTextWorkObjectMention,
   WorkflowButton,
@@ -301,6 +305,37 @@ expectAssignable<RichTextCitation>({
   is_slack_url: false,
 });
 
+// RichTextFile
+// -- sad path
+expectError<RichTextFile>({ type: 'file' }); // missing required file_id
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_section', elements: [{ type: 'file', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_quote', elements: [{ type: 'file', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [{ type: 'rich_text_section', elements: [{ type: 'file', file_id: 'F123ABC456' }] }],
+    },
+  ],
+});
+expectAssignable<RichTextFile>({
+  type: 'file',
+  file_id: 'F123ABC456',
+  style: { bold: true },
+  text: 'Project plan',
+  url: 'https://example.slack.com/files/U123ABC456/F123ABC456/project_plan.pdf',
+  is_skill_invocation: false,
+});
+
 // RichTextInput — happy paths
 expectAssignable<RichTextInput>({
   type: 'rich_text_input',
@@ -327,6 +362,38 @@ expectError<RichTextInput>({
 expectError<RichTextInput>({
   type: 'rich_text_input',
   max_lines: '16',
+});
+
+// RichTextListRecord
+// -- sad path
+expectError<RichTextListRecord>({ type: 'list_record' }); // missing required file_id
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_section', elements: [{ type: 'list_record', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_quote', elements: [{ type: 'list_record', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [{ type: 'rich_text_section', elements: [{ type: 'list_record', file_id: 'F123ABC456' }] }],
+    },
+  ],
+});
+expectAssignable<RichTextListRecord>({
+  type: 'list_record',
+  file_id: 'F123ABC456',
+  record_id: 'Rec123ABC456',
+  view_id: 'View123ABC456',
+  style: { bold: true },
+  text: 'Launch checklist',
+  url: 'https://example.slack.com/lists/T123ABC456/F123ABC456?record_id=Rec123ABC456',
 });
 
 // RichTextMessageMention
@@ -397,6 +464,52 @@ expectAssignable<RichTextPreformatted>({
   language: 'python',
 });
 
+// RichTextSalesforceDataField
+// -- sad path
+expectError<RichTextSalesforceDataField>({ type: 'salesforce_data_field' }); // missing required salesforce_record_id
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [{ type: 'salesforce_data_field', salesforce_record_id: '001ABC456DEF789' }],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_quote',
+      elements: [{ type: 'salesforce_data_field', salesforce_record_id: '001ABC456DEF789' }],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [{ type: 'salesforce_data_field', salesforce_record_id: '001ABC456DEF789' }],
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextSalesforceDataField>({
+  type: 'salesforce_data_field',
+  salesforce_record_id: '001ABC456DEF789',
+  salesforce_field_label: 'Account Name',
+  salesforce_field_api_name: 'Name',
+  salesforce_include_field_label: true,
+  style: { bold: true },
+});
+
 // RichTextStyleable
 // -- sad path
 expectError<RichTextBlock>({
@@ -421,6 +534,36 @@ expectAssignable<RichTextBlock>({
       ],
     },
   ],
+});
+
+// RichTextTag
+// -- sad path
+expectError<RichTextTag>({ type: 'tag' }); // missing required text
+expectError<RichTextTag>({ type: 'tag', text: 'In progress', color: 'pink' }); // unsupported color
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_section', elements: [{ type: 'tag', text: 'In progress' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_quote', elements: [{ type: 'tag', text: 'In progress' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [{ type: 'rich_text_section', elements: [{ type: 'tag', text: 'In progress' }] }],
+    },
+  ],
+});
+expectAssignable<RichTextTag>({
+  type: 'tag',
+  text: 'In progress',
+  color: 'blue',
+  style: { bold: true },
 });
 
 // RichTextWorkObjectMention

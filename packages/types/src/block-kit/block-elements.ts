@@ -1188,6 +1188,33 @@ export interface RichTextEmoji extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a link to a Slack file.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/file-element File element reference}.
+ */
+export interface RichTextFile extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "file".
+   */
+  type: 'file';
+  /**
+   * @description The ID of the file to link to.
+   */
+  file_id: string;
+  /**
+   * @description Title of the file.
+   */
+  text?: string;
+  /**
+   * @description URL of the file.
+   */
+  url?: string;
+  /**
+   * @description Indicates whether this file element was inserted as a skill invocation.
+   */
+  is_skill_invocation?: boolean;
+}
+
+/**
  * @description A link element for use in a rich text message.
  */
 export interface RichTextLink extends RichTextStyleable {
@@ -1207,6 +1234,37 @@ export interface RichTextLink extends RichTextStyleable {
    * @description URL to link to.
    */
   url: string;
+}
+
+/**
+ * @description Renders as a link to a Slack list record.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/list-record-element List record element reference}.
+ */
+export interface RichTextListRecord extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "list_record".
+   */
+  type: 'list_record';
+  /**
+   * @description The ID of the Slack list record to link to.
+   */
+  file_id: string;
+  /**
+   * @description The record ID.
+   */
+  record_id?: string;
+  /**
+   * @description View ID of the list record.
+   */
+  view_id?: string;
+  /**
+   * @description Title of the list record.
+   */
+  text?: string;
+  /**
+   * @description URL of the list record.
+   */
+  url?: string;
 }
 
 /**
@@ -1243,6 +1301,58 @@ export interface RichTextMessageMention extends RichTextStyleable {
    */
   url?: string;
 }
+
+/**
+ * @description Renders as a Salesforce data field reference.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element Salesforce data field element reference}.
+ */
+export interface RichTextSalesforceDataField extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "salesforce_data_field".
+   */
+  type: 'salesforce_data_field';
+  /**
+   * @description The ID of the Salesforce record to reference.
+   */
+  salesforce_record_id: string;
+  /**
+   * @description The Salesforce field label.
+   */
+  salesforce_field_label?: string;
+  /**
+   * @description The Salesforce field API name.
+   */
+  salesforce_field_api_name?: string;
+  /**
+   * @description When true, display the field label before the field value.
+   */
+  salesforce_include_field_label?: boolean;
+}
+
+/**
+ * @description Renders as a colored tag or pill.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/tag-element Tag element reference}.
+ */
+export interface RichTextTag extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "tag".
+   */
+  type: 'tag';
+  /**
+   * @description The text displayed in the tag.
+   */
+  text: string;
+  /**
+   * @description The color of the tag. The options for this value are: "gray", "brown", "purple", "indigo", "blue",
+   * "green", "yellow", "orange", "red".
+   */
+  color?: RichTextTagColor;
+}
+
+/**
+ * @description The color of a {@link RichTextTag}.
+ */
+export type RichTextTagColor = 'blue' | 'brown' | 'gray' | 'green' | 'indigo' | 'orange' | 'purple' | 'red' | 'yellow';
 
 /**
  * @description A workspace or team mention element for use in a rich text message.
@@ -1388,8 +1498,12 @@ export type RichTextElement =
   | RichTextChannelMention
   | RichTextDate
   | RichTextEmoji
+  | RichTextFile
   | RichTextLink
+  | RichTextListRecord
   | RichTextMessageMention
+  | RichTextSalesforceDataField
+  | RichTextTag
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention
