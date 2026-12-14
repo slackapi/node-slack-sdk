@@ -54,6 +54,9 @@ export interface AppsConnectManagerArguments extends AppID, TokenOverridable {}
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
 
+// https://docs.slack.dev/reference/methods/apps.disconnectManager
+export interface AppsDisconnectManagerArguments extends AppID, TokenOverridable {}
+
 // https://docs.slack.dev/reference/methods/apps.event.authorizations.list
 export interface AppsEventAuthorizationsListArguments extends TokenOverridable, CursorPaginationEnabled {
   event_context: string;

@@ -129,6 +129,7 @@ import type {
   AppsCollaboratorsRemoveArguments,
   AppsConnectionsOpenArguments,
   AppsConnectManagerArguments,
+  AppsDisconnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
   AppsManagedPermissionsSetArguments,
@@ -463,6 +464,7 @@ import type {
   AppsCollaboratorsRemoveResponse,
   AppsConnectionsOpenResponse,
   AppsConnectManagerResponse,
+  AppsDisconnectManagerResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
   AppsManagedPermissionsSetResponse,
@@ -1818,6 +1820,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         'apps.connections.open',
       ),
     },
+    /**
+     * @description Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer
+     * regains full control.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.disconnectManager `apps.disconnectManager` API reference}.
+     */
+    disconnectManager: bindApiCall<AppsDisconnectManagerArguments, AppsDisconnectManagerResponse>(
+      this,
+      'apps.disconnectManager',
+    ),
     event: {
       authorizations: {
         /**

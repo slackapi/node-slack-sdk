@@ -133,6 +133,7 @@ export { AppsCollaboratorsListResponse } from './AppsCollaboratorsListResponse';
 export { AppsCollaboratorsRemoveResponse } from './AppsCollaboratorsRemoveResponse';
 export { AppsConnectionsOpenResponse } from './AppsConnectionsOpenResponse';
 export { AppsConnectManagerResponse } from './AppsConnectManagerResponse';
+export { AppsDisconnectManagerResponse } from './AppsDisconnectManagerResponse';
 export { AppsEventAuthorizationsListResponse } from './AppsEventAuthorizationsListResponse';
 export { AppsIconSetResponse } from './AppsIconSetResponse';
 export { AppsManagedPermissionsSetResponse } from './AppsManagedPermissionsSetResponse';
