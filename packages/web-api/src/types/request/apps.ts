@@ -102,22 +102,28 @@ export interface AppsManagedTeamAccessRevokeArguments extends TokenOverridable {
   exclude_future_workspaces?: boolean;
 }
 
-// https://docs.slack.dev/reference/methods/apps.managedInstall
-export interface AppsManagedInstallArguments extends TokenOverridable {
-  app_id: string;
-  /**
-   * @description When called with an org token, one can specify a single workspace within that org to create a grant
-   * on, or provide the enterprise ID to grant to all workspaces. Mutually exclusive with `team_ids`. This field will be
-   * ignored if the API call is sent using a workspace-level token.
-   */
-  team_id?: string;
-  /**
-   * @description When called with an org token, the workspaces within that org to create grants on. Workspace IDs
-   * only: unlike `team_id`, an enterprise ID is rejected, so this argument can never fan the install out to the whole
-   * org and never marks the app for future workspaces. Mutually exclusive with `team_id`. Ignored if the API call is
-   * sent using a workspace-level token.
-   */
-  team_ids?: string[];
+type AppsManagedInstallTeams =
+  | {
+      /**
+       * @description When called with an org token, one can specify a single workspace within that org to create a grant
+       * on, or provide the enterprise ID to grant to all workspaces. Mutually exclusive with `team_ids`. This field will be
+       * ignored if the API call is sent using a workspace-level token.
+       */
+      team_id?: string;
+      team_ids?: never;
+    }
+  | {
+      team_id?: never;
+      /**
+       * @description When called with an org token, the workspaces within that org to create grants on. Workspace IDs
+       * only: unlike `team_id`, an enterprise ID is rejected, so this argument can never fan the install out to the whole
+       * org and never marks the app for future workspaces. Mutually exclusive with `team_id`. Ignored if the API call is
+       * sent using a workspace-level token.
+       */
+      team_ids?: [string, ...string[]];
+    };
+
+interface AppsManagedInstallOptions {
   /**
    * @description Only applies when the install grants the app to every workspace in the org (an org token with no
    * `team_id`, or the enterprise ID passed as `team_id`). By default such an install also marks the app to be granted
@@ -150,6 +156,12 @@ export interface AppsManagedInstallArguments extends TokenOverridable {
    */
   approval_request_reason?: string;
 }
+
+// https://docs.slack.dev/reference/methods/apps.managedInstall
+export type AppsManagedInstallArguments = AppID &
+  AppsManagedInstallTeams &
+  AppsManagedInstallOptions &
+  TokenOverridable;
 
 // https://docs.slack.dev/reference/methods/apps.manifest.create
 export interface AppsManifestCreateArguments extends TokenOverridable {

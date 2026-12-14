@@ -271,6 +271,19 @@ expectError(
     team_id: 'T00000001',
   }),
 );
+expectError(
+  web.apps.managedInstall({
+    app_id: 'A12345',
+    team_id: 'T00000001',
+    team_ids: ['T00000002'],
+  }),
+);
+expectError(
+  web.apps.managedInstall({
+    app_id: 'A12345',
+    team_ids: [],
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.apps.managedInstall>>([
   {
@@ -296,6 +309,8 @@ expectAssignable<Parameters<typeof web.apps.managedInstall>>([
 ]);
 web.apps.managedInstall({ app_id: 'A12345' }).then((response) => {
   expectType<string | undefined>(response.api_access_tokens?.bot_access_token);
+  expectType<string | undefined>(response.api_access_tokens?.app_level_token);
+  expectType<string | undefined>(response.request_id);
 });
 
 // apps.manifest.create

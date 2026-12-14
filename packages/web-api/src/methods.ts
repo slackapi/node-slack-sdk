@@ -1877,7 +1877,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       },
     },
     /**
-     * @description Install a managed app on behalf of a manager app
+     * @description Install a managed app on behalf of a manager app.
      * @see {@link https://docs.slack.dev/reference/methods/apps.managedInstall `apps.managedInstall` API reference}.
      */
     managedInstall: bindApiCall<AppsManagedInstallArguments, AppsManagedInstallResponse>(this, 'apps.managedInstall'),

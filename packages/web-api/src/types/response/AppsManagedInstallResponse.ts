@@ -12,14 +12,29 @@ export type AppsManagedInstallResponse = WebAPICallResult & {
   api_access_tokens?: ApiAccessTokens;
   app_id?: string;
   error?: string;
+  errors?: Error[];
   needed?: string;
   oauth_authorize_url?: string;
   ok?: boolean;
   provided?: string;
+  request_id?: string;
+  response_metadata?: ResponseMetadata;
   team_id?: string;
+  team_ids?: string[];
   warning?: string;
 };
 
 export interface ApiAccessTokens {
+  app_level_token?: string;
   bot_access_token?: string;
+}
+
+export interface Error {
+  code?: string;
+  message?: string;
+  pointer?: string;
+}
+
+export interface ResponseMetadata {
+  messages?: string[];
 }
