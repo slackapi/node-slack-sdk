@@ -1210,6 +1210,37 @@ export interface RichTextLink extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a link to a Slack list record.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/list-record-element List record element reference}.
+ */
+export interface RichTextListRecord extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "list_record".
+   */
+  type: 'list_record';
+  /**
+   * @description The ID of the Slack list record to link to.
+   */
+  file_id: string;
+  /**
+   * @description The record ID.
+   */
+  record_id?: string;
+  /**
+   * @description View ID of the list record.
+   */
+  view_id?: string;
+  /**
+   * @description Title of the list record.
+   */
+  text?: string;
+  /**
+   * @description URL of the list record.
+   */
+  url?: string;
+}
+
+/**
  * @description Renders as a link to a Slack message.
  * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element Message mention element reference}.
  */
@@ -1389,6 +1420,7 @@ export type RichTextElement =
   | RichTextDate
   | RichTextEmoji
   | RichTextLink
+  | RichTextListRecord
   | RichTextMessageMention
   | RichTextTeamMention
   | RichTextText
