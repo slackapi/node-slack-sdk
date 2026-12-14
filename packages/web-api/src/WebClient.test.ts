@@ -118,6 +118,143 @@ describe('WebClient', () => {
       assert.strictEqual((logger.setName as sinon.SinonStub).called, false);
     });
 
+    it('should redact incoming webhook URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/oauth.v2.access')
+        .reply(200, {
+          ok: true,
+          incoming_webhook: {
+            channel: '#general',
+            channel_id: 'C12345',
+            configuration_url: 'https://example.slack.com/services/B12345',
+            url: 'https://hooks.slack.com/services/T12345/B12345/secret-webhook-path',
+          },
+        });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('oauth.v2.access', { code: 'test-code' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected webhook url to be redacted');
+      assert.ok(!resultLog.args[0].includes('secret-webhook-path'), 'expected raw webhook url to not appear in logs');
+      assert.ok(
+        resultLog.args[0].includes('https://example.slack.com/services/B12345'),
+        'expected non-secret configuration_url to remain in logs',
+      );
+    });
+
+    it('should redact GovSlack incoming webhook URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack-gov.com')
+        .post('/api/oauth.v2.access')
+        .reply(200, {
+          ok: true,
+          incoming_webhook: {
+            url: 'https://hooks.slack-gov.com/services/T12345/B12345/secret-gov-webhook-path',
+          },
+        });
+      const client = new WebClient(undefined, {
+        logLevel: LogLevel.DEBUG,
+        logger,
+        slackApiUrl: 'https://slack-gov.com/api/',
+      });
+      await client.apiCall('oauth.v2.access', { code: 'test-code' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected GovSlack webhook url to be redacted');
+      assert.ok(
+        !resultLog.args[0].includes('secret-gov-webhook-path'),
+        'expected raw GovSlack webhook url to not appear in logs',
+      );
+    });
+
+    it('should redact WebSocket URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/apps.connections.open')
+        .reply(200, { ok: true, url: 'wss://wss-primary.slack.com/link/?ticket=secret-ticket&app_id=A12345' });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('apps.connections.open');
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected websocket url to be redacted');
+      assert.ok(!resultLog.args[0].includes('secret-ticket'), 'expected raw websocket ticket to not appear in logs');
+    });
+
+    it('should redact webhook URLs in API request bodies in debug logs', async () => {
+      const scope = nock('https://slack.com').post('/api/chat.postMessage').reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('chat.postMessage', {
+        channel: 'C12345',
+        response_url: 'https://hooks.slack.com/actions/T12345/12345/secret-response-path',
+      });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const bodyLog = debugCalls.find((call) => call.args[0].includes('http request body'));
+      assert.ok(bodyLog, 'expected a debug log for the http request body');
+      assert.ok(bodyLog.args[0].includes('"response_url":"[[REDACTED]]"'), 'expected response_url to be redacted');
+      assert.ok(!bodyLog.args[0].includes('secret-response-path'), 'expected raw response_url to not appear in logs');
+    });
+
+    it('should redact absolute webhook request URLs in debug logs', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-request-path')
+        .reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-request-path', { text: 'hello' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const urlLog = debugCalls.find((call) => call.args[0].startsWith('http request url'));
+      assert.ok(urlLog, 'expected a debug log for the http request url');
+      assert.strictEqual(urlLog.args[0], 'http request url: [[REDACTED]]');
+      assert.ok(
+        debugCalls.every((call) => !call.args.join(' ').includes('secret-request-path')),
+        'expected raw webhook request url to not appear in any debug log',
+      );
+    });
+
+    it('should redact absolute webhook request URLs in rate limit warnings', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-rate-limit-path')
+        .reply(429, {}, { 'retry-after': '0' });
+      const client = new WebClient(undefined, { logger, retryConfig: { retries: 0 } });
+      await assert.rejects(
+        client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-rate-limit-path'),
+        (err: Error) => !err.message.includes('secret-rate-limit-path'),
+      );
+      scope.done();
+
+      const warnCalls = (logger.warn as sinon.SinonStub).getCalls();
+      assert.ok(
+        warnCalls.some((call) => call.args.join(' ').includes('A rate limit was exceeded (url: [[REDACTED]]')),
+        'expected the rate limit warning to redact the webhook url',
+      );
+      assert.ok(
+        warnCalls.every((call) => !call.args.join(' ').includes('secret-rate-limit-path')),
+        'expected raw webhook request url to not appear in any warning',
+      );
+    });
+
+    it('should redact absolute webhook request URLs in rate limit errors without a valid retry-after header', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-rate-limit-path')
+        .reply(429, {}, { 'retry-after': 'notanumber' });
+      const client = new WebClient(undefined, { logger });
+      await assert.rejects(
+        client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-rate-limit-path'),
+        (err: Error) => err.message.includes('url: [[REDACTED]]') && !err.message.includes('secret-rate-limit-path'),
+      );
+      scope.done();
+    });
+
     it('should redact tokens in API response bodies in debug logs', async () => {
       const scope = nock('https://slack.com')
         .post('/api/oauth.v2.access')
