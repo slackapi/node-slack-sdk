@@ -1303,6 +1303,33 @@ export interface RichTextMessageMention extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a Salesforce data field reference.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element Salesforce data field element reference}.
+ */
+export interface RichTextSalesforceDataField extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "salesforce_data_field".
+   */
+  type: 'salesforce_data_field';
+  /**
+   * @description The ID of the Salesforce record to reference.
+   */
+  salesforce_record_id: string;
+  /**
+   * @description The Salesforce field label.
+   */
+  salesforce_field_label?: string;
+  /**
+   * @description The Salesforce field API name.
+   */
+  salesforce_field_api_name?: string;
+  /**
+   * @description When true, display the field label before the field value.
+   */
+  salesforce_include_field_label?: boolean;
+}
+
+/**
  * @description A workspace or team mention element for use in a rich text message.
  */
 export interface RichTextTeamMention extends RichTextStyleable {
@@ -1450,6 +1477,7 @@ export type RichTextElement =
   | RichTextLink
   | RichTextListRecord
   | RichTextMessageMention
+  | RichTextSalesforceDataField
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention
