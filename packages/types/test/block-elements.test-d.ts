@@ -8,6 +8,7 @@ import type {
   RichTextCanvasUserMention,
   RichTextCitation,
   RichTextElement,
+  RichTextFile,
   RichTextInput,
   RichTextListRecord,
   RichTextMessageMention,
@@ -300,6 +301,37 @@ expectAssignable<RichTextCitation>({
   details: { citation_type: 'web', display_name: 'example.com', title: 'Example page', snippet: 'An example snippet' },
   from_llm: true,
   is_slack_url: false,
+});
+
+// RichTextFile
+// -- sad path
+expectError<RichTextFile>({ type: 'file' }); // missing required file_id
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_section', elements: [{ type: 'file', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_quote', elements: [{ type: 'file', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [{ type: 'rich_text_section', elements: [{ type: 'file', file_id: 'F123ABC456' }] }],
+    },
+  ],
+});
+expectAssignable<RichTextFile>({
+  type: 'file',
+  file_id: 'F123ABC456',
+  style: { bold: true },
+  text: 'Project plan',
+  url: 'https://example.slack.com/files/U123ABC456/F123ABC456/project_plan.pdf',
+  is_skill_invocation: false,
 });
 
 // RichTextInput — happy paths

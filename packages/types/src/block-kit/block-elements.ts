@@ -1188,6 +1188,33 @@ export interface RichTextEmoji extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a link to a Slack file.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/file-element File element reference}.
+ */
+export interface RichTextFile extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "file".
+   */
+  type: 'file';
+  /**
+   * @description The ID of the file to link to.
+   */
+  file_id: string;
+  /**
+   * @description Title of the file.
+   */
+  text?: string;
+  /**
+   * @description URL of the file.
+   */
+  url?: string;
+  /**
+   * @description Indicates whether this file element was inserted as a skill invocation.
+   */
+  is_skill_invocation?: boolean;
+}
+
+/**
  * @description A link element for use in a rich text message.
  */
 export interface RichTextLink extends RichTextStyleable {
@@ -1419,6 +1446,7 @@ export type RichTextElement =
   | RichTextChannelMention
   | RichTextDate
   | RichTextEmoji
+  | RichTextFile
   | RichTextLink
   | RichTextListRecord
   | RichTextMessageMention
