@@ -10,6 +10,7 @@ import type {
   RichTextElement,
   RichTextFile,
   RichTextInput,
+  RichTextListRecord,
   RichTextMessageMention,
   RichTextPreformatted,
   RichTextSection,
@@ -359,6 +360,38 @@ expectError<RichTextInput>({
 expectError<RichTextInput>({
   type: 'rich_text_input',
   max_lines: '16',
+});
+
+// RichTextListRecord
+// -- sad path
+expectError<RichTextListRecord>({ type: 'list_record' }); // missing required file_id
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_section', elements: [{ type: 'list_record', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_quote', elements: [{ type: 'list_record', file_id: 'F123ABC456' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [{ type: 'rich_text_section', elements: [{ type: 'list_record', file_id: 'F123ABC456' }] }],
+    },
+  ],
+});
+expectAssignable<RichTextListRecord>({
+  type: 'list_record',
+  file_id: 'F123ABC456',
+  record_id: 'Rec123ABC456',
+  view_id: 'View123ABC456',
+  style: { bold: true },
+  text: 'Launch checklist',
+  url: 'https://example.slack.com/lists/T123ABC456/F123ABC456?record_id=Rec123ABC456',
 });
 
 // RichTextMessageMention
