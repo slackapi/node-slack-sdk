@@ -49,19 +49,13 @@ export interface AppsCollaboratorsRemoveArguments extends AppID, TokenOverridabl
 }
 
 // https://docs.slack.dev/reference/methods/apps.connectManager
-export interface AppsConnectManagerArguments extends TokenOverridable {
-  /** @description The ID of the app to connect to the calling manager app. */
-  app_id: string;
-}
+export interface AppsConnectManagerArguments extends AppID, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
 
 // https://docs.slack.dev/reference/methods/apps.disconnectManager
-export interface AppsDisconnectManagerArguments extends TokenOverridable {
-  /** @description The ID of the managed app to disconnect from its manager. */
-  app_id: string;
-}
+export interface AppsDisconnectManagerArguments extends AppID, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/apps.event.authorizations.list
 export interface AppsEventAuthorizationsListArguments extends TokenOverridable, CursorPaginationEnabled {
@@ -98,7 +92,7 @@ export interface AppsManagedTeamAccessRevokeArguments extends TokenOverridable {
    * that grants workspaces created later. A workspace the app has no grant on is accepted and ignored, so the same
    * request can safely be sent again.
    */
-  team_ids: string[];
+  team_ids: [string, ...string[]];
   /**
    * @description Set to `true` to also stop the app being granted automatically on workspaces created later. An
    * org-wide `apps.managedInstall` marks the app for that, and revoking workspaces does not undo it, so an app revoked

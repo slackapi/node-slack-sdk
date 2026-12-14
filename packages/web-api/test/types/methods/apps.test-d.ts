@@ -238,6 +238,12 @@ expectError(
     team_ids: ['T00000001', 'T00000002'],
   }),
 );
+expectError(
+  web.apps.managed.teamAccess.revoke({
+    app_id: 'A12345',
+    team_ids: [],
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.apps.managed.teamAccess.revoke>>([
   {
