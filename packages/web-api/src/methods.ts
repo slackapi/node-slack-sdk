@@ -236,6 +236,7 @@ import type {
   FilesUploadV2Arguments,
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsWorkflowsStepsListArguments,
   MigrationExchangeArguments,
   OAuthAccessArguments,
   OAuthV2AccessArguments,
@@ -567,6 +568,7 @@ import type {
   FilesSharedPublicURLResponse,
   FunctionsCompleteErrorResponse,
   FunctionsCompleteSuccessResponse,
+  FunctionsWorkflowsStepsListResponse,
   MigrationExchangeResponse,
   OauthAccessResponse,
   OauthV2AccessResponse,
@@ -2504,6 +2506,18 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       this,
       'functions.completeSuccess',
     ),
+    workflows: {
+      steps: {
+        /**
+         * @description List the steps of a specific function of a workflow's versions
+         * @see {@link https://docs.slack.dev/reference/methods/functions.workflows.steps.list `functions.workflows.steps.list` API reference}.
+         */
+        list: bindApiCall<FunctionsWorkflowsStepsListArguments, FunctionsWorkflowsStepsListResponse>(
+          this,
+          'functions.workflows.steps.list',
+        ),
+      },
+    },
   };
 
   public readonly migration = {
