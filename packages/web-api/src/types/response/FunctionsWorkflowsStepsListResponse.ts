@@ -29,5 +29,18 @@ export interface StepsVersion {
 export interface Input {
   hidden?: boolean;
   locked?: boolean;
-  value?: string;
+  value?: ValueClass | string;
+}
+
+export interface ValueClass {
+  elements?: Element[];
+  required?: string[];
+}
+
+export interface Element {
+  description?: string;
+  is_required?: boolean;
+  name?: string;
+  title?: string;
+  type?: string;
 }
