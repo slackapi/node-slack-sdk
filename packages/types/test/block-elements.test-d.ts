@@ -15,6 +15,7 @@ import type {
   RichTextPreformatted,
   RichTextSalesforceDataField,
   RichTextSection,
+  RichTextTag,
   RichTextWorkflowMention,
   RichTextWorkObjectMention,
   WorkflowButton,
@@ -533,6 +534,36 @@ expectAssignable<RichTextBlock>({
       ],
     },
   ],
+});
+
+// RichTextTag
+// -- sad path
+expectError<RichTextTag>({ type: 'tag' }); // missing required text
+expectError<RichTextTag>({ type: 'tag', text: 'In progress', color: 'pink' }); // unsupported color
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_section', elements: [{ type: 'tag', text: 'In progress' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [{ type: 'rich_text_quote', elements: [{ type: 'tag', text: 'In progress' }] }],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [{ type: 'rich_text_section', elements: [{ type: 'tag', text: 'In progress' }] }],
+    },
+  ],
+});
+expectAssignable<RichTextTag>({
+  type: 'tag',
+  text: 'In progress',
+  color: 'blue',
+  style: { bold: true },
 });
 
 // RichTextWorkObjectMention

@@ -1330,6 +1330,31 @@ export interface RichTextSalesforceDataField extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a colored tag or pill.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/tag-element Tag element reference}.
+ */
+export interface RichTextTag extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "tag".
+   */
+  type: 'tag';
+  /**
+   * @description The text displayed in the tag.
+   */
+  text: string;
+  /**
+   * @description The color of the tag. The options for this value are: "gray", "brown", "purple", "indigo", "blue",
+   * "green", "yellow", "orange", "red".
+   */
+  color?: RichTextTagColor;
+}
+
+/**
+ * @description The color of a {@link RichTextTag}.
+ */
+export type RichTextTagColor = 'blue' | 'brown' | 'gray' | 'green' | 'indigo' | 'orange' | 'purple' | 'red' | 'yellow';
+
+/**
  * @description A workspace or team mention element for use in a rich text message.
  */
 export interface RichTextTeamMention extends RichTextStyleable {
@@ -1478,6 +1503,7 @@ export type RichTextElement =
   | RichTextListRecord
   | RichTextMessageMention
   | RichTextSalesforceDataField
+  | RichTextTag
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention
