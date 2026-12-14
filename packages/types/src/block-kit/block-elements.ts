@@ -953,7 +953,7 @@ export interface RichTextCanvasUserMention extends RichTextStyleable {
  * @description Renders as an AI citation (file, external, web, message, or memory).
  * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/citation-element Citation element reference}.
  */
-export interface RichTextCitation {
+export interface RichTextCitation extends RichTextStyleable {
   /**
    * @description The type of object; in this case, "citation".
    */
@@ -983,10 +983,6 @@ export interface RichTextCitation {
    * @description Indicates whether the citation is a Slack URL.
    */
   is_slack_url?: boolean;
-  /**
-   * @description Citations don't accept a style.
-   */
-  style?: never;
 }
 
 /**

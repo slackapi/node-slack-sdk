@@ -11,6 +11,7 @@ import type {
   RichTextInput,
   RichTextMessageMention,
   RichTextPreformatted,
+  RichTextSection,
   RichTextWorkflowMention,
   RichTextWorkObjectMention,
   WorkflowButton,
@@ -221,15 +222,13 @@ expectError<RichTextCitation>({
   text: 'Source title',
   details: { citation_type: 'web', title: 'Example page' },
 }); // missing required web display_name
-expectError<RichTextCitation>({
-  type: 'citation',
-  url: 'https://example.com/source',
-  text: 'Source title',
-  details: { citation_type: 'memory', memory_id: 'M123ABC456' },
-  style: { bold: true },
-}); // style is not a citation field
 declare const richTextElement: RichTextElement;
 expectType<boolean | undefined>(richTextElement.style?.bold); // style stays readable on the union
+declare const richTextSection: RichTextSection;
+expectAssignable<RichTextSection>({
+  ...richTextSection,
+  elements: richTextSection.elements.map((element) => ({ ...element, style: { ...element.style, bold: true } })),
+}); // styling every element of a section still type-checks
 // -- happy path
 expectAssignable<RichTextBlock>({
   type: 'rich_text',
