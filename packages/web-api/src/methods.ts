@@ -128,6 +128,7 @@ import type {
   AppsCollaboratorsListArguments,
   AppsCollaboratorsRemoveArguments,
   AppsConnectionsOpenArguments,
+  AppsConnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
   AppsManagedPermissionsSetArguments,
@@ -461,6 +462,7 @@ import type {
   AppsCollaboratorsListResponse,
   AppsCollaboratorsRemoveResponse,
   AppsConnectionsOpenResponse,
+  AppsConnectManagerResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
   AppsManagedPermissionsSetResponse,
@@ -1799,6 +1801,12 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         'apps.collaborators.remove',
       ),
     },
+    /**
+     * @description Connect an existing app to the calling manager app so the manager app can configure it. The calling
+     * user must be an owner of the app being connected.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.connectManager `apps.connectManager` API reference}.
+     */
+    connectManager: bindApiCall<AppsConnectManagerArguments, AppsConnectManagerResponse>(this, 'apps.connectManager'),
     connections: {
       /**
        * @description Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive

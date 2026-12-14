@@ -122,6 +122,20 @@ web.apps.collaborators.remove({ app_id: 'A12345', user_id: 'U12345' }).then((res
   expectType<string[] | undefined>(response.warnings);
 });
 
+// apps.connectManager
+// -- sad path
+expectError(web.apps.connectManager());
+expectError(web.apps.connectManager({}));
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.connectManager>>([
+  {
+    app_id: 'A12345',
+  },
+]);
+web.apps.connectManager({ app_id: 'A12345' }).then((response) => {
+  expectType<boolean>(response.ok);
+});
+
 // apps.connections.open
 // -- sad path
 // -- happy path
