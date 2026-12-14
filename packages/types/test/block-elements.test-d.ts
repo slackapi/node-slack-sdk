@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import type {
   Button,
   RichTextAttachmentMention,
@@ -6,9 +6,12 @@ import type {
   RichTextCanvas,
   RichTextCanvasMessageUnfurl,
   RichTextCanvasUserMention,
+  RichTextCitation,
+  RichTextElement,
   RichTextInput,
   RichTextMessageMention,
   RichTextPreformatted,
+  RichTextSection,
   RichTextWorkflowMention,
   RichTextWorkObjectMention,
   WorkflowButton,
@@ -170,6 +173,132 @@ expectAssignable<RichTextCanvasUserMention>({
   user_id: 'U123ABC456',
   thread_id: '1712345678.123456',
   style: { bold: true },
+});
+
+// RichTextCitation
+// -- sad path
+expectError<RichTextCitation>({
+  type: 'citation',
+  text: 'Source title',
+  details: { citation_type: 'memory', memory_id: 'M123ABC456' },
+}); // missing required url
+expectError<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  details: { citation_type: 'memory', memory_id: 'M123ABC456' },
+}); // missing required text
+expectError<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  text: 'Source title',
+}); // missing required details
+expectError<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  text: 'Source title',
+  details: { citation_type: 'external', app_name: 'Example app' },
+}); // missing required external app_icon_url
+expectError<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  text: 'Source title',
+  details: { citation_type: 'file', descriptor: 'Team canvas' },
+}); // missing required file file_id
+expectError<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  text: 'Source title',
+  details: { citation_type: 'memory' },
+}); // missing required memory memory_id
+expectError<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  text: 'Source title',
+  details: { citation_type: 'message', channel: 'C123ABC456' },
+}); // missing required message message_ts
+expectError<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  text: 'Source title',
+  details: { citation_type: 'web', title: 'Example page' },
+}); // missing required web display_name
+declare const richTextElement: RichTextElement;
+expectType<boolean | undefined>(richTextElement.style?.bold); // style stays readable on the union
+declare const richTextSection: RichTextSection;
+expectAssignable<RichTextSection>({
+  ...richTextSection,
+  elements: richTextSection.elements.map((element) => ({ ...element, style: { ...element.style, bold: true } })),
+}); // styling every element of a section still type-checks
+// -- happy path
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_section',
+      elements: [
+        {
+          type: 'citation',
+          url: 'https://example.com/source',
+          text: 'Source title',
+          index: 1,
+          details: { citation_type: 'file', descriptor: 'Team canvas', file_id: 'F0ABCDEFG12' },
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_quote',
+      elements: [
+        {
+          type: 'citation',
+          url: 'https://example.com/source',
+          text: 'Source title',
+          details: { citation_type: 'external', app_name: 'Example app', app_icon_url: 'https://example.com/icon.png' },
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextBlock>({
+  type: 'rich_text',
+  elements: [
+    {
+      type: 'rich_text_list',
+      style: 'bullet',
+      elements: [
+        {
+          type: 'rich_text_section',
+          elements: [
+            {
+              type: 'citation',
+              url: 'https://example.slack.com/archives/C123ABC456/p1712345678123456',
+              text: 'Source title',
+              details: { citation_type: 'message', channel: 'C123ABC456', message_ts: '1712345678.123456' },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+});
+expectAssignable<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  text: 'Source title',
+  details: { citation_type: 'memory', memory_id: 'M123ABC456' },
+});
+expectAssignable<RichTextCitation>({
+  type: 'citation',
+  url: 'https://example.com/source',
+  text: 'Source title',
+  index: 1,
+  details: { citation_type: 'web', display_name: 'example.com', title: 'Example page', snippet: 'An example snippet' },
+  from_llm: true,
+  is_slack_url: false,
 });
 
 // RichTextInput — happy paths
