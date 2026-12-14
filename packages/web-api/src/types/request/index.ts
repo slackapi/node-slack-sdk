@@ -159,6 +159,7 @@ export type {
   AppsDisconnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
+  AppsManagedInstallArguments,
   AppsManagedPermissionsSetArguments,
   AppsManagedTeamAccessRevokeArguments,
   AppsManifestCreateArguments,

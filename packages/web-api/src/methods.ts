@@ -132,6 +132,7 @@ import type {
   AppsDisconnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
+  AppsManagedInstallArguments,
   AppsManagedPermissionsSetArguments,
   AppsManagedTeamAccessRevokeArguments,
   AppsManifestCreateArguments,
@@ -468,6 +469,7 @@ import type {
   AppsDisconnectManagerResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
+  AppsManagedInstallResponse,
   AppsManagedPermissionsSetResponse,
   AppsManagedTeamAccessRevokeResponse,
   AppsManifestCreateResponse,
@@ -1874,6 +1876,11 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         ),
       },
     },
+    /**
+     * @description Install a managed app on behalf of a manager app.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.managedInstall `apps.managedInstall` API reference}.
+     */
+    managedInstall: bindApiCall<AppsManagedInstallArguments, AppsManagedInstallResponse>(this, 'apps.managedInstall'),
     manifest: {
       /**
        * @description Create an app from an app manifest.
