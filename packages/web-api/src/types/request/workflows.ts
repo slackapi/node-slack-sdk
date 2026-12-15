@@ -47,3 +47,22 @@ export interface WorkflowsFeaturedSetArguments extends TokenOverridable {
    */
   trigger_ids: string[];
 }
+
+interface WorkflowsTriggersPermissionsNamedEntities {
+  /** @description List of encoded user IDs */
+  user_ids?: string[];
+  /** @description List of encoded channel IDs */
+  channel_ids?: string[];
+  /** @description List of encoded workspace IDs */
+  team_ids?: string[];
+  /** @description List of encoded organization IDs */
+  org_ids?: string[];
+}
+
+// https://docs.slack.dev/reference/methods/workflows.triggers.permissions.add
+export interface WorkflowsTriggersPermissionsAddArguments
+  extends TokenOverridable,
+    WorkflowsTriggersPermissionsNamedEntities {
+  /** @description Encoded ID of the trigger */
+  trigger_id: string;
+}
