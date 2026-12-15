@@ -72,3 +72,11 @@ export interface WorkflowsTriggersPermissionsListArguments extends TokenOverrida
   /** @description Encoded ID of the trigger */
   trigger_id: string;
 }
+
+// https://docs.slack.dev/reference/methods/workflows.triggers.permissions.remove
+export interface WorkflowsTriggersPermissionsRemoveArguments
+  extends TokenOverridable,
+    WorkflowsTriggersPermissionsNamedEntities {
+  /** @description Encoded ID of the trigger */
+  trigger_id: string;
+}

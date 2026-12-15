@@ -402,4 +402,5 @@ export { WorkflowsStepCompletedResponse } from './WorkflowsStepCompletedResponse
 export { WorkflowsStepFailedResponse } from './WorkflowsStepFailedResponse';
 export { WorkflowsTriggersPermissionsAddResponse } from './WorkflowsTriggersPermissionsAddResponse';
 export { WorkflowsTriggersPermissionsListResponse } from './WorkflowsTriggersPermissionsListResponse';
+export { WorkflowsTriggersPermissionsRemoveResponse } from './WorkflowsTriggersPermissionsRemoveResponse';
 export { WorkflowsUpdateStepResponse } from './WorkflowsUpdateStepResponse';

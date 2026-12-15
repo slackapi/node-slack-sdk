@@ -341,6 +341,7 @@ import type {
   WorkflowsFeaturedSetArguments,
   WorkflowsTriggersPermissionsAddArguments,
   WorkflowsTriggersPermissionsListArguments,
+  WorkflowsTriggersPermissionsRemoveArguments,
 } from './types/request/index';
 import type {
   AdminAnalyticsChannelsActivityResponse,
@@ -681,6 +682,7 @@ import type {
   WorkflowsFeaturedSetResponse,
   WorkflowsTriggersPermissionsAddResponse,
   WorkflowsTriggersPermissionsListResponse,
+  WorkflowsTriggersPermissionsRemoveResponse,
 } from './types/response/index';
 
 import { type WebAPICallResult, WebClient, type WebClientEvent } from './WebClient';
@@ -3286,6 +3288,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         list: bindApiCall<WorkflowsTriggersPermissionsListArguments, WorkflowsTriggersPermissionsListResponse>(
           this,
           'workflows.triggers.permissions.list',
+        ),
+        /**
+         * @description Revoke an entity's access to a trigger that has its permission type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/workflows.triggers.permissions.remove `workflows.triggers.permissions.remove` API reference}.
+         */
+        remove: bindApiCall<WorkflowsTriggersPermissionsRemoveArguments, WorkflowsTriggersPermissionsRemoveResponse>(
+          this,
+          'workflows.triggers.permissions.remove',
         ),
       },
     },

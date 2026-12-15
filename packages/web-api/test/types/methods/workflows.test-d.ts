@@ -158,3 +158,32 @@ web.workflows.triggers.permissions.list({ trigger_id: 'Ft12345' }).then((respons
   expectType<string | undefined>(response.permission_type);
   expectType<string[] | undefined>(response.user_ids);
 });
+
+// workflows.triggers.permissions.remove
+// -- sad path
+expectError(web.workflows.triggers.permissions.remove());
+expectError(web.workflows.triggers.permissions.remove({}));
+expectError(
+  web.workflows.triggers.permissions.remove({
+    user_ids: ['U12345'],
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.remove>>([
+  {
+    trigger_id: 'Ft12345',
+  },
+]);
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.remove>>([
+  {
+    trigger_id: 'Ft12345',
+    user_ids: ['U12345', 'U67890'],
+    channel_ids: ['C12345'],
+    team_ids: ['T12345'],
+    org_ids: ['E12345'],
+  },
+]);
+web.workflows.triggers.permissions.remove({ trigger_id: 'Ft12345', user_ids: ['U12345'] }).then((response) => {
+  expectType<string | undefined>(response.permission_type);
+  expectType<string[] | undefined>(response.user_ids);
+});
