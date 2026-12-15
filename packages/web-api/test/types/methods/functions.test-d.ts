@@ -102,6 +102,12 @@ expectError(web.functions.workflows.steps.responses.export({ step_id: '0' })); /
 expectError(
   web.functions.workflows.steps.responses.export({
     step_id: '0',
+    workflow: '#/workflows/my_workflow_callback_id', // missing workflow_app_id
+  }),
+);
+expectError(
+  web.functions.workflows.steps.responses.export({
+    step_id: '0',
     workflow_id: 'WfABC123',
     workflow: '#/workflows/my_workflow_callback_id', // workflow_id and workflow are mutually exclusive
     workflow_app_id: 'AABC123',
