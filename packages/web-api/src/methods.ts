@@ -5,6 +5,7 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsSlackbotSkillsArguments,
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
   AdminAppsApprovedListArguments,
@@ -342,6 +343,7 @@ import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsSlackbotSkillsResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
   AdminAppsApproveResponse,
@@ -765,6 +767,17 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      slackbot: {
+        /**
+         * @description Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned
+         * as paginated JSON.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills `admin.analytics.slackbot.skills` API reference}.
+         */
+        skills: bindApiCallWithOptionalArgument<
+          AdminAnalyticsSlackbotSkillsArguments,
+          AdminAnalyticsSlackbotSkillsResponse
+        >(this, 'admin.analytics.slackbot.skills'),
+      },
     },
     apps: {
       activities: {
