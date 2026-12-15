@@ -56,11 +56,7 @@ expectError(
     workflow_id: 'WfABC123', // missing function_id
   }),
 );
-expectError(
-  web.functions.workflows.steps.list({
-    function_id: 'Fn010N', // missing workflow_id or workflow with workflow_app_id
-  }),
-);
+expectError(web.functions.workflows.steps.list({ function_id: 'Fn010N' })); // missing workflow_id or workflow
 expectError(
   web.functions.workflows.steps.list({
     function_id: 'Fn010N',
