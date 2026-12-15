@@ -420,4 +420,5 @@ export type {
   WorkflowsFeaturedRemoveArguments,
   WorkflowsFeaturedSetArguments,
   WorkflowsTriggersPermissionsAddArguments,
+  WorkflowsTriggersPermissionsListArguments,
 } from './workflows';

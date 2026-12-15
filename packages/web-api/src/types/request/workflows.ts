@@ -66,3 +66,9 @@ export interface WorkflowsTriggersPermissionsAddArguments
   /** @description Encoded ID of the trigger */
   trigger_id: string;
 }
+
+// https://docs.slack.dev/reference/methods/workflows.triggers.permissions.list
+export interface WorkflowsTriggersPermissionsListArguments extends TokenOverridable {
+  /** @description Encoded ID of the trigger */
+  trigger_id: string;
+}

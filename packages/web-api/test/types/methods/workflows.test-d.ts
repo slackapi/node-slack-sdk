@@ -143,3 +143,18 @@ web.workflows.triggers.permissions.add({ trigger_id: 'Ft12345', user_ids: ['U123
   expectType<string | undefined>(response.permission_type);
   expectType<string[] | undefined>(response.user_ids);
 });
+
+// workflows.triggers.permissions.list
+// -- sad path
+expectError(web.workflows.triggers.permissions.list());
+expectError(web.workflows.triggers.permissions.list({}));
+// -- happy path
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.list>>([
+  {
+    trigger_id: 'Ft12345',
+  },
+]);
+web.workflows.triggers.permissions.list({ trigger_id: 'Ft12345' }).then((response) => {
+  expectType<string | undefined>(response.permission_type);
+  expectType<string[] | undefined>(response.user_ids);
+});
