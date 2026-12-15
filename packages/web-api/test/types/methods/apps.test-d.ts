@@ -122,11 +122,39 @@ web.apps.collaborators.remove({ app_id: 'A12345', user_id: 'U12345' }).then((res
   expectType<string[] | undefined>(response.warnings);
 });
 
+// apps.connectManager
+// -- sad path
+expectError(web.apps.connectManager());
+expectError(web.apps.connectManager({}));
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.connectManager>>([
+  {
+    app_id: 'A12345',
+  },
+]);
+web.apps.connectManager({ app_id: 'A12345' }).then((response) => {
+  expectType<boolean>(response.ok);
+});
+
 // apps.connections.open
 // -- sad path
 // -- happy path
 expectAssignable<Parameters<typeof web.apps.connections.open>>([{}]); // all optional args
 expectAssignable<Parameters<typeof web.apps.connections.open>>([]); // no arg is fine
+
+// apps.disconnectManager
+// -- sad path
+expectError(web.apps.disconnectManager());
+expectError(web.apps.disconnectManager({}));
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.disconnectManager>>([
+  {
+    app_id: 'A12345',
+  },
+]);
+web.apps.disconnectManager({ app_id: 'A12345' }).then((response) => {
+  expectType<boolean>(response.ok);
+});
 
 // apps.event.authorizations.list
 // -- sad path
@@ -195,6 +223,95 @@ expectAssignable<Parameters<typeof web.apps.managed.permissions.set>>([
     permissions: 'app_owner',
   },
 ]);
+
+// apps.managed.teamAccess.revoke
+// -- sad path
+expectError(web.apps.managed.teamAccess.revoke());
+expectError(web.apps.managed.teamAccess.revoke({}));
+expectError(
+  web.apps.managed.teamAccess.revoke({
+    app_id: 'A12345',
+  }),
+);
+expectError(
+  web.apps.managed.teamAccess.revoke({
+    team_ids: ['T00000001', 'T00000002'],
+  }),
+);
+expectError(
+  web.apps.managed.teamAccess.revoke({
+    app_id: 'A12345',
+    team_ids: [],
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.managed.teamAccess.revoke>>([
+  {
+    app_id: 'A12345',
+    team_ids: ['T00000001', 'T00000002'],
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.managed.teamAccess.revoke>>([
+  {
+    app_id: 'A12345',
+    team_ids: ['T00000001', 'T00000002'],
+    exclude_future_workspaces: true,
+  },
+]);
+web.apps.managed.teamAccess.revoke({ app_id: 'A12345', team_ids: ['T00000001'] }).then((response) => {
+  expectType<boolean>(response.ok);
+});
+
+// apps.managedInstall
+// -- sad path
+expectError(web.apps.managedInstall());
+expectError(web.apps.managedInstall({}));
+expectError(
+  web.apps.managedInstall({
+    team_id: 'T00000001',
+  }),
+);
+expectError(
+  web.apps.managedInstall({
+    app_id: 'A12345',
+    team_id: 'T00000001',
+    team_ids: ['T00000002'],
+  }),
+);
+expectError(
+  web.apps.managedInstall({
+    app_id: 'A12345',
+    team_ids: [],
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.apps.managedInstall>>([
+  {
+    app_id: 'A12345',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.managedInstall>>([
+  {
+    app_id: 'A12345',
+    team_id: 'E00000001',
+    exclude_future_workspaces: true,
+    bot_scopes: ['chat:write'],
+    user_scopes: ['users:read'],
+    request_approval: true,
+    approval_request_reason: 'Install the reporting app',
+  },
+]);
+expectAssignable<Parameters<typeof web.apps.managedInstall>>([
+  {
+    app_id: 'A12345',
+    team_ids: ['T00000001', 'T00000002'],
+  },
+]);
+web.apps.managedInstall({ app_id: 'A12345' }).then((response) => {
+  expectType<string | undefined>(response.api_access_tokens?.bot_access_token);
+  expectType<string | undefined>(response.api_access_tokens?.app_level_token);
+  expectType<string | undefined>(response.request_id);
+});
 
 // apps.manifest.create
 // -- sad path
