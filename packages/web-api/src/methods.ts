@@ -240,6 +240,7 @@ import type {
   FilesUploadV2Arguments,
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsDistributionsPermissionsAddArguments,
   FunctionsWorkflowsStepsListArguments,
   MigrationExchangeArguments,
   OAuthAccessArguments,
@@ -576,6 +577,7 @@ import type {
   FilesSharedPublicURLResponse,
   FunctionsCompleteErrorResponse,
   FunctionsCompleteSuccessResponse,
+  FunctionsDistributionsPermissionsAddResponse,
   FunctionsWorkflowsStepsListResponse,
   MigrationExchangeResponse,
   OauthAccessResponse,
@@ -2545,6 +2547,18 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       this,
       'functions.completeSuccess',
     ),
+    distributions: {
+      permissions: {
+        /**
+         * @description Grant users access to a custom slack function if its permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.add `functions.distributions.permissions.add` API reference}.
+         */
+        add: bindApiCall<FunctionsDistributionsPermissionsAddArguments, FunctionsDistributionsPermissionsAddResponse>(
+          this,
+          'functions.distributions.permissions.add',
+        ),
+      },
+    },
     workflows: {
       steps: {
         /**

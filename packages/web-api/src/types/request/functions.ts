@@ -14,6 +14,36 @@ export interface FunctionsCompleteSuccessArguments extends ExecutionID, TokenOve
   outputs: Record<string, unknown>;
 }
 
+type FunctionSelector =
+  | {
+      /**
+       * @description The encoded ID of the function
+       */
+      function_id: string;
+      function_callback_id?: never;
+      function_app_id?: never;
+    }
+  | {
+      /**
+       * @description The callback ID defined in the function's definition file
+       */
+      function_callback_id: string;
+      /**
+       * @description The encoded ID of the app
+       */
+      function_app_id: string;
+      function_id?: never;
+    };
+
+// https://docs.slack.dev/reference/methods/functions.distributions.permissions.add
+export type FunctionsDistributionsPermissionsAddArguments = TokenOverridable &
+  FunctionSelector & {
+    /**
+     * @description List of encoded user IDs
+     */
+    user_ids?: string[];
+  };
+
 type WorkflowSelector =
   | {
       /**

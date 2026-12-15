@@ -290,6 +290,7 @@ export type {
 export type {
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsDistributionsPermissionsAddArguments,
   FunctionsWorkflowsStepsListArguments,
 } from './functions';
 export type { MigrationExchangeArguments } from './migration';

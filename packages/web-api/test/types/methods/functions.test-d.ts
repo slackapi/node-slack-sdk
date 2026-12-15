@@ -47,6 +47,53 @@ expectAssignable<Parameters<typeof web.functions.completeSuccess>>([
   },
 ]);
 
+// functions.distributions.permissions.add
+// -- sad path
+expectError(web.functions.distributions.permissions.add()); // lacking argument
+expectError(web.functions.distributions.permissions.add({})); // empty argument
+expectError(
+  web.functions.distributions.permissions.add({
+    user_ids: ['U1234'], // missing function_id or function_callback_id
+  }),
+);
+expectError(
+  web.functions.distributions.permissions.add({
+    function_callback_id: 'my_function', // missing function_app_id
+    user_ids: ['U1234'],
+  }),
+);
+expectError(
+  web.functions.distributions.permissions.add({
+    function_app_id: 'A12345', // missing function_callback_id
+    user_ids: ['U1234'],
+  }),
+);
+expectError(
+  web.functions.distributions.permissions.add({
+    function_id: 'Fn12345',
+    function_callback_id: 'my_function', // function_id and function_callback_id are mutually exclusive
+    function_app_id: 'A12345',
+    user_ids: ['U1234'],
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.functions.distributions.permissions.add>>([
+  {
+    function_id: 'Fn12345',
+    user_ids: ['U1234', 'U2345', 'U3456'],
+  },
+]);
+expectAssignable<Parameters<typeof web.functions.distributions.permissions.add>>([
+  {
+    function_callback_id: 'my_function',
+    function_app_id: 'A12345',
+    user_ids: ['U1234', 'U2345', 'U3456'],
+  },
+]);
+web.functions.distributions.permissions.add({ function_id: 'Fn12345', user_ids: ['U1234'] }).then((response) => {
+  expectType<string | undefined>(response.users?.[0]?.user_id);
+});
+
 // functions.workflows.steps.list
 // -- sad path
 expectError(web.functions.workflows.steps.list()); // lacking argument
