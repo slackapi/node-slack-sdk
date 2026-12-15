@@ -60,6 +60,12 @@ expectError(web.functions.workflows.steps.list({ function_id: 'Fn010N' })); // m
 expectError(
   web.functions.workflows.steps.list({
     function_id: 'Fn010N',
+    workflow: '#/workflows/my_workflow_callback_id', // missing workflow_app_id
+  }),
+);
+expectError(
+  web.functions.workflows.steps.list({
+    function_id: 'Fn010N',
     workflow_id: 'WfABC123',
     workflow: '#/workflows/my_workflow_callback_id', // workflow_id and workflow are mutually exclusive
     workflow_app_id: 'AABC123',
