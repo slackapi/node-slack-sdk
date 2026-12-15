@@ -45,7 +45,7 @@ export type FunctionsWorkflowsStepsListArguments = TokenOverridable &
 
 // https://docs.slack.dev/reference/methods/functions.workflows.steps.responses.export
 export type FunctionsWorkflowsStepsResponsesExportArguments = TokenOverridable &
-  Workflow & {
+  WorkflowSelector & {
     /**
      * @description The ID of the OpenForm step to export.
      */

@@ -92,11 +92,7 @@ expectError(
     workflow_id: 'WfABC123', // missing step_id
   }),
 );
-expectError(
-  web.functions.workflows.steps.responses.export({
-    step_id: '0', // missing workflow_id or workflow with workflow_app_id
-  }),
-);
+expectError(web.functions.workflows.steps.responses.export({ step_id: '0' })); // missing workflow_id or workflow
 expectError(
   web.functions.workflows.steps.responses.export({
     step_id: '0',
