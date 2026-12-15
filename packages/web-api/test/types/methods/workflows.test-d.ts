@@ -266,4 +266,7 @@ web.workflows.triggers.permissions
   .then((response) => {
     expectType<string | undefined>(response.permission_type);
     expectType<string[] | undefined>(response.user_ids);
+    expectType<string[] | undefined>(response.channel_ids);
+    expectType<string[] | undefined>(response.team_ids);
+    expectType<string[] | undefined>(response.org_ids);
   });
