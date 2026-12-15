@@ -5,6 +5,8 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsSlackbotSkillsArguments,
+  AdminAnalyticsSlackbotToolsArguments,
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
   AdminAppsApprovedListArguments,
@@ -244,6 +246,7 @@ import type {
   FunctionsDistributionsPermissionsListArguments,
   FunctionsDistributionsPermissionsRemoveArguments,
   FunctionsWorkflowsStepsListArguments,
+  FunctionsWorkflowsStepsResponsesExportArguments,
   MigrationExchangeArguments,
   OAuthAccessArguments,
   OAuthV2AccessArguments,
@@ -346,6 +349,8 @@ import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsSlackbotSkillsResponse,
+  AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
   AdminAppsApproveResponse,
@@ -583,6 +588,7 @@ import type {
   FunctionsDistributionsPermissionsListResponse,
   FunctionsDistributionsPermissionsRemoveResponse,
   FunctionsWorkflowsStepsListResponse,
+  FunctionsWorkflowsStepsResponsesExportResponse,
   MigrationExchangeResponse,
   OauthAccessResponse,
   OauthV2AccessResponse,
@@ -773,6 +779,26 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      slackbot: {
+        /**
+         * @description Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned
+         * as paginated JSON.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills `admin.analytics.slackbot.skills` API reference}.
+         */
+        skills: bindApiCallWithOptionalArgument<
+          AdminAnalyticsSlackbotSkillsArguments,
+          AdminAnalyticsSlackbotSkillsResponse
+        >(this, 'admin.analytics.slackbot.skills'),
+        /**
+         * @description Retrieve per-user Slackbot tool usage for an Enterprise organization on a single date, returned
+         * as paginated JSON.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.slackbot.tools `admin.analytics.slackbot.tools` API reference}.
+         */
+        tools: bindApiCallWithOptionalArgument<
+          AdminAnalyticsSlackbotToolsArguments,
+          AdminAnalyticsSlackbotToolsResponse
+        >(this, 'admin.analytics.slackbot.tools'),
+      },
     },
     apps: {
       activities: {
@@ -2589,6 +2615,16 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           this,
           'functions.workflows.steps.list',
         ),
+        responses: {
+          /**
+           * @description Download form responses of a workflow
+           * @see {@link https://docs.slack.dev/reference/methods/functions.workflows.steps.responses.export `functions.workflows.steps.responses.export` API reference}.
+           */
+          export: bindApiCall<
+            FunctionsWorkflowsStepsResponsesExportArguments,
+            FunctionsWorkflowsStepsResponsesExportResponse
+          >(this, 'functions.workflows.steps.responses.export'),
+        },
       },
     },
   };
