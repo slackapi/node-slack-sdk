@@ -400,4 +400,5 @@ export { WorkflowsFeaturedRemoveResponse } from './WorkflowsFeaturedRemoveRespon
 export { WorkflowsFeaturedSetResponse } from './WorkflowsFeaturedSetResponse';
 export { WorkflowsStepCompletedResponse } from './WorkflowsStepCompletedResponse';
 export { WorkflowsStepFailedResponse } from './WorkflowsStepFailedResponse';
+export { WorkflowsTriggersPermissionsAddResponse } from './WorkflowsTriggersPermissionsAddResponse';
 export { WorkflowsUpdateStepResponse } from './WorkflowsUpdateStepResponse';

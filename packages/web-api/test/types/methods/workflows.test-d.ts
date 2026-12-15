@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 
 import { WebClient } from '../../../src/WebClient';
 
@@ -114,3 +114,32 @@ expectAssignable<Parameters<typeof web.workflows.featured.set>>([
     trigger_ids: ['Ft1234', 'Ft0001'],
   },
 ]);
+
+// workflows.triggers.permissions.add
+// -- sad path
+expectError(web.workflows.triggers.permissions.add());
+expectError(web.workflows.triggers.permissions.add({}));
+expectError(
+  web.workflows.triggers.permissions.add({
+    user_ids: ['U12345'],
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.add>>([
+  {
+    trigger_id: 'Ft12345',
+  },
+]);
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.add>>([
+  {
+    trigger_id: 'Ft12345',
+    user_ids: ['U12345', 'U67890'],
+    channel_ids: ['C12345'],
+    team_ids: ['T12345'],
+    org_ids: ['E12345'],
+  },
+]);
+web.workflows.triggers.permissions.add({ trigger_id: 'Ft12345', user_ids: ['U12345'] }).then((response) => {
+  expectType<string | undefined>(response.permission_type);
+  expectType<string[] | undefined>(response.user_ids);
+});

@@ -339,6 +339,7 @@ import type {
   WorkflowsFeaturedListArguments,
   WorkflowsFeaturedRemoveArguments,
   WorkflowsFeaturedSetArguments,
+  WorkflowsTriggersPermissionsAddArguments,
 } from './types/request/index';
 import type {
   AdminAnalyticsChannelsActivityResponse,
@@ -677,6 +678,7 @@ import type {
   WorkflowsFeaturedListResponse,
   WorkflowsFeaturedRemoveResponse,
   WorkflowsFeaturedSetResponse,
+  WorkflowsTriggersPermissionsAddResponse,
 } from './types/response/index';
 
 import { type WebAPICallResult, WebClient, type WebClientEvent } from './WebClient';
@@ -3264,6 +3266,18 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/workflows.featured.set `workflows.featured.set` API reference}.
        */
       set: bindApiCall<WorkflowsFeaturedSetArguments, WorkflowsFeaturedSetResponse>(this, 'workflows.featured.set'),
+    },
+    triggers: {
+      permissions: {
+        /**
+         * @description Allows users to run a trigger that has its permission type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/workflows.triggers.permissions.add `workflows.triggers.permissions.add` API reference}.
+         */
+        add: bindApiCall<WorkflowsTriggersPermissionsAddArguments, WorkflowsTriggersPermissionsAddResponse>(
+          this,
+          'workflows.triggers.permissions.add',
+        ),
+      },
     },
   };
 }
