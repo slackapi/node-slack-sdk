@@ -346,6 +346,7 @@ import type {
   WorkflowsFeaturedRemoveArguments,
   WorkflowsFeaturedSetArguments,
   WorkflowsTriggersPermissionsAddArguments,
+  WorkflowsTriggersPermissionsListArguments,
 } from './types/request/index';
 import type {
   AdminAnalyticsChannelsActivityResponse,
@@ -691,6 +692,7 @@ import type {
   WorkflowsFeaturedRemoveResponse,
   WorkflowsFeaturedSetResponse,
   WorkflowsTriggersPermissionsAddResponse,
+  WorkflowsTriggersPermissionsListResponse,
 } from './types/response/index';
 
 import { type WebAPICallResult, WebClient, type WebClientEvent } from './WebClient';
@@ -3344,6 +3346,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         add: bindApiCall<WorkflowsTriggersPermissionsAddArguments, WorkflowsTriggersPermissionsAddResponse>(
           this,
           'workflows.triggers.permissions.add',
+        ),
+        /**
+         * @description Returns the permission type of a trigger and if applicable, includes the entities that have been granted access
+         * @see {@link https://docs.slack.dev/reference/methods/workflows.triggers.permissions.list `workflows.triggers.permissions.list` API reference}.
+         */
+        list: bindApiCall<WorkflowsTriggersPermissionsListArguments, WorkflowsTriggersPermissionsListResponse>(
+          this,
+          'workflows.triggers.permissions.list',
         ),
       },
     },
