@@ -186,6 +186,9 @@ expectAssignable<Parameters<typeof web.workflows.triggers.permissions.remove>>([
 web.workflows.triggers.permissions.remove({ trigger_id: 'Ft12345', user_ids: ['U12345'] }).then((response) => {
   expectType<string | undefined>(response.permission_type);
   expectType<string[] | undefined>(response.user_ids);
+  expectType<string[] | undefined>(response.channel_ids);
+  expectType<string[] | undefined>(response.team_ids);
+  expectType<string[] | undefined>(response.org_ids);
 });
 
 // workflows.triggers.permissions.set
