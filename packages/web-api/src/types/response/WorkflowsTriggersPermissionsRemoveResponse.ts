@@ -13,8 +13,10 @@ export type WorkflowsTriggersPermissionsRemoveResponse = WebAPICallResult & {
   error?: string;
   needed?: string;
   ok?: boolean;
+  org_ids?: string[];
   permission_type?: string;
   provided?: string;
+  team_ids?: string[];
   user_ids?: string[];
   warning?: string;
 };
