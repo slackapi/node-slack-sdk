@@ -44,6 +44,9 @@ export type FunctionsDistributionsPermissionsAddArguments = TokenOverridable &
     user_ids?: string[];
   };
 
+// https://docs.slack.dev/reference/methods/functions.distributions.permissions.list
+export type FunctionsDistributionsPermissionsListArguments = TokenOverridable & FunctionSelector;
+
 type WorkflowSelector =
   | {
       /**

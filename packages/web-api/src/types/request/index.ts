@@ -293,6 +293,7 @@ export type {
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
   FunctionsDistributionsPermissionsAddArguments,
+  FunctionsDistributionsPermissionsListArguments,
   FunctionsWorkflowsStepsListArguments,
   FunctionsWorkflowsStepsResponsesExportArguments,
 } from './functions';
