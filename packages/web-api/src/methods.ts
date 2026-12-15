@@ -128,9 +128,13 @@ import type {
   AppsCollaboratorsListArguments,
   AppsCollaboratorsRemoveArguments,
   AppsConnectionsOpenArguments,
+  AppsConnectManagerArguments,
+  AppsDisconnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
+  AppsManagedInstallArguments,
   AppsManagedPermissionsSetArguments,
+  AppsManagedTeamAccessRevokeArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -463,9 +467,13 @@ import type {
   AppsCollaboratorsListResponse,
   AppsCollaboratorsRemoveResponse,
   AppsConnectionsOpenResponse,
+  AppsConnectManagerResponse,
+  AppsDisconnectManagerResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
+  AppsManagedInstallResponse,
   AppsManagedPermissionsSetResponse,
+  AppsManagedTeamAccessRevokeResponse,
   AppsManifestCreateResponse,
   AppsManifestDeleteResponse,
   AppsManifestExportResponse,
@@ -1803,6 +1811,12 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         'apps.collaborators.remove',
       ),
     },
+    /**
+     * @description Connect an existing app to the calling manager app so the manager app can configure it. The calling
+     * user must be an owner of the app being connected.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.connectManager `apps.connectManager` API reference}.
+     */
+    connectManager: bindApiCall<AppsConnectManagerArguments, AppsConnectManagerResponse>(this, 'apps.connectManager'),
     connections: {
       /**
        * @description Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive
@@ -1814,6 +1828,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         'apps.connections.open',
       ),
     },
+    /**
+     * @description Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer
+     * regains full control.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.disconnectManager `apps.disconnectManager` API reference}.
+     */
+    disconnectManager: bindApiCall<AppsDisconnectManagerArguments, AppsDisconnectManagerResponse>(
+      this,
+      'apps.disconnectManager',
+    ),
     event: {
       authorizations: {
         /**
@@ -1845,7 +1868,23 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           'apps.managed.permissions.set',
         ),
       },
+      teamAccess: {
+        /**
+         * @description Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and
+         * only the workspace grants named in `team_ids` are removed.
+         * @see {@link https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke `apps.managed.teamAccess.revoke` API reference}.
+         */
+        revoke: bindApiCall<AppsManagedTeamAccessRevokeArguments, AppsManagedTeamAccessRevokeResponse>(
+          this,
+          'apps.managed.teamAccess.revoke',
+        ),
+      },
     },
+    /**
+     * @description Install a managed app on behalf of a manager app.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.managedInstall `apps.managedInstall` API reference}.
+     */
+    managedInstall: bindApiCall<AppsManagedInstallArguments, AppsManagedInstallResponse>(this, 'apps.managedInstall'),
     manifest: {
       /**
        * @description Create an app from an app manifest.
