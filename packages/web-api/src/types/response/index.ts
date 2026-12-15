@@ -6,6 +6,8 @@ export {
   AdminAnalyticsPublicChannelDetails,
   AdminAnalyticsPublicChannelMetadataDetails,
 } from './AdminAnalyticsGetFileResponse';
+export { AdminAnalyticsSlackbotSkillsResponse } from './AdminAnalyticsSlackbotSkillsResponse';
+export { AdminAnalyticsSlackbotToolsResponse } from './AdminAnalyticsSlackbotToolsResponse';
 export { AdminAppsActivitiesListResponse } from './AdminAppsActivitiesListResponse';
 export { AdminAppsApprovedListResponse } from './AdminAppsApprovedListResponse';
 export { AdminAppsApproveResponse } from './AdminAppsApproveResponse';
@@ -268,6 +270,7 @@ export { FunctionsCompleteErrorResponse } from './FunctionsCompleteErrorResponse
 export { FunctionsCompleteSuccessResponse } from './FunctionsCompleteSuccessResponse';
 export { FunctionsDistributionsPermissionsAddResponse } from './FunctionsDistributionsPermissionsAddResponse';
 export { FunctionsWorkflowsStepsListResponse } from './FunctionsWorkflowsStepsListResponse';
+export { FunctionsWorkflowsStepsResponsesExportResponse } from './FunctionsWorkflowsStepsResponsesExportResponse';
 export { GroupsArchiveResponse } from './GroupsArchiveResponse';
 export { GroupsCloseResponse } from './GroupsCloseResponse';
 export { GroupsCreateChildResponse } from './GroupsCreateChildResponse';
