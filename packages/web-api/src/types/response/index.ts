@@ -270,6 +270,7 @@ export { FunctionsCompleteErrorResponse } from './FunctionsCompleteErrorResponse
 export { FunctionsCompleteSuccessResponse } from './FunctionsCompleteSuccessResponse';
 export { FunctionsDistributionsPermissionsAddResponse } from './FunctionsDistributionsPermissionsAddResponse';
 export { FunctionsDistributionsPermissionsListResponse } from './FunctionsDistributionsPermissionsListResponse';
+export { FunctionsDistributionsPermissionsRemoveResponse } from './FunctionsDistributionsPermissionsRemoveResponse';
 export { FunctionsWorkflowsStepsListResponse } from './FunctionsWorkflowsStepsListResponse';
 export { FunctionsWorkflowsStepsResponsesExportResponse } from './FunctionsWorkflowsStepsResponsesExportResponse';
 export { GroupsArchiveResponse } from './GroupsArchiveResponse';

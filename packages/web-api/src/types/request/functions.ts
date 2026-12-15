@@ -47,6 +47,15 @@ export type FunctionsDistributionsPermissionsAddArguments = TokenOverridable &
 // https://docs.slack.dev/reference/methods/functions.distributions.permissions.list
 export type FunctionsDistributionsPermissionsListArguments = TokenOverridable & FunctionSelector;
 
+// https://docs.slack.dev/reference/methods/functions.distributions.permissions.remove
+export type FunctionsDistributionsPermissionsRemoveArguments = TokenOverridable &
+  FunctionSelector & {
+    /**
+     * @description List of encoded user IDs
+     */
+    user_ids?: string[];
+  };
+
 type WorkflowSelector =
   | {
       /**

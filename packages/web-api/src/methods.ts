@@ -244,6 +244,7 @@ import type {
   FunctionsCompleteSuccessArguments,
   FunctionsDistributionsPermissionsAddArguments,
   FunctionsDistributionsPermissionsListArguments,
+  FunctionsDistributionsPermissionsRemoveArguments,
   FunctionsWorkflowsStepsListArguments,
   FunctionsWorkflowsStepsResponsesExportArguments,
   MigrationExchangeArguments,
@@ -585,6 +586,7 @@ import type {
   FunctionsCompleteSuccessResponse,
   FunctionsDistributionsPermissionsAddResponse,
   FunctionsDistributionsPermissionsListResponse,
+  FunctionsDistributionsPermissionsRemoveResponse,
   FunctionsWorkflowsStepsListResponse,
   FunctionsWorkflowsStepsResponsesExportResponse,
   MigrationExchangeResponse,
@@ -2593,6 +2595,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           FunctionsDistributionsPermissionsListArguments,
           FunctionsDistributionsPermissionsListResponse
         >(this, 'functions.distributions.permissions.list'),
+        /**
+         * @description Revoke user access to a custom slack function if permission_type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.remove `functions.distributions.permissions.remove` API reference}.
+         */
+        remove: bindApiCall<
+          FunctionsDistributionsPermissionsRemoveArguments,
+          FunctionsDistributionsPermissionsRemoveResponse
+        >(this, 'functions.distributions.permissions.remove'),
       },
     },
     workflows: {
