@@ -295,6 +295,7 @@ export type {
   FunctionsDistributionsPermissionsAddArguments,
   FunctionsDistributionsPermissionsListArguments,
   FunctionsDistributionsPermissionsRemoveArguments,
+  FunctionsDistributionsPermissionsSetArguments,
   FunctionsWorkflowsStepsListArguments,
   FunctionsWorkflowsStepsResponsesExportArguments,
 } from './functions';

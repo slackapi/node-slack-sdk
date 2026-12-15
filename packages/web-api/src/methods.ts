@@ -245,6 +245,7 @@ import type {
   FunctionsDistributionsPermissionsAddArguments,
   FunctionsDistributionsPermissionsListArguments,
   FunctionsDistributionsPermissionsRemoveArguments,
+  FunctionsDistributionsPermissionsSetArguments,
   FunctionsWorkflowsStepsListArguments,
   FunctionsWorkflowsStepsResponsesExportArguments,
   MigrationExchangeArguments,
@@ -587,6 +588,7 @@ import type {
   FunctionsDistributionsPermissionsAddResponse,
   FunctionsDistributionsPermissionsListResponse,
   FunctionsDistributionsPermissionsRemoveResponse,
+  FunctionsDistributionsPermissionsSetResponse,
   FunctionsWorkflowsStepsListResponse,
   FunctionsWorkflowsStepsResponsesExportResponse,
   MigrationExchangeResponse,
@@ -2603,6 +2605,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           FunctionsDistributionsPermissionsRemoveArguments,
           FunctionsDistributionsPermissionsRemoveResponse
         >(this, 'functions.distributions.permissions.remove'),
+        /**
+         * @description Set the access type of a custom slack function and define the users, team or org ids to be granted access if permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.set `functions.distributions.permissions.set` API reference}.
+         */
+        set: bindApiCall<FunctionsDistributionsPermissionsSetArguments, FunctionsDistributionsPermissionsSetResponse>(
+          this,
+          'functions.distributions.permissions.set',
+        ),
       },
     },
     workflows: {
