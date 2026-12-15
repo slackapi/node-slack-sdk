@@ -173,3 +173,42 @@ expectAssignable<Parameters<typeof web.functions.workflows.steps.list>>([
 web.functions.workflows.steps.list({ function_id: 'Fn010N', workflow_id: 'WfABC123' }).then((response) => {
   expectType<string | undefined>(response.steps_versions?.[0]?.step_id);
 });
+
+// functions.workflows.steps.responses.export
+// -- sad path
+expectError(web.functions.workflows.steps.responses.export()); // lacking argument
+expectError(web.functions.workflows.steps.responses.export({})); // empty argument
+expectError(
+  web.functions.workflows.steps.responses.export({
+    workflow_id: 'WfABC123', // missing step_id
+  }),
+);
+expectError(web.functions.workflows.steps.responses.export({ step_id: '0' })); // missing workflow_id or workflow
+expectError(
+  web.functions.workflows.steps.responses.export({
+    step_id: '0',
+    workflow: '#/workflows/my_workflow_callback_id', // missing workflow_app_id
+  }),
+);
+expectError(
+  web.functions.workflows.steps.responses.export({
+    step_id: '0',
+    workflow_id: 'WfABC123',
+    workflow: '#/workflows/my_workflow_callback_id', // workflow_id and workflow are mutually exclusive
+    workflow_app_id: 'AABC123',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.functions.workflows.steps.responses.export>>([
+  {
+    step_id: '0',
+    workflow_id: 'WfABC123',
+  },
+]);
+expectAssignable<Parameters<typeof web.functions.workflows.steps.responses.export>>([
+  {
+    step_id: '0',
+    workflow: '#/workflows/my_workflow_callback_id',
+    workflow_app_id: 'AABC123',
+  },
+]);
