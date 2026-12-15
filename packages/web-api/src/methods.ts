@@ -5,6 +5,8 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsSlackbotSkillsArguments,
+  AdminAnalyticsSlackbotToolsArguments,
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
   AdminAppsApprovedListArguments,
@@ -240,6 +242,10 @@ import type {
   FilesUploadV2Arguments,
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsDistributionsPermissionsAddArguments,
+  FunctionsDistributionsPermissionsListArguments,
+  FunctionsDistributionsPermissionsRemoveArguments,
+  FunctionsDistributionsPermissionsSetArguments,
   FunctionsWorkflowsStepsListArguments,
   FunctionsWorkflowsStepsResponsesExportArguments,
   MigrationExchangeArguments,
@@ -345,6 +351,8 @@ import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsSlackbotSkillsResponse,
+  AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
   AdminAppsApproveResponse,
@@ -578,6 +586,10 @@ import type {
   FilesSharedPublicURLResponse,
   FunctionsCompleteErrorResponse,
   FunctionsCompleteSuccessResponse,
+  FunctionsDistributionsPermissionsAddResponse,
+  FunctionsDistributionsPermissionsListResponse,
+  FunctionsDistributionsPermissionsRemoveResponse,
+  FunctionsDistributionsPermissionsSetResponse,
   FunctionsWorkflowsStepsListResponse,
   FunctionsWorkflowsStepsResponsesExportResponse,
   MigrationExchangeResponse,
@@ -771,6 +783,26 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      slackbot: {
+        /**
+         * @description Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned
+         * as paginated JSON.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills `admin.analytics.slackbot.skills` API reference}.
+         */
+        skills: bindApiCallWithOptionalArgument<
+          AdminAnalyticsSlackbotSkillsArguments,
+          AdminAnalyticsSlackbotSkillsResponse
+        >(this, 'admin.analytics.slackbot.skills'),
+        /**
+         * @description Retrieve per-user Slackbot tool usage for an Enterprise organization on a single date, returned
+         * as paginated JSON.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.slackbot.tools `admin.analytics.slackbot.tools` API reference}.
+         */
+        tools: bindApiCallWithOptionalArgument<
+          AdminAnalyticsSlackbotToolsArguments,
+          AdminAnalyticsSlackbotToolsResponse
+        >(this, 'admin.analytics.slackbot.tools'),
+      },
     },
     apps: {
       activities: {
@@ -2549,6 +2581,42 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       this,
       'functions.completeSuccess',
     ),
+    distributions: {
+      permissions: {
+        /**
+         * @description Grant users access to a custom slack function if its permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.add `functions.distributions.permissions.add` API reference}.
+         */
+        add: bindApiCall<FunctionsDistributionsPermissionsAddArguments, FunctionsDistributionsPermissionsAddResponse>(
+          this,
+          'functions.distributions.permissions.add',
+        ),
+        /**
+         * @description List the access type of a custom slack function and include the users, team or org ids with access if its permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.list `functions.distributions.permissions.list` API reference}.
+         */
+        list: bindApiCall<
+          FunctionsDistributionsPermissionsListArguments,
+          FunctionsDistributionsPermissionsListResponse
+        >(this, 'functions.distributions.permissions.list'),
+        /**
+         * @description Revoke user access to a custom slack function if permission_type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.remove `functions.distributions.permissions.remove` API reference}.
+         */
+        remove: bindApiCall<
+          FunctionsDistributionsPermissionsRemoveArguments,
+          FunctionsDistributionsPermissionsRemoveResponse
+        >(this, 'functions.distributions.permissions.remove'),
+        /**
+         * @description Set the access type of a custom slack function and define the users, team or org ids to be granted access if permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.set `functions.distributions.permissions.set` API reference}.
+         */
+        set: bindApiCall<FunctionsDistributionsPermissionsSetArguments, FunctionsDistributionsPermissionsSetResponse>(
+          this,
+          'functions.distributions.permissions.set',
+        ),
+      },
+    },
     workflows: {
       steps: {
         /**

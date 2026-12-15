@@ -2,6 +2,8 @@ export type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsSlackbotSkillsArguments,
+  AdminAnalyticsSlackbotToolsArguments,
 } from './admin/analytics';
 export type {
   AdminAppsActivitiesListArguments,
@@ -290,6 +292,10 @@ export type {
 export type {
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsDistributionsPermissionsAddArguments,
+  FunctionsDistributionsPermissionsListArguments,
+  FunctionsDistributionsPermissionsRemoveArguments,
+  FunctionsDistributionsPermissionsSetArguments,
   FunctionsWorkflowsStepsListArguments,
   FunctionsWorkflowsStepsResponsesExportArguments,
 } from './functions';
