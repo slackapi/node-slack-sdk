@@ -113,3 +113,45 @@ expectAssignable<Parameters<typeof web.admin.analytics.getFile>>([
     metadata_only: true,
   },
 ]);
+
+// admin.analytics.slackbot.skills
+// -- sad path
+expectError(
+  web.admin.analytics.slackbot.skills({
+    limit: '100', // invalid limit
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.analytics.slackbot.skills>>([]); // no arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.slackbot.skills>>([{}]); // empty arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.slackbot.skills>>([
+  {
+    date: '2026-09-13',
+    cursor: 'rINXW545qlMoCHsOvVoSbLyn',
+    limit: 1000,
+  },
+]);
+web.admin.analytics.slackbot.skills().then((response) => {
+  expectType<number | undefined>(response.skill_usage?.[0]?.skills?.[0]?.use_count);
+});
+
+// admin.analytics.slackbot.tools
+// -- sad path
+expectError(
+  web.admin.analytics.slackbot.tools({
+    limit: '100', // invalid limit
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.analytics.slackbot.tools>>([]); // no arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.slackbot.tools>>([{}]); // empty arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.slackbot.tools>>([
+  {
+    date: '2026-09-13',
+    cursor: 'rINXW545qlMoCHsOvVoSbLyn',
+    limit: 1000,
+  },
+]);
+web.admin.analytics.slackbot.tools().then((response) => {
+  expectType<number | undefined>(response.tool_usage?.[0]?.tools?.[0]?.use_count);
+});
