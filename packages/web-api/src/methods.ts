@@ -6,6 +6,7 @@ import type {
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
   AdminAnalyticsSlackbotSkillsArguments,
+  AdminAnalyticsSlackbotToolsArguments,
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
   AdminAppsApprovedListArguments,
@@ -346,6 +347,7 @@ import type {
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
   AdminAnalyticsSlackbotSkillsResponse,
+  AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
   AdminAppsApproveResponse,
@@ -781,6 +783,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           AdminAnalyticsSlackbotSkillsArguments,
           AdminAnalyticsSlackbotSkillsResponse
         >(this, 'admin.analytics.slackbot.skills'),
+        /**
+         * @description Retrieve per-user Slackbot tool usage for an Enterprise organization on a single date, returned
+         * as paginated JSON.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.slackbot.tools `admin.analytics.slackbot.tools` API reference}.
+         */
+        tools: bindApiCallWithOptionalArgument<
+          AdminAnalyticsSlackbotToolsArguments,
+          AdminAnalyticsSlackbotToolsResponse
+        >(this, 'admin.analytics.slackbot.tools'),
       },
     },
     apps: {
