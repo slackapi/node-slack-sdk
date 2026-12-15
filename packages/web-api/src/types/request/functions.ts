@@ -13,3 +13,33 @@ export interface FunctionsCompleteErrorArguments extends ExecutionID, TokenOverr
 export interface FunctionsCompleteSuccessArguments extends ExecutionID, TokenOverridable {
   outputs: Record<string, unknown>;
 }
+
+type WorkflowSelector =
+  | {
+      /**
+       * @description The workflow ID, starts with Wf*
+       */
+      workflow_id: string;
+      workflow?: never;
+      workflow_app_id?: never;
+    }
+  | {
+      /**
+       * @description The workflow encoded ID or workflow reference
+       */
+      workflow: string;
+      /**
+       * @description The app tied to the workflow reference.
+       */
+      workflow_app_id: string;
+      workflow_id?: never;
+    };
+
+// https://docs.slack.dev/reference/methods/functions.workflows.steps.list
+export type FunctionsWorkflowsStepsListArguments = TokenOverridable &
+  WorkflowSelector & {
+    /**
+     * @description The ID of the function to query
+     */
+    function_id: string;
+  };

@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -46,3 +46,45 @@ expectAssignable<Parameters<typeof web.functions.completeSuccess>>([
     outputs: {},
   },
 ]);
+
+// functions.workflows.steps.list
+// -- sad path
+expectError(web.functions.workflows.steps.list()); // lacking argument
+expectError(web.functions.workflows.steps.list({})); // empty argument
+expectError(
+  web.functions.workflows.steps.list({
+    workflow_id: 'WfABC123', // missing function_id
+  }),
+);
+expectError(web.functions.workflows.steps.list({ function_id: 'Fn010N' })); // missing workflow_id or workflow
+expectError(
+  web.functions.workflows.steps.list({
+    function_id: 'Fn010N',
+    workflow: '#/workflows/my_workflow_callback_id', // missing workflow_app_id
+  }),
+);
+expectError(
+  web.functions.workflows.steps.list({
+    function_id: 'Fn010N',
+    workflow_id: 'WfABC123',
+    workflow: '#/workflows/my_workflow_callback_id', // workflow_id and workflow are mutually exclusive
+    workflow_app_id: 'AABC123',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.functions.workflows.steps.list>>([
+  {
+    function_id: 'Fn010N',
+    workflow_id: 'WfABC123',
+  },
+]);
+expectAssignable<Parameters<typeof web.functions.workflows.steps.list>>([
+  {
+    function_id: 'Fn010N',
+    workflow: '#/workflows/my_workflow_callback_id',
+    workflow_app_id: 'AABC123',
+  },
+]);
+web.functions.workflows.steps.list({ function_id: 'Fn010N', workflow_id: 'WfABC123' }).then((response) => {
+  expectType<string | undefined>(response.steps_versions?.[0]?.step_id);
+});
