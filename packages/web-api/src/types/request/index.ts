@@ -292,6 +292,8 @@ export type {
 export type {
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsWorkflowsStepsListArguments,
+  FunctionsWorkflowsStepsResponsesExportArguments,
 } from './functions';
 export type { MigrationExchangeArguments } from './migration';
 export type {
