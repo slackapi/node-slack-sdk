@@ -13,9 +13,11 @@ export type FunctionsDistributionsPermissionsListResponse = WebAPICallResult & {
   error?: string;
   needed?: string;
   ok?: boolean;
+  org_ids?: string[];
   permission_type?: string;
   provided?: string;
   response_metadata?: ResponseMetadata;
+  team_ids?: string[];
   users?: User[];
   warning?: string;
 };
