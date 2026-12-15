@@ -21,6 +21,7 @@ type WorkflowSelector =
        */
       workflow_id: string;
       workflow?: never;
+      workflow_app_id?: never;
     }
   | {
       /**
@@ -30,7 +31,7 @@ type WorkflowSelector =
       /**
        * @description The app tied to the workflow reference.
        */
-      workflow_app_id?: string;
+      workflow_app_id: string;
       workflow_id?: never;
     };
 
