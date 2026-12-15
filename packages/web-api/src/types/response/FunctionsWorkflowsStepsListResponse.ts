@@ -29,7 +29,7 @@ export interface StepsVersion {
 export interface Input {
   hidden?: boolean;
   locked?: boolean;
-  value?: ValueClass | string;
+  value?: string[] | ValueClass | string;
 }
 
 export interface ValueClass {
