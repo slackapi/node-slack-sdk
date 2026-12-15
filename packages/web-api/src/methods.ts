@@ -241,6 +241,7 @@ import type {
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
   FunctionsDistributionsPermissionsAddArguments,
+  FunctionsDistributionsPermissionsListArguments,
   FunctionsWorkflowsStepsListArguments,
   MigrationExchangeArguments,
   OAuthAccessArguments,
@@ -578,6 +579,7 @@ import type {
   FunctionsCompleteErrorResponse,
   FunctionsCompleteSuccessResponse,
   FunctionsDistributionsPermissionsAddResponse,
+  FunctionsDistributionsPermissionsListResponse,
   FunctionsWorkflowsStepsListResponse,
   MigrationExchangeResponse,
   OauthAccessResponse,
@@ -2557,6 +2559,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           this,
           'functions.distributions.permissions.add',
         ),
+        /**
+         * @description List the access type of a custom slack function and include the users, team or org ids with access if its permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.list `functions.distributions.permissions.list` API reference}.
+         */
+        list: bindApiCall<
+          FunctionsDistributionsPermissionsListArguments,
+          FunctionsDistributionsPermissionsListResponse
+        >(this, 'functions.distributions.permissions.list'),
       },
     },
     workflows: {
