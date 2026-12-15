@@ -241,6 +241,7 @@ import type {
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
   FunctionsWorkflowsStepsListArguments,
+  FunctionsWorkflowsStepsResponsesExportArguments,
   MigrationExchangeArguments,
   OAuthAccessArguments,
   OAuthV2AccessArguments,
@@ -577,6 +578,7 @@ import type {
   FunctionsCompleteErrorResponse,
   FunctionsCompleteSuccessResponse,
   FunctionsWorkflowsStepsListResponse,
+  FunctionsWorkflowsStepsResponsesExportResponse,
   MigrationExchangeResponse,
   OauthAccessResponse,
   OauthV2AccessResponse,
@@ -2555,6 +2557,16 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           this,
           'functions.workflows.steps.list',
         ),
+        responses: {
+          /**
+           * @description Download form responses of a workflow
+           * @see {@link https://docs.slack.dev/reference/methods/functions.workflows.steps.responses.export `functions.workflows.steps.responses.export` API reference}.
+           */
+          export: bindApiCall<
+            FunctionsWorkflowsStepsResponsesExportArguments,
+            FunctionsWorkflowsStepsResponsesExportResponse
+          >(this, 'functions.workflows.steps.responses.export'),
+        },
       },
     },
   };

@@ -267,6 +267,7 @@ export { FilesUploadResponse } from './FilesUploadResponse';
 export { FunctionsCompleteErrorResponse } from './FunctionsCompleteErrorResponse';
 export { FunctionsCompleteSuccessResponse } from './FunctionsCompleteSuccessResponse';
 export { FunctionsWorkflowsStepsListResponse } from './FunctionsWorkflowsStepsListResponse';
+export { FunctionsWorkflowsStepsResponsesExportResponse } from './FunctionsWorkflowsStepsResponsesExportResponse';
 export { GroupsArchiveResponse } from './GroupsArchiveResponse';
 export { GroupsCloseResponse } from './GroupsCloseResponse';
 export { GroupsCreateChildResponse } from './GroupsCreateChildResponse';
