@@ -403,4 +403,5 @@ export { WorkflowsStepFailedResponse } from './WorkflowsStepFailedResponse';
 export { WorkflowsTriggersPermissionsAddResponse } from './WorkflowsTriggersPermissionsAddResponse';
 export { WorkflowsTriggersPermissionsListResponse } from './WorkflowsTriggersPermissionsListResponse';
 export { WorkflowsTriggersPermissionsRemoveResponse } from './WorkflowsTriggersPermissionsRemoveResponse';
+export { WorkflowsTriggersPermissionsSetResponse } from './WorkflowsTriggersPermissionsSetResponse';
 export { WorkflowsUpdateStepResponse } from './WorkflowsUpdateStepResponse';
