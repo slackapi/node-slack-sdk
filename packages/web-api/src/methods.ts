@@ -348,6 +348,7 @@ import type {
   WorkflowsTriggersPermissionsAddArguments,
   WorkflowsTriggersPermissionsListArguments,
   WorkflowsTriggersPermissionsRemoveArguments,
+  WorkflowsTriggersPermissionsSetArguments,
 } from './types/request/index';
 import type {
   AdminAnalyticsChannelsActivityResponse,
@@ -695,6 +696,7 @@ import type {
   WorkflowsTriggersPermissionsAddResponse,
   WorkflowsTriggersPermissionsListResponse,
   WorkflowsTriggersPermissionsRemoveResponse,
+  WorkflowsTriggersPermissionsSetResponse,
 } from './types/response/index';
 
 import { type WebAPICallResult, WebClient, type WebClientEvent } from './WebClient';
@@ -3364,6 +3366,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         remove: bindApiCall<WorkflowsTriggersPermissionsRemoveArguments, WorkflowsTriggersPermissionsRemoveResponse>(
           this,
           'workflows.triggers.permissions.remove',
+        ),
+        /**
+         * @description Set the permission type for who can run a trigger
+         * @see {@link https://docs.slack.dev/reference/methods/workflows.triggers.permissions.set `workflows.triggers.permissions.set` API reference}.
+         */
+        set: bindApiCall<WorkflowsTriggersPermissionsSetArguments, WorkflowsTriggersPermissionsSetResponse>(
+          this,
+          'workflows.triggers.permissions.set',
         ),
       },
     },

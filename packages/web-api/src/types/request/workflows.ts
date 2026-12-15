@@ -80,3 +80,28 @@ export interface WorkflowsTriggersPermissionsRemoveArguments
   /** @description Encoded ID of the trigger */
   trigger_id: string;
 }
+
+type WorkflowsTriggersPermissionsSetNamedEntities =
+  | (WorkflowsTriggersPermissionsNamedEntities & { user_ids: [string, ...string[]] })
+  | (WorkflowsTriggersPermissionsNamedEntities & { channel_ids: [string, ...string[]] })
+  | (WorkflowsTriggersPermissionsNamedEntities & { team_ids: [string, ...string[]] })
+  | (WorkflowsTriggersPermissionsNamedEntities & { org_ids: [string, ...string[]] });
+
+// https://docs.slack.dev/reference/methods/workflows.triggers.permissions.set
+export type WorkflowsTriggersPermissionsSetArguments = TokenOverridable & {
+  /** @description Encoded ID of the trigger */
+  trigger_id: string;
+} & (
+    | {
+        /** @description The type of permission that defines who can run a trigger */
+        permission_type: 'everyone' | 'app_collaborators';
+        user_ids?: never;
+        channel_ids?: never;
+        team_ids?: never;
+        org_ids?: never;
+      }
+    | ({
+        /** @description The type of permission that defines who can run a trigger */
+        permission_type: 'named_entities';
+      } & WorkflowsTriggersPermissionsSetNamedEntities)
+  );

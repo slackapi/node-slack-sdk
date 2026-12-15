@@ -190,3 +190,83 @@ web.workflows.triggers.permissions.remove({ trigger_id: 'Ft12345', user_ids: ['U
   expectType<string[] | undefined>(response.team_ids);
   expectType<string[] | undefined>(response.org_ids);
 });
+
+// workflows.triggers.permissions.set
+// -- sad path
+expectError(web.workflows.triggers.permissions.set());
+expectError(web.workflows.triggers.permissions.set({}));
+expectError(
+  web.workflows.triggers.permissions.set({
+    trigger_id: 'Ft12345',
+  }),
+);
+expectError(
+  web.workflows.triggers.permissions.set({
+    permission_type: 'everyone',
+  }),
+);
+expectError(
+  web.workflows.triggers.permissions.set({
+    trigger_id: 'Ft12345',
+    permission_type: 'anyone',
+  }),
+);
+expectError(
+  web.workflows.triggers.permissions.set({
+    trigger_id: 'Ft12345',
+    permission_type: 'named_entities',
+  }),
+);
+expectError(
+  web.workflows.triggers.permissions.set({
+    trigger_id: 'Ft12345',
+    permission_type: 'named_entities',
+    user_ids: [],
+  }),
+);
+expectError(
+  web.workflows.triggers.permissions.set({
+    trigger_id: 'Ft12345',
+    permission_type: 'app_collaborators',
+    user_ids: ['U12345'],
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.set>>([
+  {
+    trigger_id: 'Ft12345',
+    permission_type: 'everyone',
+  },
+]);
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.set>>([
+  {
+    trigger_id: 'Ft12345',
+    permission_type: 'app_collaborators',
+  },
+]);
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.set>>([
+  {
+    trigger_id: 'Ft12345',
+    permission_type: 'named_entities',
+    channel_ids: ['C12345'],
+  },
+]);
+expectAssignable<Parameters<typeof web.workflows.triggers.permissions.set>>([
+  {
+    trigger_id: 'Ft12345',
+    permission_type: 'named_entities',
+    user_ids: ['U12345', 'U67890'],
+    channel_ids: ['C12345'],
+    team_ids: ['T12345'],
+    org_ids: ['E12345'],
+  },
+]);
+web.workflows.triggers.permissions
+  .set({ trigger_id: 'Ft12345', permission_type: 'named_entities', user_ids: ['U12345'] })
+  .then((response) => {
+    expectType<string | undefined>(response.permission_type);
+    expectType<string[] | undefined>(response.user_ids);
+    expectType<string[] | undefined>(response.channel_ids);
+    expectType<string[] | undefined>(response.team_ids);
+    expectType<string[] | undefined>(response.org_ids);
+  });
