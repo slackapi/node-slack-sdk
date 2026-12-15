@@ -114,3 +114,25 @@ export type AdminAnalyticsChannelsMetadataArguments = OptionalArgument<
 
 // https://docs.slack.dev/reference/methods/admin.analytics.getFile
 export type AdminAnalyticsGetFileArguments = TokenOverridable & (MemberArgs | PublicChannelArgs);
+
+// https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills
+export type AdminAnalyticsSlackbotSkillsArguments = OptionalArgument<
+  TokenOverridable & {
+    /**
+     * @description The date to retrieve the analytics data for, expressed as `YYYY-MM-DD` in UTC. If not provided,
+     * defaults to the latest date with available data. The response's `available_date_range` gives the earliest and
+     * latest dates you can request.
+     */
+    date?: string;
+    /**
+     * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+     * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+     */
+    cursor?: string;
+    /**
+     * @description Maximum number of skill entries to return per page, counted across all rows. Defaults to 500. Max
+     * allowed is 1000.
+     */
+    limit?: number;
+  }
+>;
