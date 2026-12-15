@@ -293,6 +293,7 @@ export type {
   FunctionsDistributionsPermissionsAddArguments,
   FunctionsDistributionsPermissionsListArguments,
   FunctionsDistributionsPermissionsRemoveArguments,
+  FunctionsDistributionsPermissionsSetArguments,
   FunctionsWorkflowsStepsListArguments,
 } from './functions';
 export type { MigrationExchangeArguments } from './migration';

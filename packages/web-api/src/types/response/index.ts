@@ -269,6 +269,7 @@ export { FunctionsCompleteSuccessResponse } from './FunctionsCompleteSuccessResp
 export { FunctionsDistributionsPermissionsAddResponse } from './FunctionsDistributionsPermissionsAddResponse';
 export { FunctionsDistributionsPermissionsListResponse } from './FunctionsDistributionsPermissionsListResponse';
 export { FunctionsDistributionsPermissionsRemoveResponse } from './FunctionsDistributionsPermissionsRemoveResponse';
+export { FunctionsDistributionsPermissionsSetResponse } from './FunctionsDistributionsPermissionsSetResponse';
 export { FunctionsWorkflowsStepsListResponse } from './FunctionsWorkflowsStepsListResponse';
 export { GroupsArchiveResponse } from './GroupsArchiveResponse';
 export { GroupsCloseResponse } from './GroupsCloseResponse';
