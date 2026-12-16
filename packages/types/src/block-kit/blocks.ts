@@ -255,6 +255,11 @@ export interface CardBlock extends Block {
    * that is, only one of `icon` & `slack_icon` can be present as they render in the same location on the card.
    */
   slack_icon?: SlackIcon;
+  /**
+   * @description Text shown below the body of the card, as a {@link TextObject} using `plain_text` or `mrkdwn`
+   * formatting. Maximum length for the text in this field is 200 characters.
+   */
+  subtext?: TextObject;
 }
 
 /**
