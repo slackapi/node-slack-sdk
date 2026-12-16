@@ -20,7 +20,7 @@ export interface Emails {
   user_ids?: never;
 }
 interface IncludeAllMetadata {
-  /** @description Return all metadata associated with messages. Defaults to `false`. */
+  /** @description Return all metadata associated with this message. */
   include_all_metadata?: boolean;
 }
 export interface InviteID {
@@ -85,7 +85,7 @@ export interface ConversationsExternalInvitePermissionsSetArguments
   extends Channel,
     Required<TargetTeam>,
     TokenOverridable {
-  /** @description The type of action be taken: `upgrade` or `downgrade`. */
+  /** @description Type of action to be taken: upgrade or downgrade */
   action: 'downgrade' | 'upgrade';
 }
 
@@ -118,7 +118,7 @@ export interface ConversationsInviteArguments extends Channel, Users, TokenOverr
 export type ConversationsInviteSharedArguments = Channel &
   TokenOverridable &
   (Emails | UserIDs) & {
-    /** @description Whether invite is to an external limited member. Defaults to `true`. */
+    /** @description Optional boolean on whether invite is to an external limited member. Defaults to `true`. */
     external_limited?: boolean;
   };
 
@@ -127,6 +127,7 @@ export interface ConversationsJoinArguments extends Channel, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/conversations.kick
 export interface ConversationsKickArguments extends Channel, TokenOverridable {
+  /** @description User ID to be removed. */
   user: string;
 }
 
@@ -141,8 +142,8 @@ export type ConversationsListArguments = OptionalArgument<
       /** @description Set to `true` to exclude archived channels from the list. Defaults to `false`. */
       exclude_archived?: boolean;
       /**
-       * @description Mix and match channel types by providing a comma-separated list of any combination of:
-       * `public_channel`, `private_channel`, `mpim` or `im`. Defaults to `public_channel`.
+       * @description Mix and match channel types by providing a comma-separated list of any combination of
+       * `public_channel`, `private_channel`, `mpim`, `im`
        */
       types?: string;
     }
@@ -197,11 +198,17 @@ export interface ConversationsRequestSharedInviteApproveArguments
     Partial<ChannelID>,
     TokenOverridable {
   /**
-   * @description Whether the invited team will have post-only permissions in the channel.
+   * @description Optional boolean on whether the invited team will have post-only permissions in the channel.
    * Will override the value on the requested invite.
    */
   is_external_limited?: boolean;
-  /** @description Optional additional messaging to attach to the invite approval message. */
+  /**
+   * @description Object describing the text to send along with the invite. If this object is specified, both `text`
+   * and `is_override` are required properties. If `is_override` is set to `true`, `text` will override the original
+   * invitation message. Otherwise, `text` will be appended to the original invitation message. The total length of the
+   * message cannot exceed 560 characters. If `is_override` is set to `false`, the length of `text` and the user
+   * specified message on the invite request in total must be less than 560 characters.
+   */
   message?: {
     /**
      * @description When `true`, will override the user specified message. Otherwise, `text` will be appended to the
@@ -235,7 +242,7 @@ export type ConversationsRequestSharedInviteListArguments = OptionalArgument<
 
 // https://docs.slack.dev/reference/methods/conversations.setPurpose
 export interface ConversationsSetPurposeArguments extends Channel, TokenOverridable {
-  /** @description A new, specialer purpose. */
+  /** @description The description */
   purpose: string;
 }
 
