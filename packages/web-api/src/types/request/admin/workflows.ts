@@ -53,28 +53,78 @@ export interface AdminWorkflowsTriggersTypesPermissionsLookupArguments extends T
   trigger_type_ids: [string, ...string[]];
 }
 
-type AdminWorkflowsTriggersTypesPermissionsVisibility = 'everyone' | 'named_entities' | 'no_one';
+interface AdminWorkflowsTriggersTypesPermissionNamedEntities {
+  /** @description List of user IDs (max 50 items) */
+  user_ids?: string[];
+  /** @description List of workspace IDs (max 50 items) */
+  team_ids?: string[];
+  /** @description List of enterprise IDs */
+  org_ids?: string[];
+}
 
-interface AdminWorkflowsTriggersTypesPermission {
+type AdminWorkflowsTriggersTypesPermissionNamedEntitiesRequired =
+  | (AdminWorkflowsTriggersTypesPermissionNamedEntities & { user_ids: [string, ...string[]] })
+  | (AdminWorkflowsTriggersTypesPermissionNamedEntities & { team_ids: [string, ...string[]] })
+  | (AdminWorkflowsTriggersTypesPermissionNamedEntities & { org_ids: [string, ...string[]] });
+
+type AdminWorkflowsTriggersTypesPermission = {
   /** @description The type of permission */
   type: 'trigger_type' | 'private_channel_access' | 'private_channel_message_access';
-  /** @description Who has access */
-  visibility: AdminWorkflowsTriggersTypesPermissionsVisibility;
-  /** @description List of user IDs */
-  user_ids?: string[];
-}
+} & (
+  | {
+      /** @description Who has access */
+      visibility: 'everyone' | 'no_one';
+      user_ids?: never;
+      team_ids?: never;
+      org_ids?: never;
+    }
+  | ({
+      /** @description Who has access */
+      visibility: 'named_entities';
+    } & AdminWorkflowsTriggersTypesPermissionNamedEntitiesRequired)
+);
 
-// https://docs.slack.dev/reference/methods/admin.workflows.triggers.types.permissions.set
-export interface AdminWorkflowsTriggersTypesPermissionsSetArguments extends TokenOverridable {
-  /** @description The trigger type ID for which to set the permissions */
-  id: string;
-  /** @description The function visibility */
-  visibility?: AdminWorkflowsTriggersTypesPermissionsVisibility;
+interface AdminWorkflowsTriggersTypesPermissionsSetNamedEntities {
   /** @description List of user IDs to allow for named_entities visibility */
   user_ids?: string[];
-  /** @description Permissions for multiple permission types, used instead of the top-level `visibility`. */
-  permissions?: AdminWorkflowsTriggersTypesPermission[] | Record<string, unknown>;
+  /** @description List of workspace IDs to allow access (max 50 items) */
+  team_ids?: string[];
+  /** @description List of enterprise IDs to allow access */
+  org_ids?: string[];
 }
+
+type AdminWorkflowsTriggersTypesPermissionsSetNamedEntitiesRequired =
+  | (AdminWorkflowsTriggersTypesPermissionsSetNamedEntities & { user_ids: [string, ...string[]] })
+  | (AdminWorkflowsTriggersTypesPermissionsSetNamedEntities & { team_ids: [string, ...string[]] })
+  | (AdminWorkflowsTriggersTypesPermissionsSetNamedEntities & { org_ids: [string, ...string[]] });
+
+// https://docs.slack.dev/reference/methods/admin.workflows.triggers.types.permissions.set
+export type AdminWorkflowsTriggersTypesPermissionsSetArguments = TokenOverridable & {
+  /** @description The trigger type ID for which to set the permissions */
+  id: string;
+} & (
+    | {
+        /** @description The function visibility */
+        visibility: 'everyone' | 'no_one';
+        user_ids?: never;
+        team_ids?: never;
+        org_ids?: never;
+        permissions?: never;
+      }
+    | ({
+        /** @description The function visibility */
+        visibility: 'named_entities';
+        permissions?: never;
+      } & AdminWorkflowsTriggersTypesPermissionsSetNamedEntitiesRequired)
+    | {
+        /** @description Permissions for multiple permission types, used instead of the top-level `visibility`. */
+        permissions: AdminWorkflowsTriggersTypesPermission[] | Record<string, unknown>;
+        visibility?: never;
+        user_ids?: never;
+        team_ids?: never;
+        org_ids?: never;
+      }
+  );
 
 // https://docs.slack.dev/reference/methods/admin.workflows.unpublish
 export interface AdminWorkflowsUnpublishArguments extends WorkflowIDs, TokenOverridable {}

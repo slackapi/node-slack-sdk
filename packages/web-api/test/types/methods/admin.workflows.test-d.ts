@@ -144,6 +144,54 @@ expectError(
     ],
   }),
 );
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01', // missing visibility or permissions
+  }),
+);
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    visibility: 'everyone', // cannot use both visibility and permissions
+    permissions: [
+      {
+        type: 'trigger_type',
+        visibility: 'everyone',
+      },
+    ],
+  }),
+);
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    visibility: 'named_entities', // missing user_ids, team_ids or org_ids
+  }),
+);
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    visibility: 'named_entities',
+    user_ids: [], // must have at least one
+  }),
+);
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    visibility: 'everyone',
+    user_ids: ['U00000001'], // only for named_entities visibility
+  }),
+);
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    permissions: [
+      {
+        type: 'trigger_type',
+        visibility: 'named_entities', // missing user_ids, team_ids or org_ids
+      },
+    ],
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
   {
@@ -156,6 +204,14 @@ expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permission
     id: 'FTT01',
     visibility: 'named_entities',
     user_ids: ['U00000001', 'U00000002'],
+    team_ids: ['T00000001'],
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
+  {
+    id: 'FTT01',
+    visibility: 'named_entities',
+    org_ids: ['E00000001'],
   },
 ]);
 expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
@@ -169,6 +225,11 @@ expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permission
       },
       {
         type: 'private_channel_access',
+        visibility: 'named_entities',
+        team_ids: ['T00000001'],
+      },
+      {
+        type: 'private_channel_message_access',
         visibility: 'no_one',
       },
     ],
