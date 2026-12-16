@@ -196,14 +196,29 @@ export type FileUploadV2 = FileUpload & {
    * @see {@link https://docs.slack.dev/reference/methods/files.completeUploadExternal}
    */
   highlight_type?: string;
+  /**
+   * @description Emoji to use as the icon for the file share message. Overrides `icon_url`. Requires the
+   * {@link https://docs.slack.dev/reference/scopes/chat.write.customize `chat:write.customize`} scope.
+   */
+  icon_emoji?: string;
+  /**
+   * @description URL to an image to use as the icon for the file share message. Requires the
+   * {@link https://docs.slack.dev/reference/scopes/chat.write.customize `chat:write.customize`} scope.
+   */
+  icon_url?: string;
   /** @description Syntax type of the snippet being uploaded. E.g. `python`. */
   snippet_type?: string;
+  /**
+   * @description Set your bot's user name for the file share message. Requires the
+   * {@link https://docs.slack.dev/reference/scopes/chat.write.customize `chat:write.customize`} scope.
+   */
+  username?: string;
 };
 
 export interface FilesUploadV2ArgumentsMultipleFiles {
   file_uploads: ExcludeFromUnion<
     FileUploadV2,
-    'blocks' | 'channel_id' | 'channels' | 'initial_comment' | 'thread_ts'
+    'blocks' | 'channel_id' | 'channels' | 'icon_emoji' | 'icon_url' | 'initial_comment' | 'thread_ts' | 'username'
   >[];
 }
 

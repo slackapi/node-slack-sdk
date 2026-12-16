@@ -31,9 +31,12 @@ export async function getFileUploadJob(
     channel_id: options.channels ?? options.channel_id,
     filename: options.filename ?? fileName,
     highlight_type: options.highlight_type,
+    icon_emoji: options.icon_emoji,
+    icon_url: options.icon_url,
     initial_comment: options.initial_comment,
     snippet_type: options.snippet_type,
     title: options.title ?? options.filename ?? fileName, // default title to filename unless otherwise specified
+    username: options.username,
     // calculated
     data: fileData,
     length: fileDataBytesLength,
@@ -97,8 +100,9 @@ export async function getMultipleFileUploadJobs(
         // ensure no omitted properties included in files_upload entry
         // these properties are valid only at the top-level, not
         // inside file_uploads.
-        const { blocks, channel_id, channels, initial_comment, thread_ts } = upload as FileUploadV2;
-        if (blocks || channel_id || channels || initial_comment || thread_ts) {
+        const { blocks, channel_id, channels, icon_emoji, icon_url, initial_comment, thread_ts, username } =
+          upload as FileUploadV2;
+        if (blocks || channel_id || channels || icon_emoji || icon_url || initial_comment || thread_ts || username) {
           throw new WebAPIFileUploadInvalidArgumentsError(buildInvalidFilesUploadParamError());
         }
         // takes any channel_id, initial_comment and thread_ts
@@ -108,7 +112,10 @@ export async function getMultipleFileUploadJobs(
           blocks: options.blocks,
           channels: options.channels,
           channel_id: options.channel_id,
+          icon_emoji: options.icon_emoji,
+          icon_url: options.icon_url,
           initial_comment: options.initial_comment,
+          username: options.username,
         };
         if ('thread_ts' in options) {
           uploadJobArgs.thread_ts = options.thread_ts;
@@ -254,7 +261,18 @@ export function getAllFileUploadsToComplete(
 ): Record<string, FilesCompleteUploadExternalArguments> {
   const toComplete: Record<string, FilesCompleteUploadExternalArguments> = {};
   for (const upload of fileUploads) {
-    const { blocks, channel_id, thread_ts, highlight_type, initial_comment, file_id, title } = upload;
+    const {
+      blocks,
+      channel_id,
+      thread_ts,
+      highlight_type,
+      icon_emoji,
+      icon_url,
+      initial_comment,
+      file_id,
+      title,
+      username,
+    } = upload;
     if (file_id) {
       const compareString = `:::${channel_id}:::${thread_ts}:::${initial_comment}:::${JSON.stringify(blocks)}`;
       // biome-ignore lint/suspicious/noPrototypeBuiltins: TODO use hasOwn instead of hasOwnProperty
@@ -274,6 +292,15 @@ export function getAllFileUploadsToComplete(
             ...toComplete[compareString],
             ...fileThreadDestinationArgument,
           };
+        }
+        if (icon_emoji) {
+          toComplete[compareString].icon_emoji = icon_emoji;
+        }
+        if (icon_url) {
+          toComplete[compareString].icon_url = icon_url;
+        }
+        if (username) {
+          toComplete[compareString].username = username;
         }
         if ('token' in upload) {
           toComplete[compareString].token = upload.token;
@@ -423,6 +450,6 @@ export function buildMultipleChannelsErrorMsg(): string {
 export function buildInvalidFilesUploadParamError(): string {
   return (
     'You may supply file_uploads only for a single channel, message, or thread respectively. ' +
-    'Therefore, please supply any channel_id, initial_comment or blocks, or thread_ts in the top-layer.'
+    'Therefore, please supply any channel_id, initial_comment or blocks, thread_ts, icon_emoji, icon_url, or username in the top-layer.'
   );
 }
