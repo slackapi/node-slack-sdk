@@ -17,11 +17,17 @@ import type {
   AdminAppsMcpServersListArguments,
   AdminAppsMcpServersPermissionsListArguments,
   AdminAppsMcpServersPermissionsSetArguments,
+  AdminAppsPermissionsAddArguments,
+  AdminAppsPermissionsListArguments,
+  AdminAppsPermissionsRemoveArguments,
+  AdminAppsPermissionsSetArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
+  AdminAuditAnomalyAllowGetItemArguments,
+  AdminAuditAnomalyAllowUpdateItemArguments,
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,
   AdminAuthPolicyRemoveEntitiesArguments,
@@ -33,6 +39,8 @@ import type {
   AdminConversationsBulkArchiveArguments,
   AdminConversationsBulkDeleteArguments,
   AdminConversationsBulkMoveArguments,
+  AdminConversationsBulkSetExcludeFromSlackAiArguments,
+  AdminConversationsBulkSetPropertiesArguments,
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,
@@ -44,6 +52,7 @@ import type {
   AdminConversationsGetCustomRetentionArguments,
   AdminConversationsGetTeamsArguments,
   AdminConversationsInviteArguments,
+  AdminConversationsKickArguments,
   AdminConversationsLinkObjectsArguments,
   AdminConversationsLookupArguments,
   AdminConversationsRemoveCustomRetentionArguments,
@@ -89,6 +98,7 @@ import type {
   AdminTeamsSettingsSetNameArguments,
   AdminUsergroupsAddChannelsArguments,
   AdminUsergroupsAddTeamsArguments,
+  AdminUsergroupsCreateArguments,
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
   AdminUsersAssignArguments,
@@ -367,11 +377,17 @@ import type {
   AdminAppsMcpServersListResponse,
   AdminAppsMcpServersPermissionsListResponse,
   AdminAppsMcpServersPermissionsSetResponse,
+  AdminAppsPermissionsAddResponse,
+  AdminAppsPermissionsListResponse,
+  AdminAppsPermissionsRemoveResponse,
+  AdminAppsPermissionsSetResponse,
   AdminAppsRequestsCancelResponse,
   AdminAppsRequestsListResponse,
   AdminAppsRestrictedListResponse,
   AdminAppsRestrictResponse,
   AdminAppsUninstallResponse,
+  AdminAuditAnomalyAllowGetItemResponse,
+  AdminAuditAnomalyAllowUpdateItemResponse,
   AdminAuthPolicyAssignEntitiesResponse,
   AdminAuthPolicyGetEntitiesResponse,
   AdminAuthPolicyRemoveEntitiesResponse,
@@ -383,6 +399,8 @@ import type {
   AdminConversationsBulkArchiveResponse,
   AdminConversationsBulkDeleteResponse,
   AdminConversationsBulkMoveResponse,
+  AdminConversationsBulkSetExcludeFromSlackAiResponse,
+  AdminConversationsBulkSetPropertiesResponse,
   AdminConversationsConvertToPrivateResponse,
   AdminConversationsConvertToPublicResponse,
   AdminConversationsCreateForObjectsResponse,
@@ -394,6 +412,7 @@ import type {
   AdminConversationsGetCustomRetentionResponse,
   AdminConversationsGetTeamsResponse,
   AdminConversationsInviteResponse,
+  AdminConversationsKickResponse,
   AdminConversationsLinkObjectsResponse,
   AdminConversationsLookupResponse,
   AdminConversationsRemoveCustomRetentionResponse,
@@ -439,6 +458,7 @@ import type {
   AdminTeamsSettingsSetNameResponse,
   AdminUsergroupsAddChannelsResponse,
   AdminUsergroupsAddTeamsResponse,
+  AdminUsergroupsCreateResponse,
   AdminUsergroupsListChannelsResponse,
   AdminUsergroupsRemoveChannelsResponse,
   AdminUsersAssignResponse,
@@ -902,6 +922,42 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           },
         },
       },
+      permissions: {
+        /**
+         * @description Grant permission for entities to access an app that has its permission type set to
+         * named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.add `admin.apps.permissions.add` API reference}.
+         */
+        add: bindApiCall<AdminAppsPermissionsAddArguments, AdminAppsPermissionsAddResponse>(
+          this,
+          'admin.apps.permissions.add',
+        ),
+        /**
+         * @description Returns the permission type of an app and if applicable, includes the entities that have been
+         * granted access
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.list `admin.apps.permissions.list` API reference}.
+         */
+        list: bindApiCall<AdminAppsPermissionsListArguments, AdminAppsPermissionsListResponse>(
+          this,
+          'admin.apps.permissions.list',
+        ),
+        /**
+         * @description Revoke an entity's access to an app that has its permission type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.remove `admin.apps.permissions.remove` API reference}.
+         */
+        remove: bindApiCall<AdminAppsPermissionsRemoveArguments, AdminAppsPermissionsRemoveResponse>(
+          this,
+          'admin.apps.permissions.remove',
+        ),
+        /**
+         * @description Set the permission type for who can access an app
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.set `admin.apps.permissions.set` API reference}.
+         */
+        set: bindApiCall<AdminAppsPermissionsSetArguments, AdminAppsPermissionsSetResponse>(
+          this,
+          'admin.apps.permissions.set',
+        ),
+      },
       requests: {
         /**
          * @description Cancel app request for team.
@@ -940,6 +996,28 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/admin.apps.uninstall `admin.apps.uninstall` API reference}.
        */
       uninstall: bindApiCall<AdminAppsUninstallArguments, AdminAppsUninstallResponse>(this, 'admin.apps.uninstall'),
+    },
+    audit: {
+      anomaly: {
+        allow: {
+          /**
+           * @description API to allow Enterprise org admins to read the allow list of IP blocks and ASNs from the enterprise configuration.
+           * @see {@link https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.getItem `admin.audit.anomaly.allow.getItem` API reference}.
+           */
+          getItem: bindApiCallWithOptionalArgument<
+            AdminAuditAnomalyAllowGetItemArguments,
+            AdminAuditAnomalyAllowGetItemResponse
+          >(this, 'admin.audit.anomaly.allow.getItem'),
+          /**
+           * @description API to allow Enterprise org admins to write/overwrite the allow list of IP blocks and ASNs from the enterprise configuration.
+           * @see {@link https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.updateItem `admin.audit.anomaly.allow.updateItem` API reference}.
+           */
+          updateItem: bindApiCallWithOptionalArgument<
+            AdminAuditAnomalyAllowUpdateItemArguments,
+            AdminAuditAnomalyAllowUpdateItemResponse
+          >(this, 'admin.audit.anomaly.allow.updateItem'),
+        },
+      },
     },
     auth: {
       policy: {
@@ -1027,6 +1105,22 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.conversations.bulkMove',
       ),
+      /**
+       * @description Exclude channels from Slack AI in bulk.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.bulkSetExcludeFromSlackAi `admin.conversations.bulkSetExcludeFromSlackAi` API reference}.
+       */
+      bulkSetExcludeFromSlackAi: bindApiCall<
+        AdminConversationsBulkSetExcludeFromSlackAiArguments,
+        AdminConversationsBulkSetExcludeFromSlackAiResponse
+      >(this, 'admin.conversations.bulkSetExcludeFromSlackAi'),
+      /**
+       * @description Set properties on channels in bulk.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.bulkSetProperties `admin.conversations.bulkSetProperties` API reference}.
+       */
+      bulkSetProperties: bindApiCall<
+        AdminConversationsBulkSetPropertiesArguments,
+        AdminConversationsBulkSetPropertiesResponse
+      >(this, 'admin.conversations.bulkSetProperties'),
       /**
        * @description Convert a public channel to a private channel.
        * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate `admin.conversations.convertToPrivate` API reference}.
@@ -1118,6 +1212,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       invite: bindApiCall<AdminConversationsInviteArguments, AdminConversationsInviteResponse>(
         this,
         'admin.conversations.invite',
+      ),
+      /**
+       * @description Remove multiple users from a conversation. Admin version of conversations.kick with support for bulk user removal.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.kick `admin.conversations.kick` API reference}.
+       */
+      kick: bindApiCall<AdminConversationsKickArguments, AdminConversationsKickResponse>(
+        this,
+        'admin.conversations.kick',
       ),
       /**
        * @description Link a Salesforce record to a channel.
@@ -1481,6 +1583,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       addTeams: bindApiCall<AdminUsergroupsAddTeamsArguments, AdminUsergroupsAddTeamsResponse>(
         this,
         'admin.usergroups.addTeams',
+      ),
+      /**
+       * @description Create a new organizational usergroup. This method is only available to Enterprise Grid
+       * organizations and to Enterprise+ workspaces with Admin API access.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.create `admin.usergroups.create` API reference}.
+       */
+      create: bindApiCall<AdminUsergroupsCreateArguments, AdminUsergroupsCreateResponse>(
+        this,
+        'admin.usergroups.create',
       ),
       /**
        * @description List the channels linked to an org-level IDP group (user group).
