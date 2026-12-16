@@ -2,7 +2,7 @@
 
 # Interface: RichTextEmoji
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:929
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1059
 
 ## Description
 
@@ -20,7 +20,7 @@ An emoji element for use in a rich text message.
 name: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:937
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1067
 
 #### Description
 
@@ -31,60 +31,10 @@ Name of emoji, without colons or skin tones, e.g. `wave`
 ### style?
 
 ```ts
-style?: object;
+style?: RichTextStyle;
 ```
 
-Defined in: packages/types/dist/block-kit/extensions.d.ts:75
-
-#### bold?
-
-```ts
-bold?: boolean;
-```
-
-##### Description
-
-When `true`, boldens the text in this element. Defaults to `false`.
-
-#### code?
-
-```ts
-code?: boolean;
-```
-
-##### Description
-
-When `true`, the text is preformatted in an inline code style. Defaults to `false.
-
-#### italic?
-
-```ts
-italic?: boolean;
-```
-
-##### Description
-
-When `true`, italicizes the text in this element. Defaults to `false`.
-
-#### strike?
-
-```ts
-strike?: boolean;
-```
-
-##### Description
-
-When `true`, strikes through the text in this element. Defaults to `false`.
-
-#### underline?
-
-```ts
-underline?: boolean;
-```
-
-##### Description
-
-When `true`, underlines the text in this element. Defaults to `false`.
+Defined in: packages/types/dist/block-kit/extensions.d.ts:97
 
 #### Description
 
@@ -102,7 +52,7 @@ A limited style object for styling rich text `text` elements.
 type: "emoji";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:933
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1063
 
 #### Description
 
@@ -116,7 +66,7 @@ The type of element. In this case `type` is always `emoji`.
 unicode?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:941
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1071
 
 #### Description
 
@@ -130,7 +80,7 @@ Lowercase hexadecimal Unicode representation of a standard emoji (not for use wi
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:945
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1075
 
 #### Description
 

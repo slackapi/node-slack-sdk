@@ -2,7 +2,7 @@
 
 # Interface: AppsManagedPermissionsSetArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:44](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L44)
+Defined in: [packages/web-api/src/types/request/apps.ts:74](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L74)
 
 ## Extends
 
@@ -35,7 +35,7 @@ The ID of the app.
 permissions: "everyone" | "app_owner";
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:49](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L49)
+Defined in: [packages/web-api/src/types/request/apps.ts:79](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L79)
 
 #### Description
 

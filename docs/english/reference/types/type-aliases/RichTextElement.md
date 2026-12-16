@@ -9,12 +9,17 @@ type RichTextElement =
   | RichTextCanvas
   | RichTextCanvasMessageUnfurl
   | RichTextCanvasUserMention
+  | RichTextCitation
   | RichTextColor
   | RichTextChannelMention
   | RichTextDate
   | RichTextEmoji
+  | RichTextFile
   | RichTextLink
+  | RichTextListRecord
   | RichTextMessageMention
+  | RichTextSalesforceDataField
+  | RichTextTag
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention
@@ -23,7 +28,7 @@ type RichTextElement =
   | RichTextWorkflowMention;
 ```
 
-Defined in: [block-kit/block-elements.ts:1238](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1238)
+Defined in: [block-kit/block-elements.ts:1490](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1490)
 
 ## Description
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextUserMention
 
-Defined in: [block-kit/block-elements.ts:1136](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1136)
+Defined in: [block-kit/block-elements.ts:1388](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1388)
 
 ## Description
 
@@ -17,60 +17,10 @@ A user mention element for use in a rich text message.
 ### style?
 
 ```ts
-style?: object;
+style?: RichTextStyle;
 ```
 
-Defined in: [block-kit/extensions.ts:86](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/extensions.ts#L86)
-
-#### bold?
-
-```ts
-bold?: boolean;
-```
-
-##### Description
-
-When `true`, boldens the text in this element. Defaults to `false`.
-
-#### code?
-
-```ts
-code?: boolean;
-```
-
-##### Description
-
-When `true`, the text is preformatted in an inline code style. Defaults to `false.
-
-#### italic?
-
-```ts
-italic?: boolean;
-```
-
-##### Description
-
-When `true`, italicizes the text in this element. Defaults to `false`.
-
-#### strike?
-
-```ts
-strike?: boolean;
-```
-
-##### Description
-
-When `true`, strikes through the text in this element. Defaults to `false`.
-
-#### underline?
-
-```ts
-underline?: boolean;
-```
-
-##### Description
-
-When `true`, underlines the text in this element. Defaults to `false`.
+Defined in: [block-kit/extensions.ts:109](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/extensions.ts#L109)
 
 #### Description
 
@@ -88,7 +38,7 @@ A limited style object for styling rich text `text` elements.
 type: "user";
 ```
 
-Defined in: [block-kit/block-elements.ts:1140](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1140)
+Defined in: [block-kit/block-elements.ts:1392](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1392)
 
 #### Description
 
@@ -102,7 +52,7 @@ The type of element. In this case `type` is always `user`.
 user_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1144](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1144)
+Defined in: [block-kit/block-elements.ts:1396](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1396)
 
 #### Description
 

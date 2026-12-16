@@ -2,7 +2,7 @@
 
 # Interface: AppsManifestUpdateArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:64](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L64)
+Defined in: [packages/web-api/src/types/request/apps.ts:178](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L178)
 
 ## Extends
 
@@ -35,7 +35,7 @@ The ID of the app.
 manifest: Manifest;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:65](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L65)
+Defined in: [packages/web-api/src/types/request/apps.ts:179](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L179)
 
 ***
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextMessageMention
 
-Defined in: [block-kit/block-elements.ts:1074](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1074)
+Defined in: [block-kit/block-elements.ts:1274](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1274)
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a Slack message.
 author_id?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1090](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1090)
+Defined in: [block-kit/block-elements.ts:1290](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1290)
 
 #### Description
 
@@ -38,7 +38,7 @@ ID of the author of the message.
 channel_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1082](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1082)
+Defined in: [block-kit/block-elements.ts:1282](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1282)
 
 #### Description
 
@@ -52,7 +52,7 @@ The ID of the channel containing the message.
 message_ts: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1086](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1086)
+Defined in: [block-kit/block-elements.ts:1286](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1286)
 
 #### Description
 
@@ -63,60 +63,10 @@ The timestamp of the message to link to.
 ### style?
 
 ```ts
-style?: object;
+style?: RichTextStyle;
 ```
 
-Defined in: [block-kit/extensions.ts:86](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/extensions.ts#L86)
-
-#### bold?
-
-```ts
-bold?: boolean;
-```
-
-##### Description
-
-When `true`, boldens the text in this element. Defaults to `false`.
-
-#### code?
-
-```ts
-code?: boolean;
-```
-
-##### Description
-
-When `true`, the text is preformatted in an inline code style. Defaults to `false.
-
-#### italic?
-
-```ts
-italic?: boolean;
-```
-
-##### Description
-
-When `true`, italicizes the text in this element. Defaults to `false`.
-
-#### strike?
-
-```ts
-strike?: boolean;
-```
-
-##### Description
-
-When `true`, strikes through the text in this element. Defaults to `false`.
-
-#### underline?
-
-```ts
-underline?: boolean;
-```
-
-##### Description
-
-When `true`, underlines the text in this element. Defaults to `false`.
+Defined in: [block-kit/extensions.ts:109](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/extensions.ts#L109)
 
 #### Description
 
@@ -134,7 +84,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1098](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1098)
+Defined in: [block-kit/block-elements.ts:1298](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1298)
 
 #### Description
 
@@ -148,7 +98,7 @@ Text representing the message.
 thread_ts?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1094](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1094)
+Defined in: [block-kit/block-elements.ts:1294](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1294)
 
 #### Description
 
@@ -162,7 +112,7 @@ Timestamp of when the message mention occurred.
 type: "message_mention";
 ```
 
-Defined in: [block-kit/block-elements.ts:1078](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1078)
+Defined in: [block-kit/block-elements.ts:1278](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1278)
 
 #### Description
 
@@ -176,7 +126,7 @@ The type of object; in this case, "message_mention".
 url?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1102](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1102)
+Defined in: [block-kit/block-elements.ts:1302](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1302)
 
 #### Description
 

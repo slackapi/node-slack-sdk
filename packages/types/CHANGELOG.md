@@ -1,5 +1,16 @@
 # @slack/types
 
+## 3.5.0
+
+### Minor Changes
+
+- 445b3f5: feat(types): add the [`citation`](https://docs.slack.dev/reference/block-kit/block-elements/citation-element) rich text element
+- e04ed73: feat(types): add the [`file`](https://docs.slack.dev/reference/block-kit/block-elements/file-element) rich text element
+- 585a4b1: feat(types): add the [`list_record`](https://docs.slack.dev/reference/block-kit/block-elements/list-record-element) rich text element
+- cae133b: feat(types): add the [`salesforce_data_field`](https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element) rich text element
+- e020555: feat(types): add the [`tag`](https://docs.slack.dev/reference/block-kit/block-elements/tag-element) rich text element
+- dfe2172: feat(types): add the `highlight`, `client_highlight` and `unlink` style keys to rich text elements, such as the [`text`](https://docs.slack.dev/reference/block-kit/block-elements/text-element) element, with the style object exported as `RichTextStyle`. Code that lists every key of a rich text `style` now includes these three.
+
 ## 3.4.0
 
 ### Minor Changes

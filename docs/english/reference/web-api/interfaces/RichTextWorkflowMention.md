@@ -2,7 +2,7 @@
 
 # Interface: RichTextWorkflowMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1096
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1331
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a workflow.
 channel_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1120
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1355
 
 #### Description
 
@@ -38,7 +38,7 @@ The encoded channel ID where this workflow mention lives.
 function_trigger_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1108
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1343
 
 #### Description
 
@@ -49,60 +49,10 @@ The ID of the function trigger for the workflow.
 ### style?
 
 ```ts
-style?: object;
+style?: RichTextStyle;
 ```
 
-Defined in: packages/types/dist/block-kit/extensions.d.ts:75
-
-#### bold?
-
-```ts
-bold?: boolean;
-```
-
-##### Description
-
-When `true`, boldens the text in this element. Defaults to `false`.
-
-#### code?
-
-```ts
-code?: boolean;
-```
-
-##### Description
-
-When `true`, the text is preformatted in an inline code style. Defaults to `false.
-
-#### italic?
-
-```ts
-italic?: boolean;
-```
-
-##### Description
-
-When `true`, italicizes the text in this element. Defaults to `false`.
-
-#### strike?
-
-```ts
-strike?: boolean;
-```
-
-##### Description
-
-When `true`, strikes through the text in this element. Defaults to `false`.
-
-#### underline?
-
-```ts
-underline?: boolean;
-```
-
-##### Description
-
-When `true`, underlines the text in this element. Defaults to `false`.
+Defined in: packages/types/dist/block-kit/extensions.d.ts:97
 
 #### Description
 
@@ -120,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 text: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1112
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1347
 
 #### Description
 
@@ -134,7 +84,7 @@ The display text for the workflow link.
 ts?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1124
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1359
 
 #### Description
 
@@ -148,7 +98,7 @@ The encoded message timestamp where this workflow mention lives.
 type: "workflow_mention";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1100
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1335
 
 #### Description
 
@@ -162,7 +112,7 @@ The type of object; in this case, "workflow_mention".
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1116
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1351
 
 #### Description
 
@@ -176,7 +126,7 @@ URL of the workflow.
 workflow_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1104
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1339
 
 #### Description
 

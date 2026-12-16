@@ -2,7 +2,7 @@
 
 # Interface: AppsManifestDeleteArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:58](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L58)
+Defined in: [packages/web-api/src/types/request/apps.ts:172](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L172)
 
 ## Extends
 

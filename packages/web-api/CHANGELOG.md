@@ -1,5 +1,48 @@
 # @slack/web-api
 
+## 8.9.0
+
+### Minor Changes
+
+- 390d959: feat(web-api): add [`admin.analytics.channels.activity`](https://docs.slack.dev/reference/methods/admin.analytics.channels.activity) method
+- 3292b84: feat(web-api): add [`admin.analytics.channels.metadata`](https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata) method
+- 98616eb: feat(web-api): add [`admin.analytics.slackbot.skills`](https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills) method
+- 98e0d41: feat(web-api): add [`admin.analytics.slackbot.tools`](https://docs.slack.dev/reference/methods/admin.analytics.slackbot.tools) method
+- dda9e45: feat(web-api): add [`apps.collaborators.add`](https://docs.slack.dev/reference/methods/apps.collaborators.add) method
+- 0348e94: feat(web-api): add [`apps.collaborators.list`](https://docs.slack.dev/reference/methods/apps.collaborators.list) method
+- 711a3b5: feat(web-api): add [`apps.collaborators.remove`](https://docs.slack.dev/reference/methods/apps.collaborators.remove) method
+- 9d0f014: feat(web-api): add [`apps.connectManager`](https://docs.slack.dev/reference/methods/apps.connectManager) method
+- f8c4681: feat(web-api): add [`apps.disconnectManager`](https://docs.slack.dev/reference/methods/apps.disconnectManager) method
+- 951231a: feat(web-api): add [`apps.managedInstall`](https://docs.slack.dev/reference/methods/apps.managedInstall) method
+- 8d1c9f6: feat(web-api): add [`apps.managed.teamAccess.revoke`](https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke) method
+- 39b0a6d: feat(web-api): add [`functions.distributions.permissions.add`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.add) method
+- 015ed2e: feat(web-api): add [`functions.distributions.permissions.list`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.list) method
+- 108d6c4: feat(web-api): add [`functions.distributions.permissions.remove`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.remove) method
+- 104fa4e: feat(web-api): add [`functions.distributions.permissions.set`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.set) method
+- 7f991f4: feat(web-api): add [`functions.workflows.steps.list`](https://docs.slack.dev/reference/methods/functions.workflows.steps.list) method
+- 4ec7d8b: feat(web-api): add [`functions.workflows.steps.responses.export`](https://docs.slack.dev/reference/methods/functions.workflows.steps.responses.export) method
+- c472ce8: feat: add `settings.managed_app_settings` to the app manifest types
+- c960171: Adds the `language` of `rich_text_preformatted` elements to the response types that carry message blocks, regenerated from the latest java-slack-sdk samples.
+- 1642940: Adds `settings.managed_app_settings`, with its `external_app_management_url` and `is_install_from_slack_disabled` fields, to the `AppsManifestExportResponse` type of the [`apps.manifest.export`](https://docs.slack.dev/reference/methods/apps.manifest.export) method, and widens the `default` of `events` entries to include `boolean` and the `value` of their `choices` to include `number`, regenerated from the latest java-slack-sdk samples.
+- f3a6db0: feat(web-api): add [`workflows.triggers.permissions.add`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.add) method
+- 176dffd: feat(web-api): add [`workflows.triggers.permissions.list`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.list) method
+- 783b504: feat(web-api): add [`workflows.triggers.permissions.remove`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.remove) method
+- e832230: feat(web-api): add [`workflows.triggers.permissions.set`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.set) method
+
+### Patch Changes
+
+- b62b7e0: docs(web-api): point the [`admin.analytics.getFile`](https://docs.slack.dev/reference/methods/admin.analytics.getFile) method reference link at its own page, and name the `admin.usergroups.*` methods in their reference links, and close the code spans on the `search.*` reference links
+- b515e7f: fix(web-api): let ES modules import `retryPolicies` by name on Node.js 20 and 22, where `import { retryPolicies } from '@slack/web-api'` threw `SyntaxError: Named export 'retryPolicies' not found`.
+- e04443c: fix(web-api): redact `client_secret`, `assertion`, `code_verifier`, `code`, and `signing_secret` from debug logs
+- 694ef60: fix(web-api): redact incoming webhook URLs and WebSocket URLs, such as the `apps.connections.open` URL with its connection ticket, from debug logs
+- Updated dependencies [445b3f5]
+- Updated dependencies [e04ed73]
+- Updated dependencies [585a4b1]
+- Updated dependencies [cae133b]
+- Updated dependencies [e020555]
+- Updated dependencies [dfe2172]
+  - @slack/types@3.5.0
+
 ## 8.8.0
 
 ### Minor Changes

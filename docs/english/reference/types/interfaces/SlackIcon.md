@@ -19,11 +19,12 @@ Defines an object containing Slack icon information to be used in a card block.
 ```ts
 name: 
   | "image"
+  | "file"
   | "link"
+  | "tag"
   | "user"
   | "info"
   | "warning"
-  | "file"
   | "archive"
   | "book"
   | "bookmark"
@@ -67,7 +68,6 @@ name:
   | "sparkle"
   | "star"
   | "star-filled"
-  | "tag"
   | "thumbs-down"
   | "thumbs-up"
   | "trash"
