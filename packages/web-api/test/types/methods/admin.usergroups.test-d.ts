@@ -86,6 +86,20 @@ web.admin.usergroups.create({ name: 'Marketing Team' }).then((response) => {
   expectType<string | undefined>(response.subteam?.id);
 });
 
+// admin.usergroups.fetch
+// -- sad path
+expectError(web.admin.usergroups.fetch()); // lacking argument
+expectError(web.admin.usergroups.fetch({})); // empty argument
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.usergroups.fetch>>([
+  {
+    id: 'S0604QSJC',
+  },
+]);
+web.admin.usergroups.fetch({ id: 'S0604QSJC' }).then((response) => {
+  expectType<string[] | undefined>(response.subteam?.teams);
+});
+
 // admin.usergroups.listChannels
 // -- sad path
 expectError(web.admin.usergroups.listChannels()); // lacking argument

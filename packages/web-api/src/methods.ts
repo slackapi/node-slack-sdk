@@ -89,6 +89,7 @@ import type {
   AdminUsergroupsAddChannelsArguments,
   AdminUsergroupsAddTeamsArguments,
   AdminUsergroupsCreateArguments,
+  AdminUsergroupsFetchArguments,
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
   AdminUsersAssignArguments,
@@ -439,6 +440,7 @@ import type {
   AdminUsergroupsAddChannelsResponse,
   AdminUsergroupsAddTeamsResponse,
   AdminUsergroupsCreateResponse,
+  AdminUsergroupsFetchResponse,
   AdminUsergroupsListChannelsResponse,
   AdminUsergroupsRemoveChannelsResponse,
   AdminUsersAssignResponse,
@@ -1480,6 +1482,11 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.usergroups.create',
       ),
+      /**
+       * @description Fetch an organizational usergroup.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.fetch `admin.usergroups.fetch` API reference}.
+       */
+      fetch: bindApiCall<AdminUsergroupsFetchArguments, AdminUsergroupsFetchResponse>(this, 'admin.usergroups.fetch'),
       /**
        * @description List the channels linked to an org-level IDP group (user group).
        * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.listChannels `admin.usergroups.listChannels` API reference}.

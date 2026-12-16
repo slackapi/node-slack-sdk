@@ -46,6 +46,12 @@ export interface AdminUsergroupsCreateArguments extends TokenOverridable {
   is_visible?: boolean;
 }
 
+// https://docs.slack.dev/reference/methods/admin.usergroups.fetch
+export interface AdminUsergroupsFetchArguments extends TokenOverridable {
+  /** @description ID of the usergroup to fetch */
+  id: string;
+}
+
 // https://docs.slack.dev/reference/methods/admin.usergroups.listChannels
 export interface AdminUsergroupsListChannelsArguments extends UsergroupID, OptionalTeamAssignable, TokenOverridable {
   /** @description Flag to include or exclude the count of members per channel. */
