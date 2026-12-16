@@ -26,7 +26,7 @@ export interface ChannelAndTS extends Channel {
   ts: string;
 }
 interface ChannelAndMessageTS extends Channel {
-  /** @description Timestamp of the message. */
+  /** @description A message's `ts` value, uniquely identifying it within a channel */
   message_ts: string;
 }
 export interface AsUser {
@@ -108,9 +108,9 @@ type ReplyInThread = WithinThreadReply | BroadcastedThreadReply;
 
 export interface ChatPostMessageMetadata {
   /**
-   * @description Object representing message metadata, entity and/or event data to attach to a Slack message.
-   * Provide 'entities' to set work object entity metadata.
-   * Provide 'event_type' and 'event_payload' to set event metadata.
+   * @description JSON object with event_type and event_payload fields. You can also provide Work Object entity
+   * metadata using this parameter. Metadata you post to Slack is accessible to any app or user who is a member of that
+   * workspace.
    */
   metadata?: Partial<MessageMetadata> & {
     /**
@@ -171,8 +171,7 @@ export interface Unfurls {
 
 export interface ChatAppendStreamArguments extends TokenOverridable, ChannelAndTS, Partial<MarkdownText> {
   /**
-   * @description An array of {@link https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming chunk objects} to append to the stream.
-   * Either `markdown_text` or `chunks` is required.
+   * @description Array of streaming chunks that can contain either markdown text or task updates
    */
   chunks?: AnyChunk[];
 }
@@ -182,7 +181,7 @@ export interface ChatDeleteArguments extends ChannelAndTS, AsUser, TokenOverrida
 
 // https://docs.slack.dev/reference/methods/chat.deleteScheduledMessage
 export interface ChatDeleteScheduledMessageArguments extends Channel, AsUser, TokenOverridable {
-  /** @description The `scheduled_message_id` returned from call to {@link https://docs.slack.dev/reference/methods/chat.scheduleMessage `chat.scheduleMessage`}. */
+  /** @description `scheduled_message_id` returned from call to chat.scheduleMessage */
   scheduled_message_id: string;
 }
 
@@ -242,7 +241,7 @@ export type ChatPostMessageArguments = TokenOverridable &
 // https://docs.slack.dev/reference/methods/chat.scheduleMessage
 export type ChatScheduleMessageArguments = TokenOverridable &
   MessageContents & {
-    /** @description Unix EPOCH timestamp of time in future to send the message. */
+    /** @description Unix timestamp representing the future time the message should post to Slack. */
     post_at: string | number;
   } & ReplyInThread &
   Parse &
@@ -262,23 +261,25 @@ export type ChatScheduledMessagesListArguments = OptionalArgument<
 
 export interface ChatStartStreamArguments extends TokenOverridable, Channel, Partial<MarkdownText>, ThreadTS {
   /**
-   * @description An array of {@link https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming chunk objects} to start the stream with.
-   * Either `markdown_text` or `chunks` is required.
+   * @description Array of streaming chunks. Can include
+   * {@link https://docs.slack.dev/reference/methods/chat.startStream#markdown_text-chunks markdown text chunk} objects,
+   * {@link https://docs.slack.dev/reference/methods/chat.startStream#task_update-chunks task update chunk} objects,
+   * {@link https://docs.slack.dev/reference/methods/chat.startStream#plan_update-chunks plan update chunks}, or
+   * {@link https://docs.slack.dev/reference/methods/chat.startStream#blocks-chunks blocks chunks}.
    */
   chunks?: AnyChunk[];
   /**
-   * @description The ID of the team that is associated with `recipient_user_id`.
-   * This is required when starting a streaming conversation outside of a DM.
+   * @description The encoded ID of the team the user receiving the streaming text belongs to. Required when streaming
+   * to channels.
    */
   recipient_team_id?: string;
   /**
-   * @description The ID of the user to receive the streaming conversation messages.
-   * This is required when starting a streaming conversation outside of a DM.
+   * @description The encoded ID of the user to receive the streaming text. Required when streaming to channels.
    */
   recipient_user_id?: string;
   /**
-   *  @description Specifies how tasks are displayed in the message. A "timeline" displays individual tasks
-   *  with text and "plan" displays all tasks together.
+   * @description Specifies how tasks are displayed in the message. `timeline` task updates render as individual task
+   * cards interleaved with streamed text. `plan` task updates render together in a plan block.
    */
   task_display_mode?: string;
   /**
@@ -303,11 +304,15 @@ export type ChatStopStreamArguments = TokenOverridable &
   Partial<MarkdownText> &
   Partial<Metadata> & {
     /**
-     * @description An array of {@link https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming chunk objects} to finish the stream with.
+     * @description Array of streaming chunks. Can include
+     * {@link https://docs.slack.dev/reference/methods/chat.stopStream#markdown_text-chunks markdown text chunk}
+     * objects, {@link https://docs.slack.dev/reference/methods/chat.stopStream#task_update-chunks task update chunk}
+     * objects, {@link https://docs.slack.dev/reference/methods/chat.stopStream#plan_update-chunks plan update chunks},
+     * or {@link https://docs.slack.dev/reference/methods/chat.stopStream#blocks-chunks blocks chunks}.
      */
     chunks?: AnyChunk[];
     /**
-     * Block formatted elements will be appended to the end of the message.
+     * @description A list of blocks that will be rendered at the bottom of the finalized message.
      */
     blocks?: (KnownBlock | Block)[];
     /**
@@ -323,7 +328,7 @@ export interface SourceAndUnfurlID {
    */
   source: 'composer' | 'conversations_history';
   /**
-   * @description The ID of the link to unfurl. Both `unfurl_id` and `source` must be provided together, or `channel`
+   * @description The ID of the link to unfurl. Both `unfurl_id` and `source` must be provided together, _or_ `channel`
    * and `ts` must be provided together.
    */
   unfurl_id: string;
@@ -336,7 +341,7 @@ export type ChatUnfurlArguments = (ChatUnfurlUnfurls | ChatUnfurlMetadata) &
   TokenOverridable & {
     /**
      * @description Provide a simply-formatted string to send as an ephemeral message to the user as invitation to
-     * authenticate further and enable full unfurling behavior. Provides two buttons, Not now or Never ask me again.
+     * authenticate further and enable full unfurling behavior. Provides two buttons, `Not now` or `Never ask me again`.
      */
     user_auth_message?: string;
     /**
@@ -350,8 +355,8 @@ export type ChatUnfurlArguments = (ChatUnfurlUnfurls | ChatUnfurlMetadata) &
      */
     user_auth_url?: string;
     /**
-     * @description Provide a JSON based array of structured blocks presented as URL-encoded string to send as an
-     * ephemeral message to the user as invitation to authenticate further and enable full unfurling behavior.
+     * @description Provide a JSON based array of structured blocks to send as an ephemeral message to the user as
+     * invitation to authenticate further and enable full unfurling behavior
      */
     user_auth_blocks?: (KnownBlock | Block)[];
   };
@@ -361,8 +366,8 @@ export type ChatUnfurlArguments = (ChatUnfurlUnfurls | ChatUnfurlMetadata) &
  */
 interface ChatUnfurlUnfurls {
   /**
-   * @description Object with keys set to URLs featured in the message, pointing to their unfurl
-   * blocks or message attachments.
+   * @description JSON map with keys set to URLs featured in the message, pointing to their unfurl blocks or message
+   * attachments. Required for public channels.
    */
   unfurls: LinkUnfurls;
 }
