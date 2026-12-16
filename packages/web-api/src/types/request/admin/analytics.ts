@@ -116,6 +116,29 @@ export type AdminAnalyticsChannelsMetadataArguments = OptionalArgument<
 // https://docs.slack.dev/reference/methods/admin.analytics.getFile
 export type AdminAnalyticsGetFileArguments = TokenOverridable & (MemberArgs | PublicChannelArgs);
 
+// https://docs.slack.dev/reference/methods/admin.analytics.messages.activity
+export interface AdminAnalyticsMessagesActivityArguments extends TokenOverridable {
+  /** @description Channel ID for channel of the message activity to query. */
+  channel: string;
+  /**
+   * @description Oldest timestamp to include in the results. Defaults to 7 days before current time. If not passed
+   * while still passing the `latest_ts` parameter, defaults to 7 days before `latest_ts`.
+   */
+  oldest_ts?: string;
+  /**
+   * @description Most recent timestamp to include in results. Defaults to current time. If not passed while still
+   * passing the `oldest_ts` parameter, defaults to 7 days after `oldest_ts`.
+   */
+  latest_ts?: string;
+  /**
+   * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+   * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+   */
+  cursor?: string;
+  /** @description Maximum number of entries to return. Defaults to 50 if not passed. Max allowed is 100. */
+  limit?: number;
+}
+
 // https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills
 export type AdminAnalyticsSlackbotSkillsArguments = OptionalArgument<
   TokenOverridable & {

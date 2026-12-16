@@ -114,6 +114,34 @@ expectAssignable<Parameters<typeof web.admin.analytics.getFile>>([
   },
 ]);
 
+// admin.analytics.messages.activity
+// -- sad path
+expectError(web.admin.analytics.messages.activity()); // lacking argument
+expectError(web.admin.analytics.messages.activity({})); // empty argument
+expectError(
+  web.admin.analytics.messages.activity({
+    oldest_ts: '1234567890.123456', // missing channel
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.analytics.messages.activity>>([
+  {
+    channel: 'C123ABC456',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.analytics.messages.activity>>([
+  {
+    channel: 'C123ABC456',
+    oldest_ts: '1234567890.123456',
+    latest_ts: '1234567899.123456',
+    cursor: 'cGFnZTo0',
+    limit: 50,
+  },
+]);
+web.admin.analytics.messages.activity({ channel: 'C123ABC456' }).then((response) => {
+  expectType<number | undefined>(response.message_activities?.[0]?.unique_user_views_count);
+});
+
 // admin.analytics.slackbot.skills
 // -- sad path
 expectError(

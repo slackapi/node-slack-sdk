@@ -5,6 +5,7 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsMessagesActivityArguments,
   AdminAnalyticsSlackbotSkillsArguments,
   AdminAnalyticsSlackbotToolsArguments,
   AdminAppsActivitiesListArguments,
@@ -364,6 +365,7 @@ import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsMessagesActivityResponse,
   AdminAnalyticsSlackbotSkillsResponse,
   AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
@@ -809,6 +811,17 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      messages: {
+        /**
+         * @description Retrieves activity metrics for messages from a given channel, created between oldest_ts and
+         * latest_ts
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.messages.activity `admin.analytics.messages.activity` API reference}.
+         */
+        activity: bindApiCall<AdminAnalyticsMessagesActivityArguments, AdminAnalyticsMessagesActivityResponse>(
+          this,
+          'admin.analytics.messages.activity',
+        ),
+      },
       slackbot: {
         /**
          * @description Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned
