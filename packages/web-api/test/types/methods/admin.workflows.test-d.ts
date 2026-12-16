@@ -192,6 +192,24 @@ expectError(
     ],
   }),
 );
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    permissions: [
+      {
+        type: 'trigger_type',
+        visibility: 'everyone',
+        user_ids: ['U00000001'], // only for named_entities visibility
+      },
+    ],
+  }),
+);
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    permissions: [], // must have at least one
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
   {

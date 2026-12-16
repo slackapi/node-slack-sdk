@@ -85,7 +85,7 @@ type AdminWorkflowsTriggersTypesPermission = {
 );
 
 interface AdminWorkflowsTriggersTypesPermissionsSetNamedEntities {
-  /** @description List of user IDs to allow for named_entities visibility */
+  /** @description List of user IDs to allow for named_entities visibility (max 50 items) */
   user_ids?: string[];
   /** @description List of workspace IDs to allow access (max 50 items) */
   team_ids?: string[];
@@ -118,7 +118,9 @@ export type AdminWorkflowsTriggersTypesPermissionsSetArguments = TokenOverridabl
       } & AdminWorkflowsTriggersTypesPermissionsSetNamedEntitiesRequired)
     | {
         /** @description Permissions for multiple permission types, used instead of the top-level `visibility`. */
-        permissions: AdminWorkflowsTriggersTypesPermission[] | Record<string, unknown>;
+        permissions:
+          | [AdminWorkflowsTriggersTypesPermission, ...AdminWorkflowsTriggersTypesPermission[]]
+          | Record<string, unknown>;
         visibility?: never;
         user_ids?: never;
         team_ids?: never;
