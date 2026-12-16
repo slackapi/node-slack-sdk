@@ -7,6 +7,7 @@ export {
   AdminAnalyticsPublicChannelMetadataDetails,
 } from './AdminAnalyticsGetFileResponse';
 export { AdminAnalyticsMessagesActivityResponse } from './AdminAnalyticsMessagesActivityResponse';
+export { AdminAnalyticsMessagesMetadataResponse } from './AdminAnalyticsMessagesMetadataResponse';
 export { AdminAnalyticsSlackbotSkillsResponse } from './AdminAnalyticsSlackbotSkillsResponse';
 export { AdminAnalyticsSlackbotToolsResponse } from './AdminAnalyticsSlackbotToolsResponse';
 export { AdminAppsActivitiesListResponse } from './AdminAppsActivitiesListResponse';

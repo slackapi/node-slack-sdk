@@ -6,6 +6,7 @@ import type {
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
   AdminAnalyticsMessagesActivityArguments,
+  AdminAnalyticsMessagesMetadataArguments,
   AdminAnalyticsSlackbotSkillsArguments,
   AdminAnalyticsSlackbotToolsArguments,
   AdminAppsActivitiesListArguments,
@@ -356,6 +357,7 @@ import type {
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
   AdminAnalyticsMessagesActivityResponse,
+  AdminAnalyticsMessagesMetadataResponse,
   AdminAnalyticsSlackbotSkillsResponse,
   AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
@@ -800,6 +802,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         activity: bindApiCall<AdminAnalyticsMessagesActivityArguments, AdminAnalyticsMessagesActivityResponse>(
           this,
           'admin.analytics.messages.activity',
+        ),
+        /**
+         * @description Retrieves metadata for a list of messages from a given channel.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.messages.metadata `admin.analytics.messages.metadata` API reference}.
+         */
+        metadata: bindApiCall<AdminAnalyticsMessagesMetadataArguments, AdminAnalyticsMessagesMetadataResponse>(
+          this,
+          'admin.analytics.messages.metadata',
         ),
       },
       slackbot: {
