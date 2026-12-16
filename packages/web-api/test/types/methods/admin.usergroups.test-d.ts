@@ -253,3 +253,25 @@ expectAssignable<Parameters<typeof web.admin.usergroups.update>>([
 web.admin.usergroups.update({ id: 'S0604QSJC', name: 'Marketing Team' }).then((response) => {
   expectType<string | undefined>(response.subteam?.name);
 });
+
+// admin.usergroups.uploadUsers
+// -- sad path
+expectError(web.admin.usergroups.uploadUsers()); // lacking argument
+expectError(web.admin.usergroups.uploadUsers({})); // empty argument
+expectError(
+  web.admin.usergroups.uploadUsers({
+    file: Buffer.from('U0G9QF9C6,user@example.com'), // missing id
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.usergroups.uploadUsers>>([
+  {
+    id: 'S0604QSJC',
+    file: Buffer.from('U0G9QF9C6,user@example.com'),
+  },
+]);
+web.admin.usergroups
+  .uploadUsers({ id: 'S0604QSJC', file: Buffer.from('U0G9QF9C6,user@example.com') })
+  .then((response) => {
+    expectType<number | undefined>(response.successful_user_count);
+  });
