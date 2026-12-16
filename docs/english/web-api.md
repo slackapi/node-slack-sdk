@@ -491,7 +491,7 @@ posted with a message if these aren't included.
 A posted message can be formatted with [Block Kit](/block-kit) using the `blocks` argument instead
 of the `initial_comment` text.
 
-A posted message can also use a custom `username` and an `icon_emoji` or `icon_url` with the [`chat:write.customize`](/reference/scopes/chat.write.customize) scope.
+The `icon_emoji`, `icon_url` and `username` arguments are passed to [`files.completeUploadExternal`](/reference/methods/files.completeUploadExternal) for the posted message, and need the [`chat:write.customize`](/reference/scopes/chat.write.customize) scope.
 
 In a successful response, the `result.files` contains an array of [shared files](/reference/objects/file-object).
 These files are "private" and available to just the `token` holder if no `channel_id` is included in the request, and
