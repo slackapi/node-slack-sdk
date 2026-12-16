@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -73,6 +73,38 @@ expectAssignable<Parameters<typeof web.admin.conversations.bulkMove>>([
     channel_ids: ['C1234'],
   },
 ]);
+
+// admin.conversations.bulkSetExcludeFromSlackAi
+// -- sad path
+expectError(web.admin.conversations.bulkSetExcludeFromSlackAi()); // lacking argument
+expectError(web.admin.conversations.bulkSetExcludeFromSlackAi({})); // empty argument
+expectError(
+  web.admin.conversations.bulkSetExcludeFromSlackAi({
+    channel_ids: ['C1234'], // missing exclude
+  }),
+);
+expectError(
+  web.admin.conversations.bulkSetExcludeFromSlackAi({
+    exclude: true, // missing channel_ids
+  }),
+);
+expectError(
+  web.admin.conversations.bulkSetExcludeFromSlackAi({
+    channel_ids: [], // must include at least one element
+    exclude: true,
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.bulkSetExcludeFromSlackAi>>([
+  {
+    channel_ids: ['C1234'],
+    exclude: true,
+  },
+]);
+web.admin.conversations.bulkSetExcludeFromSlackAi({ channel_ids: ['C1234'], exclude: true }).then((response) => {
+  expectType<string | undefined>(response.bulk_action_id);
+  expectType<string[] | undefined>(response.not_added?.[0]?.errors);
+});
 
 // admin.conversations.convertToPrivate
 // -- sad path

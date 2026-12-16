@@ -32,6 +32,7 @@ import type {
   AdminConversationsBulkArchiveArguments,
   AdminConversationsBulkDeleteArguments,
   AdminConversationsBulkMoveArguments,
+  AdminConversationsBulkSetExcludeFromSlackAiArguments,
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,
@@ -381,6 +382,7 @@ import type {
   AdminConversationsBulkArchiveResponse,
   AdminConversationsBulkDeleteResponse,
   AdminConversationsBulkMoveResponse,
+  AdminConversationsBulkSetExcludeFromSlackAiResponse,
   AdminConversationsConvertToPrivateResponse,
   AdminConversationsConvertToPublicResponse,
   AdminConversationsCreateForObjectsResponse,
@@ -1014,6 +1016,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.conversations.bulkMove',
       ),
+      /**
+       * @description Exclude channels from Slack AI in bulk.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.bulkSetExcludeFromSlackAi `admin.conversations.bulkSetExcludeFromSlackAi` API reference}.
+       */
+      bulkSetExcludeFromSlackAi: bindApiCall<
+        AdminConversationsBulkSetExcludeFromSlackAiArguments,
+        AdminConversationsBulkSetExcludeFromSlackAiResponse
+      >(this, 'admin.conversations.bulkSetExcludeFromSlackAi'),
       /**
        * @description Convert a public channel to a private channel.
        * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate `admin.conversations.convertToPrivate` API reference}.
