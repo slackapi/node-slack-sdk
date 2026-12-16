@@ -88,6 +88,7 @@ import type {
   AdminTeamsSettingsSetNameArguments,
   AdminUsergroupsAddChannelsArguments,
   AdminUsergroupsAddTeamsArguments,
+  AdminUsergroupsCreateArguments,
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
   AdminUsersAssignArguments,
@@ -437,6 +438,7 @@ import type {
   AdminTeamsSettingsSetNameResponse,
   AdminUsergroupsAddChannelsResponse,
   AdminUsergroupsAddTeamsResponse,
+  AdminUsergroupsCreateResponse,
   AdminUsergroupsListChannelsResponse,
   AdminUsergroupsRemoveChannelsResponse,
   AdminUsersAssignResponse,
@@ -1468,6 +1470,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       addTeams: bindApiCall<AdminUsergroupsAddTeamsArguments, AdminUsergroupsAddTeamsResponse>(
         this,
         'admin.usergroups.addTeams',
+      ),
+      /**
+       * @description Create a new organizational usergroup. This method is only available to Enterprise Grid
+       * organizations and to Enterprise+ workspaces with Admin API access.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.create `admin.usergroups.create` API reference}.
+       */
+      create: bindApiCall<AdminUsergroupsCreateArguments, AdminUsergroupsCreateResponse>(
+        this,
+        'admin.usergroups.create',
       ),
       /**
        * @description List the channels linked to an org-level IDP group (user group).

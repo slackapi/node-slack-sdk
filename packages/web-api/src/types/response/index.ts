@@ -92,6 +92,7 @@ export { AdminTeamsSettingsSetIconResponse } from './AdminTeamsSettingsSetIconRe
 export { AdminTeamsSettingsSetNameResponse } from './AdminTeamsSettingsSetNameResponse';
 export { AdminUsergroupsAddChannelsResponse } from './AdminUsergroupsAddChannelsResponse';
 export { AdminUsergroupsAddTeamsResponse } from './AdminUsergroupsAddTeamsResponse';
+export { AdminUsergroupsCreateResponse } from './AdminUsergroupsCreateResponse';
 export { AdminUsergroupsListChannelsResponse } from './AdminUsergroupsListChannelsResponse';
 export { AdminUsergroupsRemoveChannelsResponse } from './AdminUsergroupsRemoveChannelsResponse';
 export { AdminUsersAssignResponse } from './AdminUsersAssignResponse';
