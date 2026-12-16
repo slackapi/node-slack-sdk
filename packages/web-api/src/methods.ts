@@ -16,6 +16,10 @@ import type {
   AdminAppsMcpServersListArguments,
   AdminAppsMcpServersPermissionsListArguments,
   AdminAppsMcpServersPermissionsSetArguments,
+  AdminAppsPermissionsAddArguments,
+  AdminAppsPermissionsListArguments,
+  AdminAppsPermissionsRemoveArguments,
+  AdminAppsPermissionsSetArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,
@@ -369,6 +373,10 @@ import type {
   AdminAppsMcpServersListResponse,
   AdminAppsMcpServersPermissionsListResponse,
   AdminAppsMcpServersPermissionsSetResponse,
+  AdminAppsPermissionsAddResponse,
+  AdminAppsPermissionsListResponse,
+  AdminAppsPermissionsRemoveResponse,
+  AdminAppsPermissionsSetResponse,
   AdminAppsRequestsCancelResponse,
   AdminAppsRequestsListResponse,
   AdminAppsRestrictedListResponse,
@@ -896,6 +904,42 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
             ),
           },
         },
+      },
+      permissions: {
+        /**
+         * @description Grant permission for entities to access an app that has its permission type set to
+         * named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.add `admin.apps.permissions.add` API reference}.
+         */
+        add: bindApiCall<AdminAppsPermissionsAddArguments, AdminAppsPermissionsAddResponse>(
+          this,
+          'admin.apps.permissions.add',
+        ),
+        /**
+         * @description Returns the permission type of an app and if applicable, includes the entities that have been
+         * granted access
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.list `admin.apps.permissions.list` API reference}.
+         */
+        list: bindApiCall<AdminAppsPermissionsListArguments, AdminAppsPermissionsListResponse>(
+          this,
+          'admin.apps.permissions.list',
+        ),
+        /**
+         * @description Revoke an entity's access to an app that has its permission type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.remove `admin.apps.permissions.remove` API reference}.
+         */
+        remove: bindApiCall<AdminAppsPermissionsRemoveArguments, AdminAppsPermissionsRemoveResponse>(
+          this,
+          'admin.apps.permissions.remove',
+        ),
+        /**
+         * @description Set the permission type for who can access an app
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.set `admin.apps.permissions.set` API reference}.
+         */
+        set: bindApiCall<AdminAppsPermissionsSetArguments, AdminAppsPermissionsSetResponse>(
+          this,
+          'admin.apps.permissions.set',
+        ),
       },
       requests: {
         /**
