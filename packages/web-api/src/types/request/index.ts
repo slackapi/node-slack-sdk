@@ -2,6 +2,8 @@ export type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsSlackbotSkillsArguments,
+  AdminAnalyticsSlackbotToolsArguments,
 } from './admin/analytics';
 export type {
   AdminAppsActivitiesListArguments,
@@ -155,9 +157,13 @@ export type {
   AppsCollaboratorsListArguments,
   AppsCollaboratorsRemoveArguments,
   AppsConnectionsOpenArguments,
+  AppsConnectManagerArguments,
+  AppsDisconnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
+  AppsManagedInstallArguments,
   AppsManagedPermissionsSetArguments,
+  AppsManagedTeamAccessRevokeArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -286,6 +292,12 @@ export type {
 export type {
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsDistributionsPermissionsAddArguments,
+  FunctionsDistributionsPermissionsListArguments,
+  FunctionsDistributionsPermissionsRemoveArguments,
+  FunctionsDistributionsPermissionsSetArguments,
+  FunctionsWorkflowsStepsListArguments,
+  FunctionsWorkflowsStepsResponsesExportArguments,
 } from './functions';
 export type { MigrationExchangeArguments } from './migration';
 export type {
@@ -413,4 +425,8 @@ export type {
   WorkflowsFeaturedListArguments,
   WorkflowsFeaturedRemoveArguments,
   WorkflowsFeaturedSetArguments,
+  WorkflowsTriggersPermissionsAddArguments,
+  WorkflowsTriggersPermissionsListArguments,
+  WorkflowsTriggersPermissionsRemoveArguments,
+  WorkflowsTriggersPermissionsSetArguments,
 } from './workflows';

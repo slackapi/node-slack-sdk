@@ -84,7 +84,7 @@ export interface DisplayInformation {
 export interface Event {
   additionalProperties?: boolean;
   choices?: Choice[];
-  default?: { [key: string]: string } | string;
+  default?: boolean | { [key: string]: string } | string;
   description?: string;
   examples?: Array<{ [key: string]: string } | string>;
   hint?: string;
@@ -103,7 +103,7 @@ export interface Choice {
   hint?: string;
   is_hidden?: boolean;
   title?: string;
-  value?: { [key: string]: string } | string;
+  value?: number | { [key: string]: string } | string;
 }
 
 export interface RenderCondition {
@@ -304,6 +304,7 @@ export interface Settings {
   is_hosted?: boolean;
   is_mcp_enabled?: boolean;
   long_description?: string;
+  managed_app_settings?: ManagedAppSettings;
   org_deploy_enabled?: boolean;
   siws_links?: SiwsLinks;
   socket_mode_enabled?: boolean;
@@ -326,6 +327,11 @@ export interface Interactivity {
   is_enabled?: boolean;
   message_menu_options_url?: string;
   request_url?: string;
+}
+
+export interface ManagedAppSettings {
+  external_app_management_url?: string;
+  is_install_from_slack_disabled?: boolean;
 }
 
 export interface SiwsLinks {

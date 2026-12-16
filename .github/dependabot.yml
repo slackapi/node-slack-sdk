@@ -324,3 +324,13 @@ updates:
       - "javascript"
     schedule:
       interval: "daily"
+
+  - package-ecosystem: "npm"
+    directory: "/scripts"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "javascript"
+    schedule:
+      interval: "daily"

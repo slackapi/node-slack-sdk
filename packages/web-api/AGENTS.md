@@ -99,7 +99,7 @@ mkdir -p tmp && ln -sfn <path to the java-slack-sdk checkout> tmp/java-slack-sdk
 npm run lint:fix
 ```
 
-`tmp/`, `scripts/node_modules` and `scripts/package-lock.json` are ignored by git.
+`tmp/` and `scripts/node_modules` are ignored by git. `scripts/package-lock.json` pins quicktype and is committed.
 
 #### Keeping only your response type
 
@@ -306,6 +306,8 @@ When you have a token with the method's scopes, call it live before opening the 
 2. Runs `npm install` in `scripts/` for quicktype
 3. Executes `scripts/code_generator.rb`
 4. Runs `npm run lint:fix` on generated output
+
+The `.github/workflows/response-types.yml` workflow runs the same steps against `java-slack-sdk` when its `json-logs/samples/api/` samples change on `main`, which `java-slack-sdk` signals with a `json-logs` repository dispatch. It opens a `feat(web-api): add webapi response changes as of <date>` pull request on the `response-types` branch with a minor changeset, or updates the one already open, and closes it when the response types on `main` match the samples again. Generation runs without credentials and hands a patch to a second job that holds the slackapi App token. Run it by hand with `gh workflow run response-types.yml -f ref=<java-slack-sdk branch, tag or commit>`.
 
 ## Testing
 

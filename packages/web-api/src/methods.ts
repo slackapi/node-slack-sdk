@@ -5,6 +5,8 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsSlackbotSkillsArguments,
+  AdminAnalyticsSlackbotToolsArguments,
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
   AdminAppsApprovedListArguments,
@@ -128,9 +130,13 @@ import type {
   AppsCollaboratorsListArguments,
   AppsCollaboratorsRemoveArguments,
   AppsConnectionsOpenArguments,
+  AppsConnectManagerArguments,
+  AppsDisconnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
+  AppsManagedInstallArguments,
   AppsManagedPermissionsSetArguments,
+  AppsManagedTeamAccessRevokeArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -236,6 +242,12 @@ import type {
   FilesUploadV2Arguments,
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsDistributionsPermissionsAddArguments,
+  FunctionsDistributionsPermissionsListArguments,
+  FunctionsDistributionsPermissionsRemoveArguments,
+  FunctionsDistributionsPermissionsSetArguments,
+  FunctionsWorkflowsStepsListArguments,
+  FunctionsWorkflowsStepsResponsesExportArguments,
   MigrationExchangeArguments,
   OAuthAccessArguments,
   OAuthV2AccessArguments,
@@ -333,11 +345,17 @@ import type {
   WorkflowsFeaturedListArguments,
   WorkflowsFeaturedRemoveArguments,
   WorkflowsFeaturedSetArguments,
+  WorkflowsTriggersPermissionsAddArguments,
+  WorkflowsTriggersPermissionsListArguments,
+  WorkflowsTriggersPermissionsRemoveArguments,
+  WorkflowsTriggersPermissionsSetArguments,
 } from './types/request/index';
 import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsSlackbotSkillsResponse,
+  AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
   AdminAppsApprovedListResponse,
   AdminAppsApproveResponse,
@@ -461,9 +479,13 @@ import type {
   AppsCollaboratorsListResponse,
   AppsCollaboratorsRemoveResponse,
   AppsConnectionsOpenResponse,
+  AppsConnectManagerResponse,
+  AppsDisconnectManagerResponse,
   AppsEventAuthorizationsListResponse,
   AppsIconSetResponse,
+  AppsManagedInstallResponse,
   AppsManagedPermissionsSetResponse,
+  AppsManagedTeamAccessRevokeResponse,
   AppsManifestCreateResponse,
   AppsManifestDeleteResponse,
   AppsManifestExportResponse,
@@ -567,6 +589,12 @@ import type {
   FilesSharedPublicURLResponse,
   FunctionsCompleteErrorResponse,
   FunctionsCompleteSuccessResponse,
+  FunctionsDistributionsPermissionsAddResponse,
+  FunctionsDistributionsPermissionsListResponse,
+  FunctionsDistributionsPermissionsRemoveResponse,
+  FunctionsDistributionsPermissionsSetResponse,
+  FunctionsWorkflowsStepsListResponse,
+  FunctionsWorkflowsStepsResponsesExportResponse,
   MigrationExchangeResponse,
   OauthAccessResponse,
   OauthV2AccessResponse,
@@ -665,6 +693,10 @@ import type {
   WorkflowsFeaturedListResponse,
   WorkflowsFeaturedRemoveResponse,
   WorkflowsFeaturedSetResponse,
+  WorkflowsTriggersPermissionsAddResponse,
+  WorkflowsTriggersPermissionsListResponse,
+  WorkflowsTriggersPermissionsRemoveResponse,
+  WorkflowsTriggersPermissionsSetResponse,
 } from './types/response/index';
 
 import { type WebAPICallResult, WebClient, type WebClientEvent } from './WebClient';
@@ -757,6 +789,26 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      slackbot: {
+        /**
+         * @description Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned
+         * as paginated JSON.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills `admin.analytics.slackbot.skills` API reference}.
+         */
+        skills: bindApiCallWithOptionalArgument<
+          AdminAnalyticsSlackbotSkillsArguments,
+          AdminAnalyticsSlackbotSkillsResponse
+        >(this, 'admin.analytics.slackbot.skills'),
+        /**
+         * @description Retrieve per-user Slackbot tool usage for an Enterprise organization on a single date, returned
+         * as paginated JSON.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.slackbot.tools `admin.analytics.slackbot.tools` API reference}.
+         */
+        tools: bindApiCallWithOptionalArgument<
+          AdminAnalyticsSlackbotToolsArguments,
+          AdminAnalyticsSlackbotToolsResponse
+        >(this, 'admin.analytics.slackbot.tools'),
+      },
     },
     apps: {
       activities: {
@@ -1799,6 +1851,12 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         'apps.collaborators.remove',
       ),
     },
+    /**
+     * @description Connect an existing app to the calling manager app so the manager app can configure it. The calling
+     * user must be an owner of the app being connected.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.connectManager `apps.connectManager` API reference}.
+     */
+    connectManager: bindApiCall<AppsConnectManagerArguments, AppsConnectManagerResponse>(this, 'apps.connectManager'),
     connections: {
       /**
        * @description Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive
@@ -1810,6 +1868,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         'apps.connections.open',
       ),
     },
+    /**
+     * @description Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer
+     * regains full control.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.disconnectManager `apps.disconnectManager` API reference}.
+     */
+    disconnectManager: bindApiCall<AppsDisconnectManagerArguments, AppsDisconnectManagerResponse>(
+      this,
+      'apps.disconnectManager',
+    ),
     event: {
       authorizations: {
         /**
@@ -1841,7 +1908,23 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           'apps.managed.permissions.set',
         ),
       },
+      teamAccess: {
+        /**
+         * @description Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and
+         * only the workspace grants named in `team_ids` are removed.
+         * @see {@link https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke `apps.managed.teamAccess.revoke` API reference}.
+         */
+        revoke: bindApiCall<AppsManagedTeamAccessRevokeArguments, AppsManagedTeamAccessRevokeResponse>(
+          this,
+          'apps.managed.teamAccess.revoke',
+        ),
+      },
     },
+    /**
+     * @description Install a managed app on behalf of a manager app.
+     * @see {@link https://docs.slack.dev/reference/methods/apps.managedInstall `apps.managedInstall` API reference}.
+     */
+    managedInstall: bindApiCall<AppsManagedInstallArguments, AppsManagedInstallResponse>(this, 'apps.managedInstall'),
     manifest: {
       /**
        * @description Create an app from an app manifest.
@@ -2504,6 +2587,64 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       this,
       'functions.completeSuccess',
     ),
+    distributions: {
+      permissions: {
+        /**
+         * @description Grant users access to a custom slack function if its permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.add `functions.distributions.permissions.add` API reference}.
+         */
+        add: bindApiCall<FunctionsDistributionsPermissionsAddArguments, FunctionsDistributionsPermissionsAddResponse>(
+          this,
+          'functions.distributions.permissions.add',
+        ),
+        /**
+         * @description List the access type of a custom slack function and include the users, team or org ids with access if its permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.list `functions.distributions.permissions.list` API reference}.
+         */
+        list: bindApiCall<
+          FunctionsDistributionsPermissionsListArguments,
+          FunctionsDistributionsPermissionsListResponse
+        >(this, 'functions.distributions.permissions.list'),
+        /**
+         * @description Revoke user access to a custom slack function if permission_type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.remove `functions.distributions.permissions.remove` API reference}.
+         */
+        remove: bindApiCall<
+          FunctionsDistributionsPermissionsRemoveArguments,
+          FunctionsDistributionsPermissionsRemoveResponse
+        >(this, 'functions.distributions.permissions.remove'),
+        /**
+         * @description Set the access type of a custom slack function and define the users, team or org ids to be granted access if permission_type is set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/functions.distributions.permissions.set `functions.distributions.permissions.set` API reference}.
+         */
+        set: bindApiCall<FunctionsDistributionsPermissionsSetArguments, FunctionsDistributionsPermissionsSetResponse>(
+          this,
+          'functions.distributions.permissions.set',
+        ),
+      },
+    },
+    workflows: {
+      steps: {
+        /**
+         * @description List the steps of a specific function of a workflow's versions
+         * @see {@link https://docs.slack.dev/reference/methods/functions.workflows.steps.list `functions.workflows.steps.list` API reference}.
+         */
+        list: bindApiCall<FunctionsWorkflowsStepsListArguments, FunctionsWorkflowsStepsListResponse>(
+          this,
+          'functions.workflows.steps.list',
+        ),
+        responses: {
+          /**
+           * @description Download form responses of a workflow
+           * @see {@link https://docs.slack.dev/reference/methods/functions.workflows.steps.responses.export `functions.workflows.steps.responses.export` API reference}.
+           */
+          export: bindApiCall<
+            FunctionsWorkflowsStepsResponsesExportArguments,
+            FunctionsWorkflowsStepsResponsesExportResponse
+          >(this, 'functions.workflows.steps.responses.export'),
+        },
+      },
+    },
   };
 
   public readonly migration = {
@@ -3199,6 +3340,42 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/workflows.featured.set `workflows.featured.set` API reference}.
        */
       set: bindApiCall<WorkflowsFeaturedSetArguments, WorkflowsFeaturedSetResponse>(this, 'workflows.featured.set'),
+    },
+    triggers: {
+      permissions: {
+        /**
+         * @description Allows users to run a trigger that has its permission type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/workflows.triggers.permissions.add `workflows.triggers.permissions.add` API reference}.
+         */
+        add: bindApiCall<WorkflowsTriggersPermissionsAddArguments, WorkflowsTriggersPermissionsAddResponse>(
+          this,
+          'workflows.triggers.permissions.add',
+        ),
+        /**
+         * @description Returns the permission type of a trigger and if applicable, includes the entities that have been granted access
+         * @see {@link https://docs.slack.dev/reference/methods/workflows.triggers.permissions.list `workflows.triggers.permissions.list` API reference}.
+         */
+        list: bindApiCall<WorkflowsTriggersPermissionsListArguments, WorkflowsTriggersPermissionsListResponse>(
+          this,
+          'workflows.triggers.permissions.list',
+        ),
+        /**
+         * @description Revoke an entity's access to a trigger that has its permission type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/workflows.triggers.permissions.remove `workflows.triggers.permissions.remove` API reference}.
+         */
+        remove: bindApiCall<WorkflowsTriggersPermissionsRemoveArguments, WorkflowsTriggersPermissionsRemoveResponse>(
+          this,
+          'workflows.triggers.permissions.remove',
+        ),
+        /**
+         * @description Set the permission type for who can run a trigger
+         * @see {@link https://docs.slack.dev/reference/methods/workflows.triggers.permissions.set `workflows.triggers.permissions.set` API reference}.
+         */
+        set: bindApiCall<WorkflowsTriggersPermissionsSetArguments, WorkflowsTriggersPermissionsSetResponse>(
+          this,
+          'workflows.triggers.permissions.set',
+        ),
+      },
     },
   };
 }

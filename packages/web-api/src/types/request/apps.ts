@@ -48,8 +48,14 @@ export interface AppsCollaboratorsRemoveArguments extends AppID, TokenOverridabl
   user_id: string;
 }
 
+// https://docs.slack.dev/reference/methods/apps.connectManager
+export interface AppsConnectManagerArguments extends AppID, TokenOverridable {}
+
 // https://docs.slack.dev/reference/methods/apps.connections.open
 export type AppsConnectionsOpenArguments = OptionalArgument<object>;
+
+// https://docs.slack.dev/reference/methods/apps.disconnectManager
+export interface AppsDisconnectManagerArguments extends AppID, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/apps.event.authorizations.list
 export interface AppsEventAuthorizationsListArguments extends TokenOverridable, CursorPaginationEnabled {
@@ -72,6 +78,90 @@ export interface AppsManagedPermissionsSetArguments extends AppID, TokenOverrida
    */
   permissions: 'app_owner' | 'everyone';
 }
+
+// https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke
+export interface AppsManagedTeamAccessRevokeArguments extends TokenOverridable {
+  /**
+   * @description Encoded ID of the managed app to revoke workspace access from. Must be an app the calling manager app
+   * manages.
+   */
+  app_id: string;
+  /**
+   * @description The workspaces to revoke the app's access on. Workspace IDs only: an enterprise ID is rejected, so
+   * this method can never revoke the app across the whole org, and it never clears the org-wide install or the setting
+   * that grants workspaces created later. A workspace the app has no grant on is accepted and ignored, so the same
+   * request can safely be sent again.
+   */
+  team_ids: [string, ...string[]];
+  /**
+   * @description Set to `true` to also stop the app being granted automatically on workspaces created later. An
+   * org-wide `apps.managedInstall` marks the app for that, and revoking workspaces does not undo it, so an app revoked
+   * everywhere otherwise comes back on the next workspace the org creates. Applied before any grant is removed, so a
+   * failed request leaves the app's current grants untouched and is safe to retry.
+   */
+  exclude_future_workspaces?: boolean;
+}
+
+type AppsManagedInstallTeams =
+  | {
+      /**
+       * @description When called with an org token, one can specify a single workspace within that org to create a grant
+       * on, or provide the enterprise ID to grant to all workspaces. Mutually exclusive with `team_ids`. This field will be
+       * ignored if the API call is sent using a workspace-level token.
+       */
+      team_id?: string;
+      team_ids?: never;
+    }
+  | {
+      team_id?: never;
+      /**
+       * @description When called with an org token, the workspaces within that org to create grants on. Workspace IDs
+       * only: unlike `team_id`, an enterprise ID is rejected, so this argument can never fan the install out to the whole
+       * org and never marks the app for future workspaces. Mutually exclusive with `team_id`. Ignored if the API call is
+       * sent using a workspace-level token.
+       */
+      team_ids?: [string, ...string[]];
+    };
+
+interface AppsManagedInstallOptions {
+  /**
+   * @description Only applies when the install grants the app to every workspace in the org (an org token with no
+   * `team_id`, or the enterprise ID passed as `team_id`). By default such an install also marks the app to be granted
+   * automatically on workspaces created later. Set to `true` to grant only the workspaces that exist now, leaving later
+   * ones to a subsequent `apps.managedInstall` call. Ignored when `team_id` names a single workspace or when `team_ids`
+   * is used, neither of which grants future workspaces.
+   */
+  exclude_future_workspaces?: boolean;
+  /**
+   * @description List of bot scopes to request for the managed app. Must be a subset of the app's configured bot
+   * scopes. Defaults to all configured bot scopes if omitted.
+   */
+  bot_scopes?: string[];
+  /**
+   * @description List of user scopes to request for the managed app, for a user token issued to the calling user. Must
+   * be a subset of the app's configured user scopes. Defaults to all configured user scopes if omitted. Only for
+   * manager apps enabled for user scopes, and only with a user token: rejected with
+   * `user_scopes_not_allowed_for_bot_token` on a bot token.
+   */
+  user_scopes?: string[];
+  /**
+   * @description Set to `true` to file an admin approval request for the calling user when the install would return
+   * `app_approval_request_eligible`; returns `app_approval_request_pending` with `request_id` instead. Scope and app
+   * errors are checked first. User tokens only.
+   */
+  request_approval?: boolean;
+  /**
+   * @description Reason shown to admins on the request filed by `request_approval`. Plain text: `<` and `>` are
+   * rejected. Defaults to one naming the manager app and the user.
+   */
+  approval_request_reason?: string;
+}
+
+// https://docs.slack.dev/reference/methods/apps.managedInstall
+export type AppsManagedInstallArguments = AppID &
+  AppsManagedInstallTeams &
+  AppsManagedInstallOptions &
+  TokenOverridable;
 
 // https://docs.slack.dev/reference/methods/apps.manifest.create
 export interface AppsManifestCreateArguments extends TokenOverridable {
