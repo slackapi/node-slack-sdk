@@ -1,5 +1,5 @@
-import { expectAssignable, expectError } from 'tsd';
-import { WebClient } from '../../../src/WebClient';
+import { expectAssignable, expectError, expectType } from 'tsd';
+import { type FilesUploadV2Response, WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
 
@@ -148,6 +148,14 @@ expectAssignable<Parameters<typeof web.files.uploadV2>>([
     content: 'text',
   },
 ]);
+// -- return type
+expectAssignable<Promise<FilesUploadV2Response>>(web.files.uploadV2({ file: 'test.png' }));
+async () => {
+  const result = await web.files.uploadV2({ file: 'test.png' });
+  expectType<FilesUploadV2Response>(result);
+  const fileId = result.files[0]?.files?.[0]?.id;
+  expectType<string | undefined>(fileId);
+};
 
 // files.comments.delete
 // -- sad path
