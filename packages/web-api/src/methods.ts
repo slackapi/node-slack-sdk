@@ -88,6 +88,7 @@ import type {
   AdminTeamsSettingsSetNameArguments,
   AdminUsergroupsAddChannelsArguments,
   AdminUsergroupsAddTeamsArguments,
+  AdminUsergroupsAddUsersArguments,
   AdminUsergroupsCreateArguments,
   AdminUsergroupsFetchArguments,
   AdminUsergroupsListChannelsArguments,
@@ -440,6 +441,7 @@ import type {
   AdminTeamsSettingsSetNameResponse,
   AdminUsergroupsAddChannelsResponse,
   AdminUsergroupsAddTeamsResponse,
+  AdminUsergroupsAddUsersResponse,
   AdminUsergroupsCreateResponse,
   AdminUsergroupsFetchResponse,
   AdminUsergroupsListChannelsResponse,
@@ -1474,6 +1476,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       addTeams: bindApiCall<AdminUsergroupsAddTeamsArguments, AdminUsergroupsAddTeamsResponse>(
         this,
         'admin.usergroups.addTeams',
+      ),
+      /**
+       * @description Add members to an existing organizational usergroup. This method is only available to Enterprise
+       * Grid organizations and to Enterprise+ workspaces with Admin API access.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.addUsers `admin.usergroups.addUsers` API reference}.
+       */
+      addUsers: bindApiCall<AdminUsergroupsAddUsersArguments, AdminUsergroupsAddUsersResponse>(
+        this,
+        'admin.usergroups.addUsers',
       ),
       /**
        * @description Create a new organizational usergroup. This method is only available to Enterprise Grid

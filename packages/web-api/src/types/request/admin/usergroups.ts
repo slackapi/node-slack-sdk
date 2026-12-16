@@ -31,6 +31,16 @@ export interface AdminUsergroupsAddTeamsArguments extends UsergroupID, TokenOver
   auto_provision?: boolean;
 }
 
+// https://docs.slack.dev/reference/methods/admin.usergroups.addUsers
+export interface AdminUsergroupsAddUsersArguments extends TokenOverridable {
+  /** @description ID of the usergroup to add users to */
+  id: string;
+  /**
+   * @description The encoded user IDs to add to the usergroup, provided as a JSON array or a comma-separated string.
+   */
+  users: string | string[];
+}
+
 // https://docs.slack.dev/reference/methods/admin.usergroups.create
 export interface AdminUsergroupsCreateArguments extends TokenOverridable {
   /** @description Unique name for the usergroup */

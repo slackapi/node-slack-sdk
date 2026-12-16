@@ -107,6 +107,7 @@ export type {
 export type {
   AdminUsergroupsAddChannelsArguments,
   AdminUsergroupsAddTeamsArguments,
+  AdminUsergroupsAddUsersArguments,
   AdminUsergroupsCreateArguments,
   AdminUsergroupsFetchArguments,
   AdminUsergroupsListChannelsArguments,
