@@ -48,6 +48,11 @@ expectAssignable<CardBlock>({
   body: { type: 'mrkdwn', text: 'Please enjoy each card equally.' },
   subtext: { type: 'plain_text', text: '12 people accepted' },
 });
+expectAssignable<CardBlock>({
+  type: 'card',
+  body: { type: 'mrkdwn', text: 'Please enjoy each card equally.' },
+  subtext: { type: 'mrkdwn', text: '*12* people accepted' },
+});
 expectAssignable<KnownBlock>({ type: 'card', body: { type: 'mrkdwn', text: 'hi' } });
 
 // AlertBlock
