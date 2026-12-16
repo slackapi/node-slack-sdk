@@ -76,10 +76,7 @@ export interface AdminUsersAssignArguments
     TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/admin.users.deactivate
-export interface AdminUsersDeactivateArguments extends TokenOverridable {
-  /** @description The ID of the user to deactivate. */
-  user_id: string;
-}
+export interface AdminUsersDeactivateArguments extends UserID, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/admin.users.getExpiration
 export interface AdminUsersGetExpirationArguments extends TokenOverridable {
