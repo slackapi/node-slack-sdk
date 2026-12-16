@@ -17,6 +17,7 @@ import type {
   AdminAppsMcpServersPermissionsListArguments,
   AdminAppsMcpServersPermissionsSetArguments,
   AdminAppsPermissionsAddArguments,
+  AdminAppsPermissionsListArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,
@@ -370,6 +371,7 @@ import type {
   AdminAppsMcpServersPermissionsListResponse,
   AdminAppsMcpServersPermissionsSetResponse,
   AdminAppsPermissionsAddResponse,
+  AdminAppsPermissionsListResponse,
   AdminAppsRequestsCancelResponse,
   AdminAppsRequestsListResponse,
   AdminAppsRestrictedListResponse,
@@ -906,6 +908,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         add: bindApiCall<AdminAppsPermissionsAddArguments, AdminAppsPermissionsAddResponse>(
           this,
           'admin.apps.permissions.add',
+        ),
+        /**
+         * @description Returns the permission type of an app and if applicable, includes the entities that have been
+         * granted access
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.list `admin.apps.permissions.list` API reference}.
+         */
+        list: bindApiCall<AdminAppsPermissionsListArguments, AdminAppsPermissionsListResponse>(
+          this,
+          'admin.apps.permissions.list',
         ),
       },
       requests: {
