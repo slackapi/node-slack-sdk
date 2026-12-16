@@ -115,6 +115,7 @@ expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permission
 ]);
 web.admin.workflows.triggers.types.permissions.lookup({ trigger_type_ids: ['FTT01'] }).then((response) => {
   expectType<string | undefined>(response.permissions?.FTT01?.permission);
+  expectType<number | undefined>(response.metadata?.FTT01?.workflows_using);
 });
 
 // admin.workflows.unpublish

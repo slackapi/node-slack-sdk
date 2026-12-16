@@ -10,7 +10,7 @@
 import type { WebAPICallResult } from '../../WebClient';
 export type AdminWorkflowsTriggersTypesPermissionsLookupResponse = WebAPICallResult & {
   error?: string;
-  metadata?: Metadata;
+  metadata?: { [key: string]: Metadatum };
   needed?: string;
   ok?: boolean;
   permissions?: { [key: string]: Permission };
@@ -18,11 +18,11 @@ export type AdminWorkflowsTriggersTypesPermissionsLookupResponse = WebAPICallRes
   warning?: string;
 };
 
-export interface Metadata {
-  Ftt00000000?: Ftt00000000;
+export interface Metadatum {
+  available_in_workflow_builder?: boolean;
+  date_released?: number;
+  workflows_using?: number;
 }
-
-export type Ftt00000000 = {};
 
 export interface Permission {
   org_ids?: string[];
