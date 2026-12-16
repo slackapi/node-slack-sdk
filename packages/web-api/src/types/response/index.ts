@@ -19,6 +19,7 @@ export { AdminAppsMcpServersPermissionsListResponse } from './AdminAppsMcpServer
 export { AdminAppsMcpServersPermissionsSetResponse } from './AdminAppsMcpServersPermissionsSetResponse';
 export { AdminAppsPermissionsAddResponse } from './AdminAppsPermissionsAddResponse';
 export { AdminAppsPermissionsListResponse } from './AdminAppsPermissionsListResponse';
+export { AdminAppsPermissionsRemoveResponse } from './AdminAppsPermissionsRemoveResponse';
 export { AdminAppsRequestsCancelResponse } from './AdminAppsRequestsCancelResponse';
 export { AdminAppsRequestsListResponse } from './AdminAppsRequestsListResponse';
 export { AdminAppsRestrictedListResponse } from './AdminAppsRestrictedListResponse';

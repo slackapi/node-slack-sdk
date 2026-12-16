@@ -144,6 +144,28 @@ export interface AdminAppsPermissionsListArguments extends TokenOverridable {
   app_id: string;
 }
 
+interface AdminAppsPermissionsRemoveEntities {
+  /** @description List of user IDs whose named_entities access will be revoked */
+  user_ids?: string[];
+  /** @description List of encoded usergroup IDs */
+  usergroup_ids?: string[];
+  /**
+   * @description List of encoded channel IDs to remove from the channel restriction list. Interpretation depends on the
+   * app's `channel_restriction_mode`, which is configured via the `admin.apps.permissions.set` method.
+   */
+  channel_ids?: string[];
+}
+
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.remove
+export type AdminAppsPermissionsRemoveArguments = TokenOverridable & {
+  /** @description Encoded ID of the app */
+  app_id: string;
+} & (
+    | (AdminAppsPermissionsRemoveEntities & { user_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsRemoveEntities & { usergroup_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsRemoveEntities & { channel_ids: [string, ...string[]] })
+  );
+
 // https://docs.slack.dev/reference/methods/admin.apps.requests.cancel
 export type AdminAppsRequestsCancelArguments = RequestID & TeamOrEnterpriseID & TokenOverridable;
 
