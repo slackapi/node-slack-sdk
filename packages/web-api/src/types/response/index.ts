@@ -27,6 +27,7 @@ export { AdminAppsRestrictedListResponse } from './AdminAppsRestrictedListRespon
 export { AdminAppsRestrictResponse } from './AdminAppsRestrictResponse';
 export { AdminAppsUninstallResponse } from './AdminAppsUninstallResponse';
 export { AdminAuditAnomalyAllowGetItemResponse } from './AdminAuditAnomalyAllowGetItemResponse';
+export { AdminAuditAnomalyAllowUpdateItemResponse } from './AdminAuditAnomalyAllowUpdateItemResponse';
 export { AdminAuthPolicyAssignEntitiesResponse } from './AdminAuthPolicyAssignEntitiesResponse';
 export { AdminAuthPolicyGetEntitiesResponse } from './AdminAuthPolicyGetEntitiesResponse';
 export { AdminAuthPolicyRemoveEntitiesResponse } from './AdminAuthPolicyRemoveEntitiesResponse';

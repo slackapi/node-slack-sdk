@@ -25,7 +25,10 @@ export type {
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
 } from './admin/apps';
-export type { AdminAuditAnomalyAllowGetItemArguments } from './admin/audit';
+export type {
+  AdminAuditAnomalyAllowGetItemArguments,
+  AdminAuditAnomalyAllowUpdateItemArguments,
+} from './admin/audit';
 export type {
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,
