@@ -82,6 +82,17 @@ export interface AdminUsergroupsRemoveTeamsArguments extends TokenOverridable {
   team_ids: string | string[];
 }
 
+// https://docs.slack.dev/reference/methods/admin.usergroups.removeUsers
+export interface AdminUsergroupsRemoveUsersArguments extends TokenOverridable {
+  /** @description ID of the usergroup to remove users from */
+  id: string;
+  /**
+   * @description The encoded user IDs to remove from the usergroup, provided as a JSON array or a comma-separated
+   * string.
+   */
+  users: string | string[];
+}
+
 // https://docs.slack.dev/reference/methods/admin.usergroups.update
 export interface AdminUsergroupsUpdateArguments extends TokenOverridable {
   /** @description ID of the usergroup to update */

@@ -113,6 +113,7 @@ export type {
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
   AdminUsergroupsRemoveTeamsArguments,
+  AdminUsergroupsRemoveUsersArguments,
   AdminUsergroupsUpdateArguments,
 } from './admin/usergroups';
 export type {
