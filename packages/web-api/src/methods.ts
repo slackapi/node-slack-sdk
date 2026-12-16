@@ -111,6 +111,7 @@ import type {
   AdminWorkflowsCollaboratorsRemoveArguments,
   AdminWorkflowsPermissionsLookupArguments,
   AdminWorkflowsSearchArguments,
+  AdminWorkflowsTriggersTypesPermissionsLookupArguments,
   AdminWorkflowsUnpublishArguments,
   AgentsConversationsArchiveArguments,
   AgentsConversationsCreateArguments,
@@ -460,6 +461,7 @@ import type {
   AdminWorkflowsCollaboratorsRemoveResponse,
   AdminWorkflowsPermissionsLookupResponse,
   AdminWorkflowsSearchResponse,
+  AdminWorkflowsTriggersTypesPermissionsLookupResponse,
   AdminWorkflowsUnpublishResponse,
   AgentsConversationsArchiveResponse,
   AgentsConversationsCreateResponse,
@@ -1651,6 +1653,20 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.workflows.search',
       ),
+      triggers: {
+        types: {
+          permissions: {
+            /**
+             * @description List the permissions for using each trigger type.
+             * @see {@link https://docs.slack.dev/reference/methods/admin.workflows.triggers.types.permissions.lookup `admin.workflows.triggers.types.permissions.lookup` API reference}.
+             */
+            lookup: bindApiCall<
+              AdminWorkflowsTriggersTypesPermissionsLookupArguments,
+              AdminWorkflowsTriggersTypesPermissionsLookupResponse
+            >(this, 'admin.workflows.triggers.types.permissions.lookup'),
+          },
+        },
+      },
       /**
        * @description Unpublish workflows within the team or enterprise.
        * @see {@link https://docs.slack.dev/reference/methods/admin.workflows.unpublish `admin.workflows.unpublish` API reference}.

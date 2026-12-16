@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -97,6 +97,25 @@ expectError(
 // -- happy path
 expectAssignable<Parameters<typeof web.admin.workflows.search>>([{}]); // all optional args OK
 expectAssignable<Parameters<typeof web.admin.workflows.search>>([]); // no arg is fine
+
+// admin.workflows.triggers.types.permissions.lookup
+// -- sad path
+expectError(web.admin.workflows.triggers.types.permissions.lookup()); // lacking argument
+expectError(web.admin.workflows.triggers.types.permissions.lookup({})); // empty argument
+expectError(
+  web.admin.workflows.triggers.types.permissions.lookup({
+    trigger_type_ids: [], // must have at least one
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.lookup>>([
+  {
+    trigger_type_ids: ['FTT01', 'FTT02', 'FTT03'],
+  },
+]);
+web.admin.workflows.triggers.types.permissions.lookup({ trigger_type_ids: ['FTT01'] }).then((response) => {
+  expectType<string | undefined>(response.permissions?.FTT01?.permission);
+});
 
 // admin.workflows.unpublish
 // -- sad path
