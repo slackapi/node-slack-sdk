@@ -115,6 +115,7 @@ export type {
   AdminUsergroupsRemoveTeamsArguments,
   AdminUsergroupsRemoveUsersArguments,
   AdminUsergroupsUpdateArguments,
+  AdminUsergroupsUploadUsersArguments,
 } from './admin/usergroups';
 export type {
   AdminUsersAssignArguments,

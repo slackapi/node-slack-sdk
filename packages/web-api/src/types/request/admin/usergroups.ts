@@ -109,3 +109,11 @@ export interface AdminUsergroupsUpdateArguments extends TokenOverridable {
    */
   is_visible?: boolean;
 }
+
+// https://docs.slack.dev/reference/methods/admin.usergroups.uploadUsers
+export interface AdminUsergroupsUploadUsersArguments extends TokenOverridable {
+  /** @description ID of the usergroup to upload users to */
+  id: string;
+  /** @description Csv of users to upload in format member id, email */
+  file?: Buffer;
+}
