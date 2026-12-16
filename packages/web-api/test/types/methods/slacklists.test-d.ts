@@ -55,6 +55,13 @@ expectAssignable<Parameters<typeof web.slackLists.download.get>>([
     job_id: 'Le1234567890',
   },
 ]);
+expectAssignable<Parameters<typeof web.slackLists.download.get>>([
+  {
+    list_id: 'F1234567890',
+    job_id: 'Le1234567890',
+    format: 'json',
+  },
+]);
 
 // slackLists.download.start
 // -- sad path
@@ -65,6 +72,12 @@ expectError(web.slackLists.download.start({})); // missing list_id
 expectAssignable<Parameters<typeof web.slackLists.download.start>>([
   {
     list_id: 'L1234567890',
+  },
+]);
+expectAssignable<Parameters<typeof web.slackLists.download.start>>([
+  {
+    list_id: 'L1234567890',
+    format: 'json',
   },
 ]);
 
