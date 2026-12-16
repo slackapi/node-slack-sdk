@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -226,6 +226,46 @@ expectAssignable<Parameters<typeof web.admin.apps.mcp.servers.permissions.set>>(
     usergroup_ids: ['S00000001', 'S00000002'],
   },
 ]);
+
+// admin.apps.permissions.add
+// -- sad path
+expectError(web.admin.apps.permissions.add()); // lacking argument
+expectError(web.admin.apps.permissions.add({})); // empty argument
+expectError(
+  web.admin.apps.permissions.add({
+    user_ids: ['U00000001'], // missing app_id
+  }),
+);
+expectError(
+  web.admin.apps.permissions.add({
+    app_id: 'A0000000001', // missing user_ids, usergroup_ids or channel_ids
+  }),
+);
+expectError(
+  web.admin.apps.permissions.add({
+    app_id: 'A0000000001',
+    user_ids: [], // empty user_ids
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.apps.permissions.add>>([
+  {
+    app_id: 'A0000000001',
+    user_ids: ['U00000001', 'U00000002', 'U00000003'],
+    usergroup_ids: ['S00000001', 'S00000002'],
+    channel_ids: ['C00000001', 'C00000002'],
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.apps.permissions.add>>([
+  {
+    app_id: 'A0000000001',
+    channel_ids: ['C00000001'],
+  },
+]);
+web.admin.apps.permissions.add({ app_id: 'A0000000001', user_ids: ['U00000001'] }).then((response) => {
+  expectType<string | undefined>(response.permission_type);
+  expectType<string[] | undefined>(response.user_ids);
+});
 
 // admin.apps.requests.cancel
 // -- sad path
