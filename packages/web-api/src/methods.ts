@@ -115,6 +115,7 @@ import type {
   AdminWorkflowsPermissionsLookupArguments,
   AdminWorkflowsSearchArguments,
   AdminWorkflowsTriggersTypesPermissionsLookupArguments,
+  AdminWorkflowsTriggersTypesPermissionsSetArguments,
   AdminWorkflowsUnpublishArguments,
   AgentsConversationsArchiveArguments,
   AgentsConversationsCreateArguments,
@@ -468,6 +469,7 @@ import type {
   AdminWorkflowsPermissionsLookupResponse,
   AdminWorkflowsSearchResponse,
   AdminWorkflowsTriggersTypesPermissionsLookupResponse,
+  AdminWorkflowsTriggersTypesPermissionsSetResponse,
   AdminWorkflowsUnpublishResponse,
   AgentsConversationsArchiveResponse,
   AgentsConversationsCreateResponse,
@@ -1694,6 +1696,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
               AdminWorkflowsTriggersTypesPermissionsLookupArguments,
               AdminWorkflowsTriggersTypesPermissionsLookupResponse
             >(this, 'admin.workflows.triggers.types.permissions.lookup'),
+            /**
+             * @description Set the permissions for using a trigger type
+             * @see {@link https://docs.slack.dev/reference/methods/admin.workflows.triggers.types.permissions.set `admin.workflows.triggers.types.permissions.set` API reference}.
+             */
+            set: bindApiCall<
+              AdminWorkflowsTriggersTypesPermissionsSetArguments,
+              AdminWorkflowsTriggersTypesPermissionsSetResponse
+            >(this, 'admin.workflows.triggers.types.permissions.set'),
           },
         },
       },
