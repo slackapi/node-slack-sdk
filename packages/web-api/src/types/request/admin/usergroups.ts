@@ -71,6 +71,17 @@ export interface AdminUsergroupsListChannelsArguments extends UsergroupID, Optio
 // https://docs.slack.dev/reference/methods/admin.usergroups.removeChannels
 export interface AdminUsergroupsRemoveChannelsArguments extends ChannelIDs, UsergroupID, TokenOverridable {}
 
+// https://docs.slack.dev/reference/methods/admin.usergroups.removeTeams
+export interface AdminUsergroupsRemoveTeamsArguments extends TokenOverridable {
+  /** @description An encoded usergroup (IDP Group) ID. */
+  usergroup_id: string;
+  /**
+   * @description A comma separated list of encoded team (workspace) IDs. Each workspace MUST belong to the organization
+   * associated with the token.
+   */
+  team_ids: string | string[];
+}
+
 // https://docs.slack.dev/reference/methods/admin.usergroups.update
 export interface AdminUsergroupsUpdateArguments extends TokenOverridable {
   /** @description ID of the usergroup to update */

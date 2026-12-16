@@ -104,6 +104,7 @@ import type {
   AdminUsergroupsFetchArguments,
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
+  AdminUsergroupsRemoveTeamsArguments,
   AdminUsergroupsUpdateArguments,
   AdminUsersAssignArguments,
   AdminUsersGetExpirationArguments,
@@ -468,6 +469,7 @@ import type {
   AdminUsergroupsFetchResponse,
   AdminUsergroupsListChannelsResponse,
   AdminUsergroupsRemoveChannelsResponse,
+  AdminUsergroupsRemoveTeamsResponse,
   AdminUsergroupsUpdateResponse,
   AdminUsersAssignResponse,
   AdminUsersGetExpirationResponse,
@@ -1638,6 +1640,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       removeChannels: bindApiCall<AdminUsergroupsRemoveChannelsArguments, AdminUsergroupsRemoveChannelsResponse>(
         this,
         'admin.usergroups.removeChannels',
+      ),
+      /**
+       * @description Remove one or more default workspaces from an organization-wide IDP Group or Admin Group.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.removeTeams `admin.usergroups.removeTeams` API reference}.
+       */
+      removeTeams: bindApiCall<AdminUsergroupsRemoveTeamsArguments, AdminUsergroupsRemoveTeamsResponse>(
+        this,
+        'admin.usergroups.removeTeams',
       ),
       /**
        * @description Update one or more properties of an existing organizational usergroup.
