@@ -157,6 +157,12 @@ expectAssignable<Parameters<typeof web.admin.apps.config.lookup>>([
     app_ids: ['A1234'],
   },
 ]);
+expectAssignable<Parameters<typeof web.admin.apps.config.lookup>>([
+  {
+    app_ids: ['A1234'],
+    rich_link_preview_types: ['limited_details', 'no_preview'],
+  },
+]);
 
 // admin.apps.config.set
 // -- sad path
@@ -166,6 +172,12 @@ expectError(web.admin.apps.config.set({})); // empty argument
 expectAssignable<Parameters<typeof web.admin.apps.config.set>>([
   {
     app_id: 'A1234',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.apps.config.set>>([
+  {
+    app_id: 'A1234',
+    rich_link_preview_type: 'all_details',
   },
 ]);
 
