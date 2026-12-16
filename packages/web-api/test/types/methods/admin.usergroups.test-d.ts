@@ -198,6 +198,34 @@ expectAssignable<Parameters<typeof web.admin.usergroups.removeTeams>>([
   },
 ]);
 
+// admin.usergroups.removeUsers
+// -- sad path
+expectError(web.admin.usergroups.removeUsers()); // lacking argument
+expectError(web.admin.usergroups.removeUsers({})); // empty argument
+expectError(
+  web.admin.usergroups.removeUsers({
+    users: 'U060R4BJ4', // missing id
+  }),
+);
+expectError(
+  web.admin.usergroups.removeUsers({
+    id: 'S0604QSJC', // missing users
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.usergroups.removeUsers>>([
+  {
+    id: 'S0604QSJC',
+    users: 'U060R4BJ4,U060RNRCZ', // can accept a string
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.usergroups.removeUsers>>([
+  {
+    id: 'S0604QSJC',
+    users: ['U060R4BJ4', 'U060RNRCZ'], // can accept an array
+  },
+]);
+
 // admin.usergroups.update
 // -- sad path
 expectError(web.admin.usergroups.update()); // lacking argument

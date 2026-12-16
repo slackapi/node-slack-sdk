@@ -105,6 +105,7 @@ import type {
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
   AdminUsergroupsRemoveTeamsArguments,
+  AdminUsergroupsRemoveUsersArguments,
   AdminUsergroupsUpdateArguments,
   AdminUsersAssignArguments,
   AdminUsersGetExpirationArguments,
@@ -470,6 +471,7 @@ import type {
   AdminUsergroupsListChannelsResponse,
   AdminUsergroupsRemoveChannelsResponse,
   AdminUsergroupsRemoveTeamsResponse,
+  AdminUsergroupsRemoveUsersResponse,
   AdminUsergroupsUpdateResponse,
   AdminUsersAssignResponse,
   AdminUsersGetExpirationResponse,
@@ -1648,6 +1650,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       removeTeams: bindApiCall<AdminUsergroupsRemoveTeamsArguments, AdminUsergroupsRemoveTeamsResponse>(
         this,
         'admin.usergroups.removeTeams',
+      ),
+      /**
+       * @description Remove members from an existing organizational usergroup. This method is only available to
+       * Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.removeUsers `admin.usergroups.removeUsers` API reference}.
+       */
+      removeUsers: bindApiCall<AdminUsergroupsRemoveUsersArguments, AdminUsergroupsRemoveUsersResponse>(
+        this,
+        'admin.usergroups.removeUsers',
       ),
       /**
        * @description Update one or more properties of an existing organizational usergroup.

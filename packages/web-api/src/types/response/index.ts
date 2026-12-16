@@ -109,6 +109,7 @@ export { AdminUsergroupsFetchResponse } from './AdminUsergroupsFetchResponse';
 export { AdminUsergroupsListChannelsResponse } from './AdminUsergroupsListChannelsResponse';
 export { AdminUsergroupsRemoveChannelsResponse } from './AdminUsergroupsRemoveChannelsResponse';
 export { AdminUsergroupsRemoveTeamsResponse } from './AdminUsergroupsRemoveTeamsResponse';
+export { AdminUsergroupsRemoveUsersResponse } from './AdminUsergroupsRemoveUsersResponse';
 export { AdminUsergroupsUpdateResponse } from './AdminUsergroupsUpdateResponse';
 export { AdminUsersAssignResponse } from './AdminUsersAssignResponse';
 export { AdminUsersGetExpirationResponse } from './AdminUsersGetExpirationResponse';
