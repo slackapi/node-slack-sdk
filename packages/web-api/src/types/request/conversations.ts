@@ -20,7 +20,7 @@ export interface Emails {
   user_ids?: never;
 }
 interface IncludeAllMetadata {
-  /** @description Return all metadata associated with this message. Defaults to `false`. */
+  /** @description Return all metadata associated with this message. */
   include_all_metadata?: boolean;
 }
 export interface InviteID {
@@ -143,7 +143,7 @@ export type ConversationsListArguments = OptionalArgument<
       exclude_archived?: boolean;
       /**
        * @description Mix and match channel types by providing a comma-separated list of any combination of
-       * `public_channel`, `private_channel`, `mpim`, `im`. Defaults to `public_channel`.
+       * `public_channel`, `private_channel`, `mpim`, `im`
        */
       types?: string;
     }
