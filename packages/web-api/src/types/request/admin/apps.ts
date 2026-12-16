@@ -52,7 +52,19 @@ export type AdminAppsActivitiesListArguments = OptionalArgument<
 >;
 
 // https://docs.slack.dev/reference/methods/admin.apps.approve
-export type AdminAppsApproveArguments = AppOrRequestID & TeamOrEnterpriseID & TokenOverridable;
+export type AdminAppsApproveArguments = AppOrRequestID &
+  TeamOrEnterpriseID &
+  TokenOverridable & {
+    /**
+     * @description Auto-create an Admin-Approved App automation rule that pre-approves future child app installs
+     * from this manager app.
+     */
+    allow_child_auto_install?: boolean;
+    /** @description Bot scopes to approve for the app */
+    bot_scopes?: string;
+    /** @description User scopes to approve for the app */
+    user_scopes?: string;
+  };
 
 // https://docs.slack.dev/reference/methods/admin.apps.approved.list
 export type AdminAppsApprovedListArguments = Partial<TeamOrEnterpriseID> &
@@ -67,6 +79,8 @@ export type AdminAppsClearResolutionArguments = AppID & TeamOrEnterpriseID & Tok
 export interface AdminAppsConfigLookupArguments extends TokenOverridable {
   /** @description An array of app IDs to get app configs for. */
   app_ids: string[];
+  /** @description return apps with the corresponding rich link preview layouts */
+  rich_link_preview_types?: ('all_details' | 'limited_details' | 'no_preview' | 'default_to_global_setting')[];
 }
 
 // https://docs.slack.dev/reference/methods/admin.apps.config.set
@@ -78,6 +92,8 @@ export interface AdminAppsConfigSetArguments extends AppID, TokenOverridable {
     /** @description Sets emails for connector authorization. */
     emails?: string[];
   };
+  /** @description Indicates the app-level override for rich link preview. Unsupported for free teams. */
+  rich_link_preview_type?: 'all_details' | 'limited_details' | 'no_preview' | 'default_to_global_setting';
   /** @description The workflow auth permission. */
   workflow_auth_strategy?: 'builder_choice' | 'end_user_only';
 }
@@ -98,6 +114,34 @@ export interface AdminAppsMcpServersPermissionsSetArguments extends AppID, Token
   user_ids?: string[];
   /** @description List of encoded usergroup IDs. */
   usergroup_ids?: string[];
+}
+
+interface AdminAppsPermissionsAddEntities {
+  /** @description List of user IDs to allow for named_entities visibility */
+  user_ids?: string[];
+  /** @description List of encoded usergroup IDs */
+  usergroup_ids?: string[];
+  /**
+   * @description List of encoded channel IDs to add to the channel restriction list. Interpretation depends on the
+   * app's `channel_restriction_mode`, which is configured via the `admin.apps.permissions.set` method.
+   */
+  channel_ids?: string[];
+}
+
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.add
+export type AdminAppsPermissionsAddArguments = TokenOverridable & {
+  /** @description Encoded ID of the app */
+  app_id: string;
+} & (
+    | (AdminAppsPermissionsAddEntities & { user_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsAddEntities & { usergroup_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsAddEntities & { channel_ids: [string, ...string[]] })
+  );
+
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.list
+export interface AdminAppsPermissionsListArguments extends TokenOverridable {
+  /** @description Encoded ID of the app */
+  app_id: string;
 }
 
 // https://docs.slack.dev/reference/methods/admin.apps.requests.cancel

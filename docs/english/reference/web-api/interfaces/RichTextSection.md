@@ -2,7 +2,7 @@
 
 # Interface: RichTextSection
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1133
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1368
 
 ## Description
 
@@ -16,7 +16,7 @@ A section block within a rich text field.
 elements: RichTextElement[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1138
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1373
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: packages/types/dist/block-kit/block-elements.d.ts:1138
 type: "rich_text_section";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1137
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1372
 
 #### Description
 

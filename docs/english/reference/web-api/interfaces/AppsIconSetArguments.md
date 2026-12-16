@@ -2,7 +2,7 @@
 
 # Interface: AppsIconSetArguments
 
-Defined in: [packages/web-api/src/types/request/apps.ts:36](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L36)
+Defined in: [packages/web-api/src/types/request/apps.ts:66](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L66)
 
 ## Extends
 
@@ -35,7 +35,7 @@ The ID of the app.
 file?: Buffer<ArrayBufferLike>;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:38](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L38)
+Defined in: [packages/web-api/src/types/request/apps.ts:68](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L68)
 
 #### Description
 
@@ -67,7 +67,7 @@ Overridable authentication token bearing required scopes.
 url?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/apps.ts:40](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L40)
+Defined in: [packages/web-api/src/types/request/apps.ts:70](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/apps.ts#L70)
 
 #### Description
 
