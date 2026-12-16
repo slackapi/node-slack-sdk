@@ -10,10 +10,20 @@ export interface UsergroupsIncludeCount {
 export interface UsergroupsCreateArguments extends TokenOverridable, OptionalTeamAssignable, UsergroupsIncludeCount {
   /** @description A name for the User Group. Must be unique among User Groups. */
   name: string;
+  /**
+   * @description A comma separated string of encoded channel IDs for which the User Group can custom add usergroup
+   * members too.
+   */
+  additional_channels?: string;
   /** @description A comma separated string of encoded channel IDs for which the User Group uses as a default. */
   channels?: string;
   /** @description A short description of the User Group. */
   description?: string;
+  /**
+   * @description Configure this user group to show as a sidebar section for all group members. Note: Only relevant if
+   * group has 1 or more default channels added.
+   */
+  enable_section?: boolean;
   /** @description A mention handle. Must be unique among channels, users and User Groups. */
   handle?: string;
 }
@@ -66,4 +76,11 @@ export interface UsergroupsUsersUpdateArguments
    * the User Group.
    */
   users: string;
+  /**
+   * @description A comma separated string of encoded channel IDs for which the User Group can custom add usergroup
+   * members too.
+   */
+  additional_channels?: string;
+  /** @description Boolean to identify if the API is getting called when a shared section is getting shared */
+  is_shared?: boolean;
 }
