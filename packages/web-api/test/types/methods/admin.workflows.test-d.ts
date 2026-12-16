@@ -220,6 +220,12 @@ expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permission
 expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
   {
     id: 'FTT01',
+    visibility: 'no_one',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
+  {
+    id: 'FTT01',
     visibility: 'named_entities',
     user_ids: ['U00000001', 'U00000002'],
     team_ids: ['T00000001'],
