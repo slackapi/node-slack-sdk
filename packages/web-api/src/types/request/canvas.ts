@@ -108,6 +108,6 @@ export interface ConversationsCanvasesCreateArguments extends ChannelID, TokenOv
    * 1 MiB (1,048,576 characters).
    */
   document_content?: DocumentContent;
-  /** @description Title of the newly created canvas. */
+  /** @description Title of the newly created canvas */
   title?: string;
 }
