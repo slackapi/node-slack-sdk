@@ -139,6 +139,22 @@ export interface AdminAnalyticsMessagesActivityArguments extends TokenOverridabl
   limit?: number;
 }
 
+// https://docs.slack.dev/reference/methods/admin.analytics.messages.metadata
+export interface AdminAnalyticsMessagesMetadataArguments extends TokenOverridable {
+  /** @description Channel ID for channel containing the messages to query. */
+  channel: string;
+  /** @description Oldest timestamp to include in the results */
+  oldest_ts?: string;
+  /** @description Most recent timestamp to include in the results. If not passed, defaults to current time. */
+  latest_ts?: string;
+  /**
+   * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+   * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+   * See {@link https://docs.slack.dev/apis/web-api/pagination pagination} for more detail.
+   */
+  cursor?: string;
+}
+
 // https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills
 export type AdminAnalyticsSlackbotSkillsArguments = OptionalArgument<
   TokenOverridable & {
