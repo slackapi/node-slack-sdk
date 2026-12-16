@@ -6,6 +6,8 @@ export {
   AdminAnalyticsPublicChannelDetails,
   AdminAnalyticsPublicChannelMetadataDetails,
 } from './AdminAnalyticsGetFileResponse';
+export { AdminAnalyticsMessagesActivityResponse } from './AdminAnalyticsMessagesActivityResponse';
+export { AdminAnalyticsMessagesMetadataResponse } from './AdminAnalyticsMessagesMetadataResponse';
 export { AdminAnalyticsSlackbotSkillsResponse } from './AdminAnalyticsSlackbotSkillsResponse';
 export { AdminAnalyticsSlackbotToolsResponse } from './AdminAnalyticsSlackbotToolsResponse';
 export { AdminAppsActivitiesListResponse } from './AdminAppsActivitiesListResponse';
@@ -26,6 +28,8 @@ export { AdminAppsRequestsListResponse } from './AdminAppsRequestsListResponse';
 export { AdminAppsRestrictedListResponse } from './AdminAppsRestrictedListResponse';
 export { AdminAppsRestrictResponse } from './AdminAppsRestrictResponse';
 export { AdminAppsUninstallResponse } from './AdminAppsUninstallResponse';
+export { AdminAuditAnomalyAllowGetItemResponse } from './AdminAuditAnomalyAllowGetItemResponse';
+export { AdminAuditAnomalyAllowUpdateItemResponse } from './AdminAuditAnomalyAllowUpdateItemResponse';
 export { AdminAuthPolicyAssignEntitiesResponse } from './AdminAuthPolicyAssignEntitiesResponse';
 export { AdminAuthPolicyGetEntitiesResponse } from './AdminAuthPolicyGetEntitiesResponse';
 export { AdminAuthPolicyRemoveEntitiesResponse } from './AdminAuthPolicyRemoveEntitiesResponse';

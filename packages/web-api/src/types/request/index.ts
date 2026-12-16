@@ -2,6 +2,8 @@ export type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsMessagesActivityArguments,
+  AdminAnalyticsMessagesMetadataArguments,
   AdminAnalyticsSlackbotSkillsArguments,
   AdminAnalyticsSlackbotToolsArguments,
 } from './admin/analytics';
@@ -25,6 +27,10 @@ export type {
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
 } from './admin/apps';
+export type {
+  AdminAuditAnomalyAllowGetItemArguments,
+  AdminAuditAnomalyAllowUpdateItemArguments,
+} from './admin/audit';
 export type {
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,

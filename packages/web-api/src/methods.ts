@@ -5,6 +5,8 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsMessagesActivityArguments,
+  AdminAnalyticsMessagesMetadataArguments,
   AdminAnalyticsSlackbotSkillsArguments,
   AdminAnalyticsSlackbotToolsArguments,
   AdminAppsActivitiesListArguments,
@@ -25,6 +27,8 @@ import type {
   AdminAppsRestrictArguments,
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
+  AdminAuditAnomalyAllowGetItemArguments,
+  AdminAuditAnomalyAllowUpdateItemArguments,
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,
   AdminAuthPolicyRemoveEntitiesArguments,
@@ -363,6 +367,8 @@ import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsMessagesActivityResponse,
+  AdminAnalyticsMessagesMetadataResponse,
   AdminAnalyticsSlackbotSkillsResponse,
   AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
@@ -383,6 +389,8 @@ import type {
   AdminAppsRestrictedListResponse,
   AdminAppsRestrictResponse,
   AdminAppsUninstallResponse,
+  AdminAuditAnomalyAllowGetItemResponse,
+  AdminAuditAnomalyAllowUpdateItemResponse,
   AdminAuthPolicyAssignEntitiesResponse,
   AdminAuthPolicyGetEntitiesResponse,
   AdminAuthPolicyRemoveEntitiesResponse,
@@ -807,6 +815,25 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      messages: {
+        /**
+         * @description Retrieves activity metrics for messages from a given channel, created between oldest_ts and
+         * latest_ts
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.messages.activity `admin.analytics.messages.activity` API reference}.
+         */
+        activity: bindApiCall<AdminAnalyticsMessagesActivityArguments, AdminAnalyticsMessagesActivityResponse>(
+          this,
+          'admin.analytics.messages.activity',
+        ),
+        /**
+         * @description Retrieves metadata for a list of messages from a given channel.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.messages.metadata `admin.analytics.messages.metadata` API reference}.
+         */
+        metadata: bindApiCall<AdminAnalyticsMessagesMetadataArguments, AdminAnalyticsMessagesMetadataResponse>(
+          this,
+          'admin.analytics.messages.metadata',
+        ),
+      },
       slackbot: {
         /**
          * @description Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned
@@ -981,6 +1008,28 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/admin.apps.uninstall `admin.apps.uninstall` API reference}.
        */
       uninstall: bindApiCall<AdminAppsUninstallArguments, AdminAppsUninstallResponse>(this, 'admin.apps.uninstall'),
+    },
+    audit: {
+      anomaly: {
+        allow: {
+          /**
+           * @description API to allow Enterprise org admins to read the allow list of IP blocks and ASNs from the enterprise configuration.
+           * @see {@link https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.getItem `admin.audit.anomaly.allow.getItem` API reference}.
+           */
+          getItem: bindApiCallWithOptionalArgument<
+            AdminAuditAnomalyAllowGetItemArguments,
+            AdminAuditAnomalyAllowGetItemResponse
+          >(this, 'admin.audit.anomaly.allow.getItem'),
+          /**
+           * @description API to allow Enterprise org admins to write/overwrite the allow list of IP blocks and ASNs from the enterprise configuration.
+           * @see {@link https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.updateItem `admin.audit.anomaly.allow.updateItem` API reference}.
+           */
+          updateItem: bindApiCallWithOptionalArgument<
+            AdminAuditAnomalyAllowUpdateItemArguments,
+            AdminAuditAnomalyAllowUpdateItemResponse
+          >(this, 'admin.audit.anomaly.allow.updateItem'),
+        },
+      },
     },
     auth: {
       policy: {
