@@ -13,20 +13,33 @@ on:
 
 concurrency: ${{ github.workflow }}
 
+env:
+  BRANCH: response-types
+
 jobs:
   generate:
     name: Generate
     if: github.repository == 'slackapi/node-slack-sdk'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment: changeset
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+      open: ${{ steps.open.outputs.number }}
+      sha: ${{ steps.samples.outputs.commit }}
     permissions:
       contents: read
+      pull-requests: read
     steps:
       - name: Checkout repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Find the open pull request
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" >> "$GITHUB_OUTPUT"
 
       - name: Checkout java-slack-sdk samples
         id: samples
@@ -58,17 +71,73 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          if [ -z "$(git status --porcelain packages/web-api/src/types/response)" ]; then
+          git add packages/web-api/src/types/response
+          if git diff --cached --quiet; then
             echo "The response types match the java-slack-sdk samples"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git status --short packages/web-api/src/types/response
+            git diff --cached --stat
+            git diff --cached --binary > "${RUNNER_TEMP}/response-types.patch"
             echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the patch
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: response-types
+          path: ${{ runner.temp }}/response-types.patch
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish
+    if: needs.generate.outputs.changed == 'true' || needs.generate.outputs.open != ''
+    runs-on: ubuntu-latest
+    needs: generate
+    timeout-minutes: 10
+    environment: changeset
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the patch
+        if: needs.generate.outputs.changed == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: response-types
+          path: ${{ runner.temp }}
+
+      - name: Plan the pull request
+        id: plan
+        env:
+          CHANGED: ${{ needs.generate.outputs.changed }}
+          OPEN: ${{ needs.generate.outputs.open }}
+        run: |
+          if [ "$CHANGED" != "true" ]; then
+            echo "The response types match main, so #${OPEN} closes"
+            echo "action=close" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git apply --index --include='packages/web-api/src/types/response/*' "${RUNNER_TEMP}/response-types.patch"
+          if git diff --cached --quiet; then
+            echo "::error::The patch changes no response types"
+            exit 1
+          fi
+          if [ -n "$OPEN" ] && git fetch --no-tags --depth=1 origin "$BRANCH" && git diff --cached --quiet FETCH_HEAD -- packages/web-api/src/types/response; then
+            echo "#${OPEN} already has these response types"
+            echo "action=skip" >> "$GITHUB_OUTPUT"
+          else
+            echo "action=push" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Gather credentials
         id: credentials
-        if: steps.changes.outputs.changed == 'true'
+        if: steps.plan.outputs.action != 'skip'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.GH_APP_CLIENT_ID }}
@@ -78,13 +147,23 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
+      - name: Close the outdated pull request
+        if: steps.plan.outputs.action == 'close'
+        env:
+          GH_TOKEN: ${{ steps.credentials.outputs.token }}
+          OPEN: ${{ needs.generate.outputs.open }}
+          SAMPLES_SHA: ${{ needs.generate.outputs.sha }}
+        run: |
+          gh pr close "$OPEN" --delete-branch \
+            --comment "The response types on \`main\` match the \`json-logs\` samples of slackapi/java-slack-sdk@${SAMPLES_SHA}, so this pull request has nothing left to change."
+
       - name: Open or update pull request
-        if: steps.changes.outputs.changed == 'true'
+        if: steps.plan.outputs.action == 'push'
         env:
           APP_TOKEN: ${{ steps.credentials.outputs.token }}
-          BRANCH: response-types
           GH_TOKEN: ${{ steps.credentials.outputs.token }}
-          SAMPLES_SHA: ${{ steps.samples.outputs.commit }}
+          OPEN: ${{ needs.generate.outputs.open }}
+          SAMPLES_SHA: ${{ needs.generate.outputs.sha }}
         run: |
           date=$(date -u +%Y-%m-%d)
           title="feat(web-api): add webapi response changes as of ${date}"
@@ -101,16 +180,20 @@ jobs:
           This pull request regenerates the \`@slack/web-api\` response types from the \`json-logs\` samples of slackapi/java-slack-sdk@${SAMPLES_SHA}.
 
           The [response types workflow](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) opens it when those samples change on \`main\` of java-slack-sdk, and updates it with each later change while it's open.
+
+          ### Reviewing
+
+          - Each run rebuilds the \`${BRANCH}\` branch from \`main\`, so a commit pushed to it is lost on the next run. A type that looks wrong is fixed in the java-slack-sdk samples or in \`scripts/code_generator.rb\`.
+          - A property removed from a type breaks code that reads it. If one is, hold this pull request and restore the field in the java-slack-sdk sample, unless the API dropped it, which waits for a major version.
           EOF
           git config user.name "slackapi[bot]"
           git config user.email "186980925+slackapi[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add .changeset packages/web-api/src/types/response
+          git add .changeset
           git commit -m "$title"
           git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push --force origin "$BRANCH"
-          existing=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
-          if [ -z "$existing" ]; then
+          if [ -z "$OPEN" ]; then
             gh pr create --head "$BRANCH" --base main \
               --title "$title" \
               --body-file "${RUNNER_TEMP}/body.md" \
@@ -119,5 +202,5 @@ jobs:
               --label "pkg:web-api" \
               --label "semver:minor"
           else
-            gh pr edit "$existing" --title "$title" --body-file "${RUNNER_TEMP}/body.md"
+            gh pr edit "$OPEN" --title "$title" --body-file "${RUNNER_TEMP}/body.md"
           fi
