@@ -21,6 +21,7 @@ import type {
   AdminAppsRestrictArguments,
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
+  AdminAuditAnomalyAllowGetItemArguments,
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,
   AdminAuthPolicyRemoveEntitiesArguments,
@@ -370,6 +371,7 @@ import type {
   AdminAppsRestrictedListResponse,
   AdminAppsRestrictResponse,
   AdminAppsUninstallResponse,
+  AdminAuditAnomalyAllowGetItemResponse,
   AdminAuthPolicyAssignEntitiesResponse,
   AdminAuthPolicyGetEntitiesResponse,
   AdminAuthPolicyRemoveEntitiesResponse,
@@ -927,6 +929,20 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/admin.apps.uninstall `admin.apps.uninstall` API reference}.
        */
       uninstall: bindApiCall<AdminAppsUninstallArguments, AdminAppsUninstallResponse>(this, 'admin.apps.uninstall'),
+    },
+    audit: {
+      anomaly: {
+        allow: {
+          /**
+           * @description API to allow Enterprise org admins to read the allow list of IP blocks and ASNs from the enterprise configuration.
+           * @see {@link https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.getItem `admin.audit.anomaly.allow.getItem` API reference}.
+           */
+          getItem: bindApiCallWithOptionalArgument<
+            AdminAuditAnomalyAllowGetItemArguments,
+            AdminAuditAnomalyAllowGetItemResponse
+          >(this, 'admin.audit.anomaly.allow.getItem'),
+        },
+      },
     },
     auth: {
       policy: {
