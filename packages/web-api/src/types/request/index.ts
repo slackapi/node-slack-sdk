@@ -17,12 +17,20 @@ export type {
   AdminAppsMcpServersListArguments,
   AdminAppsMcpServersPermissionsListArguments,
   AdminAppsMcpServersPermissionsSetArguments,
+  AdminAppsPermissionsAddArguments,
+  AdminAppsPermissionsListArguments,
+  AdminAppsPermissionsRemoveArguments,
+  AdminAppsPermissionsSetArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
 } from './admin/apps';
+export type {
+  AdminAuditAnomalyAllowGetItemArguments,
+  AdminAuditAnomalyAllowUpdateItemArguments,
+} from './admin/audit';
 export type {
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,
@@ -39,6 +47,8 @@ export type {
   AdminConversationsBulkArchiveArguments,
   AdminConversationsBulkDeleteArguments,
   AdminConversationsBulkMoveArguments,
+  AdminConversationsBulkSetExcludeFromSlackAiArguments,
+  AdminConversationsBulkSetPropertiesArguments,
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,
@@ -50,6 +60,7 @@ export type {
   AdminConversationsGetCustomRetentionArguments,
   AdminConversationsGetTeamsArguments,
   AdminConversationsInviteArguments,
+  AdminConversationsKickArguments,
   AdminConversationsLinkObjectsArguments,
   AdminConversationsLookupArguments,
   AdminConversationsRemoveCustomRetentionArguments,
@@ -109,6 +120,7 @@ export type {
 export type {
   AdminUsergroupsAddChannelsArguments,
   AdminUsergroupsAddTeamsArguments,
+  AdminUsergroupsCreateArguments,
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
 } from './admin/usergroups';

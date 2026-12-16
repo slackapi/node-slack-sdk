@@ -31,6 +31,21 @@ export interface AdminUsergroupsAddTeamsArguments extends UsergroupID, TokenOver
   auto_provision?: boolean;
 }
 
+// https://docs.slack.dev/reference/methods/admin.usergroups.create
+export interface AdminUsergroupsCreateArguments extends TokenOverridable {
+  /** @description Unique name for the usergroup */
+  name: string;
+  /** @description Optional handle used to mention the usergroup in channel, must be unique */
+  handle?: string;
+  /** @description Optional purpose that describes what the usergroup is about */
+  purpose?: string;
+  /**
+   * @description Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace
+   * usergroups are always visible, so `false` is rejected with `restricted_action`.
+   */
+  is_visible?: boolean;
+}
+
 // https://docs.slack.dev/reference/methods/admin.usergroups.listChannels
 export interface AdminUsergroupsListChannelsArguments extends UsergroupID, OptionalTeamAssignable, TokenOverridable {
   /** @description Flag to include or exclude the count of members per channel. */

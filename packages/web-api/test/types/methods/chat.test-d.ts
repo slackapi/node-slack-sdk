@@ -308,6 +308,25 @@ expectAssignable<Parameters<typeof web.chat.postEphemeral>>([
     markdown_text: '**bold**',
   },
 ]);
+expectAssignable<Parameters<typeof web.chat.postEphemeral>>([
+  {
+    channel: 'C1234',
+    user: 'U1234',
+    text: 'hello',
+    metadata: {
+      entities: [
+        {
+          entity_type: 'slack#/entities/file',
+          entity_payload: {
+            attributes: { title: { text: 'My File' } },
+          },
+          external_ref: { id: '' },
+          url: '',
+        },
+      ],
+    },
+  },
+]);
 
 // chat.postMessage
 // -- sad path
