@@ -16,6 +16,7 @@ import type {
   AdminAppsMcpServersListArguments,
   AdminAppsMcpServersPermissionsListArguments,
   AdminAppsMcpServersPermissionsSetArguments,
+  AdminAppsPermissionsAddArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,
@@ -368,6 +369,7 @@ import type {
   AdminAppsMcpServersListResponse,
   AdminAppsMcpServersPermissionsListResponse,
   AdminAppsMcpServersPermissionsSetResponse,
+  AdminAppsPermissionsAddResponse,
   AdminAppsRequestsCancelResponse,
   AdminAppsRequestsListResponse,
   AdminAppsRestrictedListResponse,
@@ -894,6 +896,17 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
             ),
           },
         },
+      },
+      permissions: {
+        /**
+         * @description Grant permission for entities to access an app that has its permission type set to
+         * named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.add `admin.apps.permissions.add` API reference}.
+         */
+        add: bindApiCall<AdminAppsPermissionsAddArguments, AdminAppsPermissionsAddResponse>(
+          this,
+          'admin.apps.permissions.add',
+        ),
       },
       requests: {
         /**

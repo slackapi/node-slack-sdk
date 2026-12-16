@@ -116,6 +116,28 @@ export interface AdminAppsMcpServersPermissionsSetArguments extends AppID, Token
   usergroup_ids?: string[];
 }
 
+interface AdminAppsPermissionsAddEntities {
+  /** @description List of user IDs to allow for named_entities visibility */
+  user_ids?: string[];
+  /** @description List of encoded usergroup IDs */
+  usergroup_ids?: string[];
+  /**
+   * @description List of encoded channel IDs to add to the channel restriction list. Interpretation depends on the
+   * app's `channel_restriction_mode`, which is configured via the `admin.apps.permissions.set` method.
+   */
+  channel_ids?: string[];
+}
+
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.add
+export type AdminAppsPermissionsAddArguments = TokenOverridable & {
+  /** @description Encoded ID of the app */
+  app_id: string;
+} & (
+    | (AdminAppsPermissionsAddEntities & { user_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsAddEntities & { usergroup_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsAddEntities & { channel_ids: [string, ...string[]] })
+  );
+
 // https://docs.slack.dev/reference/methods/admin.apps.requests.cancel
 export type AdminAppsRequestsCancelArguments = RequestID & TeamOrEnterpriseID & TokenOverridable;
 
