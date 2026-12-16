@@ -138,3 +138,31 @@ expectAssignable<Parameters<typeof web.admin.usergroups.removeChannels>>([
     usergroup_id: 'S1234',
   },
 ]);
+
+// admin.usergroups.update
+// -- sad path
+expectError(web.admin.usergroups.update()); // lacking argument
+expectError(web.admin.usergroups.update({})); // empty argument
+expectError(
+  web.admin.usergroups.update({
+    name: 'Marketing Team', // missing id
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.usergroups.update>>([
+  {
+    id: 'S0604QSJC',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.usergroups.update>>([
+  {
+    id: 'S0604QSJC',
+    name: 'Marketing Team',
+    handle: 'marketing-team',
+    description: 'Marketing gurus, PR experts and product advocates.',
+    is_visible: true,
+  },
+]);
+web.admin.usergroups.update({ id: 'S0604QSJC', name: 'Marketing Team' }).then((response) => {
+  expectType<string | undefined>(response.subteam?.name);
+});

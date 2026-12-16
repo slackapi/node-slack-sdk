@@ -96,6 +96,7 @@ export { AdminUsergroupsCreateResponse } from './AdminUsergroupsCreateResponse';
 export { AdminUsergroupsFetchResponse } from './AdminUsergroupsFetchResponse';
 export { AdminUsergroupsListChannelsResponse } from './AdminUsergroupsListChannelsResponse';
 export { AdminUsergroupsRemoveChannelsResponse } from './AdminUsergroupsRemoveChannelsResponse';
+export { AdminUsergroupsUpdateResponse } from './AdminUsergroupsUpdateResponse';
 export { AdminUsersAssignResponse } from './AdminUsersAssignResponse';
 export { AdminUsersGetExpirationResponse } from './AdminUsersGetExpirationResponse';
 export { AdminUsersInviteResponse } from './AdminUsersInviteResponse';

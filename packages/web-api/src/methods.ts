@@ -92,6 +92,7 @@ import type {
   AdminUsergroupsFetchArguments,
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
+  AdminUsergroupsUpdateArguments,
   AdminUsersAssignArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,
@@ -443,6 +444,7 @@ import type {
   AdminUsergroupsFetchResponse,
   AdminUsergroupsListChannelsResponse,
   AdminUsergroupsRemoveChannelsResponse,
+  AdminUsergroupsUpdateResponse,
   AdminUsersAssignResponse,
   AdminUsersGetExpirationResponse,
   AdminUsersInviteResponse,
@@ -1502,6 +1504,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       removeChannels: bindApiCall<AdminUsergroupsRemoveChannelsArguments, AdminUsergroupsRemoveChannelsResponse>(
         this,
         'admin.usergroups.removeChannels',
+      ),
+      /**
+       * @description Update one or more properties of an existing organizational usergroup.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.update `admin.usergroups.update` API reference}.
+       */
+      update: bindApiCall<AdminUsergroupsUpdateArguments, AdminUsergroupsUpdateResponse>(
+        this,
+        'admin.usergroups.update',
       ),
     },
     users: {
