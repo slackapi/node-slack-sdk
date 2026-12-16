@@ -1,0 +1,123 @@
+name: Response types
+
+on:
+  repository_dispatch:
+    types:
+      - json-logs
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "The java-slack-sdk branch, tag or commit to generate from"
+        default: main
+        required: true
+
+concurrency: ${{ github.workflow }}
+
+jobs:
+  generate:
+    name: Generate
+    if: github.repository == 'slackapi/node-slack-sdk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: changeset
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checkout java-slack-sdk samples
+        id: samples
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: slackapi/java-slack-sdk
+          ref: ${{ github.event.client_payload.sha || inputs.ref }}
+          path: tmp/java-slack-sdk
+          sparse-checkout: json-logs/samples/api
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          npm ci --ignore-scripts --verbose
+          npm ci --ignore-scripts --verbose --prefix scripts
+
+      - name: Generate response types
+        working-directory: scripts
+        run: ruby ./code_generator.rb
+
+      - name: Format response types
+        run: npm run lint:fix
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain packages/web-api/src/types/response)" ]; then
+            echo "The response types match the java-slack-sdk samples"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git status --short packages/web-api/src/types/response
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Gather credentials
+        id: credentials
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update pull request
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          APP_TOKEN: ${{ steps.credentials.outputs.token }}
+          BRANCH: response-types
+          GH_TOKEN: ${{ steps.credentials.outputs.token }}
+          SAMPLES_SHA: ${{ steps.samples.outputs.commit }}
+        run: |
+          date=$(date -u +%Y-%m-%d)
+          title="feat(web-api): add webapi response changes as of ${date}"
+          cat > ".changeset/web-api-response-types-${date}.md" <<EOF
+          ---
+          "@slack/web-api": minor
+          ---
+
+          Updates the \`@slack/web-api\` response types from the java-slack-sdk samples as of ${date}.
+          EOF
+          cat > "${RUNNER_TEMP}/body.md" <<EOF
+          ### Summary
+
+          This pull request regenerates the \`@slack/web-api\` response types from the \`json-logs\` samples of slackapi/java-slack-sdk@${SAMPLES_SHA}.
+
+          The [response types workflow](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) opens it when those samples change on \`main\` of java-slack-sdk, and updates it with each later change while it's open.
+          EOF
+          git config user.name "slackapi[bot]"
+          git config user.email "186980925+slackapi[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add .changeset packages/web-api/src/types/response
+          git commit -m "$title"
+          git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin "$BRANCH"
+          existing=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -z "$existing" ]; then
+            gh pr create --head "$BRANCH" --base main \
+              --title "$title" \
+              --body-file "${RUNNER_TEMP}/body.md" \
+              --label "area:typescript" \
+              --label "enhancement" \
+              --label "pkg:web-api" \
+              --label "semver:minor"
+          else
+            gh pr edit "$existing" --title "$title" --body-file "${RUNNER_TEMP}/body.md"
+          fi
