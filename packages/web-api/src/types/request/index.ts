@@ -18,6 +18,7 @@ export type {
   AdminAppsPermissionsAddArguments,
   AdminAppsPermissionsListArguments,
   AdminAppsPermissionsRemoveArguments,
+  AdminAppsPermissionsSetArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,

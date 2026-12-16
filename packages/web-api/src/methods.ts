@@ -19,6 +19,7 @@ import type {
   AdminAppsPermissionsAddArguments,
   AdminAppsPermissionsListArguments,
   AdminAppsPermissionsRemoveArguments,
+  AdminAppsPermissionsSetArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,
@@ -374,6 +375,7 @@ import type {
   AdminAppsPermissionsAddResponse,
   AdminAppsPermissionsListResponse,
   AdminAppsPermissionsRemoveResponse,
+  AdminAppsPermissionsSetResponse,
   AdminAppsRequestsCancelResponse,
   AdminAppsRequestsListResponse,
   AdminAppsRestrictedListResponse,
@@ -927,6 +929,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         remove: bindApiCall<AdminAppsPermissionsRemoveArguments, AdminAppsPermissionsRemoveResponse>(
           this,
           'admin.apps.permissions.remove',
+        ),
+        /**
+         * @description Set the permission type for who can access an app
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.set `admin.apps.permissions.set` API reference}.
+         */
+        set: bindApiCall<AdminAppsPermissionsSetArguments, AdminAppsPermissionsSetResponse>(
+          this,
+          'admin.apps.permissions.set',
         ),
       },
       requests: {
