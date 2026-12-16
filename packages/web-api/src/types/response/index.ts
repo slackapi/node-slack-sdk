@@ -34,6 +34,8 @@ export { AdminConversationsArchiveResponse } from './AdminConversationsArchiveRe
 export { AdminConversationsBulkArchiveResponse } from './AdminConversationsBulkArchiveResponse';
 export { AdminConversationsBulkDeleteResponse } from './AdminConversationsBulkDeleteResponse';
 export { AdminConversationsBulkMoveResponse } from './AdminConversationsBulkMoveResponse';
+export { AdminConversationsBulkSetExcludeFromSlackAiResponse } from './AdminConversationsBulkSetExcludeFromSlackAiResponse';
+export { AdminConversationsBulkSetPropertiesResponse } from './AdminConversationsBulkSetPropertiesResponse';
 export { AdminConversationsConvertToPrivateResponse } from './AdminConversationsConvertToPrivateResponse';
 export { AdminConversationsConvertToPublicResponse } from './AdminConversationsConvertToPublicResponse';
 export { AdminConversationsCreateForObjectsResponse } from './AdminConversationsCreateForObjectsResponse';
@@ -45,6 +47,7 @@ export { AdminConversationsGetConversationPrefsResponse } from './AdminConversat
 export { AdminConversationsGetCustomRetentionResponse } from './AdminConversationsGetCustomRetentionResponse';
 export { AdminConversationsGetTeamsResponse } from './AdminConversationsGetTeamsResponse';
 export { AdminConversationsInviteResponse } from './AdminConversationsInviteResponse';
+export { AdminConversationsKickResponse } from './AdminConversationsKickResponse';
 export { AdminConversationsLinkObjectsResponse } from './AdminConversationsLinkObjectsResponse';
 export { AdminConversationsLookupResponse } from './AdminConversationsLookupResponse';
 export { AdminConversationsRemoveCustomRetentionResponse } from './AdminConversationsRemoveCustomRetentionResponse';

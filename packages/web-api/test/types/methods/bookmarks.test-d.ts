@@ -138,6 +138,15 @@ expectAssignable<Parameters<typeof web.bookmarks.add>>([
     parent_id: 'Bk123ABC4DEF',
   },
 ]);
+expectAssignable<Parameters<typeof web.bookmarks.add>>([
+  {
+    channel_id: 'C1234',
+    title: 'Design review',
+    type: 'link',
+    link: 'https://example.com/files/design-review',
+    access_level: 'read',
+  },
+]);
 
 // bookmarks.edit
 // -- sad path
