@@ -377,8 +377,9 @@ export interface StaticSelect extends Actionable, Confirmable, Focusable, Placeh
   }[];
   /**
    * @description Whether the menu shows a search input that filters the options as the user types. Set to `true` for
-   * long lists of options. If omitted, the menu shows a search input until January 2027, when Slack changes the
-   * default to a standard list of options without one. The Slack mobile apps don't use this field.
+   * long lists of options. If omitted, the menu shows a search input until Slack changes the default between
+   * January 13 and 20, 2027, after which it opens a standard list of options without one. The Slack mobile apps don't
+   * use this field.
    */
   show_search_input?: boolean;
 }
