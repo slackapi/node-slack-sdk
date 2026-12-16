@@ -2,7 +2,7 @@
 
 # Interface: RichTextDate
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:884
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1014
 
 ## Description
 
@@ -20,7 +20,7 @@ A date element for use in a rich text message.
 fallback?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:924
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1054
 
 #### Description
 
@@ -34,7 +34,7 @@ Text to display in place of the date should parsing, formatting or displaying fa
 format: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:916
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1046
 
 #### Description
 
@@ -65,60 +65,10 @@ TODO: test/document `{member_local_time}`, `{status_expiration}` and `{calendar_
 ### style?
 
 ```ts
-style?: object;
+style?: RichTextStyle;
 ```
 
-Defined in: packages/types/dist/block-kit/extensions.d.ts:75
-
-#### bold?
-
-```ts
-bold?: boolean;
-```
-
-##### Description
-
-When `true`, boldens the text in this element. Defaults to `false`.
-
-#### code?
-
-```ts
-code?: boolean;
-```
-
-##### Description
-
-When `true`, the text is preformatted in an inline code style. Defaults to `false.
-
-#### italic?
-
-```ts
-italic?: boolean;
-```
-
-##### Description
-
-When `true`, italicizes the text in this element. Defaults to `false`.
-
-#### strike?
-
-```ts
-strike?: boolean;
-```
-
-##### Description
-
-When `true`, strikes through the text in this element. Defaults to `false`.
-
-#### underline?
-
-```ts
-underline?: boolean;
-```
-
-##### Description
-
-When `true`, underlines the text in this element. Defaults to `false`.
+Defined in: packages/types/dist/block-kit/extensions.d.ts:97
 
 #### Description
 
@@ -136,7 +86,7 @@ A limited style object for styling rich text `text` elements.
 timestamp: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:892
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1022
 
 #### Description
 
@@ -150,7 +100,7 @@ A UNIX timestamp for the date to be displayed in seconds.
 type: "date";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:888
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1018
 
 #### Description
 
@@ -164,7 +114,7 @@ The type of element. In this case `type` is always `date`.
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:920
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1050
 
 #### Description
 
