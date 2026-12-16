@@ -111,6 +111,14 @@ expectAssignable<Parameters<typeof web.files.sharedPublicURL>>([
 expectError(web.files.uploadV2()); // lacking argument
 expectError(web.files.uploadV2({})); // empty argument
 expectError(web.files.uploadV2({ file: 'test.png', thread_ts: '123.456' })); // if providing thread_ts, must provide channels
+expectError(web.files.uploadV2({ channel_id: 'C1234', file_uploads: [{ content: 'text', icon_emoji: ':tada:' }] })); // file share message customizations are top-level only
+expectError(
+  web.files.uploadV2({
+    channel_id: 'C1234',
+    file_uploads: [{ content: 'text', icon_url: 'https://example.com/icon.png' }],
+  }),
+);
+expectError(web.files.uploadV2({ channel_id: 'C1234', file_uploads: [{ content: 'text', username: 'My Bot' }] }));
 // -- happy path
 expectAssignable<Parameters<typeof web.files.uploadV2>>([
   {
@@ -146,6 +154,15 @@ expectAssignable<Parameters<typeof web.files.uploadV2>>([
     channel_id: 'C1234',
     thread_ts: '12345.67', // or even to a specific thread
     content: 'text',
+  },
+]);
+expectAssignable<Parameters<typeof web.files.uploadV2>>([
+  {
+    channel_id: 'C1234',
+    content: 'text',
+    icon_emoji: ':chart_with_upwards_trend:', // optionally customize the file share message
+    icon_url: 'https://example.com/icon.png',
+    username: 'My Bot',
   },
 ]);
 

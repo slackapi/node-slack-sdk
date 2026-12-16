@@ -11,6 +11,7 @@ import {
 } from './errors';
 import {
   buildChannelsWarning,
+  buildInvalidFilesUploadParamError,
   buildLegacyFileTypeWarning,
   buildMissingExtensionWarning,
   buildMissingFileIdError,
@@ -174,6 +175,23 @@ describe('file-upload', () => {
       };
       await assert.rejects(getMultipleFileUploadJobs(invalid, logger), WebAPIFileUploadInvalidArgumentsError);
       await closed;
+    });
+    it('rejects an entry that customizes the file share message', async () => {
+      for (const customization of [
+        { icon_emoji: ':chart_with_upwards_trend:' },
+        { icon_url: 'https://example.com/icon.png' },
+        { username: 'My Bot' },
+      ]) {
+        const invalid = {
+          channel_id: 'C12345',
+          file_uploads: [{ content: 'howdy world!', filename: 'hello.txt', ...customization }],
+        };
+        await assert.rejects(getMultipleFileUploadJobs(invalid, logger), (err: unknown) => {
+          assert.ok(err instanceof WebAPIFileUploadInvalidArgumentsError);
+          assert.strictEqual(err.message, buildInvalidFilesUploadParamError());
+          return true;
+        });
+      }
     });
   });
   describe('handleUnreadFileStreamErrors', () => {
@@ -435,6 +453,23 @@ describe('file-upload', () => {
       assert.strictEqual(job.initial_comment, 'Here is an image');
       assert.strictEqual(job.files[0].highlight_type, 'png');
       assert.deepStrictEqual(job.blocks, fileUploadJob1.blocks);
+    });
+    it('leaves the file share message customizations out of the completion job when unset', () => {
+      const fileUploadJob = {
+        file: Buffer.from('test'),
+        filename: 'test.txt',
+        file_id: 'id1',
+        title: 'test1',
+        channel_id: 'C123',
+        initial_comment: 'Here is a file',
+      };
+      const toComplete = getAllFileUploadsToComplete([fileUploadJob]);
+      assert.deepStrictEqual(Object.values(toComplete)[0], {
+        files: [{ id: 'id1', title: 'test1', highlight_type: undefined }],
+        channel_id: 'C123',
+        blocks: undefined,
+        initial_comment: 'Here is a file',
+      });
     });
     describe('when channel_id is the same', () => {
       it('should group uploads with matching thread_ts and initial_comment together', () => {
