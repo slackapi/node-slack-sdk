@@ -201,9 +201,9 @@ export type ChatPostEphemeralArguments = TokenOverridable &
      * `event_type`/`event_payload` message metadata is ignored here. Each entity requires `entity_type`,
      * `entity_payload`, `external_ref`, and `url`.
      */
-    metadata?: {
+    metadata?: Partial<MessageMetadata> & {
       /** @description An array of work object entities. */
-      entities: EntityMetadata[];
+      entities?: EntityMetadata[];
     };
     /**
      * @description `id` of the user who will receive the ephemeral message.
