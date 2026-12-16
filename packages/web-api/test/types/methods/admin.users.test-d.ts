@@ -77,6 +77,17 @@ expectAssignable<Parameters<typeof web.admin.users.assign>>([
   },
 ]);
 
+// admin.users.deactivate
+// -- sad path
+expectError(web.admin.users.deactivate()); // lacking argument
+expectError(web.admin.users.deactivate({})); // empty argument
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.users.deactivate>>([
+  {
+    user_id: 'W12345678',
+  },
+]);
+
 // admin.users.invite
 // -- sad path
 expectError(web.admin.users.invite()); // lacking argument

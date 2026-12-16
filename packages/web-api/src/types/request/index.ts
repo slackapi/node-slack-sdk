@@ -121,6 +121,7 @@ export type {
   AdminUsersAccessPauseArguments,
   AdminUsersAccessResumeArguments,
   AdminUsersAssignArguments,
+  AdminUsersDeactivateArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,
   AdminUsersListArguments,

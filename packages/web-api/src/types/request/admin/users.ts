@@ -75,6 +75,12 @@ export interface AdminUsersAssignArguments
     IsUltraRestricted,
     TokenOverridable {}
 
+// https://docs.slack.dev/reference/methods/admin.users.deactivate
+export interface AdminUsersDeactivateArguments extends TokenOverridable {
+  /** @description The ID of the user to deactivate. */
+  user_id: string;
+}
+
 // https://docs.slack.dev/reference/methods/admin.users.getExpiration
 export interface AdminUsersGetExpirationArguments extends TokenOverridable {
   /** @description The ID of the guest user to get the expiration for. */
