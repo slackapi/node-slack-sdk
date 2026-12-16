@@ -8,17 +8,11 @@ export interface BaseViewsArguments {
 }
 
 export interface ViewTriggerId {
-  /**
-   * @description An access token originating from a user interaction in the Slack client.
-   * One of `trigger_id` or `interactivity_pointer` is required to interact with views.
-   */
+  /** @description Exchange a trigger to post to the user. */
   trigger_id: string;
 }
 export interface ViewInteractivityPointer {
-  /**
-   * @description An access token originating from a user interaction in the Slack client.
-   * One of `trigger_id` or `interactivity_pointer` is required to interact with views.
-   */
+  /** @description Exchange an interactivity pointer to post to the user. */
   interactivity_pointer: string;
 }
 
@@ -38,7 +32,7 @@ export interface ViewHash {
 
 // https://docs.slack.dev/reference/methods/views.publish
 export interface ViewsPublishArguments extends BaseViewsArguments, TokenOverridable, ViewHash {
-  /** @description ID of the user you want publish a view to. */
+  /** @description `id` of the user you want publish a view to. */
   user_id: string;
 }
 
