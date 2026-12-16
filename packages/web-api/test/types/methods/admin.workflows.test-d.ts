@@ -118,6 +118,75 @@ web.admin.workflows.triggers.types.permissions.lookup({ trigger_type_ids: ['FTT0
   expectType<number | undefined>(response.metadata?.FTT01?.workflows_using);
 });
 
+// admin.workflows.triggers.types.permissions.set
+// -- sad path
+expectError(web.admin.workflows.triggers.types.permissions.set()); // lacking argument
+expectError(web.admin.workflows.triggers.types.permissions.set({})); // empty argument
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    visibility: 'everyone', // missing id
+  }),
+);
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    visibility: 'someone', // invalid visibility
+  }),
+);
+expectError(
+  web.admin.workflows.triggers.types.permissions.set({
+    id: 'FTT01',
+    permissions: [
+      {
+        type: 'channel_access', // invalid permission type
+        visibility: 'everyone',
+      },
+    ],
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
+  {
+    id: 'FTT01',
+    visibility: 'everyone',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
+  {
+    id: 'FTT01',
+    visibility: 'named_entities',
+    user_ids: ['U00000001', 'U00000002'],
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
+  {
+    id: 'FTT01',
+    permissions: [
+      {
+        type: 'trigger_type',
+        visibility: 'named_entities',
+        user_ids: ['U00000001', 'U00000002'],
+      },
+      {
+        type: 'private_channel_access',
+        visibility: 'no_one',
+      },
+    ],
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.workflows.triggers.types.permissions.set>>([
+  {
+    id: 'FTT01',
+    permissions: {
+      permissions: {
+        trigger_type: {
+          visibility: 'everyone',
+        },
+      },
+    },
+  },
+]);
+
 // admin.workflows.unpublish
 // -- sad path
 expectError(web.admin.workflows.unpublish()); // lacking argument

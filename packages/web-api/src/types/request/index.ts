@@ -135,6 +135,7 @@ export type {
   AdminWorkflowsPermissionsLookupArguments,
   AdminWorkflowsSearchArguments,
   AdminWorkflowsTriggersTypesPermissionsLookupArguments,
+  AdminWorkflowsTriggersTypesPermissionsSetArguments,
   AdminWorkflowsUnpublishArguments,
 } from './admin/workflows';
 export type {

@@ -53,5 +53,28 @@ export interface AdminWorkflowsTriggersTypesPermissionsLookupArguments extends T
   trigger_type_ids: [string, ...string[]];
 }
 
+type AdminWorkflowsTriggersTypesPermissionsVisibility = 'everyone' | 'named_entities' | 'no_one';
+
+interface AdminWorkflowsTriggersTypesPermission {
+  /** @description The type of permission */
+  type: 'trigger_type' | 'private_channel_access' | 'private_channel_message_access';
+  /** @description Who has access */
+  visibility: AdminWorkflowsTriggersTypesPermissionsVisibility;
+  /** @description List of user IDs */
+  user_ids?: string[];
+}
+
+// https://docs.slack.dev/reference/methods/admin.workflows.triggers.types.permissions.set
+export interface AdminWorkflowsTriggersTypesPermissionsSetArguments extends TokenOverridable {
+  /** @description The trigger type ID for which to set the permissions */
+  id: string;
+  /** @description The function visibility */
+  visibility?: AdminWorkflowsTriggersTypesPermissionsVisibility;
+  /** @description List of user IDs to allow for named_entities visibility */
+  user_ids?: string[];
+  /** @description Permissions for multiple permission types, used instead of the top-level `visibility`. */
+  permissions?: AdminWorkflowsTriggersTypesPermission[] | Record<string, unknown>;
+}
+
 // https://docs.slack.dev/reference/methods/admin.workflows.unpublish
 export interface AdminWorkflowsUnpublishArguments extends WorkflowIDs, TokenOverridable {}
