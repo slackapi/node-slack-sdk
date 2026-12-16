@@ -22,6 +22,7 @@ import type {
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
   AdminAuditAnomalyAllowGetItemArguments,
+  AdminAuditAnomalyAllowUpdateItemArguments,
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,
   AdminAuthPolicyRemoveEntitiesArguments,
@@ -372,6 +373,7 @@ import type {
   AdminAppsRestrictResponse,
   AdminAppsUninstallResponse,
   AdminAuditAnomalyAllowGetItemResponse,
+  AdminAuditAnomalyAllowUpdateItemResponse,
   AdminAuthPolicyAssignEntitiesResponse,
   AdminAuthPolicyGetEntitiesResponse,
   AdminAuthPolicyRemoveEntitiesResponse,
@@ -941,6 +943,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
             AdminAuditAnomalyAllowGetItemArguments,
             AdminAuditAnomalyAllowGetItemResponse
           >(this, 'admin.audit.anomaly.allow.getItem'),
+          /**
+           * @description API to allow Enterprise org admins to write/overwrite the allow list of IP blocks and ASNs from the enterprise configuration.
+           * @see {@link https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.updateItem `admin.audit.anomaly.allow.updateItem` API reference}.
+           */
+          updateItem: bindApiCallWithOptionalArgument<
+            AdminAuditAnomalyAllowUpdateItemArguments,
+            AdminAuditAnomalyAllowUpdateItemResponse
+          >(this, 'admin.audit.anomaly.allow.updateItem'),
         },
       },
     },
