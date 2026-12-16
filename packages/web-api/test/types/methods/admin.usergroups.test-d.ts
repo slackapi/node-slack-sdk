@@ -59,6 +59,37 @@ expectAssignable<Parameters<typeof web.admin.usergroups.addTeams>>([
   },
 ]);
 
+// admin.usergroups.addUsers
+// -- sad path
+expectError(web.admin.usergroups.addUsers()); // lacking argument
+expectError(web.admin.usergroups.addUsers({})); // empty argument
+expectError(
+  web.admin.usergroups.addUsers({
+    users: 'U1111AAA111', // missing id
+  }),
+);
+expectError(
+  web.admin.usergroups.addUsers({
+    id: 'S0123ABC456', // missing users
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.usergroups.addUsers>>([
+  {
+    id: 'S0123ABC456',
+    users: 'U1111AAA111,U222BBB222', // can accept a string
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.usergroups.addUsers>>([
+  {
+    id: 'S0123ABC456',
+    users: ['U1111AAA111', 'U222BBB222'], // can accept an array
+  },
+]);
+web.admin.usergroups.addUsers({ id: 'S0123ABC456', users: ['U1111AAA111'] }).then((response) => {
+  expectType<string | undefined>(response.invalid_users?.[0]?.user_id);
+});
+
 // admin.usergroups.create
 // -- sad path
 expectError(web.admin.usergroups.create()); // lacking argument

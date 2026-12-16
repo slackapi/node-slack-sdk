@@ -103,6 +103,7 @@ export { AdminTeamsSettingsSetIconResponse } from './AdminTeamsSettingsSetIconRe
 export { AdminTeamsSettingsSetNameResponse } from './AdminTeamsSettingsSetNameResponse';
 export { AdminUsergroupsAddChannelsResponse } from './AdminUsergroupsAddChannelsResponse';
 export { AdminUsergroupsAddTeamsResponse } from './AdminUsergroupsAddTeamsResponse';
+export { AdminUsergroupsAddUsersResponse } from './AdminUsergroupsAddUsersResponse';
 export { AdminUsergroupsCreateResponse } from './AdminUsergroupsCreateResponse';
 export { AdminUsergroupsFetchResponse } from './AdminUsergroupsFetchResponse';
 export { AdminUsergroupsListChannelsResponse } from './AdminUsergroupsListChannelsResponse';
