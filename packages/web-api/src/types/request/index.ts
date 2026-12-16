@@ -37,6 +37,7 @@ export type {
   AdminConversationsBulkArchiveArguments,
   AdminConversationsBulkDeleteArguments,
   AdminConversationsBulkMoveArguments,
+  AdminConversationsBulkSetExcludeFromSlackAiArguments,
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,

@@ -53,6 +53,20 @@ export interface AdminConversationsBulkMoveArguments extends ChannelIDs, TokenOv
   target_team_id: string;
 }
 
+// https://docs.slack.dev/reference/methods/admin.conversations.bulkSetExcludeFromSlackAi
+export interface AdminConversationsBulkSetExcludeFromSlackAiArguments extends TokenOverridable {
+  /**
+   * @description An array of channel IDs to exclude from Slack AI.
+   * @example ["C12345", "C98765"]
+   */
+  channel_ids: [string, ...string[]];
+  /**
+   * @description Whether the channels should be excluded from Slack AI.
+   * @example true
+   */
+  exclude: boolean;
+}
+
 // https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate
 export interface AdminConversationsConvertToPrivateArguments extends ChannelID, TokenOverridable {
   /** @description Name of private channel to create. Only respected when converting an MPIM. */
