@@ -16,6 +16,7 @@ export type {
   AdminAppsMcpServersPermissionsListArguments,
   AdminAppsMcpServersPermissionsSetArguments,
   AdminAppsPermissionsAddArguments,
+  AdminAppsPermissionsListArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,

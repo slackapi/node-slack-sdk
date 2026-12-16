@@ -267,6 +267,21 @@ web.admin.apps.permissions.add({ app_id: 'A0000000001', user_ids: ['U00000001'] 
   expectType<string[] | undefined>(response.user_ids);
 });
 
+// admin.apps.permissions.list
+// -- sad path
+expectError(web.admin.apps.permissions.list()); // lacking argument
+expectError(web.admin.apps.permissions.list({})); // empty argument
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.apps.permissions.list>>([
+  {
+    app_id: 'A0000000001',
+  },
+]);
+web.admin.apps.permissions.list({ app_id: 'A0000000001' }).then((response) => {
+  expectType<string | undefined>(response.permission_type);
+  expectType<string[] | undefined>(response.usergroup_ids);
+});
+
 // admin.apps.requests.cancel
 // -- sad path
 expectError(web.admin.apps.requests.cancel()); // lacking argument

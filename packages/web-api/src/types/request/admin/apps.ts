@@ -122,6 +122,12 @@ export type AdminAppsPermissionsAddArguments = TokenOverridable & {
     | (AdminAppsPermissionsAddEntities & { channel_ids: [string, ...string[]] })
   );
 
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.list
+export interface AdminAppsPermissionsListArguments extends TokenOverridable {
+  /** @description Encoded ID of the app */
+  app_id: string;
+}
+
 // https://docs.slack.dev/reference/methods/admin.apps.requests.cancel
 export type AdminAppsRequestsCancelArguments = RequestID & TeamOrEnterpriseID & TokenOverridable;
 
