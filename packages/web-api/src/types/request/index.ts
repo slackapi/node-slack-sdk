@@ -124,6 +124,7 @@ export type {
   AdminUsergroupsFetchArguments,
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
+  AdminUsergroupsUpdateArguments,
 } from './admin/usergroups';
 export type {
   AdminUsersAssignArguments,

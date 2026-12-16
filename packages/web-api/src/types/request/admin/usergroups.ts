@@ -60,3 +60,20 @@ export interface AdminUsergroupsListChannelsArguments extends UsergroupID, Optio
 
 // https://docs.slack.dev/reference/methods/admin.usergroups.removeChannels
 export interface AdminUsergroupsRemoveChannelsArguments extends ChannelIDs, UsergroupID, TokenOverridable {}
+
+// https://docs.slack.dev/reference/methods/admin.usergroups.update
+export interface AdminUsergroupsUpdateArguments extends TokenOverridable {
+  /** @description ID of the usergroup to update */
+  id: string;
+  /** @description The name of the group. */
+  name?: string;
+  /** @description The handle used for mentioning the group in a channel, must be unique. */
+  handle?: string;
+  /** @description The usergroup's purpose or description. */
+  description?: string;
+  /**
+   * @description Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace
+   * usergroups are always visible, so `false` is rejected with `restricted_action`.
+   */
+  is_visible?: boolean;
+}
