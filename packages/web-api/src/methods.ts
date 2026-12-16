@@ -33,6 +33,7 @@ import type {
   AdminConversationsBulkDeleteArguments,
   AdminConversationsBulkMoveArguments,
   AdminConversationsBulkSetExcludeFromSlackAiArguments,
+  AdminConversationsBulkSetPropertiesArguments,
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,
@@ -383,6 +384,7 @@ import type {
   AdminConversationsBulkDeleteResponse,
   AdminConversationsBulkMoveResponse,
   AdminConversationsBulkSetExcludeFromSlackAiResponse,
+  AdminConversationsBulkSetPropertiesResponse,
   AdminConversationsConvertToPrivateResponse,
   AdminConversationsConvertToPublicResponse,
   AdminConversationsCreateForObjectsResponse,
@@ -1024,6 +1026,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         AdminConversationsBulkSetExcludeFromSlackAiArguments,
         AdminConversationsBulkSetExcludeFromSlackAiResponse
       >(this, 'admin.conversations.bulkSetExcludeFromSlackAi'),
+      /**
+       * @description Set properties on channels in bulk.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.bulkSetProperties `admin.conversations.bulkSetProperties` API reference}.
+       */
+      bulkSetProperties: bindApiCall<
+        AdminConversationsBulkSetPropertiesArguments,
+        AdminConversationsBulkSetPropertiesResponse
+      >(this, 'admin.conversations.bulkSetProperties'),
       /**
        * @description Convert a public channel to a private channel.
        * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate `admin.conversations.convertToPrivate` API reference}.

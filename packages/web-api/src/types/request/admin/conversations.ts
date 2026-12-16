@@ -67,6 +67,17 @@ export interface AdminConversationsBulkSetExcludeFromSlackAiArguments extends To
   exclude: boolean;
 }
 
+// https://docs.slack.dev/reference/methods/admin.conversations.bulkSetProperties
+export interface AdminConversationsBulkSetPropertiesArguments extends TokenOverridable {
+  /** @description An array of channel IDs on which to set the property. */
+  channel_ids: [string, ...string[]];
+  /**
+   * @description The property for this channel in a key value format. Only one property can be updated at a time
+   * @example {"exclude_from_slack_ai": true }
+   */
+  property: string;
+}
+
 // https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate
 export interface AdminConversationsConvertToPrivateArguments extends ChannelID, TokenOverridable {
   /** @description Name of private channel to create. Only respected when converting an MPIM. */
