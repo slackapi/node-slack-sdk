@@ -411,6 +411,31 @@ export interface SlackListsDownloadGetArguments extends TokenOverridable {
    * @description The ID of the recently started job to export the List.
    */
   job_id: string;
+
+  /**
+   * @description Format the export was started with. Must match the `format` passed to `slackLists.download.start`.
+   * Defaults to `csv`.
+   */
+  format?: 'csv' | 'json';
+
+  /**
+   * @description Must match the `include_archived` passed to `slackLists.download.start`. The returned `download_url`
+   * carries this through so the served export includes archived items when they were requested.
+   */
+  include_archived?: boolean;
+
+  /**
+   * @description Must match the `include_attachments` passed to `slackLists.download.start`. The returned
+   * `download_url` carries this through so the served export matches what was generated. Only applies when `format`
+   * is `json`.
+   */
+  include_attachments?: boolean;
+
+  /**
+   * @description Must match the `include_threads` passed to `slackLists.download.start`. The returned `download_url`
+   * carries this through so the served export matches what was generated. Only applies when `format` is `json`.
+   */
+  include_threads?: boolean;
 }
 
 // https://docs.slack.dev/reference/methods/slackLists.download.start
@@ -424,6 +449,22 @@ export interface SlackListsDownloadStartArguments extends TokenOverridable {
    * @description Boolean indicating whether to include archived items.
    */
   include_archived?: boolean;
+
+  /**
+   * @description Format of the export. Defaults to `csv` for backward compatibility. Use `json` for a complete,
+   * hierarchical export.
+   */
+  format?: 'csv' | 'json';
+
+  /**
+   * @description Include file attachment metadata and access paths in the export. Only applies when `format` is `json`.
+   */
+  include_attachments?: boolean;
+
+  /**
+   * @description Include each item's conversation thread in the export. Only applies when `format` is `json`.
+   */
+  include_threads?: boolean;
 }
 
 // https://docs.slack.dev/reference/methods/slackLists.items.create
@@ -514,6 +555,21 @@ export interface SlackListsItemsListArguments extends TokenOverridable {
    * @description Boolean indicating whether archived items or normal items should be returned.
    */
   archived?: boolean;
+
+  /**
+   * @description Set to `true` to also return the parent `list` object, including its title, column schema, and total
+   * row count. Defaults to `false` to keep the response small.
+   */
+  include_list?: boolean;
+
+  /**
+   * @description ID of a view on the list, from `list_metadata.views`. Returns only the items that view shows, in its
+   * order: its filters, sorts and completed-items setting apply, and subtasks are left out, as they are from a view's
+   * count. Page with `cursor` as usual; a cursor from one view does not work for another or without `view_id`. Can't
+   * be combined with `archived`. Pages are positions in the view when each is read, so items that change between pages
+   * can be skipped or repeated.
+   */
+  view_id?: string;
 }
 
 // https://docs.slack.dev/reference/methods/slackLists.items.update
