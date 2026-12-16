@@ -39,7 +39,7 @@ jobs:
         id: open
         env:
           GH_TOKEN: ${{ github.token }}
-        run: echo "number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" >> "$GITHUB_OUTPUT"
+        run: echo "number=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not))[0].number // empty')" >> "$GITHUB_OUTPUT"
 
       - name: Checkout java-slack-sdk samples
         id: samples
@@ -117,7 +117,12 @@ jobs:
         env:
           CHANGED: ${{ needs.generate.outputs.changed }}
           OPEN: ${{ needs.generate.outputs.open }}
+          SAMPLES_SHA: ${{ needs.generate.outputs.sha }}
         run: |
+          if ! [[ "$OPEN" =~ ^[0-9]*$ && "$SAMPLES_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Unexpected pull request number or java-slack-sdk commit from the generate job"
+            exit 1
+          fi
           if [ "$CHANGED" != "true" ]; then
             echo "The response types match main, so #${OPEN} closes"
             echo "action=close" >> "$GITHUB_OUTPUT"
@@ -126,6 +131,10 @@ jobs:
           git apply --index --include='packages/web-api/src/types/response/*' "${RUNNER_TEMP}/response-types.patch"
           if git diff --cached --quiet; then
             echo "::error::The patch changes no response types"
+            exit 1
+          fi
+          if git diff --cached --name-only --no-renames | grep -v '^packages/web-api/src/types/response/'; then
+            echo "::error::The patch changes files outside the response types"
             exit 1
           fi
           if [ -n "$OPEN" ] && git fetch --no-tags --depth=1 origin "$BRANCH" && git diff --cached --quiet FETCH_HEAD -- packages/web-api/src/types/response; then
