@@ -33,6 +33,21 @@ web.admin.users.access.pause({ user_ids: ['U1111AAA111'] }).then((response) => {
   expectType<string | undefined>(response.invalid_users?.[0]?.reason);
 });
 
+// admin.users.access.resume
+// -- sad path
+expectError(web.admin.users.access.resume()); // lacking argument
+expectError(web.admin.users.access.resume({})); // empty argument
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.users.access.resume>>([
+  {
+    user_ids: ['U1111AAA111'],
+    reason: 'Shift started',
+  },
+]);
+web.admin.users.access.resume({ user_ids: ['U1111AAA111'] }).then((response) => {
+  expectType<string | undefined>(response.invalid_users?.[0]?.user_id);
+});
+
 // admin.users.assign
 // -- sad path
 expectError(web.admin.users.assign()); // lacking argument

@@ -119,6 +119,7 @@ export type {
 } from './admin/usergroups';
 export type {
   AdminUsersAccessPauseArguments,
+  AdminUsersAccessResumeArguments,
   AdminUsersAssignArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,

@@ -98,6 +98,7 @@ import type {
   AdminUsergroupsUpdateArguments,
   AdminUsergroupsUploadUsersArguments,
   AdminUsersAccessPauseArguments,
+  AdminUsersAccessResumeArguments,
   AdminUsersAssignArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,
@@ -455,6 +456,7 @@ import type {
   AdminUsergroupsUpdateResponse,
   AdminUsergroupsUploadUsersResponse,
   AdminUsersAccessPauseResponse,
+  AdminUsersAccessResumeResponse,
   AdminUsersAssignResponse,
   AdminUsersGetExpirationResponse,
   AdminUsersInviteResponse,
@@ -1569,6 +1571,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         pause: bindApiCall<AdminUsersAccessPauseArguments, AdminUsersAccessPauseResponse>(
           this,
           'admin.users.access.pause',
+        ),
+        /**
+         * @description Resume access across the organization for up to 1,000 frontline members. Success means the
+         * request was queued, not that all updates have completed.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.users.access.resume `admin.users.access.resume` API reference}.
+         */
+        resume: bindApiCall<AdminUsersAccessResumeArguments, AdminUsersAccessResumeResponse>(
+          this,
+          'admin.users.access.resume',
         ),
       },
       /**
