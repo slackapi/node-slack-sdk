@@ -34,6 +34,7 @@ export { AdminConversationsBulkArchiveResponse } from './AdminConversationsBulkA
 export { AdminConversationsBulkDeleteResponse } from './AdminConversationsBulkDeleteResponse';
 export { AdminConversationsBulkMoveResponse } from './AdminConversationsBulkMoveResponse';
 export { AdminConversationsBulkSetExcludeFromSlackAiResponse } from './AdminConversationsBulkSetExcludeFromSlackAiResponse';
+export { AdminConversationsBulkSetPropertiesResponse } from './AdminConversationsBulkSetPropertiesResponse';
 export { AdminConversationsConvertToPrivateResponse } from './AdminConversationsConvertToPrivateResponse';
 export { AdminConversationsConvertToPublicResponse } from './AdminConversationsConvertToPublicResponse';
 export { AdminConversationsCreateForObjectsResponse } from './AdminConversationsCreateForObjectsResponse';

@@ -106,6 +106,40 @@ web.admin.conversations.bulkSetExcludeFromSlackAi({ channel_ids: ['C1234'], excl
   expectType<string[] | undefined>(response.not_added?.[0]?.errors);
 });
 
+// admin.conversations.bulkSetProperties
+// -- sad path
+expectError(web.admin.conversations.bulkSetProperties()); // lacking argument
+expectError(web.admin.conversations.bulkSetProperties({})); // empty argument
+expectError(
+  web.admin.conversations.bulkSetProperties({
+    channel_ids: ['C1234'], // missing property
+  }),
+);
+expectError(
+  web.admin.conversations.bulkSetProperties({
+    property: '{"exclude_from_slack_ai": true }', // missing channel_ids
+  }),
+);
+expectError(
+  web.admin.conversations.bulkSetProperties({
+    channel_ids: [], // must include at least one element
+    property: '{"exclude_from_slack_ai": true }',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.bulkSetProperties>>([
+  {
+    channel_ids: ['C1234'],
+    property: '{"exclude_from_slack_ai": true }',
+  },
+]);
+web.admin.conversations
+  .bulkSetProperties({ channel_ids: ['C1234'], property: '{"exclude_from_slack_ai": true }' })
+  .then((response) => {
+    expectType<string | undefined>(response.bulk_action_id);
+    expectType<string[] | undefined>(response.not_updated?.[0]?.errors);
+  });
+
 // admin.conversations.convertToPrivate
 // -- sad path
 expectError(web.admin.conversations.convertToPrivate()); // lacking argument
