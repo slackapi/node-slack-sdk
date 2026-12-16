@@ -1,4 +1,4 @@
-# @slack/oauth v4.0.1
+# @slack/oauth v4.0.2
 
 ## Enumerations
 

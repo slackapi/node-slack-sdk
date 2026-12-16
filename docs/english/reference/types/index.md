@@ -1,4 +1,4 @@
-# @slack/types v3.4.0
+# @slack/types v3.5.0
 
 ## Enumerations
 
@@ -189,17 +189,23 @@
 - [RichTextCanvasMessageUnfurl](interfaces/RichTextCanvasMessageUnfurl.md)
 - [RichTextCanvasUserMention](interfaces/RichTextCanvasUserMention.md)
 - [RichTextChannelMention](interfaces/RichTextChannelMention.md)
+- [RichTextCitation](interfaces/RichTextCitation.md)
 - [RichTextColor](interfaces/RichTextColor.md)
 - [RichTextDate](interfaces/RichTextDate.md)
 - [RichTextEmoji](interfaces/RichTextEmoji.md)
+- [RichTextFile](interfaces/RichTextFile.md)
 - [RichTextInput](interfaces/RichTextInput.md)
 - [RichTextLink](interfaces/RichTextLink.md)
 - [RichTextList](interfaces/RichTextList.md)
+- [RichTextListRecord](interfaces/RichTextListRecord.md)
 - [RichTextMessageMention](interfaces/RichTextMessageMention.md)
 - [RichTextPreformatted](interfaces/RichTextPreformatted.md)
 - [RichTextQuote](interfaces/RichTextQuote.md)
+- [RichTextSalesforceDataField](interfaces/RichTextSalesforceDataField.md)
 - [RichTextSection](interfaces/RichTextSection.md)
+- [RichTextStyle](interfaces/RichTextStyle.md)
 - [RichTextStyleable](interfaces/RichTextStyleable.md)
+- [RichTextTag](interfaces/RichTextTag.md)
 - [RichTextTeamMention](interfaces/RichTextTeamMention.md)
 - [RichTextText](interfaces/RichTextText.md)
 - [RichTextUsergroupMention](interfaces/RichTextUsergroupMention.md)
@@ -278,7 +284,9 @@
 - [MultiSelect](type-aliases/MultiSelect.md)
 - [Option](type-aliases/Option.md)
 - [RichTextBlockElement](type-aliases/RichTextBlockElement.md)
+- [RichTextCitationDetails](type-aliases/RichTextCitationDetails.md)
 - [RichTextElement](type-aliases/RichTextElement.md)
+- [RichTextTagColor](type-aliases/RichTextTagColor.md)
 - [SectionBlockAccessory](type-aliases/SectionBlockAccessory.md)
 - [Select](type-aliases/Select.md)
 - [~~SharedChannelInviteAccepted~~](type-aliases/SharedChannelInviteAccepted.md)

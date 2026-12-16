@@ -53,6 +53,31 @@ export interface AdminConversationsBulkMoveArguments extends ChannelIDs, TokenOv
   target_team_id: string;
 }
 
+// https://docs.slack.dev/reference/methods/admin.conversations.bulkSetExcludeFromSlackAi
+export interface AdminConversationsBulkSetExcludeFromSlackAiArguments extends TokenOverridable {
+  /**
+   * @description An array of channel IDs to exclude from Slack AI.
+   * @example ["C12345", "C98765"]
+   */
+  channel_ids: [string, ...string[]];
+  /**
+   * @description Whether the channels should be excluded from Slack AI.
+   * @example true
+   */
+  exclude: boolean;
+}
+
+// https://docs.slack.dev/reference/methods/admin.conversations.bulkSetProperties
+export interface AdminConversationsBulkSetPropertiesArguments extends TokenOverridable {
+  /** @description An array of channel IDs on which to set the property. */
+  channel_ids: [string, ...string[]];
+  /**
+   * @description The property for this channel in a key value format. Only one property can be updated at a time
+   * @example {"exclude_from_slack_ai": true }
+   */
+  property: string;
+}
+
 // https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate
 export interface AdminConversationsConvertToPrivateArguments extends ChannelID, TokenOverridable {
   /** @description Name of private channel to create. Only respected when converting an MPIM. */
@@ -139,6 +164,14 @@ export interface AdminConversationsGetTeamsArguments extends ChannelID, TokenOve
 
 // https://docs.slack.dev/reference/methods/admin.conversations.invite
 export interface AdminConversationsInviteArguments extends ChannelID, UserIDs, TokenOverridable {}
+
+// https://docs.slack.dev/reference/methods/admin.conversations.kick
+export interface AdminConversationsKickArguments extends TokenOverridable {
+  /** @description ID of conversation to remove users from. */
+  channel_id: string;
+  /** @description The users to remove from the channel. */
+  user_ids: [string, ...string[]];
+}
 
 // https://docs.slack.dev/reference/methods/admin.conversations.linkObjects
 export interface AdminConversationsLinkObjectsArguments extends TokenOverridable {

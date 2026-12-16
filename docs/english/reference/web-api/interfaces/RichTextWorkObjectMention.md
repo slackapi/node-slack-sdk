@@ -2,7 +2,7 @@
 
 # Interface: RichTextWorkObjectMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1058
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1293
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a Work Object reference.
 app_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1070
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1305
 
 #### Description
 
@@ -38,7 +38,7 @@ The ID of the app associated with the Work Object.
 entity_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1066
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1301
 
 #### Description
 
@@ -52,7 +52,7 @@ The ID of the Work Object entity.
 full_size_preview_enabled?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1086
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1321
 
 #### Description
 
@@ -66,7 +66,7 @@ Whether the Work Object supports full size preview.
 icon_url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1082
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1317
 
 #### Description
 
@@ -80,7 +80,7 @@ Optional product icon URL for the Work Object.
 product_name?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1090
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1325
 
 #### Description
 
@@ -91,60 +91,10 @@ The product name for the Work Object. Used to determine per-product click behavi
 ### style?
 
 ```ts
-style?: object;
+style?: RichTextStyle;
 ```
 
-Defined in: packages/types/dist/block-kit/extensions.d.ts:75
-
-#### bold?
-
-```ts
-bold?: boolean;
-```
-
-##### Description
-
-When `true`, boldens the text in this element. Defaults to `false`.
-
-#### code?
-
-```ts
-code?: boolean;
-```
-
-##### Description
-
-When `true`, the text is preformatted in an inline code style. Defaults to `false.
-
-#### italic?
-
-```ts
-italic?: boolean;
-```
-
-##### Description
-
-When `true`, italicizes the text in this element. Defaults to `false`.
-
-#### strike?
-
-```ts
-strike?: boolean;
-```
-
-##### Description
-
-When `true`, strikes through the text in this element. Defaults to `false`.
-
-#### underline?
-
-```ts
-underline?: boolean;
-```
-
-##### Description
-
-When `true`, underlines the text in this element. Defaults to `false`.
+Defined in: packages/types/dist/block-kit/extensions.d.ts:97
 
 #### Description
 
@@ -162,7 +112,7 @@ A limited style object for styling rich text `text` elements.
 text: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1074
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1309
 
 #### Description
 
@@ -176,7 +126,7 @@ The display text for the Work Object reference.
 type: "work_object_mention";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1062
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1297
 
 #### Description
 
@@ -190,7 +140,7 @@ The type of object; in this case, "work_object_mention".
 url: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1078
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1313
 
 #### Description
 

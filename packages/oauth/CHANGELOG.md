@@ -1,5 +1,40 @@
 # @slack/oauth
 
+## 4.0.2
+
+### Patch Changes
+
+- 9da2a6a: fix(oauth): let ES modules import `ClearStateStore`, `FileInstallationStore`, `MemoryInstallationStore` and `defaultRenderHtmlForInstallPath` by name on Node.js 20 and 22, where `import { FileInstallationStore } from '@slack/oauth'` threw `SyntaxError: Named export 'FileInstallationStore' not found`.
+- Updated dependencies [390d959]
+- Updated dependencies [3292b84]
+- Updated dependencies [98616eb]
+- Updated dependencies [98e0d41]
+- Updated dependencies [dda9e45]
+- Updated dependencies [0348e94]
+- Updated dependencies [711a3b5]
+- Updated dependencies [9d0f014]
+- Updated dependencies [f8c4681]
+- Updated dependencies [951231a]
+- Updated dependencies [8d1c9f6]
+- Updated dependencies [39b0a6d]
+- Updated dependencies [015ed2e]
+- Updated dependencies [108d6c4]
+- Updated dependencies [104fa4e]
+- Updated dependencies [7f991f4]
+- Updated dependencies [4ec7d8b]
+- Updated dependencies [c472ce8]
+- Updated dependencies [b62b7e0]
+- Updated dependencies [c960171]
+- Updated dependencies [b515e7f]
+- Updated dependencies [e04443c]
+- Updated dependencies [694ef60]
+- Updated dependencies [1642940]
+- Updated dependencies [f3a6db0]
+- Updated dependencies [176dffd]
+- Updated dependencies [783b504]
+- Updated dependencies [e832230]
+  - @slack/web-api@8.9.0
+
 ## 4.0.1
 
 ### Patch Changes

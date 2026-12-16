@@ -63,10 +63,11 @@ export type AdminAnalyticsChannelsActivityArguments = OptionalArgument<
     privacy?: 'public' | 'private' | 'all';
     /**
      * @description Comma-separated list of channel IDs to return, up to 500. Use `admin.analytics.channels.metadata`,
-     * which supports searching by name, to find them. Every ID must be a channel in the token's organization or
-     * workspace: a channel of another organization returns `invalid_auth`, and an ID that is not a channel returns
-     * `invalid_arguments`. Channels outside `team_id` or `privacy` are left out of the results. Omit to return every
-     * channel.
+     * which supports searching by name, to find them. Slack Connect channels count as channels of each organization
+     * connected to them. IDs that are not channels of the token's organization or workspace, such as a channel of
+     * another organization, a group direct message, or an ID that is not a channel, are left out of the results, as are
+     * channels outside `team_id` or `privacy`. If none of the IDs is a channel of the token's organization or
+     * workspace, the method returns `invalid_arguments`. Omit to return every channel.
      */
     channel_ids?: string | string[];
     /**
@@ -114,6 +115,45 @@ export type AdminAnalyticsChannelsMetadataArguments = OptionalArgument<
 
 // https://docs.slack.dev/reference/methods/admin.analytics.getFile
 export type AdminAnalyticsGetFileArguments = TokenOverridable & (MemberArgs | PublicChannelArgs);
+
+// https://docs.slack.dev/reference/methods/admin.analytics.messages.activity
+export interface AdminAnalyticsMessagesActivityArguments extends TokenOverridable {
+  /** @description Channel ID for channel of the message activity to query. */
+  channel: string;
+  /**
+   * @description Oldest timestamp to include in the results. Defaults to 7 days before current time. If not passed
+   * while still passing the `latest_ts` parameter, defaults to 7 days before `latest_ts`.
+   */
+  oldest_ts?: string;
+  /**
+   * @description Most recent timestamp to include in results. Defaults to current time. If not passed while still
+   * passing the `oldest_ts` parameter, defaults to 7 days after `oldest_ts`.
+   */
+  latest_ts?: string;
+  /**
+   * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+   * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+   */
+  cursor?: string;
+  /** @description Maximum number of entries to return. Defaults to 50 if not passed. Max allowed is 100. */
+  limit?: number;
+}
+
+// https://docs.slack.dev/reference/methods/admin.analytics.messages.metadata
+export interface AdminAnalyticsMessagesMetadataArguments extends TokenOverridable {
+  /** @description Channel ID for channel containing the messages to query. */
+  channel: string;
+  /** @description Oldest timestamp to include in the results */
+  oldest_ts?: string;
+  /** @description Most recent timestamp to include in the results. If not passed, defaults to current time. */
+  latest_ts?: string;
+  /**
+   * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+   * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+   * See {@link https://docs.slack.dev/apis/web-api/pagination pagination} for more detail.
+   */
+  cursor?: string;
+}
 
 // https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills
 export type AdminAnalyticsSlackbotSkillsArguments = OptionalArgument<

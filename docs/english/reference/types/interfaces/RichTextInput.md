@@ -2,7 +2,7 @@
 
 # Interface: RichTextInput
 
-Defined in: [block-kit/block-elements.ts:1331](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1331)
+Defined in: [block-kit/block-elements.ts:1588](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1588)
 
 ## Description
 
@@ -86,7 +86,7 @@ Defaults to `false`.
 initial_value?: RichTextBlock;
 ```
 
-Defined in: [block-kit/block-elements.ts:1339](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1339)
+Defined in: [block-kit/block-elements.ts:1596](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1596)
 
 #### Description
 
@@ -100,7 +100,7 @@ Initial contents of the input when it is loaded.
 max_lines?: number;
 ```
 
-Defined in: [block-kit/block-elements.ts:1348](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1348)
+Defined in: [block-kit/block-elements.ts:1605](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1605)
 
 #### Description
 
@@ -115,7 +115,7 @@ Defaults to `8` when not specified.
 min_lines?: number;
 ```
 
-Defined in: [block-kit/block-elements.ts:1343](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1343)
+Defined in: [block-kit/block-elements.ts:1600](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1600)
 
 #### Description
 
@@ -148,7 +148,7 @@ length for the `text` field in this object is 150 characters.
 type: "rich_text_input";
 ```
 
-Defined in: [block-kit/block-elements.ts:1335](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1335)
+Defined in: [block-kit/block-elements.ts:1592](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1592)
 
 #### Description
 

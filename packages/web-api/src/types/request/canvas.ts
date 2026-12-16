@@ -2,7 +2,7 @@ import type { OptionalArgument } from '../helpers';
 import type { ChannelID, ChannelIDs, TokenOverridable, UserIDs } from './common';
 
 interface CanvasID {
-  /** @description Encoded ID of the canvas. */
+  /** @description Encoded ID of the canvas */
   canvas_id: string;
 }
 export interface DocumentContent {
@@ -59,7 +59,7 @@ export interface CanvasesAccessDeleteArguments
 
 // https://docs.slack.dev/reference/methods/canvases.access.set
 export interface CanvasesAccessSetArguments extends CanvasID, Partial<ChannelIDs>, TokenOverridable, Partial<UserIDs> {
-  /** @description Desired level of access. */
+  /** @description Desired level of access */
   access_level: 'read' | 'write';
 }
 
@@ -67,16 +67,19 @@ export interface CanvasesAccessSetArguments extends CanvasID, Partial<ChannelIDs
 export type CanvasesCreateArguments = OptionalArgument<
   TokenOverridable &
     Partial<ChannelID> & {
-      /** @description Title of the newly created canvas. */
+      /** @description Title of the newly created canvas */
       title?: string;
-      /** @description Structure describing the type and contents of the Canvas being created. */
+      /**
+       * @description Structure describing the type and value of the content to create. The markdown content is limited
+       * to 1 MiB (1,048,576 characters).
+       */
       document_content?: DocumentContent;
     }
 >;
 
 // https://docs.slack.dev/reference/methods/canvases.sections.lookup
 export interface CanvasesSectionsLookupArguments extends CanvasID, TokenOverridable {
-  /** @description Filtering criteria. */
+  /** @description Filtering criteria */
   criteria: Criteria;
 }
 
@@ -85,7 +88,10 @@ export interface CanvasesDeleteArguments extends CanvasID, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/canvases.edit
 export interface CanvasesEditArguments extends CanvasID, TokenOverridable {
-  /** @description List of changes to apply to the canvas. */
+  /**
+   * @description List of changes to apply on the specified canvas. The markdown content of each change is limited to
+   * 1 MiB (1,048,576 characters).
+   */
   changes: [Change, ...Change[]];
 }
 
@@ -97,8 +103,11 @@ export interface CanvasesGetContentArguments extends CanvasID, TokenOverridable 
 
 // https://docs.slack.dev/reference/methods/conversations.canvases.create
 export interface ConversationsCanvasesCreateArguments extends ChannelID, TokenOverridable {
-  /** @description Structure describing the type and contents of the Canvas being created. */
+  /**
+   * @description Structure describing the type and value of the content to create. The markdown content is limited to
+   * 1 MiB (1,048,576 characters).
+   */
   document_content?: DocumentContent;
-  /** @description Title of the newly created canvas. */
+  /** @description Title of the newly created canvas */
   title?: string;
 }
