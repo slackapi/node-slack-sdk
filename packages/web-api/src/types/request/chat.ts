@@ -195,6 +195,16 @@ export interface ChatMeMessageArguments extends ChannelAndText, TokenOverridable
 export type ChatPostEphemeralArguments = TokenOverridable &
   MessageContents & {
     /**
+     * @description JSON object with an `entities` array of work object entity metadata. Only entity metadata is
+     * supported: ephemeral messages are not persisted and never dispatch `message_metadata_*` events, so
+     * `event_type`/`event_payload` message metadata is ignored here. Each entity requires `entity_type`,
+     * `entity_payload`, `external_ref`, and `url`.
+     */
+    metadata?: Partial<MessageMetadata> & {
+      /** @description An array of work object entities. */
+      entities?: EntityMetadata[];
+    };
+    /**
      * @description `id` of the user who will receive the ephemeral message.
      * The user should be in the channel specified by the `channel` argument.
      */
@@ -213,8 +223,19 @@ export type ChatPostMessageArguments = TokenOverridable &
   LinkNames &
   ChatPostMessageMetadata &
   Unfurls & {
+    /**
+     * @description This field represents the timestamp of the draft's last update at the time this API is called. If
+     * the current message is a draft, this field can be provided to ensure synchronization with the server.
+     * @example 1524523204.000192
+     */
+    current_draft_last_updated_ts?: string;
     /** @description Disable Slack markup parsing by setting to `false`. Enabled by default. */
     mrkdwn?: boolean;
+    /**
+     * @description Pass `true` to unfurl links from installed apps, or `false` to prevent app links from unfurling. When
+     * omitted, app links follow the `unfurl_links` setting.
+     */
+    unfurl_app_links?: boolean;
   };
 
 // https://docs.slack.dev/reference/methods/chat.scheduleMessage
@@ -376,4 +397,6 @@ export type ChatUpdateArguments = MessageContents & {
     file_ids?: string[];
     /** @description Broadcast an existing thread reply to make it visible to everyone in the channel or conversation. */
     reply_broadcast?: boolean;
+    /** @description An array of structured attachments. */
+    unfurled_attachments?: MessageAttachment[];
   };
