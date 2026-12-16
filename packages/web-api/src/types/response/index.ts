@@ -104,6 +104,7 @@ export { AdminTeamsSettingsSetNameResponse } from './AdminTeamsSettingsSetNameRe
 export { AdminUsergroupsAddChannelsResponse } from './AdminUsergroupsAddChannelsResponse';
 export { AdminUsergroupsAddTeamsResponse } from './AdminUsergroupsAddTeamsResponse';
 export { AdminUsergroupsCreateResponse } from './AdminUsergroupsCreateResponse';
+export { AdminUsergroupsFetchResponse } from './AdminUsergroupsFetchResponse';
 export { AdminUsergroupsListChannelsResponse } from './AdminUsergroupsListChannelsResponse';
 export { AdminUsergroupsRemoveChannelsResponse } from './AdminUsergroupsRemoveChannelsResponse';
 export { AdminUsersAssignResponse } from './AdminUsersAssignResponse';
