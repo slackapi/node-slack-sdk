@@ -20,6 +20,11 @@ export type AdminSlackbotSkillsListArguments = OptionalArgument<
       | 'system'
       | 'team_management';
     /**
+     * @description Only return skills in this custom category from the caller's organization. Requires custom
+     * categories to be enabled for the caller. Cannot be combined with `category`.
+     */
+    custom_category_id?: string;
+    /**
      * @description Continuation from the previous page. Keep all filters and sorting unchanged. Pages can be empty
      * while a continuation remains; continue until next_cursor is empty. Changes during traversal may move results;
      * pagination is not a snapshot.
