@@ -126,6 +126,11 @@ export interface SlackbotSkillsCreateArguments extends TokenOverridable {
     | 'sales'
     | 'system'
     | 'team_management';
+  /**
+   * @description An existing custom category ID from the caller's organization. Requires custom categories to be
+   * enabled for the caller. Cannot be combined with `category`.
+   */
+  custom_category_id?: string;
   /** @description Max 200 characters. May contain `{skill}`, which becomes the skill mention. */
   example_prompt?: string;
   /**
@@ -154,12 +159,22 @@ export interface SlackbotSkillsInfoArguments extends TokenOverridable {
 export interface SlackbotSkillsLibraryAddArguments extends TokenOverridable {
   /** @description Skill to turn on for the caller. */
   skill_id: string;
+  /**
+   * @description Encoded ID of an agent app. Turns the skill on for that agent only, leaving the caller's own library
+   * unchanged. A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass `app_id`.
+   */
+  app_id?: string;
 }
 
 // https://docs.slack.dev/reference/methods/slackbot.skills.library.remove
 export interface SlackbotSkillsLibraryRemoveArguments extends TokenOverridable {
   /** @description Skill to turn off for the caller. */
   skill_id: string;
+  /**
+   * @description Encoded ID of an agent app. Turns the skill off for that agent only, leaving the caller's own library
+   * unchanged. A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass `app_id`.
+   */
+  app_id?: string;
 }
 
 // https://docs.slack.dev/reference/methods/slackbot.skills.list
@@ -170,6 +185,12 @@ export type SlackbotSkillsListArguments = OptionalArgument<
      * sets. `owned`: skills the caller created. `catalog`: the organization's official skills.
      */
     filter?: 'catalog' | 'library' | 'owned';
+    /**
+     * @description Encoded ID of an agent app. Returns only the skills the caller turned on for that agent, instead of
+     * the caller's own library. `filter` must be `library` (the default). A token issued to an app can only pass that
+     * app's own ID. Seamless user tokens can't pass `app_id`.
+     */
+    app_id?: string;
     /** @description Only return skills in this category. */
     category?:
       | 'communication'
@@ -184,6 +205,11 @@ export type SlackbotSkillsListArguments = OptionalArgument<
       | 'sales'
       | 'system'
       | 'team_management';
+    /**
+     * @description Only return skills in this custom category from the caller's organization. Requires custom
+     * categories to be enabled for the caller. Cannot be combined with `category`.
+     */
+    custom_category_id?: string;
     /**
      * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor`
      * attribute returned by a previous request's `response_metadata`. Must be used with the same `filter` and
@@ -220,6 +246,12 @@ export interface SlackbotSkillsUpdateArguments extends TokenOverridable {
     | 'system'
     | 'team_management'
     | '';
+  /**
+   * @description An existing custom category ID from the caller's organization. Replaces the current category.
+   * Requires custom categories to be enabled for the caller. Cannot be combined with `category`; omit both fields to
+   * leave the category unchanged.
+   */
+  custom_category_id?: string;
   /** @description Max 200 characters. May contain `{skill}`. Send an empty string to clear. */
   example_prompt?: string;
   /** @description Apps the skill needs. Replaces the whole list; send `[]` to clear. */
