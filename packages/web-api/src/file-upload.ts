@@ -450,6 +450,6 @@ export function buildMultipleChannelsErrorMsg(): string {
 export function buildInvalidFilesUploadParamError(): string {
   return (
     'You may supply file_uploads only for a single channel, message, or thread respectively. ' +
-    'Therefore, please supply any channel_id, initial_comment or blocks, thread_ts, icon_emoji, icon_url, or username in the top-layer.'
+    'Therefore, please supply any channel_id, thread_ts, initial_comment or blocks, username, icon_emoji or icon_url at the top level.'
   );
 }
