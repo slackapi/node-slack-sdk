@@ -361,6 +361,38 @@ expectAssignable<Parameters<typeof web.admin.conversations.invite>>([
   },
 ]);
 
+// admin.conversations.kick
+// -- sad path
+expectError(web.admin.conversations.kick()); // lacking argument
+expectError(web.admin.conversations.kick({})); // empty argument
+expectError(
+  web.admin.conversations.kick({
+    channel_id: 'C1234', // missing user_ids
+  }),
+);
+expectError(
+  web.admin.conversations.kick({
+    user_ids: ['U1234'], // missing channel_id
+  }),
+);
+expectError(
+  web.admin.conversations.kick({
+    channel_id: 'C1234',
+    user_ids: [], // must include at least one element
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.kick>>([
+  {
+    channel_id: 'C1234',
+    user_ids: ['U1234', 'U5678'],
+  },
+]);
+web.admin.conversations.kick({ channel_id: 'C1234', user_ids: ['U1234'] }).then((response) => {
+  expectType<string[] | undefined>(response.removed_user_ids);
+  expectType<string | undefined>(response.failed_user_ids?.[0]?.error);
+});
+
 // admin.conversations.linkObjects
 // -- sad path
 expectError(web.admin.conversations.linkObjects()); // lacking argument

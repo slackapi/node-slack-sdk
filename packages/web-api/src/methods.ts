@@ -45,6 +45,7 @@ import type {
   AdminConversationsGetCustomRetentionArguments,
   AdminConversationsGetTeamsArguments,
   AdminConversationsInviteArguments,
+  AdminConversationsKickArguments,
   AdminConversationsLinkObjectsArguments,
   AdminConversationsLookupArguments,
   AdminConversationsRemoveCustomRetentionArguments,
@@ -396,6 +397,7 @@ import type {
   AdminConversationsGetCustomRetentionResponse,
   AdminConversationsGetTeamsResponse,
   AdminConversationsInviteResponse,
+  AdminConversationsKickResponse,
   AdminConversationsLinkObjectsResponse,
   AdminConversationsLookupResponse,
   AdminConversationsRemoveCustomRetentionResponse,
@@ -1125,6 +1127,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       invite: bindApiCall<AdminConversationsInviteArguments, AdminConversationsInviteResponse>(
         this,
         'admin.conversations.invite',
+      ),
+      /**
+       * @description Remove multiple users from a conversation. Admin version of conversations.kick with support for bulk user removal.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.kick `admin.conversations.kick` API reference}.
+       */
+      kick: bindApiCall<AdminConversationsKickArguments, AdminConversationsKickResponse>(
+        this,
+        'admin.conversations.kick',
       ),
       /**
        * @description Link a Salesforce record to a channel.

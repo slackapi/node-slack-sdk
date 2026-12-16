@@ -165,6 +165,14 @@ export interface AdminConversationsGetTeamsArguments extends ChannelID, TokenOve
 // https://docs.slack.dev/reference/methods/admin.conversations.invite
 export interface AdminConversationsInviteArguments extends ChannelID, UserIDs, TokenOverridable {}
 
+// https://docs.slack.dev/reference/methods/admin.conversations.kick
+export interface AdminConversationsKickArguments extends TokenOverridable {
+  /** @description ID of conversation to remove users from. */
+  channel_id: string;
+  /** @description The users to remove from the channel. */
+  user_ids: [string, ...string[]];
+}
+
 // https://docs.slack.dev/reference/methods/admin.conversations.linkObjects
 export interface AdminConversationsLinkObjectsArguments extends TokenOverridable {
   /** @description Channel ID for Slack channel that will be linked to a Salesforce record. */
