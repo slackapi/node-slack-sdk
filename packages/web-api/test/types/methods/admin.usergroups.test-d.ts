@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -58,6 +58,33 @@ expectAssignable<Parameters<typeof web.admin.usergroups.addTeams>>([
     usergroup_id: 'S1234',
   },
 ]);
+
+// admin.usergroups.create
+// -- sad path
+expectError(web.admin.usergroups.create()); // lacking argument
+expectError(web.admin.usergroups.create({})); // empty argument
+expectError(
+  web.admin.usergroups.create({
+    handle: 'marketing-team', // missing name
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.usergroups.create>>([
+  {
+    name: 'Marketing Team',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.usergroups.create>>([
+  {
+    name: 'Marketing Team',
+    handle: 'marketing-team',
+    purpose: 'Marketing gurus, PR experts and product advocates.',
+    is_visible: true,
+  },
+]);
+web.admin.usergroups.create({ name: 'Marketing Team' }).then((response) => {
+  expectType<string | undefined>(response.subteam?.id);
+});
 
 // admin.usergroups.listChannels
 // -- sad path
