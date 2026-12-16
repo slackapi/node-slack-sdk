@@ -107,6 +107,7 @@ import type {
   AdminUsergroupsRemoveTeamsArguments,
   AdminUsergroupsRemoveUsersArguments,
   AdminUsergroupsUpdateArguments,
+  AdminUsergroupsUploadUsersArguments,
   AdminUsersAssignArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,
@@ -473,6 +474,7 @@ import type {
   AdminUsergroupsRemoveTeamsResponse,
   AdminUsergroupsRemoveUsersResponse,
   AdminUsergroupsUpdateResponse,
+  AdminUsergroupsUploadUsersResponse,
   AdminUsersAssignResponse,
   AdminUsersGetExpirationResponse,
   AdminUsersInviteResponse,
@@ -1667,6 +1669,15 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       update: bindApiCall<AdminUsergroupsUpdateArguments, AdminUsergroupsUpdateResponse>(
         this,
         'admin.usergroups.update',
+      ),
+      /**
+       * @description Add members to an existing organizational usergroup in bulk via CSV upload. This method is only
+       * available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.usergroups.uploadUsers `admin.usergroups.uploadUsers` API reference}.
+       */
+      uploadUsers: bindApiCall<AdminUsergroupsUploadUsersArguments, AdminUsergroupsUploadUsersResponse>(
+        this,
+        'admin.usergroups.uploadUsers',
       ),
     },
     users: {
