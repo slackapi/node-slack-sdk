@@ -49,7 +49,7 @@ export type AdminWorkflowsSearchArguments = OptionalArgument<
 
 // https://docs.slack.dev/reference/methods/admin.workflows.triggers.types.permissions.lookup
 export interface AdminWorkflowsTriggersTypesPermissionsLookupArguments extends TokenOverridable {
-  /** @description The trigger type IDs for which to get the permissions. */
+  /** @description The trigger type IDs for which to get the permissions - maximum of 1000 items. */
   trigger_type_ids: [string, ...string[]];
 }
 
