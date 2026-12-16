@@ -27,6 +27,16 @@ interface SessionExpirationTarget {
   web_only?: boolean;
 }
 
+interface UserAccessChange {
+  /**
+   * @description IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are
+   * returned in invalid_users.
+   */
+  user_ids: [string, ...string[]];
+  /** @description Optional explanation for the access change. */
+  reason?: string;
+}
+
 export interface TeamIDWithoutDeactivatedWorkspaces extends TeamID {
   include_deactivated_user_workspaces?: false;
 }
@@ -49,6 +59,9 @@ export interface NeitherTeamNorUserID {
 }
 // `admin.users.session.list` accepts either BOTH team_id+user_id, or neither
 type EitherTeamAndUserIDOrNeither = BothTeamAndUserID | NeitherTeamNorUserID;
+
+// https://docs.slack.dev/reference/methods/admin.users.access.pause
+export interface AdminUsersAccessPauseArguments extends UserAccessChange, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/admin.users.assign
 export interface AdminUsersAssignArguments

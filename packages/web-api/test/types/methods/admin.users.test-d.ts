@@ -1,7 +1,37 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
+
+// admin.users.access.pause
+// -- sad path
+expectError(web.admin.users.access.pause()); // lacking argument
+expectError(web.admin.users.access.pause({})); // empty argument
+expectError(
+  web.admin.users.access.pause({
+    reason: 'Shift ended', // missing user_ids
+  }),
+);
+expectError(
+  web.admin.users.access.pause({
+    user_ids: [], // requires at least 1 user
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.users.access.pause>>([
+  {
+    user_ids: ['U1111AAA111', 'U222BBB222'],
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.users.access.pause>>([
+  {
+    user_ids: ['U1111AAA111'],
+    reason: 'Shift ended',
+  },
+]);
+web.admin.users.access.pause({ user_ids: ['U1111AAA111'] }).then((response) => {
+  expectType<string | undefined>(response.invalid_users?.[0]?.reason);
+});
 
 // admin.users.assign
 // -- sad path
