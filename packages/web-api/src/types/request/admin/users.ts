@@ -126,7 +126,7 @@ export interface AdminUsersSessionInvalidateArguments extends TokenOverridable {
   /** @description ID of the session to invalidate. */
   session_id: string;
   /** @deprecated Slack does not use this. Use `user_id`. */
-  team_id: string;
+  team_id?: string;
   /** @description ID of the user that the session belongs to. */
   user_id?: string;
 }

@@ -187,11 +187,6 @@ expectError(
     team_id: 'T1234', // missing session_id
   }),
 );
-expectError(
-  web.admin.users.session.invalidate({
-    session_id: '1234', // missing team_id
-  }),
-);
 // -- happy path
 expectAssignable<Parameters<typeof web.admin.users.session.invalidate>>([
   {
@@ -201,7 +196,6 @@ expectAssignable<Parameters<typeof web.admin.users.session.invalidate>>([
 ]);
 expectAssignable<Parameters<typeof web.admin.users.session.invalidate>>([
   {
-    team_id: 'T1234',
     session_id: '1234',
     user_id: 'U1234',
   },
