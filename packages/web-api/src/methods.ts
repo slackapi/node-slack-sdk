@@ -6,6 +6,7 @@ import type {
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
   AdminAnalyticsMembersActivityArguments,
+  AdminAnalyticsMembersMetadataArguments,
   AdminAnalyticsMessagesActivityArguments,
   AdminAnalyticsMessagesMetadataArguments,
   AdminAnalyticsSlackbotSkillsArguments,
@@ -374,6 +375,7 @@ import type {
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
   AdminAnalyticsMembersActivityResponse,
+  AdminAnalyticsMembersMetadataResponse,
   AdminAnalyticsMessagesActivityResponse,
   AdminAnalyticsMessagesMetadataResponse,
   AdminAnalyticsSlackbotSkillsResponse,
@@ -836,6 +838,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           AdminAnalyticsMembersActivityArguments,
           AdminAnalyticsMembersActivityResponse
         >(this, 'admin.analytics.members.activity'),
+        /**
+         * @description Retrieves profile metadata for each member of an organization or workspace.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.members.metadata `admin.analytics.members.metadata` API reference}.
+         */
+        metadata: bindApiCallWithOptionalArgument<
+          AdminAnalyticsMembersMetadataArguments,
+          AdminAnalyticsMembersMetadataResponse
+        >(this, 'admin.analytics.members.metadata'),
       },
       messages: {
         /**
