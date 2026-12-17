@@ -239,5 +239,33 @@ export type AdminAppsRestrictedListArguments = TeamOrEnterpriseID &
   TokenOverridable &
   CursorPaginationEnabled;
 
+interface AdminAppsUninstallTeamIDs {
+  /**
+   * @description IDs of the teams to uninstall from (max 100). With an org-level token, this or `enterprise_id` is
+   * required.
+   */
+  team_ids: string;
+}
+
+type AdminAppsUninstallTeamOrEnterpriseID =
+  | {
+      /**
+       * @description The enterprise to completely uninstall the application from (across all workspaces). With an
+       * org-level token, this or `team_ids` is required.
+       */
+      enterprise_id: string;
+      team_id?: never;
+      team_ids?: never;
+    }
+  | (AdminAppsUninstallTeamIDs & {
+      enterprise_id?: never;
+      team_id?: never;
+    })
+  | (Partial<AdminAppsUninstallTeamIDs> & {
+      enterprise_id?: never;
+      /** @deprecated No longer listed in the method reference. Use `team_ids` instead. */
+      team_id: string;
+    });
+
 // https://docs.slack.dev/reference/methods/admin.apps.uninstall
-export type AdminAppsUninstallArguments = AppID & TeamOrEnterpriseID & TokenOverridable;
+export type AdminAppsUninstallArguments = AppID & AdminAppsUninstallTeamOrEnterpriseID & TokenOverridable;
