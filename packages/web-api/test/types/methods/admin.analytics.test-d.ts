@@ -126,6 +126,11 @@ expectAssignable<Parameters<typeof web.admin.analytics.members.metadata>>([]); /
 expectAssignable<Parameters<typeof web.admin.analytics.members.metadata>>([{}]); // empty arg is fine
 expectAssignable<Parameters<typeof web.admin.analytics.members.metadata>>([
   {
+    member_types: 'regular_members,org_admins',
+  },
+]); // comma-separated strings are fine
+expectAssignable<Parameters<typeof web.admin.analytics.members.metadata>>([
+  {
     include_deactivated_since: '2026-09-30',
     team_id: 'T1234',
     member_types: ['regular_members', 'single_channel_guests'],

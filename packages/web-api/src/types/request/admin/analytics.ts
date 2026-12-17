@@ -1,6 +1,6 @@
 import type { OptionalArgument } from '../../helpers';
 
-import type { CursorPaginationEnabled, TokenOverridable } from '../common';
+import type { TokenOverridable } from '../common';
 
 interface Date {
   /**
@@ -118,27 +118,46 @@ export type AdminAnalyticsGetFileArguments = TokenOverridable & (MemberArgs | Pu
 
 // https://docs.slack.dev/reference/methods/admin.analytics.members.metadata
 export type AdminAnalyticsMembersMetadataArguments = OptionalArgument<
-  TokenOverridable &
-    CursorPaginationEnabled & {
-      /** @description Also return members deactivated on or after this day, as `YYYY-MM-DD` in UTC. */
-      include_deactivated_since?: string;
-      /** @description Workspace ID to scope the results to. With an organization-level token, omit it for organization-wide results. */
-      team_id?: string;
-      /** @description Member types to include. Omit to include every member type. */
-      member_types?: (
-        | 'regular_members'
-        | 'single_channel_guests'
-        | 'multi_channel_guests'
-        | 'frontline_members'
-        | 'org_owners'
-        | 'org_admins'
-        | 'workspace_owners'
-        | 'workspace_admins'
-        | 'invited'
-      )[];
-      /** @description Space-delimited search terms matched against member names, and against email addresses when the organization shows them. */
-      query?: string;
-    }
+  TokenOverridable & {
+    /**
+     * @description Also return members deactivated on or after this day, as `YYYY-MM-DD` in UTC. Without it, only
+     * active members are returned.
+     */
+    include_deactivated_since?: string;
+    /**
+     * @description Workspace ID to scope the results to. With an organization-level token, omit it for
+     * organization-wide results. A workspace-level token may only pass its own workspace.
+     */
+    team_id?: string;
+    /** @description Comma-separated list of member types to include. Omit to include every member type. */
+    member_types?:
+      | (
+          | 'regular_members'
+          | 'single_channel_guests'
+          | 'multi_channel_guests'
+          | 'frontline_members'
+          | 'org_owners'
+          | 'org_admins'
+          | 'workspace_owners'
+          | 'workspace_admins'
+          | 'invited'
+        )[]
+      | string;
+    /**
+     * @description Space-delimited search terms matched against member names, and against email addresses when the
+     * organization shows them. When the organization hides email addresses, or hides guest email addresses, the search
+     * does not match on email at all, so a hidden address cannot be recovered by searching for it. Only matching
+     * members are returned.
+     */
+    query?: string;
+    /**
+     * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+     * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+     */
+    cursor?: string;
+    /** @description Maximum number of members to return. Max allowed is 500. */
+    limit?: number;
+  }
 >;
 
 // https://docs.slack.dev/reference/methods/admin.analytics.messages.activity
