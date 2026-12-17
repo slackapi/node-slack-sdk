@@ -1,4 +1,4 @@
-import { expectAssignable, expectError, expectType } from 'tsd';
+import { expectAssignable, expectDeprecated, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -584,6 +584,13 @@ expectError(
     team_id: 'T1234', // cannot specify both enterprise and team id
   }),
 );
+expectError(
+  web.admin.apps.uninstall({
+    app_id: 'A1234',
+    enterprise_id: 'E1234',
+    team_ids: 'T1234,T5678', // cannot specify both enterprise and team ids
+  }),
+);
 // -- happy path
 expectAssignable<Parameters<typeof web.admin.apps.uninstall>>([
   {
@@ -593,6 +600,19 @@ expectAssignable<Parameters<typeof web.admin.apps.uninstall>>([
 ]);
 expectAssignable<Parameters<typeof web.admin.apps.uninstall>>([
   {
+    app_id: 'A1234',
+    team_ids: 'T1234,T5678',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.apps.uninstall>>([
+  {
+    app_id: 'A1234',
+    team_id: 'T1234',
+    team_ids: 'T1234,T5678',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.apps.uninstall>>([
+  {
     token: 'xoxp-example',
     app_id: 'A1234',
     team_id: 'T1234',
@@ -611,3 +631,8 @@ expectAssignable<Parameters<typeof web.admin.apps.uninstall>>([
     enterprise_id: 'E1234',
   },
 ]);
+declare const uninstallArguments: Parameters<typeof web.admin.apps.uninstall>[0];
+expectType<string | undefined>(uninstallArguments.enterprise_id);
+expectType<string | undefined>(uninstallArguments.team_id);
+expectType<string | undefined>(uninstallArguments.team_ids);
+expectDeprecated(uninstallArguments.team_id);
