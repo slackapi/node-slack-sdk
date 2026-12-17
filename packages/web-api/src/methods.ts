@@ -5,6 +5,7 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsMembersActivityArguments,
   AdminAnalyticsMessagesActivityArguments,
   AdminAnalyticsMessagesMetadataArguments,
   AdminAnalyticsSlackbotSkillsArguments,
@@ -372,6 +373,7 @@ import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsMembersActivityResponse,
   AdminAnalyticsMessagesActivityResponse,
   AdminAnalyticsMessagesMetadataResponse,
   AdminAnalyticsSlackbotSkillsResponse,
@@ -825,6 +827,16 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      members: {
+        /**
+         * @description Retrieves activity metrics for each member of an organization or workspace for one day.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.members.activity `admin.analytics.members.activity` API reference}.
+         */
+        activity: bindApiCallWithOptionalArgument<
+          AdminAnalyticsMembersActivityArguments,
+          AdminAnalyticsMembersActivityResponse
+        >(this, 'admin.analytics.members.activity'),
+      },
       messages: {
         /**
          * @description Retrieves activity metrics for messages from a given channel, created between oldest_ts and

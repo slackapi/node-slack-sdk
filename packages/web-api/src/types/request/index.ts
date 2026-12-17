@@ -2,6 +2,7 @@ export type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsMembersActivityArguments,
   AdminAnalyticsMessagesActivityArguments,
   AdminAnalyticsMessagesMetadataArguments,
   AdminAnalyticsSlackbotSkillsArguments,
