@@ -18,6 +18,7 @@ describe('Methods', () => {
         const method = node.arguments[1];
         assert.ok(ts.isStringLiteral(method), `expected a method name at ${node.getText()}`);
         const see = ts.getJSDocTags(node.parent).find((tag) => tag.tagName.text === 'see');
+        assert.ok(!(method.text in expected), `duplicate binding for ${method.text}`);
         actual[method.text] = see?.getText().trimEnd();
         expected[method.text] =
           `@see {@link https://docs.slack.dev/reference/methods/${method.text} \`${method.text}\` API reference}.`;
