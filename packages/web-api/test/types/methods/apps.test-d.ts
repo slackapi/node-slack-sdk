@@ -1,4 +1,4 @@
-import { expectAssignable, expectError, expectType } from 'tsd';
+import { expectAssignable, expectDeprecated, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -469,6 +469,8 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+declare const mcpServer: NonNullable<Parameters<typeof web.apps.manifest.create>[0]['manifest']['mcp_servers']>[string];
+expectDeprecated(mcpServer.headers);
 // -- happy path: rich_previews and search
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {

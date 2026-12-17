@@ -396,7 +396,7 @@ interface ManifestMCPServer {
   auth_type: string;
   /** @description A string with a short description of what the MCP server lets Slackbot do. Maximum length is 80 characters. */
   description?: string;
-  /** @description An object of HTTP headers to send with requests to the MCP server. */
+  /** @deprecated No longer listed in the app manifest reference. */
   headers?: Record<string, string>;
   /**
    * @description A string containing an emoji to display as the icon for the MCP server, such as `:robot_face:`.
