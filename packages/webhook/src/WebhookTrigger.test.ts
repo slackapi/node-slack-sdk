@@ -219,6 +219,36 @@ describe('WebhookTrigger', () => {
       });
     });
 
+    describe('fetch', () => {
+      it('should call the fetch function without the trigger as its receiver', async () => {
+        function receiverCheckedFetch(this: unknown): Promise<Response> {
+          if (this !== undefined && this !== globalThis) {
+            return Promise.reject(new TypeError('Illegal invocation'));
+          }
+          return Promise.resolve(Response.json({ ok: true }));
+        }
+        const trigger = new WebhookTrigger(url, { fetch: receiverCheckedFetch });
+        const result = await trigger.send({ key: 'value' });
+        assert.strictEqual(result.ok, true);
+      });
+
+      it('should reject with an HTTPError without following a redirect', async () => {
+        const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, { ok: true });
+        const scope = nock('https://hooks.slack.com')
+          .post(/triggers/)
+          .reply(302, '', { Location: 'https://elsewhere.example/' });
+        try {
+          await trigger.send({ key: 'value' });
+          assert.fail('expected rejection');
+        } catch (error) {
+          assert.ok(error instanceof WebhookTriggerHTTPError);
+          assert.strictEqual(error.statusCode, 302);
+          assert.strictEqual(redirectTarget.isDone(), false);
+        }
+        scope.done();
+      });
+    });
+
     describe('User-Agent header', () => {
       it('should send the User-Agent header with every request', async () => {
         const scope = nock('https://hooks.slack.com', {

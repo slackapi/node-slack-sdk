@@ -34,6 +34,7 @@ export interface Skill {
   id?: string;
   is_official?: boolean;
   library_count?: number;
+  mcp_servers?: McpServer[];
   usage_count?: number;
   visibility?: string;
 }
@@ -41,4 +42,12 @@ export interface Skill {
 export interface AutoEnabled {
   permission_type?: string;
   usergroup_ids?: string[];
+}
+
+export interface McpServer {
+  app_id?: string;
+  display_name?: string;
+  is_available?: boolean;
+  server_id?: string;
+  service_type?: string;
 }

@@ -68,7 +68,7 @@ The `code` parameter returned via the OAuth callback.
 ### grant\_type?
 
 ```ts
-grant_type?: "authorization_code" | "refresh_token";
+grant_type?: "refresh_token" | "authorization_code";
 ```
 
 Defined in: [packages/web-api/src/types/request/common.ts:152](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L152)

@@ -800,6 +800,65 @@ export interface WorkflowButton extends Actionable, Confirmable {
 }
 
 /**
+ * @description Renders as a rich app attachment or entity reference.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/attachment-mention-element Attachment mention element reference}.
+ */
+export interface RichTextAttachmentMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "attachment_mention".
+   */
+  type: 'attachment_mention';
+  /**
+   * @description The URL of the app attachment or entity to reference.
+   */
+  url: string;
+  /**
+   * @description Fallback text if attachment not found.
+   */
+  text?: string;
+  /**
+   * @description The app ID that produced the unfurl. Used to fetch the app's profile for use in rendering.
+   */
+  app_id?: string;
+  /**
+   * @description The Work Object entity ID when the attachment is a Work Object.
+   */
+  entity_id?: string;
+  /**
+   * @description An optional override of the icon URL. This will typically be used for adding the Work Object product
+   * icon, which can be different from the app's icon.
+   */
+  icon_url?: string;
+  /**
+   * @description The encoded channel ID where this attachment lives.
+   */
+  channel_id?: string;
+  /**
+   * @description The encoded message timestamp where this attachment lives.
+   */
+  ts?: string;
+  /**
+   * @description Whether the work object supports full size preview.
+   */
+  full_size_preview_enabled?: boolean;
+  /**
+   * @description An optional icon name identifier for the attachment (e.g., sf-account, sf-record, sf-list for
+   * Salesforce attachments).
+   */
+  icon_name?: string;
+  /**
+   * @description An optional type identifier for the referenced object (e.g., list_view, record for Salesforce
+   * attachments).
+   */
+  reference_object_type?: string;
+  /**
+   * @description The product name for the Work Object (e.g., Google Docs, Google Sheets). Used to determine
+   * per-product click behavior preferences when the attachment is not available.
+   */
+  product_name?: string;
+}
+
+/**
  * @description A broadcast mention element for use in a rich text message.
  */
 export interface RichTextBroadcastMention extends RichTextStyleable {
@@ -811,6 +870,225 @@ export interface RichTextBroadcastMention extends RichTextStyleable {
    * @description The range of the broadcast; can be one of `here`, `channel` and `everyone`.
    */
   range: 'here' | 'channel' | 'everyone';
+}
+
+/**
+ * @description Renders as a link to a canvas.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/canvas-element Canvas element reference}.
+ */
+export interface RichTextCanvas extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "canvas".
+   */
+  type: 'canvas';
+  /**
+   * @description The ID of the canvas to link to.
+   */
+  file_id: string;
+  /**
+   * @description What the canvas is labeled.
+   */
+  label?: string;
+  /**
+   * @description Whether the title should be hidden.
+   */
+  hide_title?: boolean;
+  /**
+   * @description The section ID.
+   */
+  section_id?: string;
+  /**
+   * @description Title of the canvas.
+   */
+  text?: string;
+  /**
+   * @description URL of the canvas.
+   */
+  url?: string;
+  /**
+   * @description True when this canvas element was inserted as a skill invocation.
+   */
+  is_skill_invocation?: boolean;
+}
+
+/**
+ * @description Renders as an inline preview of a message inside a canvas message.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element Canvas message unfurl element reference}.
+ */
+export interface RichTextCanvasMessageUnfurl extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "canvas_message_unfurl".
+   */
+  type: 'canvas_message_unfurl';
+  /**
+   * @description The timestamp of the root message.
+   */
+  root_message_ts: string;
+  /**
+   * @description The channel the root message was posted in.
+   */
+  root_message_channel: string;
+}
+
+/**
+ * @description Renders as a user mention in canvas content.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element Canvas user mention element reference}.
+ */
+export interface RichTextCanvasUserMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "canvas_user_mention".
+   */
+  type: 'canvas_user_mention';
+  /**
+   * @description The ID of the user to mention within canvas content.
+   */
+  user_id: string;
+  /**
+   * @description The ID of the thread.
+   */
+  thread_id?: string;
+}
+
+/**
+ * @description Renders as an AI citation (file, external, web, message, or memory).
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/citation-element Citation element reference}.
+ */
+export interface RichTextCitation extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "citation".
+   */
+  type: 'citation';
+  /**
+   * @description The URL of the cited source.
+   */
+  url: string;
+  /**
+   * @description The display text for the citation.
+   */
+  text: string;
+  /**
+   * @description The index of the citation.
+   */
+  index?: number;
+  /**
+   * @description Details about the cited source. This can be a `file`, `external`, `web`, `message`, or `memory`
+   * object.
+   */
+  details: RichTextCitationDetails;
+  /**
+   * @description Indicates whether the citation was generated by the LLM itself.
+   */
+  from_llm?: boolean;
+  /**
+   * @description Indicates whether the citation is a Slack URL.
+   */
+  is_slack_url?: boolean;
+}
+
+/**
+ * @description Details about the cited source of a {@link RichTextCitation}: a `file`, `external`, `web`, `message`,
+ * or `memory` object.
+ */
+export type RichTextCitationDetails =
+  | RichTextCitationExternalDetails
+  | RichTextCitationFileDetails
+  | RichTextCitationMemoryDetails
+  | RichTextCitationMessageDetails
+  | RichTextCitationWebDetails;
+
+/**
+ * @description Details about a cited external app for a {@link RichTextCitation}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/citation-element Citation element reference}.
+ */
+interface RichTextCitationExternalDetails {
+  /**
+   * @description The type of citation; in this case, "external".
+   */
+  citation_type: 'external';
+  /**
+   * @description The name of the cited app.
+   */
+  app_name: string;
+  /**
+   * @description The icon URL of the cited app.
+   */
+  app_icon_url: string;
+}
+
+/**
+ * @description Details about a cited file for a {@link RichTextCitation}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/citation-element Citation element reference}.
+ */
+interface RichTextCitationFileDetails {
+  /**
+   * @description The type of citation; in this case, "file".
+   */
+  citation_type: 'file';
+  /**
+   * @description A descriptor of the cited file.
+   */
+  descriptor?: string;
+  /**
+   * @description The ID of the cited file.
+   */
+  file_id: string;
+}
+
+/**
+ * @description Details about a cited memory for a {@link RichTextCitation}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/citation-element Citation element reference}.
+ */
+interface RichTextCitationMemoryDetails {
+  /**
+   * @description The type of citation; in this case, "memory".
+   */
+  citation_type: 'memory';
+  /**
+   * @description The ID of the cited memory.
+   */
+  memory_id: string;
+}
+
+/**
+ * @description Details about a cited message for a {@link RichTextCitation}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/citation-element Citation element reference}.
+ */
+interface RichTextCitationMessageDetails {
+  /**
+   * @description The type of citation; in this case, "message".
+   */
+  citation_type: 'message';
+  /**
+   * @description The encoded channel ID of the cited message.
+   */
+  channel: string;
+  /**
+   * @description The timestamp of the cited message.
+   */
+  message_ts: string;
+}
+
+/**
+ * @description Details about a cited web page for a {@link RichTextCitation}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/citation-element Citation element reference}.
+ */
+interface RichTextCitationWebDetails {
+  /**
+   * @description The type of citation; in this case, "web".
+   */
+  citation_type: 'web';
+  /**
+   * @description The display name of the cited web page.
+   */
+  display_name: string;
+  /**
+   * @description The title of the cited web page.
+   */
+  title?: string;
+  /**
+   * @description A snippet from the cited web page.
+   */
+  snippet?: string;
 }
 
 /**
@@ -910,6 +1188,33 @@ export interface RichTextEmoji extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a link to a Slack file.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/file-element File element reference}.
+ */
+export interface RichTextFile extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "file".
+   */
+  type: 'file';
+  /**
+   * @description The ID of the file to link to.
+   */
+  file_id: string;
+  /**
+   * @description Title of the file.
+   */
+  text?: string;
+  /**
+   * @description URL of the file.
+   */
+  url?: string;
+  /**
+   * @description Indicates whether this file element was inserted as a skill invocation.
+   */
+  is_skill_invocation?: boolean;
+}
+
+/**
  * @description A link element for use in a rich text message.
  */
 export interface RichTextLink extends RichTextStyleable {
@@ -930,6 +1235,124 @@ export interface RichTextLink extends RichTextStyleable {
    */
   url: string;
 }
+
+/**
+ * @description Renders as a link to a Slack list record.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/list-record-element List record element reference}.
+ */
+export interface RichTextListRecord extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "list_record".
+   */
+  type: 'list_record';
+  /**
+   * @description The ID of the Slack list record to link to.
+   */
+  file_id: string;
+  /**
+   * @description The record ID.
+   */
+  record_id?: string;
+  /**
+   * @description View ID of the list record.
+   */
+  view_id?: string;
+  /**
+   * @description Title of the list record.
+   */
+  text?: string;
+  /**
+   * @description URL of the list record.
+   */
+  url?: string;
+}
+
+/**
+ * @description Renders as a link to a Slack message.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element Message mention element reference}.
+ */
+export interface RichTextMessageMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "message_mention".
+   */
+  type: 'message_mention';
+  /**
+   * @description The ID of the channel containing the message.
+   */
+  channel_id: string;
+  /**
+   * @description The timestamp of the message to link to.
+   */
+  message_ts: string;
+  /**
+   * @description ID of the author of the message.
+   */
+  author_id?: string;
+  /**
+   * @description Timestamp of when the message mention occurred.
+   */
+  thread_ts?: string;
+  /**
+   * @description Text representing the message.
+   */
+  text?: string;
+  /**
+   * @description URL of the message.
+   */
+  url?: string;
+}
+
+/**
+ * @description Renders as a Salesforce data field reference.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element Salesforce data field element reference}.
+ */
+export interface RichTextSalesforceDataField extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "salesforce_data_field".
+   */
+  type: 'salesforce_data_field';
+  /**
+   * @description The ID of the Salesforce record to reference.
+   */
+  salesforce_record_id: string;
+  /**
+   * @description The Salesforce field label.
+   */
+  salesforce_field_label?: string;
+  /**
+   * @description The Salesforce field API name.
+   */
+  salesforce_field_api_name?: string;
+  /**
+   * @description When true, display the field label before the field value.
+   */
+  salesforce_include_field_label?: boolean;
+}
+
+/**
+ * @description Renders as a colored tag or pill.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/tag-element Tag element reference}.
+ */
+export interface RichTextTag extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "tag".
+   */
+  type: 'tag';
+  /**
+   * @description The text displayed in the tag.
+   */
+  text: string;
+  /**
+   * @description The color of the tag. The options for this value are: "gray", "brown", "purple", "indigo", "blue",
+   * "green", "yellow", "orange", "red".
+   */
+  color?: RichTextTagColor;
+}
+
+/**
+ * @description The color of a {@link RichTextTag}.
+ */
+export type RichTextTagColor = 'blue' | 'brown' | 'gray' | 'green' | 'indigo' | 'orange' | 'purple' | 'red' | 'yellow';
 
 /**
  * @description A workspace or team mention element for use in a rich text message.
@@ -988,19 +1411,105 @@ export interface RichTextUsergroupMention extends RichTextStyleable {
 }
 
 /**
+ * @description Renders as a Work Object reference.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/work-object-mention-element Work object mention element reference}.
+ */
+export interface RichTextWorkObjectMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "work_object_mention".
+   */
+  type: 'work_object_mention';
+  /**
+   * @description The ID of the Work Object entity.
+   */
+  entity_id: string;
+  /**
+   * @description The ID of the app associated with the Work Object.
+   */
+  app_id: string;
+  /**
+   * @description The display text for the Work Object reference.
+   */
+  text: string;
+  /**
+   * @description The URL of the Work Object.
+   */
+  url: string;
+  /**
+   * @description Optional product icon URL for the Work Object.
+   */
+  icon_url?: string;
+  /**
+   * @description Whether the Work Object supports full size preview.
+   */
+  full_size_preview_enabled?: boolean;
+  /**
+   * @description The product name for the Work Object. Used to determine per-product click behavior preferences.
+   */
+  product_name?: string;
+}
+
+/**
+ * @description Renders as a link to a workflow.
+ * @see {@link https://docs.slack.dev/reference/block-kit/block-elements/workflow-mention-element Workflow mention element reference}.
+ */
+export interface RichTextWorkflowMention extends RichTextStyleable {
+  /**
+   * @description The type of object; in this case, "workflow_mention".
+   */
+  type: 'workflow_mention';
+  /**
+   * @description The ID of the workflow to link to.
+   */
+  workflow_id: string;
+  /**
+   * @description The ID of the function trigger for the workflow.
+   */
+  function_trigger_id: string;
+  /**
+   * @description The display text for the workflow link.
+   */
+  text: string;
+  /**
+   * @description URL of the workflow.
+   */
+  url?: string;
+  /**
+   * @description The encoded channel ID where this workflow mention lives.
+   */
+  channel_id?: string;
+  /**
+   * @description The encoded message timestamp where this workflow mention lives.
+   */
+  ts?: string;
+}
+
+/**
  * @description Union of rich text sub-elements for use within rich text blocks.
  */
 export type RichTextElement =
+  | RichTextAttachmentMention
   | RichTextBroadcastMention
+  | RichTextCanvas
+  | RichTextCanvasMessageUnfurl
+  | RichTextCanvasUserMention
+  | RichTextCitation
   | RichTextColor
   | RichTextChannelMention
   | RichTextDate
   | RichTextEmoji
+  | RichTextFile
   | RichTextLink
+  | RichTextListRecord
+  | RichTextMessageMention
+  | RichTextSalesforceDataField
+  | RichTextTag
   | RichTextTeamMention
   | RichTextText
   | RichTextUserMention
-  | RichTextUsergroupMention;
+  | RichTextUsergroupMention
+  | RichTextWorkObjectMention
+  | RichTextWorkflowMention;
 
 /**
  * @description A section block within a rich text field.
@@ -1063,6 +1572,11 @@ export interface RichTextPreformatted extends RichTextBorderable {
    * @description An array of either {@link RichTextLink} or {@link RichTextText} comprising the preformatted text.
    */
   elements: (RichTextText | RichTextLink)[];
+  /**
+   * @description The language of the code block, used for syntax highlighting (e.g., `"python"`, `"javascript"`,
+   * `"json"`).
+   */
+  language?: string;
 }
 
 /**

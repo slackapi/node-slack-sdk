@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import zlib from 'node:zlib';
 import type { ContextActionsBlock } from '@slack/types';
@@ -8,6 +9,8 @@ import sinon from 'sinon';
 import {
   ErrorCode,
   SlackError,
+  WebAPIFileUploadInvalidArgumentsError,
+  WebAPIFileUploadReadFileDataError,
   WebAPIHTTPError,
   WebAPIPlatformError,
   WebAPIRateLimitedError,
@@ -115,6 +118,143 @@ describe('WebClient', () => {
       assert.strictEqual((logger.setName as sinon.SinonStub).called, false);
     });
 
+    it('should redact incoming webhook URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/oauth.v2.access')
+        .reply(200, {
+          ok: true,
+          incoming_webhook: {
+            channel: '#general',
+            channel_id: 'C12345',
+            configuration_url: 'https://example.slack.com/services/B12345',
+            url: 'https://hooks.slack.com/services/T12345/B12345/secret-webhook-path',
+          },
+        });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('oauth.v2.access', { code: 'test-code' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected webhook url to be redacted');
+      assert.ok(!resultLog.args[0].includes('secret-webhook-path'), 'expected raw webhook url to not appear in logs');
+      assert.ok(
+        resultLog.args[0].includes('https://example.slack.com/services/B12345'),
+        'expected non-secret configuration_url to remain in logs',
+      );
+    });
+
+    it('should redact GovSlack incoming webhook URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack-gov.com')
+        .post('/api/oauth.v2.access')
+        .reply(200, {
+          ok: true,
+          incoming_webhook: {
+            url: 'https://hooks.slack-gov.com/services/T12345/B12345/secret-gov-webhook-path',
+          },
+        });
+      const client = new WebClient(undefined, {
+        logLevel: LogLevel.DEBUG,
+        logger,
+        slackApiUrl: 'https://slack-gov.com/api/',
+      });
+      await client.apiCall('oauth.v2.access', { code: 'test-code' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected GovSlack webhook url to be redacted');
+      assert.ok(
+        !resultLog.args[0].includes('secret-gov-webhook-path'),
+        'expected raw GovSlack webhook url to not appear in logs',
+      );
+    });
+
+    it('should redact WebSocket URLs in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/apps.connections.open')
+        .reply(200, { ok: true, url: 'wss://wss-primary.slack.com/link/?ticket=secret-ticket&app_id=A12345' });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('apps.connections.open');
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('"url":"[[REDACTED]]"'), 'expected websocket url to be redacted');
+      assert.ok(!resultLog.args[0].includes('secret-ticket'), 'expected raw websocket ticket to not appear in logs');
+    });
+
+    it('should redact webhook URLs in API request bodies in debug logs', async () => {
+      const scope = nock('https://slack.com').post('/api/chat.postMessage').reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('chat.postMessage', {
+        channel: 'C12345',
+        response_url: 'https://hooks.slack.com/actions/T12345/12345/secret-response-path',
+      });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const bodyLog = debugCalls.find((call) => call.args[0].includes('http request body'));
+      assert.ok(bodyLog, 'expected a debug log for the http request body');
+      assert.ok(bodyLog.args[0].includes('"response_url":"[[REDACTED]]"'), 'expected response_url to be redacted');
+      assert.ok(!bodyLog.args[0].includes('secret-response-path'), 'expected raw response_url to not appear in logs');
+    });
+
+    it('should redact absolute webhook request URLs in debug logs', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-request-path')
+        .reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-request-path', { text: 'hello' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const urlLog = debugCalls.find((call) => call.args[0].startsWith('http request url'));
+      assert.ok(urlLog, 'expected a debug log for the http request url');
+      assert.strictEqual(urlLog.args[0], 'http request url: [[REDACTED]]');
+      assert.ok(
+        debugCalls.every((call) => !call.args.join(' ').includes('secret-request-path')),
+        'expected raw webhook request url to not appear in any debug log',
+      );
+    });
+
+    it('should redact absolute webhook request URLs in rate limit warnings', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-rate-limit-path')
+        .reply(429, {}, { 'retry-after': '0' });
+      const client = new WebClient(undefined, { logger, retryConfig: { retries: 0 } });
+      await assert.rejects(
+        client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-rate-limit-path'),
+        (err: Error) => !err.message.includes('secret-rate-limit-path'),
+      );
+      scope.done();
+
+      const warnCalls = (logger.warn as sinon.SinonStub).getCalls();
+      assert.ok(
+        warnCalls.some((call) => call.args.join(' ').includes('A rate limit was exceeded (url: [[REDACTED]]')),
+        'expected the rate limit warning to redact the webhook url',
+      );
+      assert.ok(
+        warnCalls.every((call) => !call.args.join(' ').includes('secret-rate-limit-path')),
+        'expected raw webhook request url to not appear in any warning',
+      );
+    });
+
+    it('should redact absolute webhook request URLs in rate limit errors without a valid retry-after header', async () => {
+      const scope = nock('https://hooks.slack.com')
+        .post('/actions/T12345/12345/secret-rate-limit-path')
+        .reply(429, {}, { 'retry-after': 'notanumber' });
+      const client = new WebClient(undefined, { logger });
+      await assert.rejects(
+        client.apiCall('https://hooks.slack.com/actions/T12345/12345/secret-rate-limit-path'),
+        (err: Error) => err.message.includes('url: [[REDACTED]]') && !err.message.includes('secret-rate-limit-path'),
+      );
+      scope.done();
+    });
+
     it('should redact tokens in API response bodies in debug logs', async () => {
       const scope = nock('https://slack.com')
         .post('/api/oauth.v2.access')
@@ -156,6 +296,83 @@ describe('WebClient', () => {
       assert.ok(!resultLog.args[0].includes('xoxe-secret-token'), 'expected raw refresh token to not appear in logs');
       assert.ok(!resultLog.args[0].includes('xoxe.xoxp-secret-token'), 'expected raw user token to not appear in logs');
       assert.ok(!resultLog.args[0].includes('xoxe-secret-token'), 'expected raw user token to not appear in logs');
+    });
+
+    it('should redact OAuth secrets in API request bodies in debug logs', async () => {
+      const scope = nock('https://slack.com').post('/api/oauth.v2.user.access').reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('oauth.v2.user.access', {
+        client_id: '12345.67890',
+        client_secret: 'super-secret-client-secret',
+        assertion: 'eyJhbGciOiJSUzI1NiJ9.secret-jwt-payload.signature',
+        code_verifier: 'secret-pkce-code-verifier',
+        code: 'secret-oauth-code',
+      });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const bodyLog = debugCalls.find((call) => call.args[0].includes('http request body'));
+      assert.ok(bodyLog, 'expected a debug log for the http request body');
+      assert.ok(bodyLog.args[0].includes('12345.67890'), 'expected non-secret client_id to remain in logs');
+      assert.ok(bodyLog.args[0].includes('"client_secret":"[[REDACTED]]"'), 'expected client_secret to be redacted');
+      assert.ok(bodyLog.args[0].includes('"assertion":"[[REDACTED]]"'), 'expected assertion to be redacted');
+      assert.ok(bodyLog.args[0].includes('"code_verifier":"[[REDACTED]]"'), 'expected code_verifier to be redacted');
+      assert.ok(bodyLog.args[0].includes('"code":"[[REDACTED]]"'), 'expected code to be redacted');
+      assert.ok(
+        !bodyLog.args[0].includes('super-secret-client-secret'),
+        'expected raw client_secret to not appear in logs',
+      );
+      assert.ok(
+        !bodyLog.args[0].includes('eyJhbGciOiJSUzI1NiJ9.secret-jwt-payload.signature'),
+        'expected raw assertion JWT to not appear in logs',
+      );
+      assert.ok(
+        !bodyLog.args[0].includes('secret-pkce-code-verifier'),
+        'expected raw code_verifier to not appear in logs',
+      );
+      assert.ok(!bodyLog.args[0].includes('secret-oauth-code'), 'expected raw code to not appear in logs');
+    });
+
+    it('should redact signing_secret in API response bodies in debug logs', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/apps.manifest.create')
+        .reply(200, {
+          ok: true,
+          app_id: 'A12345',
+          credentials: {
+            client_id: '12345.67890',
+            client_secret: 'super-secret-client-secret',
+            signing_secret: 'super-secret-signing-secret',
+          },
+        });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('apps.manifest.create', { manifest: '{}' });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const resultLog = debugCalls.find((call) => call.args[0].includes('http request result'));
+      assert.ok(resultLog, 'expected a debug log for the http request result');
+      assert.ok(resultLog.args[0].includes('12345.67890'), 'expected non-secret client_id to remain in logs');
+      assert.ok(
+        resultLog.args[0].includes('"signing_secret":"[[REDACTED]]"'),
+        'expected signing_secret to be redacted',
+      );
+      assert.ok(
+        !resultLog.args[0].includes('super-secret-signing-secret'),
+        'expected raw signing_secret to not appear in logs',
+      );
+    });
+
+    it('should keep non-string code values readable in debug logs', async () => {
+      const scope = nock('https://slack.com').post('/api/chat.postMessage').reply(200, { ok: true });
+      const client = new WebClient(undefined, { logLevel: LogLevel.DEBUG, logger });
+      await client.apiCall('chat.postMessage', { style: { code: true } });
+      scope.done();
+
+      const debugCalls = (logger.debug as sinon.SinonStub).getCalls();
+      const bodyLog = debugCalls.find((c) => c.args[0].startsWith('http request body:'));
+      assert.ok(bodyLog, 'expected a debug log for the http request body');
+      assert.ok(bodyLog.args[0].includes('"code":true'), 'expected boolean code flag to remain in logs');
     });
   });
 
@@ -495,6 +712,24 @@ describe('WebClient', () => {
         assert.strictEqual(error.statusCode, 500);
         assert.ok(error.headers);
         assert.deepStrictEqual(error.body, body);
+        scope.done();
+      }
+    });
+
+    it('should fail with WebAPIHTTPError without following a redirect', async () => {
+      const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, { ok: true });
+      const scope = nock('https://slack.com')
+        .post('/api/method')
+        .reply(302, '', { Location: 'https://elsewhere.example/' });
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      try {
+        await client.apiCall('method');
+        assert.fail('expected error to be thrown');
+      } catch (error) {
+        assert.ok(error instanceof WebAPIHTTPError);
+        assert.strictEqual(error.statusCode, 302);
+        assert.strictEqual(error.headers.location, 'https://elsewhere.example/');
+        assert.strictEqual(redirectTarget.isDone(), false);
         scope.done();
       }
     });
@@ -1240,6 +1475,42 @@ describe('WebClient', () => {
       await client.apiCall('method');
       assert.ok(fetchCalled);
     });
+
+    it('should call the fetch function without the WebClient as its `this`', async () => {
+      let receivedThis: unknown = 'not called';
+      const strictFetch = async function (this: unknown): Promise<Response> {
+        receivedThis = this;
+        if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: strictFetch as FetchFunction, retryConfig: { retries: 0 } });
+      await client.apiCall('method');
+      assert.ok(receivedThis === undefined || receivedThis === globalThis);
+    });
+  });
+
+  describe('readable stream arguments', () => {
+    it('should send a readable stream as a multipart file part', async () => {
+      let sentBody: unknown;
+      const customFetch: FetchFunction = async (_url, init) => {
+        sentBody = init?.body;
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      };
+      const client = new WebClient(token, { fetch: customFetch, retryConfig: { retries: 0 } });
+      await client.users.setPhoto({ image: fs.createReadStream('./test/fixtures/test-png.png') });
+
+      assert.ok(sentBody instanceof FormData, 'stream arguments must be sent as multipart/form-data');
+      const part = sentBody.get('image');
+      assert.ok(part instanceof Blob, 'stream argument must be sent as a file part');
+      assert.equal((part as File).name, 'test-png.png');
+      assert.deepEqual(Buffer.from(await part.arrayBuffer()), fs.readFileSync('./test/fixtures/test-png.png'));
+    });
   });
 
   it('should throw an error if the response has no retry info', async () => {
@@ -1520,6 +1791,31 @@ describe('WebClient', () => {
       }
       scope.done();
     });
+    it('sends the token given to chatStream with every request', async () => {
+      const authorizations: string[] = [];
+      const scope = nock('https://slack.com')
+        .matchHeader('authorization', (value) => {
+          authorizations.push(value);
+          return true;
+        })
+        .post('/api/chat.startStream')
+        .reply(200, { ok: true, ts: '123.123' })
+        .post('/api/chat.appendStream')
+        .reply(200, { ok: true })
+        .post('/api/chat.stopStream')
+        .reply(200, { ok: true });
+      const streamer = new WebClient(token).chatStream({
+        token: 'xoxb-stream',
+        buffer_size: 1,
+        channel: 'C0123456789',
+        thread_ts: '123.000',
+      });
+      await streamer.append({ markdown_text: 'hello' });
+      await streamer.append({ markdown_text: 'world' });
+      await streamer.stop();
+      assert.deepStrictEqual([...new Set(authorizations)], ['Bearer xoxb-stream']);
+      scope.done();
+    });
     it('flushes chunks without buffered markdown_text', async () => {
       const scope = nock('https://slack.com')
         .post('/api/chat.startStream', {
@@ -1714,6 +2010,78 @@ describe('WebClient', () => {
       uploader.done();
     });
 
+    it('uploads a single file with a customized file share message', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/files.getUploadURLExternal', { filename: 'test-txt.txt', length: 18 })
+        .reply(200, {
+          ok: true,
+          file_id: 'F0123456789',
+          upload_url: 'https://files.slack.com/upload/v1/abcdefghijklmnopqrstuvwxyz',
+        })
+        .post('/api/files.completeUploadExternal', {
+          channel_id: 'C0123456789',
+          files: '[{"id":"F0123456789","title":"test-txt.txt"}]',
+          icon_emoji: ':chart_with_upwards_trend:',
+          icon_url: 'https://example.com/icon.png',
+          username: 'My Bot',
+        })
+        .reply(200, { ok: true, files: [{ id: 'F0123456789', name: 'test-txt.txt' }] });
+      const uploader = nock('https://files.slack.com').post('/upload/v1/abcdefghijklmnopqrstuvwxyz').reply(200);
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      await client.filesUploadV2({
+        channel_id: 'C0123456789',
+        file: fs.createReadStream('./test/fixtures/test-txt.txt'),
+        filename: 'test-txt.txt',
+        icon_emoji: ':chart_with_upwards_trend:',
+        icon_url: 'https://example.com/icon.png',
+        username: 'My Bot',
+      });
+      scope.done();
+      uploader.done();
+    });
+
+    it('uploads multiple files with a customized file share message', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/files.getUploadURLExternal', { filename: 'first.txt', length: 5 })
+        .reply(200, {
+          ok: true,
+          file_id: 'F0000000001',
+          upload_url: 'https://files.slack.com/upload/v1/abcdefghijklmnopqrstuvwxyz',
+        })
+        .post('/api/files.getUploadURLExternal', { filename: 'second.txt', length: 6 })
+        .reply(200, {
+          ok: true,
+          file_id: 'F0000000002',
+          upload_url: 'https://files.slack.com/upload/v1/zyxwvutsrqponmlkjihgfedcba',
+        })
+        .post('/api/files.completeUploadExternal', {
+          channel_id: 'C0123456789',
+          files: '[{"id":"F0000000001","title":"first.txt"},{"id":"F0000000002","title":"second.txt"}]',
+          icon_emoji: ':chart_with_upwards_trend:',
+          icon_url: 'https://example.com/icon.png',
+          username: 'My Bot',
+        })
+        .reply(200, { ok: true, files: [{ id: 'F0000000001' }, { id: 'F0000000002' }] });
+      const uploader = nock('https://files.slack.com')
+        .post('/upload/v1/abcdefghijklmnopqrstuvwxyz')
+        .reply(200)
+        .post('/upload/v1/zyxwvutsrqponmlkjihgfedcba')
+        .reply(200);
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      await client.filesUploadV2({
+        channel_id: 'C0123456789',
+        icon_emoji: ':chart_with_upwards_trend:',
+        icon_url: 'https://example.com/icon.png',
+        username: 'My Bot',
+        file_uploads: [
+          { content: 'first', filename: 'first.txt' },
+          { content: 'second', filename: 'second.txt' },
+        ],
+      });
+      scope.done();
+      uploader.done();
+    });
+
     it('uploads multiple files', async () => {
       const scope = nock('https://slack.com')
         .post('/api/files.getUploadURLExternal', { filename: 'test-png.png', length: 55292, alt_txt: 'A test image' })
@@ -1875,6 +2243,41 @@ describe('WebClient', () => {
       // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
       const res = await client.getAllFileUploads(entryWithFileUploadsAndSingleFile);
       assert.strictEqual(res.length, 5);
+    });
+    it('rejects when a file_uploads stream errors while the top level file is read', async () => {
+      const slowFile = new Readable({ read() {} });
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const options = {
+        file: slowFile,
+        filename: 'slow.txt',
+        channel_id: 'C1234',
+        file_uploads: [{ file: missingFile, filename: 'missing.txt' }],
+      };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), (err: unknown) => {
+        assert.ok(err instanceof WebAPIFileUploadReadFileDataError);
+        assert.strictEqual((err.cause as NodeJS.ErrnoException).code, 'ENOENT');
+        return true;
+      });
+    });
+    it('rejects a file_uploads entry with a top-level-only channel_id without crashing on its unread stream', async () => {
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const options = {
+        channel_id: 'C1234',
+        file_uploads: [{ file: missingFile, filename: 'missing.txt', channel_id: 'C1234' }],
+      };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), WebAPIFileUploadInvalidArgumentsError);
+      await closed;
+    });
+    it('rejects invalid top level channels without crashing on the unread file stream', async () => {
+      const missingFile = fs.createReadStream('./test/fixtures/does-not-exist.txt');
+      const closed = new Promise((resolve) => missingFile.on('close', resolve));
+      const options = { file: missingFile, filename: 'missing.txt', channels: 'C1234,C5678' };
+      // @ts-expect-error getAllFileUploads is a private method, TODO: refactor into own function/module that is more easily testable
+      await assert.rejects(client.getAllFileUploads(options), WebAPIFileUploadInvalidArgumentsError);
+      await closed;
     });
     it('handles multiple files with a single channel_id, initial_comment and/or thread_ts', async () => {
       const validPattern = {

@@ -2,7 +2,7 @@
 
 # Interface: BlocksChunk
 
-Defined in: packages/types/dist/chunk.d.ts:14
+Defined in: packages/types/dist/chunk.d.ts:15
 
 Used for passing an array of blocks within a streaming message.
 https://docs.slack.dev/changelog/2026/04/16/block-kit-new-blocks/
@@ -19,7 +19,7 @@ https://docs.slack.dev/changelog/2026/04/16/block-kit-new-blocks/
 blocks: AnyBlock[];
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:17
+Defined in: packages/types/dist/chunk.d.ts:18
 
 #### Description
 
@@ -33,7 +33,7 @@ An array of [AnyBlock](../type-aliases/AnyBlock.md) objects. Maximum of 50 block
 type: "blocks";
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:15
+Defined in: packages/types/dist/chunk.d.ts:16
 
 #### Overrides
 

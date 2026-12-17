@@ -2,7 +2,7 @@
 
 # Interface: RichTextPreformatted
 
-Defined in: [block-kit/block-elements.ts:1057](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1057)
+Defined in: [block-kit/block-elements.ts:1566](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1566)
 
 ## Description
 
@@ -39,11 +39,26 @@ while `1` renders a border.
 elements: (RichTextLink | RichTextText)[];
 ```
 
-Defined in: [block-kit/block-elements.ts:1065](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1065)
+Defined in: [block-kit/block-elements.ts:1574](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1574)
 
 #### Description
 
 An array of either [RichTextLink](RichTextLink.md) or [RichTextText](RichTextText.md) comprising the preformatted text.
+
+***
+
+### language?
+
+```ts
+language?: string;
+```
+
+Defined in: [block-kit/block-elements.ts:1579](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1579)
+
+#### Description
+
+The language of the code block, used for syntax highlighting (e.g., `"python"`, `"javascript"`,
+`"json"`).
 
 ***
 
@@ -53,7 +68,7 @@ An array of either [RichTextLink](RichTextLink.md) or [RichTextText](RichTextTex
 type: "rich_text_preformatted";
 ```
 
-Defined in: [block-kit/block-elements.ts:1061](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1061)
+Defined in: [block-kit/block-elements.ts:1570](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1570)
 
 #### Description
 

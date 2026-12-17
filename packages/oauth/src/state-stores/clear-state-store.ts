@@ -5,7 +5,7 @@ import type { InstallURLOptions } from '../install-url-options';
 import type { StateObj, StateStore } from './interface';
 
 // default implementation of StateStore
-export default class ClearStateStore implements StateStore {
+export class ClearStateStore implements StateStore {
   private stateSecret: string;
 
   private stateExpirationSeconds: number;
@@ -43,3 +43,5 @@ export default class ClearStateStore implements StateStore {
     return decoded.installOptions;
   }
 }
+
+export default ClearStateStore;

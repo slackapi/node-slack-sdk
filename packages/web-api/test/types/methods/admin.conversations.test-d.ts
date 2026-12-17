@@ -1,4 +1,4 @@
-import { expectAssignable, expectError } from 'tsd';
+import { expectAssignable, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -73,6 +73,72 @@ expectAssignable<Parameters<typeof web.admin.conversations.bulkMove>>([
     channel_ids: ['C1234'],
   },
 ]);
+
+// admin.conversations.bulkSetExcludeFromSlackAi
+// -- sad path
+expectError(web.admin.conversations.bulkSetExcludeFromSlackAi()); // lacking argument
+expectError(web.admin.conversations.bulkSetExcludeFromSlackAi({})); // empty argument
+expectError(
+  web.admin.conversations.bulkSetExcludeFromSlackAi({
+    channel_ids: ['C1234'], // missing exclude
+  }),
+);
+expectError(
+  web.admin.conversations.bulkSetExcludeFromSlackAi({
+    exclude: true, // missing channel_ids
+  }),
+);
+expectError(
+  web.admin.conversations.bulkSetExcludeFromSlackAi({
+    channel_ids: [], // must include at least one element
+    exclude: true,
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.bulkSetExcludeFromSlackAi>>([
+  {
+    channel_ids: ['C1234'],
+    exclude: true,
+  },
+]);
+web.admin.conversations.bulkSetExcludeFromSlackAi({ channel_ids: ['C1234'], exclude: true }).then((response) => {
+  expectType<string | undefined>(response.bulk_action_id);
+  expectType<string[] | undefined>(response.not_added?.[0]?.errors);
+});
+
+// admin.conversations.bulkSetProperties
+// -- sad path
+expectError(web.admin.conversations.bulkSetProperties()); // lacking argument
+expectError(web.admin.conversations.bulkSetProperties({})); // empty argument
+expectError(
+  web.admin.conversations.bulkSetProperties({
+    channel_ids: ['C1234'], // missing property
+  }),
+);
+expectError(
+  web.admin.conversations.bulkSetProperties({
+    property: '{"exclude_from_slack_ai": true }', // missing channel_ids
+  }),
+);
+expectError(
+  web.admin.conversations.bulkSetProperties({
+    channel_ids: [], // must include at least one element
+    property: '{"exclude_from_slack_ai": true }',
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.bulkSetProperties>>([
+  {
+    channel_ids: ['C1234'],
+    property: '{"exclude_from_slack_ai": true }',
+  },
+]);
+web.admin.conversations
+  .bulkSetProperties({ channel_ids: ['C1234'], property: '{"exclude_from_slack_ai": true }' })
+  .then((response) => {
+    expectType<string | undefined>(response.bulk_action_id);
+    expectType<string[] | undefined>(response.not_updated?.[0]?.errors);
+  });
 
 // admin.conversations.convertToPrivate
 // -- sad path
@@ -182,6 +248,35 @@ expectAssignable<Parameters<typeof web.admin.conversations.create>>([
   },
 ]);
 
+// admin.conversations.createForObjects
+// -- sad path
+expectError(web.admin.conversations.createForObjects()); // lacking argument
+expectError(web.admin.conversations.createForObjects({})); // empty argument
+expectError(
+  web.admin.conversations.createForObjects({
+    object_id: '0019000000DmehKAAR', // missing salesforce_org_id
+  }),
+);
+expectError(
+  web.admin.conversations.createForObjects({
+    salesforce_org_id: '00DGC00000024hsuWY', // missing object_id
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.createForObjects>>([
+  {
+    object_id: '0019000000DmehKAAR',
+    salesforce_org_id: '00DGC00000024hsuWY',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.conversations.createForObjects>>([
+  {
+    object_id: '0019000000DmehKAAR',
+    salesforce_org_id: '00DGC00000024hsuWY',
+    invite_object_team: true,
+  },
+]);
+
 // admin.conversations.delete
 // -- sad path
 expectError(web.admin.conversations.delete()); // lacking argument
@@ -263,6 +358,72 @@ expectAssignable<Parameters<typeof web.admin.conversations.invite>>([
   {
     channel_id: 'C1234',
     user_ids: ['U1234'],
+  },
+]);
+
+// admin.conversations.kick
+// -- sad path
+expectError(web.admin.conversations.kick()); // lacking argument
+expectError(web.admin.conversations.kick({})); // empty argument
+expectError(
+  web.admin.conversations.kick({
+    channel_id: 'C1234', // missing user_ids
+  }),
+);
+expectError(
+  web.admin.conversations.kick({
+    user_ids: ['U1234'], // missing channel_id
+  }),
+);
+expectError(
+  web.admin.conversations.kick({
+    channel_id: 'C1234',
+    user_ids: [], // must include at least one element
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.kick>>([
+  {
+    channel_id: 'C1234',
+    user_ids: ['U1234', 'U5678'],
+  },
+]);
+web.admin.conversations.kick({ channel_id: 'C1234', user_ids: ['U1234'] }).then((response) => {
+  expectType<string[] | undefined>(response.removed_user_ids);
+  expectType<string | undefined>(response.failed_user_ids?.[0]?.error);
+});
+
+// admin.conversations.linkObjects
+// -- sad path
+expectError(web.admin.conversations.linkObjects()); // lacking argument
+expectError(web.admin.conversations.linkObjects({})); // empty argument
+expectError(
+  web.admin.conversations.linkObjects({
+    channel: 'C1234', // missing record_id and salesforce_org_id
+  }),
+);
+expectError(
+  web.admin.conversations.linkObjects({
+    record_id: '0019000000DmehKAAR', // missing channel and salesforce_org_id
+  }),
+);
+expectError(
+  web.admin.conversations.linkObjects({
+    salesforce_org_id: '00DGC00000024hsuWY', // missing channel and record_id
+  }),
+);
+expectError(
+  web.admin.conversations.linkObjects({
+    channel: 'C1234',
+    record_id: '0019000000DmehKAAR', // missing salesforce_org_id
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.linkObjects>>([
+  {
+    channel: 'C1234',
+    record_id: '0019000000DmehKAAR',
+    salesforce_org_id: '00DGC00000024hsuWY',
   },
 ]);
 
@@ -445,5 +606,27 @@ expectError(web.admin.conversations.unarchive({})); // empty argument
 expectAssignable<Parameters<typeof web.admin.conversations.unarchive>>([
   {
     channel_id: 'C1234',
+  },
+]);
+
+// admin.conversations.unlinkObjects
+// -- sad path
+expectError(web.admin.conversations.unlinkObjects()); // lacking argument
+expectError(web.admin.conversations.unlinkObjects({})); // empty argument
+expectError(
+  web.admin.conversations.unlinkObjects({
+    channel: 'C1234', // missing new_name
+  }),
+);
+expectError(
+  web.admin.conversations.unlinkObjects({
+    new_name: 'new-channel-name', // missing channel
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.conversations.unlinkObjects>>([
+  {
+    channel: 'C1234',
+    new_name: 'new-channel-name',
   },
 ]);

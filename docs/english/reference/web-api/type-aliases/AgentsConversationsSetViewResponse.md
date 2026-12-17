@@ -40,6 +40,12 @@ error?: string;
 file_id?: string;
 ```
 
+### list\_id?
+
+```ts
+list_id?: string;
+```
+
 ### needed?
 
 ```ts

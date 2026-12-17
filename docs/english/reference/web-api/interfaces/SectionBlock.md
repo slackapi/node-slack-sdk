@@ -2,7 +2,7 @@
 
 # Interface: SectionBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:450
+Defined in: packages/types/dist/block-kit/blocks.d.ts:686
 
 ## Description
 
@@ -26,7 +26,7 @@ combination with text fields, or side-by-side with certain
 accessory?: SectionBlockAccessory;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:471
+Defined in: packages/types/dist/block-kit/blocks.d.ts:707
 
 #### Description
 
@@ -62,7 +62,7 @@ a message. If a message is updated, use a new `block_id`.
 expand?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:475
+Defined in: packages/types/dist/block-kit/blocks.d.ts:711
 
 Whether or not this section block's text should always expand when rendered. If false or not provided, it may be rendered with a 'see more' option to expand and show the full text. For AI Assistant apps, this allows the app to post long messages without users needing to click 'see more' to expand the message.
 
@@ -74,7 +74,7 @@ Whether or not this section block's text should always expand when rendered. If 
 fields?: TextObject[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:467
+Defined in: packages/types/dist/block-kit/blocks.d.ts:703
 
 #### Description
 
@@ -91,7 +91,7 @@ Maximum length for the text in each item is 2000 characters.
 text?: TextObject;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:460
+Defined in: packages/types/dist/block-kit/blocks.d.ts:696
 
 #### Description
 
@@ -107,7 +107,7 @@ is provided instead.
 type: "section";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:454
+Defined in: packages/types/dist/block-kit/blocks.d.ts:690
 
 #### Description
 

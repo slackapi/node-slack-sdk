@@ -77,22 +77,34 @@ export interface RichTextBorderable {
 }
 
 /**
+ * @description An object of optional boolean properties that dictate style: `bold`, `code`, `italic`, `strike`,
+ * `highlight`, `client_highlight`, `underline`, and `unlink`.
+ */
+export interface RichTextStyle {
+  /** @description When `true`, boldens the text in this element. Defaults to `false`. */
+  bold?: boolean;
+  /** @description When `true`, the client highlights the text in this element. Defaults to `false`. */
+  client_highlight?: boolean;
+  /** @description When `true`, the text is preformatted in an inline code style. Defaults to `false`. */
+  code?: boolean;
+  /** @description When `true`, highlights the text in this element. Defaults to `false`. */
+  highlight?: boolean;
+  /** @description When `true`, italicizes the text in this element. Defaults to `false`. */
+  italic?: boolean;
+  /** @description When `true`, strikes through the text in this element. Defaults to `false`. */
+  strike?: boolean;
+  /** @description When `true`, underlines the text in this element. Defaults to `false`. */
+  underline?: boolean;
+  /** @description When `true`, the text in this element isn't turned into a link. Defaults to `false`. */
+  unlink?: boolean;
+}
+
+/**
  * @description For use styling Rich Text sub-elements.
  */
 export interface RichTextStyleable {
   /**
    * @description A limited style object for styling rich text `text` elements.
    */
-  style?: {
-    /** @description When `true`, boldens the text in this element. Defaults to `false`. */
-    bold?: boolean;
-    /** @description When `true`, the text is preformatted in an inline code style. Defaults to `false. */
-    code?: boolean;
-    /** @description When `true`, italicizes the text in this element. Defaults to `false`. */
-    italic?: boolean;
-    /** @description When `true`, strikes through the text in this element. Defaults to `false`. */
-    strike?: boolean;
-    /** @description When `true`, underlines the text in this element. Defaults to `false`. */
-    underline?: boolean;
-  };
+  style?: RichTextStyle;
 }

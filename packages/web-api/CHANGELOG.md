@@ -1,5 +1,148 @@
 # @slack/web-api
 
+## 8.9.0
+
+### Minor Changes
+
+- 390d959: feat(web-api): add [`admin.analytics.channels.activity`](https://docs.slack.dev/reference/methods/admin.analytics.channels.activity) method
+- 3292b84: feat(web-api): add [`admin.analytics.channels.metadata`](https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata) method
+- 98616eb: feat(web-api): add [`admin.analytics.slackbot.skills`](https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills) method
+- 98e0d41: feat(web-api): add [`admin.analytics.slackbot.tools`](https://docs.slack.dev/reference/methods/admin.analytics.slackbot.tools) method
+- dda9e45: feat(web-api): add [`apps.collaborators.add`](https://docs.slack.dev/reference/methods/apps.collaborators.add) method
+- 0348e94: feat(web-api): add [`apps.collaborators.list`](https://docs.slack.dev/reference/methods/apps.collaborators.list) method
+- 711a3b5: feat(web-api): add [`apps.collaborators.remove`](https://docs.slack.dev/reference/methods/apps.collaborators.remove) method
+- 9d0f014: feat(web-api): add [`apps.connectManager`](https://docs.slack.dev/reference/methods/apps.connectManager) method
+- f8c4681: feat(web-api): add [`apps.disconnectManager`](https://docs.slack.dev/reference/methods/apps.disconnectManager) method
+- 951231a: feat(web-api): add [`apps.managedInstall`](https://docs.slack.dev/reference/methods/apps.managedInstall) method
+- 8d1c9f6: feat(web-api): add [`apps.managed.teamAccess.revoke`](https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke) method
+- 39b0a6d: feat(web-api): add [`functions.distributions.permissions.add`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.add) method
+- 015ed2e: feat(web-api): add [`functions.distributions.permissions.list`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.list) method
+- 108d6c4: feat(web-api): add [`functions.distributions.permissions.remove`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.remove) method
+- 104fa4e: feat(web-api): add [`functions.distributions.permissions.set`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.set) method
+- 7f991f4: feat(web-api): add [`functions.workflows.steps.list`](https://docs.slack.dev/reference/methods/functions.workflows.steps.list) method
+- 4ec7d8b: feat(web-api): add [`functions.workflows.steps.responses.export`](https://docs.slack.dev/reference/methods/functions.workflows.steps.responses.export) method
+- c472ce8: feat: add `settings.managed_app_settings` to the app manifest types
+- c960171: Adds the `language` of `rich_text_preformatted` elements to the response types that carry message blocks, regenerated from the latest java-slack-sdk samples.
+- 1642940: Adds `settings.managed_app_settings`, with its `external_app_management_url` and `is_install_from_slack_disabled` fields, to the `AppsManifestExportResponse` type of the [`apps.manifest.export`](https://docs.slack.dev/reference/methods/apps.manifest.export) method, and widens the `default` of `events` entries to include `boolean` and the `value` of their `choices` to include `number`, regenerated from the latest java-slack-sdk samples. Code that treats a `default` or choice `value` that isn't a `string` as the object now also checks for a `boolean` or `number`.
+- f3a6db0: feat(web-api): add [`workflows.triggers.permissions.add`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.add) method
+- 176dffd: feat(web-api): add [`workflows.triggers.permissions.list`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.list) method
+- 783b504: feat(web-api): add [`workflows.triggers.permissions.remove`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.remove) method
+- e832230: feat(web-api): add [`workflows.triggers.permissions.set`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.set) method
+
+### Patch Changes
+
+- b62b7e0: docs(web-api): point the [`admin.analytics.getFile`](https://docs.slack.dev/reference/methods/admin.analytics.getFile) method reference link at its own page, and name the `admin.usergroups.*` methods in their reference links, and close the code spans on the `search.*` reference links
+- b515e7f: fix(web-api): let ES modules import `retryPolicies` by name on Node.js 20 and 22, where `import { retryPolicies } from '@slack/web-api'` threw `SyntaxError: Named export 'retryPolicies' not found`.
+- e04443c: fix(web-api): redact `client_secret`, `assertion`, `code_verifier`, `code`, and `signing_secret` from debug logs
+- 694ef60: fix(web-api): redact incoming webhook URLs and WebSocket URLs, such as the `apps.connections.open` URL with its connection ticket, from debug logs
+- Updated dependencies [445b3f5]
+- Updated dependencies [e04ed73]
+- Updated dependencies [585a4b1]
+- Updated dependencies [cae133b]
+- Updated dependencies [e020555]
+- Updated dependencies [dfe2172]
+  - @slack/types@3.5.0
+
+## 8.8.0
+
+### Minor Changes
+
+- a3c6462: feat(web-api): add [`admin.conversations.createForObjects`](https://docs.slack.dev/reference/methods/admin.conversations.createForObjects), [`admin.conversations.linkObjects`](https://docs.slack.dev/reference/methods/admin.conversations.linkObjects) and [`admin.conversations.unlinkObjects`](https://docs.slack.dev/reference/methods/admin.conversations.unlinkObjects) methods
+- 42d8f37: feat(web-api): add [`apps.auth.external.delete`](https://docs.slack.dev/reference/methods/apps.auth.external.delete) method
+- cc6d2dc: feat(web-api): add [`apps.auth.external.get`](https://docs.slack.dev/reference/methods/apps.auth.external.get) method
+- 2da19e6: Adds `events` and `workflows` to the [`apps.manifest.export`](https://docs.slack.dev/reference/methods/apps.manifest.export) response type, regenerated from the latest java-slack-sdk samples.
+- 5344ff6: feat(web-api): add [`oauth.v2.beginShortTokenRotation`](https://docs.slack.dev/reference/methods/oauth.v2.beginShortTokenRotation) method
+- 85ed7cc: feat(web-api): add [`oauth.v2.completeShortTokenRotation`](https://docs.slack.dev/reference/methods/oauth.v2.completeShortTokenRotation) method
+- 0b0c378: feat(web-api): add [`slackbot.feedback.list`](https://docs.slack.dev/reference/methods/slackbot.feedback.list) method
+- 95e65c6: feat(web-api): add [`slackbot.traces.list`](https://docs.slack.dev/reference/methods/slackbot.traces.list) method
+
+### Patch Changes
+
+- 3b050db: fix(web-api): use the `token` passed to `chatStream` for the requests that start, append to, and stop the stream
+- cc2449f: docs(web-api): derive `UserConnectionPrimaryProvider` from the `AuthProviderBlock` type of `@slack/types`, so the `primary_provider` field descriptions of [`apps.user.connection.requestAuth`](https://docs.slack.dev/reference/methods/apps.user.connection.requestAuth) match the [`auth_provider`](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block) block reference, where the **Connect** and **Disconnect** buttons use the fixed `auth_provider_connect` and `auth_provider_disconnect` action IDs and send the provider as their `value`
+- Updated dependencies [8a08b6c]
+- Updated dependencies [537e25b]
+- Updated dependencies [1256030]
+- Updated dependencies [65a2378]
+- Updated dependencies [7f950fd]
+- Updated dependencies [4e2ef3d]
+- Updated dependencies [19faf56]
+- Updated dependencies [b19a9de]
+- Updated dependencies [51e2909]
+- Updated dependencies [812f5d5]
+- Updated dependencies [6afed79]
+- Updated dependencies [f1319e1]
+- Updated dependencies [8bb1a82]
+- Updated dependencies [813e5d2]
+- Updated dependencies [368c39f]
+  - @slack/types@3.4.0
+
+## 8.7.0
+
+### Minor Changes
+
+- acb7343: feat(web-api): add `code_channel.pr_status` to [`agents.conversations.setProperties`](https://docs.slack.dev/reference/methods/agents.conversations.setProperties) arguments
+- 6b8c465: feat(web-api): add `file_id` and `list_id` to [`agents.conversations.setView`](https://docs.slack.dev/reference/methods/agents.conversations.setView) arguments
+- 9b4f046: feat(web-api): add `BookmarksAddFolderArguments` for `type: 'local_folder'` in [`bookmarks.add`](https://docs.slack.dev/reference/methods/bookmarks.add) and `include_folders` to [`bookmarks.list`](https://docs.slack.dev/reference/methods/bookmarks.list) arguments
+- 12cff67: feat(web-api): mark [`assistant.threads.setStatus`](https://docs.slack.dev/reference/methods/assistant.threads.setStatus) and [`assistant.threads.setTitle`](https://docs.slack.dev/reference/methods/assistant.threads.setTitle) as deprecated in favor of [`agents.sessions.setStatus`](https://docs.slack.dev/reference/methods/agents.sessions.setStatus) and [`agents.sessions.rename`](https://docs.slack.dev/reference/methods/agents.sessions.rename), and point the deprecated `stars.*` methods to the [`todos.*`](https://docs.slack.dev/changelog/2026/12/07/todos-api) methods
+- 7611ffa: feat: add `agent_tasks_enabled` to `app_home`, `actions` to `assistant_view` and `suppress_mention_ephemeral` to `code_channels` in the app manifest types
+- feb3eed: feat: add `app_directory` and `compliance` to the app manifest types
+- b1f4041: feat: suggest the documented values for `compliance` fields in the app manifest types
+- 8f7bf08: feat: add `datastores` and `outgoing_domains` to the app manifest types
+- 811120f: feat: add the Events API events the events reference lists, such as `function_executed` and `agent_session_stopped`, to the app manifest event types
+- 4c162e2: feat: add `external_auth_providers` to the app manifest types
+- fd4b4a7: feat: add `scope_groups` and `use_app_aware_redirect_callback` to the external auth provider options in the app manifest types
+- e3b9e9e: feat: add the `name` and `is_required` function parameter fields to the app manifest types
+- 9aff56c: feat: add `mcp_servers` and `settings.is_mcp_enabled` to the app manifest types
+- 292e0ea: feat: add `oauth_config.is_enterprise_managed_auth_supported`, `oauth_config.pkce_enabled`, `settings.app_level_token_rotation_enabled` and the documented bot and user scopes to the app manifest types
+- 20fc181: feat: add the `rich_previews` and `search` features to the app manifest types
+- 8fd532c: feat: add `settings.is_hosted` and `settings.siws_links` to the app manifest types
+- 16d168c: feat(web-api): add `code_verifier` to [`oauth.v2.access`](https://docs.slack.dev/reference/methods/oauth.v2.access) arguments for PKCE
+- 5f4ed40: feat(web-api): add [`todos.create`](https://docs.slack.dev/reference/methods/todos.create) method
+- b85a7ec: feat(web-api): add [`todos.list`](https://docs.slack.dev/reference/methods/todos.list) method
+- 45ec25d: feat(web-api): add [`todos.update`](https://docs.slack.dev/reference/methods/todos.update) method
+- eec5888: feat(web-api): add webapi response changes as of 2026-12-09 with `is_discoverable` in [`admin.conversations.search`](https://docs.slack.dev/reference/methods/admin.conversations.search), `list_id` in [`agents.conversations.setView`](https://docs.slack.dev/reference/methods/agents.conversations.setView), `code_channel.pr_status` in [`conversations.info`](https://docs.slack.dev/reference/methods/conversations.info), and `app_directory`, `compliance`, `datastores`, `external_auth_providers`, `mcp_servers`, `outgoing_domains`, `types` and more manifest fields in [`apps.manifest.export`](https://docs.slack.dev/reference/methods/apps.manifest.export) responses
+
+### Patch Changes
+
+- 0c10fb6: docs: match the reworded app manifest reference descriptions for `external_auth_providers`, `mcp_servers`, `allowed_ip_address_ranges`, `bot_events`, `user_events`, `incoming_webhooks` and `incoming_webhooks_enabled`
+- 5e3e21c: fix(web-api): upload readable stream arguments such as `users.setPhoto` `image` as multipart file parts, as in v7, instead of sending them as JSON strings
+
+## 8.6.0
+
+### Minor Changes
+
+- e4a5193: feat(web-api): add [`entity.acknowledgeCommentAction`](https://docs.slack.dev/reference/methods/entity.acknowledgeCommentAction) method
+- 3b27e4e: feat(web-api): add [`entity.presentComments`](https://docs.slack.dev/reference/methods/entity.presentComments) method
+- 2a7adb1: feat(web-api): add [`oauth.v2.user.access`](https://docs.slack.dev/reference/methods/oauth.v2.user.access) method
+- 1a1091f: feat(web-api): add [`slackbot.skillSets.create`](https://docs.slack.dev/reference/methods/slackbot.skillSets.create), [`slackbot.skillSets.delete`](https://docs.slack.dev/reference/methods/slackbot.skillSets.delete), [`slackbot.skillSets.info`](https://docs.slack.dev/reference/methods/slackbot.skillSets.info), [`slackbot.skillSets.items.add`](https://docs.slack.dev/reference/methods/slackbot.skillSets.items.add), [`slackbot.skillSets.items.remove`](https://docs.slack.dev/reference/methods/slackbot.skillSets.items.remove), [`slackbot.skillSets.library.add`](https://docs.slack.dev/reference/methods/slackbot.skillSets.library.add), [`slackbot.skillSets.library.remove`](https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove), [`slackbot.skillSets.list`](https://docs.slack.dev/reference/methods/slackbot.skillSets.list), and [`slackbot.skillSets.update`](https://docs.slack.dev/reference/methods/slackbot.skillSets.update) methods
+- 6ee2686: feat(web-api): add webapi response changes as of 2026-12-03
+
+### Patch Changes
+
+- bb23fad: fix(web-api): call the configured `fetch` without the `WebClient` as its `this`, so a strict global `fetch` no longer throws "Illegal invocation"
+- 498cfe3: fix(web-api): reject `files.uploadV2` instead of crashing when a `file_uploads` stream errors alongside a top-level `file` or an invalid `file_uploads` entry
+- 8d4e90c: fix(web-api): reject `files.uploadV2` with the validation error instead of crashing when the invalid upload's own file stream errors
+- 7d054f2: fix: reject `files.uploadV2` with a `WebAPIFileUploadReadFileDataError` when the `file` stream errors, instead of an uncaught exception
+- 3694668: fix(web-api): send requests on Cloudflare Workers by not using `redirect: "error"`; a redirect response now rejects with `WebAPIHTTPError`, as in v7
+
+## 8.5.0
+
+### Minor Changes
+
+- ada1acd: feat(web-api): add [`apps.icon.set`](https://docs.slack.dev/reference/methods/apps.icon.set) method
+- 4e4d764: feat(web-api): add [`apps.managed.permissions.set`](https://docs.slack.dev/reference/methods/apps.managed.permissions.set) method
+- 881ca7b: feat(web-api): add [`assistant.search.context`](https://docs.slack.dev/reference/methods/assistant.search.context) and [`assistant.search.info`](https://docs.slack.dev/reference/methods/assistant.search.info) methods
+- 6330ef4: feat(web-api): add webapi response changes as of 2026-11-20
+
+### Patch Changes
+
+- de3e7e5: fix(web-api): accept `enterprise` in [`assistant.search.context`](https://docs.slack.dev/reference/methods/assistant.search.context) `content_types` and list its arguments in the reference order
+- 7946a88: fix(web-api): accept string values for ID fields in response types
+- Updated dependencies [fd8f6dd]
+- Updated dependencies [bce2a92]
+  - @slack/types@3.3.1
+
 ## 8.4.0
 
 ### Minor Changes

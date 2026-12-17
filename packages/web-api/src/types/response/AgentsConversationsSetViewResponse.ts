@@ -14,6 +14,7 @@ export type AgentsConversationsSetViewResponse = WebAPICallResult & {
   content_version?: number;
   error?: string;
   file_id?: string;
+  list_id?: string;
   needed?: string;
   ok?: boolean;
   provided?: string;

@@ -1,4 +1,13 @@
-export type { AdminAnalyticsGetFileArguments, AdminAnalyticsMembersActivityArguments } from './admin/analytics';
+export type {
+  AdminAnalyticsChannelsActivityArguments,
+  AdminAnalyticsChannelsMetadataArguments,
+  AdminAnalyticsGetFileArguments,
+  AdminAnalyticsMembersActivityArguments,
+  AdminAnalyticsMessagesActivityArguments,
+  AdminAnalyticsMessagesMetadataArguments,
+  AdminAnalyticsSlackbotSkillsArguments,
+  AdminAnalyticsSlackbotToolsArguments,
+} from './admin/analytics';
 export type {
   AdminAppsActivitiesListArguments,
   AdminAppsApproveArguments,
@@ -9,12 +18,20 @@ export type {
   AdminAppsMcpServersListArguments,
   AdminAppsMcpServersPermissionsListArguments,
   AdminAppsMcpServersPermissionsSetArguments,
+  AdminAppsPermissionsAddArguments,
+  AdminAppsPermissionsListArguments,
+  AdminAppsPermissionsRemoveArguments,
+  AdminAppsPermissionsSetArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
 } from './admin/apps';
+export type {
+  AdminAuditAnomalyAllowGetItemArguments,
+  AdminAuditAnomalyAllowUpdateItemArguments,
+} from './admin/audit';
 export type {
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,
@@ -31,9 +48,12 @@ export type {
   AdminConversationsBulkArchiveArguments,
   AdminConversationsBulkDeleteArguments,
   AdminConversationsBulkMoveArguments,
+  AdminConversationsBulkSetExcludeFromSlackAiArguments,
+  AdminConversationsBulkSetPropertiesArguments,
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,
+  AdminConversationsCreateForObjectsArguments,
   AdminConversationsDeleteArguments,
   AdminConversationsDisconnectSharedArguments,
   AdminConversationsEKMListOriginalConnectedChannelInfoArguments,
@@ -41,6 +61,8 @@ export type {
   AdminConversationsGetCustomRetentionArguments,
   AdminConversationsGetTeamsArguments,
   AdminConversationsInviteArguments,
+  AdminConversationsKickArguments,
+  AdminConversationsLinkObjectsArguments,
   AdminConversationsLookupArguments,
   AdminConversationsRemoveCustomRetentionArguments,
   AdminConversationsRenameArguments,
@@ -52,6 +74,7 @@ export type {
   AdminConversationsSetCustomRetentionArguments,
   AdminConversationsSetTeamsArguments,
   AdminConversationsUnarchiveArguments,
+  AdminConversationsUnlinkObjectsArguments,
 } from './admin/conversations';
 export type {
   AdminEmojiAddAliasArguments,
@@ -98,8 +121,15 @@ export type {
 export type {
   AdminUsergroupsAddChannelsArguments,
   AdminUsergroupsAddTeamsArguments,
+  AdminUsergroupsAddUsersArguments,
+  AdminUsergroupsCreateArguments,
+  AdminUsergroupsFetchArguments,
   AdminUsergroupsListChannelsArguments,
   AdminUsergroupsRemoveChannelsArguments,
+  AdminUsergroupsRemoveTeamsArguments,
+  AdminUsergroupsRemoveUsersArguments,
+  AdminUsergroupsUpdateArguments,
+  AdminUsergroupsUploadUsersArguments,
 } from './admin/usergroups';
 export type {
   AdminUsersAssignArguments,
@@ -142,9 +172,19 @@ export type {
 } from './agents';
 export type { APITestArguments } from './api';
 export type {
+  AppsAuthExternalDeleteArguments,
+  AppsAuthExternalGetArguments,
+  AppsCollaboratorsAddArguments,
+  AppsCollaboratorsListArguments,
+  AppsCollaboratorsRemoveArguments,
   AppsConnectionsOpenArguments,
+  AppsConnectManagerArguments,
+  AppsDisconnectManagerArguments,
   AppsEventAuthorizationsListArguments,
   AppsIconSetArguments,
+  AppsManagedInstallArguments,
+  AppsManagedPermissionsSetArguments,
+  AppsManagedTeamAccessRevokeArguments,
   AppsManifestCreateArguments,
   AppsManifestDeleteArguments,
   AppsManifestExportArguments,
@@ -157,6 +197,8 @@ export type {
   UserConnectionPrimaryProvider,
 } from './apps';
 export type {
+  AssistantSearchContextArguments,
+  AssistantSearchInfoArguments,
   AssistantThreadsSetStatusArguments,
   AssistantThreadsSetSuggestedPromptsArguments,
   AssistantThreadsSetTitleArguments,
@@ -169,6 +211,7 @@ export type {
 export type { BlocksValidateArguments } from './blocks';
 export type {
   BookmarksAddArguments,
+  BookmarksAddFolderArguments,
   BookmarksEditArguments,
   BookmarksListArguments,
   BookmarksRemoveArguments,
@@ -245,7 +288,11 @@ export type {
   DndTeamInfoArguments,
 } from './dnd';
 export type { EmojiListArguments } from './emoji';
-export type { EntityPresentDetailsArguments } from './entity';
+export type {
+  EntityAcknowledgeCommentActionArguments,
+  EntityPresentCommentsArguments,
+  EntityPresentDetailsArguments,
+} from './entity';
 export type {
   FilesCommentsDeleteArguments,
   FilesCompleteUploadExternalArguments,
@@ -266,12 +313,21 @@ export type {
 export type {
   FunctionsCompleteErrorArguments,
   FunctionsCompleteSuccessArguments,
+  FunctionsDistributionsPermissionsAddArguments,
+  FunctionsDistributionsPermissionsListArguments,
+  FunctionsDistributionsPermissionsRemoveArguments,
+  FunctionsDistributionsPermissionsSetArguments,
+  FunctionsWorkflowsStepsListArguments,
+  FunctionsWorkflowsStepsResponsesExportArguments,
 } from './functions';
 export type { MigrationExchangeArguments } from './migration';
 export type {
   OAuthAccessArguments,
   OAuthV2AccessArguments,
+  OAuthV2BeginShortTokenRotationArguments,
+  OAuthV2CompleteShortTokenRotationArguments,
   OAuthV2ExchangeArguments,
+  OAuthV2UserAccessArguments,
 } from './oauth';
 export type {
   OpenIDConnectTokenArguments,
@@ -302,6 +358,16 @@ export type {
   SearchMessagesArguments,
 } from './search';
 export type {
+  SlackbotFeedbackListArguments,
+  SlackbotSkillSetsCreateArguments,
+  SlackbotSkillSetsDeleteArguments,
+  SlackbotSkillSetsInfoArguments,
+  SlackbotSkillSetsItemsAddArguments,
+  SlackbotSkillSetsItemsRemoveArguments,
+  SlackbotSkillSetsLibraryAddArguments,
+  SlackbotSkillSetsLibraryRemoveArguments,
+  SlackbotSkillSetsListArguments,
+  SlackbotSkillSetsUpdateArguments,
   SlackbotSkillsCreateArguments,
   SlackbotSkillsDeleteArguments,
   SlackbotSkillsInfoArguments,
@@ -309,6 +375,7 @@ export type {
   SlackbotSkillsLibraryRemoveArguments,
   SlackbotSkillsListArguments,
   SlackbotSkillsUpdateArguments,
+  SlackbotTracesListArguments,
 } from './slackbot';
 export type {
   SlackListsAccessDeleteArguments,
@@ -339,6 +406,11 @@ export type {
   TeamPreferencesListArguments,
   TeamProfileGetArguments,
 } from './team';
+export type {
+  TodosCreateArguments,
+  TodosListArguments,
+  TodosUpdateArguments,
+} from './todos';
 export type { ToolingTokensRotateArguments } from './tooling';
 export type {
   UsergroupsCreateArguments,
@@ -374,4 +446,8 @@ export type {
   WorkflowsFeaturedListArguments,
   WorkflowsFeaturedRemoveArguments,
   WorkflowsFeaturedSetArguments,
+  WorkflowsTriggersPermissionsAddArguments,
+  WorkflowsTriggersPermissionsListArguments,
+  WorkflowsTriggersPermissionsRemoveArguments,
+  WorkflowsTriggersPermissionsSetArguments,
 } from './workflows';

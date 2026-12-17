@@ -2,7 +2,7 @@
 
 # Interface: MrkdwnOption
 
-Defined in: [block-kit/composition-objects.ts:88](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L88)
+Defined in: [block-kit/composition-objects.ts:90](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L90)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [block-kit/composition-objects.ts:88](https://github.com/slackapi/no
 description?: PlainTextElement;
 ```
 
-Defined in: [block-kit/composition-objects.ts:85](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L85)
+Defined in: [block-kit/composition-objects.ts:87](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L87)
 
 #### Description
 
@@ -35,7 +35,7 @@ Maximum length for the `text` within this field is 75 characters.
 text: MrkdwnElement;
 ```
 
-Defined in: [block-kit/composition-objects.ts:93](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L93)
+Defined in: [block-kit/composition-objects.ts:95](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L95)
 
 #### Description
 
@@ -50,7 +50,7 @@ radio buttons and checkboxes. Maximum length for the `text` in this field is 75 
 url?: string;
 ```
 
-Defined in: [block-kit/composition-objects.ts:80](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L80)
+Defined in: [block-kit/composition-objects.ts:82](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L82)
 
 #### Description
 
@@ -69,7 +69,7 @@ Maximum length for this field is 3000 characters.
 value?: string;
 ```
 
-Defined in: [block-kit/composition-objects.ts:75](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L75)
+Defined in: [block-kit/composition-objects.ts:77](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/composition-objects.ts#L77)
 
 #### Description
 

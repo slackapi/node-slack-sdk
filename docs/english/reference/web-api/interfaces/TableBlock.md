@@ -2,7 +2,7 @@
 
 # Interface: TableBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:481
+Defined in: packages/types/dist/block-kit/blocks.d.ts:717
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 column_settings?: TableBlockColumnSettings[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:493
+Defined in: packages/types/dist/block-kit/blocks.d.ts:729
 
 #### Description
 
@@ -63,7 +63,7 @@ rows: (
   | RawNumberElement)[][];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:489
+Defined in: packages/types/dist/block-kit/blocks.d.ts:725
 
 #### Description
 
@@ -77,7 +77,7 @@ An array consisting of table rows. Maximum 100 rows. Each row object is an array
 type: "table";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:485
+Defined in: packages/types/dist/block-kit/blocks.d.ts:721
 
 #### Description
 

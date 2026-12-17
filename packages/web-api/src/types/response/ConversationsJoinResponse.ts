@@ -55,6 +55,7 @@ export interface Channel {
 
 export interface Properties {
   canvas?: Canvas;
+  is_channel_setup_eligible?: boolean;
   meeting_notes?: MeetingNotes;
   tabs?: Tab[];
   tabz?: Tab[];
