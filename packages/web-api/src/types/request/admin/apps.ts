@@ -263,7 +263,7 @@ type AdminAppsUninstallTeamOrEnterpriseID =
     })
   | (Partial<AdminAppsUninstallTeamIDs> & {
       enterprise_id?: never;
-      /** @deprecated Slack does not use this. Use `team_ids`. */
+      /** @deprecated No longer listed in the method reference. Use `team_ids` instead. */
       team_id: string;
     });
 
