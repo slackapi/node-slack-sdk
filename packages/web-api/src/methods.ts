@@ -5,6 +5,8 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsMembersActivityArguments,
+  AdminAnalyticsMembersMetadataArguments,
   AdminAnalyticsMessagesActivityArguments,
   AdminAnalyticsMessagesMetadataArguments,
   AdminAnalyticsSlackbotSkillsArguments,
@@ -372,6 +374,8 @@ import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsMembersActivityResponse,
+  AdminAnalyticsMembersMetadataResponse,
   AdminAnalyticsMessagesActivityResponse,
   AdminAnalyticsMessagesMetadataResponse,
   AdminAnalyticsSlackbotSkillsResponse,
@@ -825,6 +829,24 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      members: {
+        /**
+         * @description Retrieves activity metrics for each member of an organization or workspace for one day.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.members.activity `admin.analytics.members.activity` API reference}.
+         */
+        activity: bindApiCallWithOptionalArgument<
+          AdminAnalyticsMembersActivityArguments,
+          AdminAnalyticsMembersActivityResponse
+        >(this, 'admin.analytics.members.activity'),
+        /**
+         * @description Retrieves profile metadata for each member of an organization or workspace.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.members.metadata `admin.analytics.members.metadata` API reference}.
+         */
+        metadata: bindApiCallWithOptionalArgument<
+          AdminAnalyticsMembersMetadataArguments,
+          AdminAnalyticsMembersMetadataResponse
+        >(this, 'admin.analytics.members.metadata'),
+      },
       messages: {
         /**
          * @description Retrieves activity metrics for messages from a given channel, created between oldest_ts and
@@ -2197,6 +2219,10 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        */
       list: bindApiCallWithOptionalArgument<AuthTeamsListArguments, AuthTeamsListResponse>(this, 'auth.teams.list'),
     },
+    /**
+     * @description Checks authentication & identity.
+     * @see {@link https://docs.slack.dev/reference/methods/auth.test `auth.test` API reference}.
+     */
     test: bindApiCallWithOptionalArgument<AuthTestArguments, AuthTestResponse>(this, 'auth.test'),
   };
 
@@ -2266,6 +2292,10 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/calls.participants.add `calls.participants.add` API reference}.
        */
       add: bindApiCall<CallsParticipantsAddArguments, CallsParticipantsAddResponse>(this, 'calls.participants.add'),
+      /**
+       * @description Registers participants removed from a Call.
+       * @see {@link https://docs.slack.dev/reference/methods/calls.participants.remove `calls.participants.remove` API reference}.
+       */
       remove: bindApiCall<CallsParticipantsRemoveArguments, CallsParticipantsRemoveResponse>(
         this,
         'calls.participants.remove',
@@ -2653,7 +2683,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
     ),
     /**
      * @description Provide information about the entity to be displayed in the flexpane.
-     * @see {@link https://docs.slack.dev/reference/methods/entity.presentDetails}
+     * @see {@link https://docs.slack.dev/reference/methods/entity.presentDetails `entity.presentDetails` API reference}.
      */
     presentDetails: bindApiCall<EntityPresentDetailsArguments, EntityPresentDetailsResponse>(
       this,

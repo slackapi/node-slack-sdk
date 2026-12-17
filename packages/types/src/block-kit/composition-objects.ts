@@ -299,7 +299,7 @@ interface SlackFileViaId {
 export type SlackFile = SlackFileViaUrl | SlackFileViaId;
 
 /**
- * @description Defines an object containing Slack icon information to be used in a card block.
+ * @description Defines an object containing Slack icon information to be used in a card block or task card block.
  * @see {@link https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object Slack icon object reference}.
  */
 export interface SlackIcon {
