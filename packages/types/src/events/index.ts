@@ -93,6 +93,7 @@ import type {
   UserChangeEvent,
   UserConnectionEvent,
   UserConnectionStatusRequestedEvent,
+  UserGuestStatusChangedEvent,
   UserHuddleChangedEvent,
   UserProfileChangedEvent,
   UserStatusChangedEvent,
@@ -220,6 +221,7 @@ export type SlackEvent =
   | UserChangeEvent
   | UserConnectionEvent
   | UserConnectionStatusRequestedEvent
+  | UserGuestStatusChangedEvent
   | UserHuddleChangedEvent
   | UserProfileChangedEvent
   | UserStatusChangedEvent

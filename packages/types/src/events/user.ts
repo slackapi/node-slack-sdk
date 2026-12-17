@@ -106,6 +106,13 @@ export interface UserConnectionStatusRequestedEvent {
   event_ts: string;
 }
 
+export interface UserGuestStatusChangedEvent {
+  type: 'user_guest_status_changed';
+  user: UserChangeEvent['user'];
+  cache_ts: number;
+  event_ts: string;
+}
+
 export interface UserHuddleChangedEvent {
   type: 'user_huddle_changed';
   user: {
