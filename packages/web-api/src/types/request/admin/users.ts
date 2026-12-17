@@ -122,9 +122,13 @@ export interface AdminUsersSessionClearSettingsArguments extends UserIDs, TokenO
 export interface AdminUsersSessionGetSettingsArguments extends UserIDs, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/admin.users.session.invalidate
-export interface AdminUsersSessionInvalidateArguments extends TeamID, TokenOverridable {
+export interface AdminUsersSessionInvalidateArguments extends TokenOverridable {
   /** @description ID of the session to invalidate. */
   session_id: string;
+  /** @deprecated Slack does not use this. Use `user_id`. */
+  team_id: string;
+  /** @description ID of the user that the session belongs to. */
+  user_id?: string;
 }
 
 // https://docs.slack.dev/reference/methods/admin.users.session.list
