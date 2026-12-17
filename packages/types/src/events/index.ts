@@ -9,6 +9,7 @@ import type {
   AppRequestedEvent,
   AppUninstalledEvent,
   AppUninstalledTeamEvent,
+  ManagedAppDeletedEvent,
 } from './app';
 import type { AssistantThreadContextChangedEvent, AssistantThreadStartedEvent } from './assistant';
 import type { CallRejectedEvent } from './call';
@@ -187,6 +188,7 @@ export type SlackEvent =
   | IMOpenEvent
   | InviteRequestedEvent
   | LinkSharedEvent
+  | ManagedAppDeletedEvent
   | MemberJoinedChannelEvent
   | MemberLeftChannelEvent
   | AllMessageEvents // includes the generic message event as well as subtypes
