@@ -2,7 +2,7 @@
 
 # Interface: ContainerBlock
 
-Defined in: [block-kit/blocks.ts:260](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L260)
+Defined in: [block-kit/blocks.ts:279](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L279)
 
 ## Description
 
@@ -24,7 +24,7 @@ A general-purpose wrapper for grouping child blocks together, with a configurabl
 block_id?: string;
 ```
 
-Defined in: [block-kit/blocks.ts:50](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L50)
+Defined in: [block-kit/blocks.ts:52](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L52)
 
 #### Description
 
@@ -52,16 +52,18 @@ child_blocks: (
   | HeaderBlock
   | ImageBlock
   | InputBlock
+  | LayoutBlock
   | SectionBlock
   | TableBlock
   | VideoBlock)[];
 ```
 
-Defined in: [block-kit/blocks.ts:282](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L282)
+Defined in: [block-kit/blocks.ts:302](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L302)
 
 #### Description
 
-An array of child blocks. Maximum 10 blocks.
+An array of child blocks. Maximum 10 blocks. Nesting layout and container blocks is limited to 2
+levels of recursion.
 
 ***
 
@@ -71,7 +73,7 @@ An array of child blocks. Maximum 10 blocks.
 default_collapsed?: boolean;
 ```
 
-Defined in: [block-kit/blocks.ts:310](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L310)
+Defined in: [block-kit/blocks.ts:331](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L331)
 
 #### Description
 
@@ -85,7 +87,7 @@ Whether the container is collapsed by default. Requires `is_collapsible` to be `
 has_header_divider?: boolean;
 ```
 
-Defined in: [block-kit/blocks.ts:315](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L315)
+Defined in: [block-kit/blocks.ts:336](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L336)
 
 #### Description
 
@@ -100,7 +102,7 @@ Only applies when `is_collapsible` is not `true`. Defaults to `false`.
 icon?: ImageElement;
 ```
 
-Defined in: [block-kit/blocks.ts:302](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L302)
+Defined in: [block-kit/blocks.ts:323](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L323)
 
 #### Description
 
@@ -114,7 +116,7 @@ An image element displayed alongside the title and subtitle.
 is_collapsible?: boolean;
 ```
 
-Defined in: [block-kit/blocks.ts:306](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L306)
+Defined in: [block-kit/blocks.ts:327](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L327)
 
 #### Description
 
@@ -128,7 +130,7 @@ Whether the container can be collapsed. Defaults to `false`.
 rich_text_title?: RichTextBlock;
 ```
 
-Defined in: [block-kit/blocks.ts:274](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L274)
+Defined in: [block-kit/blocks.ts:293](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L293)
 
 #### Description
 
@@ -143,7 +145,7 @@ One of `title` or `rich_text_title` is required.
 subtitle?: TextObject;
 ```
 
-Defined in: [block-kit/blocks.ts:278](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L278)
+Defined in: [block-kit/blocks.ts:297](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L297)
 
 #### Description
 
@@ -157,7 +159,7 @@ Subtitle for the container in plain text or mrkdwn format. Maximum length is 150
 title?: PlainTextElement;
 ```
 
-Defined in: [block-kit/blocks.ts:269](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L269)
+Defined in: [block-kit/blocks.ts:288](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L288)
 
 #### Description
 
@@ -172,7 +174,7 @@ One of `title` or `rich_text_title` is required.
 type: "container";
 ```
 
-Defined in: [block-kit/blocks.ts:264](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L264)
+Defined in: [block-kit/blocks.ts:283](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L283)
 
 #### Description
 
@@ -190,7 +192,7 @@ The type of block. For a container block, `type` is always `container`.
 width?: "narrow" | "standard" | "wide" | "full";
 ```
 
-Defined in: [block-kit/blocks.ts:298](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L298)
+Defined in: [block-kit/blocks.ts:319](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L319)
 
 #### Description
 

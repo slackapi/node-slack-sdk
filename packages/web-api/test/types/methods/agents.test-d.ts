@@ -169,6 +169,14 @@ expectAssignable<Parameters<typeof web.agents.conversations.setProperties>>([
     },
   },
 ]);
+expectAssignable<Parameters<typeof web.agents.conversations.setProperties>>([
+  {
+    channel_id: 'C9876543210',
+    code_channel: {
+      pr_status: 'open',
+    },
+  },
+]);
 
 // agents.conversations.setView
 // -- sad path
@@ -193,5 +201,19 @@ expectAssignable<Parameters<typeof web.agents.conversations.setView>>([
     content: 'diff --git a/cron.py b/cron.py\n--- a/cron.py\n+++ b/cron.py\n@@ ...',
     base_branch: 'main',
     head_branch: 'agent/migrate-cron',
+  },
+]);
+expectAssignable<Parameters<typeof web.agents.conversations.setView>>([
+  {
+    channel_id: 'C9876543210',
+    view_key: 'reports/coverage.html',
+    file_id: 'F1234567890',
+  },
+]);
+expectAssignable<Parameters<typeof web.agents.conversations.setView>>([
+  {
+    channel_id: 'C9876543210',
+    type: 'list',
+    list_id: 'F1234567890',
   },
 ]);

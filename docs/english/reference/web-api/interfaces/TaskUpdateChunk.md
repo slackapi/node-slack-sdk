@@ -2,7 +2,7 @@
 
 # Interface: TaskUpdateChunk
 
-Defined in: packages/types/dist/chunk.d.ts:39
+Defined in: packages/types/dist/chunk.d.ts:40
 
 Used for displaying task progress in a timeline-style UI.
 https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming
@@ -19,7 +19,27 @@ https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming
 details?: string;
 ```
 
+Defined in: packages/types/dist/chunk.d.ts:47
+
+***
+
+### hide\_title?
+
+```ts
+hide_title?: boolean;
+```
+
 Defined in: packages/types/dist/chunk.d.ts:44
+
+***
+
+### icon?
+
+```ts
+icon?: SlackIcon;
+```
+
+Defined in: packages/types/dist/chunk.d.ts:45
 
 ***
 
@@ -29,7 +49,7 @@ Defined in: packages/types/dist/chunk.d.ts:44
 id: string;
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:41
+Defined in: packages/types/dist/chunk.d.ts:42
 
 ***
 
@@ -39,7 +59,7 @@ Defined in: packages/types/dist/chunk.d.ts:41
 output?: string;
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:45
+Defined in: packages/types/dist/chunk.d.ts:48
 
 ***
 
@@ -49,7 +69,7 @@ Defined in: packages/types/dist/chunk.d.ts:45
 sources?: URLSourceElement[];
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:46
+Defined in: packages/types/dist/chunk.d.ts:49
 
 ***
 
@@ -59,7 +79,7 @@ Defined in: packages/types/dist/chunk.d.ts:46
 status: "error" | "pending" | "in_progress" | "complete";
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:43
+Defined in: packages/types/dist/chunk.d.ts:46
 
 ***
 
@@ -69,7 +89,7 @@ Defined in: packages/types/dist/chunk.d.ts:43
 title: string;
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:42
+Defined in: packages/types/dist/chunk.d.ts:43
 
 ***
 
@@ -79,7 +99,7 @@ Defined in: packages/types/dist/chunk.d.ts:42
 type: "task_update";
 ```
 
-Defined in: packages/types/dist/chunk.d.ts:40
+Defined in: packages/types/dist/chunk.d.ts:41
 
 #### Overrides
 

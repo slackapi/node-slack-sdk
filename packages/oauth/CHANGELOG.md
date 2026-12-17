@@ -1,5 +1,70 @@
 # @slack/oauth
 
+## 4.0.2
+
+### Patch Changes
+
+- 9da2a6a: fix(oauth): let ES modules import `ClearStateStore`, `FileInstallationStore`, `MemoryInstallationStore` and `defaultRenderHtmlForInstallPath` by name on Node.js 20 and 22, where `import { FileInstallationStore } from '@slack/oauth'` threw `SyntaxError: Named export 'FileInstallationStore' not found`.
+- Updated dependencies [390d959]
+- Updated dependencies [3292b84]
+- Updated dependencies [98616eb]
+- Updated dependencies [98e0d41]
+- Updated dependencies [dda9e45]
+- Updated dependencies [0348e94]
+- Updated dependencies [711a3b5]
+- Updated dependencies [9d0f014]
+- Updated dependencies [f8c4681]
+- Updated dependencies [951231a]
+- Updated dependencies [8d1c9f6]
+- Updated dependencies [39b0a6d]
+- Updated dependencies [015ed2e]
+- Updated dependencies [108d6c4]
+- Updated dependencies [104fa4e]
+- Updated dependencies [7f991f4]
+- Updated dependencies [4ec7d8b]
+- Updated dependencies [c472ce8]
+- Updated dependencies [b62b7e0]
+- Updated dependencies [c960171]
+- Updated dependencies [b515e7f]
+- Updated dependencies [e04443c]
+- Updated dependencies [694ef60]
+- Updated dependencies [1642940]
+- Updated dependencies [f3a6db0]
+- Updated dependencies [176dffd]
+- Updated dependencies [783b504]
+- Updated dependencies [e832230]
+  - @slack/web-api@8.9.0
+
+## 4.0.1
+
+### Patch Changes
+
+- 1edd7e6: fix(oauth): delete org-wide installations from `FileInstallationStore` by honoring `isEnterpriseInstall` in `deleteInstallation`, as `fetchInstallation` already does
+- Updated dependencies [acb7343]
+- Updated dependencies [6b8c465]
+- Updated dependencies [9b4f046]
+- Updated dependencies [12cff67]
+- Updated dependencies [7611ffa]
+- Updated dependencies [feb3eed]
+- Updated dependencies [b1f4041]
+- Updated dependencies [8f7bf08]
+- Updated dependencies [811120f]
+- Updated dependencies [4c162e2]
+- Updated dependencies [fd4b4a7]
+- Updated dependencies [e3b9e9e]
+- Updated dependencies [9aff56c]
+- Updated dependencies [292e0ea]
+- Updated dependencies [0c10fb6]
+- Updated dependencies [20fc181]
+- Updated dependencies [8fd532c]
+- Updated dependencies [16d168c]
+- Updated dependencies [5f4ed40]
+- Updated dependencies [b85a7ec]
+- Updated dependencies [45ec25d]
+- Updated dependencies [eec5888]
+- Updated dependencies [5e3e21c]
+  - @slack/web-api@8.7.0
+
 ## 4.0.0
 
 ### Major Changes

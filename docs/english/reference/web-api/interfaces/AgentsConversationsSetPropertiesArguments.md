@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/agents.ts:112](https://github.co
 agent_resource?: object;
 ```
 
-Defined in: [packages/web-api/src/types/request/agents.ts:139](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L139)
+Defined in: [packages/web-api/src/types/request/agents.ts:145](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/agents.ts#L145)
 
 #### provider?
 
@@ -95,6 +95,21 @@ context_bar_items?: object[];
 ##### Description
 
 Items displayed in the channel context bar. Maximum 5 items. The array replaces the current set.
+
+#### pr\_status?
+
+```ts
+pr_status?: string;
+```
+
+##### Description
+
+The PR status of the channel as a whole, a rollup of all of its pull requests: `open`, `draft`,
+`merged`, `closed`, or `blocked`, or an empty string to clear it. Your app sets it, and Slack never changes it.
+
+##### See
+
+[Setting the channel's PR status](https://docs.slack.dev/ai/slack-code/pr-tabs#pr-status).
 
 #### summary\_message?
 

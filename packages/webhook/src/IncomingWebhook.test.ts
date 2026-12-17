@@ -52,6 +52,18 @@ describe('IncomingWebhook', () => {
       assert.ok(fetchCalled);
     });
 
+    it('should call the fetch function without the webhook as its receiver', async () => {
+      function receiverCheckedFetch(this: unknown): Promise<Response> {
+        if (this !== undefined && this !== globalThis) {
+          return Promise.reject(new TypeError('Illegal invocation'));
+        }
+        return Promise.resolve(new Response('ok', { status: 200 }));
+      }
+      const webhook = new IncomingWebhook(url, { fetch: receiverCheckedFetch });
+      const result = await webhook.send('Hello');
+      assert.strictEqual(result.text, 'ok');
+    });
+
     it('should warn when URL contains /triggers/', () => {
       const warnings: string[] = [];
       const logger = {
@@ -186,6 +198,24 @@ describe('IncomingWebhook', () => {
           assert.ok(error.original instanceof Error);
           assert.strictEqual(error.cause, error.original);
         }
+      });
+    });
+
+    describe('when the response is a redirect', () => {
+      it('should reject with an HTTPError without following it', async () => {
+        const redirectTarget = nock('https://elsewhere.example').get('/').reply(200, 'ok');
+        const scope = nock('https://hooks.slack.com')
+          .post(/services/)
+          .reply(302, '', { Location: 'https://elsewhere.example/' });
+        try {
+          await webhook.send('Hello');
+          assert.fail('expected rejection');
+        } catch (error) {
+          assert.ok(error instanceof IncomingWebhookHTTPError);
+          assert.strictEqual(error.statusCode, 302);
+          assert.strictEqual(redirectTarget.isDone(), false);
+        }
+        scope.done();
       });
     });
 

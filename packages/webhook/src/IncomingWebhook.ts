@@ -135,7 +135,7 @@ export class IncomingWebhook {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify(messagePayload),
-          redirect: 'error',
+          redirect: 'manual',
           signal,
         });
 

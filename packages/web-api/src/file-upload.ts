@@ -31,9 +31,12 @@ export async function getFileUploadJob(
     channel_id: options.channels ?? options.channel_id,
     filename: options.filename ?? fileName,
     highlight_type: options.highlight_type,
+    icon_emoji: options.icon_emoji,
+    icon_url: options.icon_url,
     initial_comment: options.initial_comment,
     snippet_type: options.snippet_type,
     title: options.title ?? options.filename ?? fileName, // default title to filename unless otherwise specified
+    username: options.username,
     // calculated
     data: fileData,
     length: fileDataBytesLength,
@@ -93,12 +96,13 @@ export async function getMultipleFileUploadJobs(
   if ('file_uploads' in options) {
     // go through each file_upload and create a job for it
     return Promise.all(
-      options.file_uploads.map((upload) => {
+      options.file_uploads.map(async (upload) => {
         // ensure no omitted properties included in files_upload entry
         // these properties are valid only at the top-level, not
         // inside file_uploads.
-        const { blocks, channel_id, channels, initial_comment, thread_ts } = upload as FileUploadV2;
-        if (blocks || channel_id || channels || initial_comment || thread_ts) {
+        const { blocks, channel_id, channels, icon_emoji, icon_url, initial_comment, thread_ts, username } =
+          upload as FileUploadV2;
+        if (blocks || channel_id || channels || icon_emoji || icon_url || initial_comment || thread_ts || username) {
           throw new WebAPIFileUploadInvalidArgumentsError(buildInvalidFilesUploadParamError());
         }
         // takes any channel_id, initial_comment and thread_ts
@@ -108,7 +112,10 @@ export async function getMultipleFileUploadJobs(
           blocks: options.blocks,
           channels: options.channels,
           channel_id: options.channel_id,
+          icon_emoji: options.icon_emoji,
+          icon_url: options.icon_url,
           initial_comment: options.initial_comment,
+          username: options.username,
         };
         if ('thread_ts' in options) {
           uploadJobArgs.thread_ts = options.thread_ts;
@@ -142,6 +149,26 @@ export async function getMultipleFileUploadJobs(
   }
   throw new Error(buildFilesUploadMissingMessage());
 }
+
+export function handleUnreadFileStreamErrors(options: FilesUploadV2Arguments): void {
+  const uploads: (FilesUploadV2Arguments | FileUploadV2)[] = [options];
+  if ('file_uploads' in options && Array.isArray(options.file_uploads)) {
+    uploads.push(...options.file_uploads);
+  }
+  for (const upload of uploads) {
+    if (
+      typeof upload === 'object' &&
+      upload !== null &&
+      'file' in upload &&
+      upload.file instanceof Readable &&
+      !upload.file.listeners('error').includes(ignoreUnreadFileStreamError)
+    ) {
+      upload.file.once('error', ignoreUnreadFileStreamError);
+    }
+  }
+}
+
+function ignoreUnreadFileStreamError(): void {}
 
 // Helpers to build the FileUploadJob
 
@@ -209,6 +236,14 @@ export async function getFileDataAsStream(readable: Readable): Promise<Buffer> {
         reject(Error('No data in supplied file'));
       }
     });
+    // without this listener a failing stream is an uncaught exception and the promise never settles
+    readable.on('error', (err: Error) => {
+      reject(
+        new WebAPIFileUploadReadFileDataError(`Unable to read file data from the supplied stream: ${err.message}`, {
+          cause: err,
+        }),
+      );
+    });
   });
 }
 
@@ -226,7 +261,18 @@ export function getAllFileUploadsToComplete(
 ): Record<string, FilesCompleteUploadExternalArguments> {
   const toComplete: Record<string, FilesCompleteUploadExternalArguments> = {};
   for (const upload of fileUploads) {
-    const { blocks, channel_id, thread_ts, highlight_type, initial_comment, file_id, title } = upload;
+    const {
+      blocks,
+      channel_id,
+      thread_ts,
+      highlight_type,
+      icon_emoji,
+      icon_url,
+      initial_comment,
+      file_id,
+      title,
+      username,
+    } = upload;
     if (file_id) {
       const compareString = `:::${channel_id}:::${thread_ts}:::${initial_comment}:::${JSON.stringify(blocks)}`;
       // biome-ignore lint/suspicious/noPrototypeBuiltins: TODO use hasOwn instead of hasOwnProperty
@@ -246,6 +292,15 @@ export function getAllFileUploadsToComplete(
             ...toComplete[compareString],
             ...fileThreadDestinationArgument,
           };
+        }
+        if (icon_emoji) {
+          toComplete[compareString].icon_emoji = icon_emoji;
+        }
+        if (icon_url) {
+          toComplete[compareString].icon_url = icon_url;
+        }
+        if (username) {
+          toComplete[compareString].username = username;
         }
         if ('token' in upload) {
           toComplete[compareString].token = upload.token;
@@ -395,6 +450,6 @@ export function buildMultipleChannelsErrorMsg(): string {
 export function buildInvalidFilesUploadParamError(): string {
   return (
     'You may supply file_uploads only for a single channel, message, or thread respectively. ' +
-    'Therefore, please supply any channel_id, initial_comment or blocks, or thread_ts in the top-layer.'
+    'Therefore, please supply any channel_id, thread_ts, initial_comment or blocks, username, icon_emoji or icon_url at the top level.'
   );
 }

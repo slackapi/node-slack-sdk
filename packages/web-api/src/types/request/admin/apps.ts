@@ -52,7 +52,19 @@ export type AdminAppsActivitiesListArguments = OptionalArgument<
 >;
 
 // https://docs.slack.dev/reference/methods/admin.apps.approve
-export type AdminAppsApproveArguments = AppOrRequestID & TeamOrEnterpriseID & TokenOverridable;
+export type AdminAppsApproveArguments = AppOrRequestID &
+  TeamOrEnterpriseID &
+  TokenOverridable & {
+    /**
+     * @description Auto-create an Admin-Approved App automation rule that pre-approves future child app installs
+     * from this manager app.
+     */
+    allow_child_auto_install?: boolean;
+    /** @description Bot scopes to approve for the app */
+    bot_scopes?: string;
+    /** @description User scopes to approve for the app */
+    user_scopes?: string;
+  };
 
 // https://docs.slack.dev/reference/methods/admin.apps.approved.list
 export type AdminAppsApprovedListArguments = Partial<TeamOrEnterpriseID> &
@@ -67,6 +79,8 @@ export type AdminAppsClearResolutionArguments = AppID & TeamOrEnterpriseID & Tok
 export interface AdminAppsConfigLookupArguments extends TokenOverridable {
   /** @description An array of app IDs to get app configs for. */
   app_ids: string[];
+  /** @description return apps with the corresponding rich link preview layouts */
+  rich_link_preview_types?: ('all_details' | 'limited_details' | 'no_preview' | 'default_to_global_setting')[];
 }
 
 // https://docs.slack.dev/reference/methods/admin.apps.config.set
@@ -78,6 +92,8 @@ export interface AdminAppsConfigSetArguments extends AppID, TokenOverridable {
     /** @description Sets emails for connector authorization. */
     emails?: string[];
   };
+  /** @description Indicates the app-level override for rich link preview. Unsupported for free teams. */
+  rich_link_preview_type?: 'all_details' | 'limited_details' | 'no_preview' | 'default_to_global_setting';
   /** @description The workflow auth permission. */
   workflow_auth_strategy?: 'builder_choice' | 'end_user_only';
 }
@@ -99,6 +115,111 @@ export interface AdminAppsMcpServersPermissionsSetArguments extends AppID, Token
   /** @description List of encoded usergroup IDs. */
   usergroup_ids?: string[];
 }
+
+interface AdminAppsPermissionsAddEntities {
+  /** @description List of user IDs to allow for named_entities visibility */
+  user_ids?: string[];
+  /** @description List of encoded usergroup IDs */
+  usergroup_ids?: string[];
+  /**
+   * @description List of encoded channel IDs to add to the channel restriction list. Interpretation depends on the
+   * app's `channel_restriction_mode`, which is configured via the `admin.apps.permissions.set` method.
+   */
+  channel_ids?: string[];
+}
+
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.add
+export type AdminAppsPermissionsAddArguments = TokenOverridable & {
+  /** @description Encoded ID of the app */
+  app_id: string;
+} & (
+    | (AdminAppsPermissionsAddEntities & { user_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsAddEntities & { usergroup_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsAddEntities & { channel_ids: [string, ...string[]] })
+  );
+
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.list
+export interface AdminAppsPermissionsListArguments extends TokenOverridable {
+  /** @description Encoded ID of the app */
+  app_id: string;
+}
+
+interface AdminAppsPermissionsRemoveEntities {
+  /** @description List of user IDs whose named_entities access will be revoked */
+  user_ids?: string[];
+  /** @description List of encoded usergroup IDs */
+  usergroup_ids?: string[];
+  /**
+   * @description List of encoded channel IDs to remove from the channel restriction list. Interpretation depends on the
+   * app's `channel_restriction_mode`, which is configured via the `admin.apps.permissions.set` method.
+   */
+  channel_ids?: string[];
+}
+
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.remove
+export type AdminAppsPermissionsRemoveArguments = TokenOverridable & {
+  /** @description Encoded ID of the app */
+  app_id: string;
+} & (
+    | (AdminAppsPermissionsRemoveEntities & { user_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsRemoveEntities & { usergroup_ids: [string, ...string[]] })
+    | (AdminAppsPermissionsRemoveEntities & { channel_ids: [string, ...string[]] })
+  );
+
+interface AdminAppsPermissionsSetEntities {
+  /** @description List of user IDs to allow for named_entities visibility */
+  user_ids?: string[];
+  /**
+   * @description List of encoded usergroup IDs the permission applies to. With named_entities the listed groups may
+   * access the app; with named_entities_exclude they may not
+   */
+  usergroup_ids?: string[];
+}
+
+type AdminAppsPermissionsSetChannelRestriction =
+  | {
+      /** @description The mode that defines where the app can be used in channels */
+      channel_restriction_mode?: 'all_channels';
+      channel_ids?: never;
+    }
+  | {
+      /** @description The mode that defines where the app can be used in channels */
+      channel_restriction_mode: 'specific_channels' | 'all_channels_except';
+      /**
+       * @description List of encoded channel IDs for channel restrictions. Semantics depend on
+       * channel_restriction_mode: allowlist for specific_channels, exclusion list for all_channels_except
+       */
+      channel_ids: [string, ...string[]];
+    };
+
+// https://docs.slack.dev/reference/methods/admin.apps.permissions.set
+export type AdminAppsPermissionsSetArguments = TokenOverridable & {
+  /** @description Encoded ID of the app */
+  app_id: string;
+} & (
+    | ({
+        /** @description The type of permission that defines who can access the app */
+        permission_type: 'everyone';
+        user_ids?: never;
+        usergroup_ids?: never;
+      } & AdminAppsPermissionsSetChannelRestriction)
+    | ({
+        /** @description The type of permission that defines who can access the app */
+        permission_type: 'named_entities' | 'named_entities_exclude';
+      } & (
+        | (AdminAppsPermissionsSetEntities & { user_ids: [string, ...string[]] })
+        | (AdminAppsPermissionsSetEntities & { usergroup_ids: [string, ...string[]] })
+      ) &
+        AdminAppsPermissionsSetChannelRestriction)
+    | {
+        /** @description The type of permission that defines who can access the app */
+        permission_type: 'no_one';
+        user_ids?: never;
+        usergroup_ids?: never;
+        channel_restriction_mode?: never;
+        channel_ids?: never;
+      }
+  );
 
 // https://docs.slack.dev/reference/methods/admin.apps.requests.cancel
 export type AdminAppsRequestsCancelArguments = RequestID & TeamOrEnterpriseID & TokenOverridable;

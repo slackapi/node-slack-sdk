@@ -3,6 +3,92 @@ import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
 
+// assistant.search.context
+// -- sad path
+expectError(web.assistant.search.context()); // lacking argument
+expectError(web.assistant.search.context({})); // empty argument
+expectError(
+  web.assistant.search.context({
+    query: 123, // not a string
+  }),
+);
+expectError(
+  web.assistant.search.context({
+    query: 'What is project gizmo?',
+    channel_types: ['public_channel', 'channel'], // unsupported channel type
+  }),
+);
+expectError(
+  web.assistant.search.context({
+    query: 'What is project gizmo?',
+    content_types: ['messages', 'posts'], // unsupported content type
+  }),
+);
+expectError(
+  web.assistant.search.context({
+    query: 'What is project gizmo?',
+    include_bots: 'false', // not a boolean
+  }),
+);
+expectError(
+  web.assistant.search.context({
+    query: 'What is project gizmo?',
+    sort: 'date', // unsupported sort field
+  }),
+);
+expectError(
+  web.assistant.search.context({
+    query: 'What is project gizmo?',
+    sort_dir: 'down', // unsupported sort direction
+  }),
+);
+expectError(
+  web.assistant.search.context({
+    query: 'What is project gizmo?',
+    term_clauses: [['project', 'gizmo']], // not an array of strings
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.assistant.search.context>>([
+  {
+    query: 'What is project gizmo?',
+  },
+]);
+expectAssignable<Parameters<typeof web.assistant.search.context>>([
+  {
+    query: 'What is the latest on project Gizmo?',
+    action_token: '12345.98765.abcd2358fdea',
+    channel_types: ['public_channel', 'private_channel', 'mpim', 'im'],
+    content_types: ['messages', 'files', 'enterprise', 'channels', 'users'],
+    include_bots: false,
+    include_deleted_users: false,
+    before: 1755191113,
+    after: 1752512713,
+    include_context_messages: true,
+    context_channel_id: 'C1234',
+    cursor: 'asf91j9jfd',
+    limit: 20,
+    sort: 'timestamp',
+    sort_dir: 'asc',
+    include_message_blocks: true,
+    highlight: true,
+    term_clauses: ['project gizmo'],
+    modifiers: 'has:pin before:yesterday',
+    include_archived_channels: true,
+    disable_semantic_search: false,
+  },
+]);
+
+// assistant.search.info
+// -- happy path
+expectAssignable<Parameters<typeof web.assistant.search.info>>([]);
+expectAssignable<Parameters<typeof web.assistant.search.info>>([{}]);
+expectAssignable<Parameters<typeof web.assistant.search.info>>([
+  {
+    token: 'TOKEN',
+  },
+]);
+
 // assistant.threads.setStatus
 // -- sad path
 expectError(web.assistant.threads.setStatus()); // lacking argument

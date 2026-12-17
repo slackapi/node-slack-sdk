@@ -2,7 +2,7 @@
 
 # Interface: BookmarksEditArguments
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:25](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L25)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:30](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L30)
 
 ## Extends
 

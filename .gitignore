@@ -1,5 +1,4 @@
 node_modules
-scripts/package-lock.json
 examples/*/package-lock.json
 
 npm-debug.log

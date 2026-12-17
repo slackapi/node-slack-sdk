@@ -2,7 +2,7 @@
 
 # Interface: RawNumberElement
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:164
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:184
 
 ## Description
 
@@ -16,7 +16,7 @@ Defines an object containing a numeric value.
 text: string;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:176
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:196
 
 #### Description
 
@@ -30,7 +30,7 @@ The text used to display the value. The minimum length is 1 character.
 type: "raw_number";
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:168
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:188
 
 #### Description
 
@@ -44,7 +44,7 @@ The formatting to use for this numeric object.
 value: number;
 ```
 
-Defined in: packages/types/dist/block-kit/composition-objects.d.ts:172
+Defined in: packages/types/dist/block-kit/composition-objects.d.ts:192
 
 #### Description
 

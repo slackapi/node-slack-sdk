@@ -2,7 +2,7 @@
 
 # Interface: ContainerBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:184
+Defined in: packages/types/dist/block-kit/blocks.d.ts:199
 
 ## Description
 
@@ -52,16 +52,18 @@ child_blocks: (
   | HeaderBlock
   | ImageBlock
   | InputBlock
+  | LayoutBlock
   | SectionBlock
   | TableBlock
   | VideoBlock)[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:206
+Defined in: packages/types/dist/block-kit/blocks.d.ts:222
 
 #### Description
 
-An array of child blocks. Maximum 10 blocks.
+An array of child blocks. Maximum 10 blocks. Nesting layout and container blocks is limited to 2
+levels of recursion.
 
 ***
 
@@ -71,7 +73,7 @@ An array of child blocks. Maximum 10 blocks.
 default_collapsed?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:222
+Defined in: packages/types/dist/block-kit/blocks.d.ts:238
 
 #### Description
 
@@ -85,7 +87,7 @@ Whether the container is collapsed by default. Requires `is_collapsible` to be `
 has_header_divider?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:227
+Defined in: packages/types/dist/block-kit/blocks.d.ts:243
 
 #### Description
 
@@ -100,7 +102,7 @@ Only applies when `is_collapsible` is not `true`. Defaults to `false`.
 icon?: ImageElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:214
+Defined in: packages/types/dist/block-kit/blocks.d.ts:230
 
 #### Description
 
@@ -114,7 +116,7 @@ An image element displayed alongside the title and subtitle.
 is_collapsible?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:218
+Defined in: packages/types/dist/block-kit/blocks.d.ts:234
 
 #### Description
 
@@ -128,7 +130,7 @@ Whether the container can be collapsed. Defaults to `false`.
 rich_text_title?: RichTextBlock;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:198
+Defined in: packages/types/dist/block-kit/blocks.d.ts:213
 
 #### Description
 
@@ -143,7 +145,7 @@ One of `title` or `rich_text_title` is required.
 subtitle?: TextObject;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:202
+Defined in: packages/types/dist/block-kit/blocks.d.ts:217
 
 #### Description
 
@@ -157,7 +159,7 @@ Subtitle for the container in plain text or mrkdwn format. Maximum length is 150
 title?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:193
+Defined in: packages/types/dist/block-kit/blocks.d.ts:208
 
 #### Description
 
@@ -172,7 +174,7 @@ One of `title` or `rich_text_title` is required.
 type: "container";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:188
+Defined in: packages/types/dist/block-kit/blocks.d.ts:203
 
 #### Description
 
@@ -190,7 +192,7 @@ The type of block. For a container block, `type` is always `container`.
 width?: "narrow" | "standard" | "wide" | "full";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:210
+Defined in: packages/types/dist/block-kit/blocks.d.ts:226
 
 #### Description
 
