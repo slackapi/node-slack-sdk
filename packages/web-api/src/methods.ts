@@ -110,6 +110,7 @@ import type {
   AdminUsergroupsRemoveUsersArguments,
   AdminUsergroupsUpdateArguments,
   AdminUsergroupsUploadUsersArguments,
+  AdminUsersAccessPauseArguments,
   AdminUsersAssignArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,
@@ -479,6 +480,7 @@ import type {
   AdminUsergroupsRemoveUsersResponse,
   AdminUsergroupsUpdateResponse,
   AdminUsergroupsUploadUsersResponse,
+  AdminUsersAccessPauseResponse,
   AdminUsersAssignResponse,
   AdminUsersGetExpirationResponse,
   AdminUsersInviteResponse,
@@ -1703,6 +1705,17 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       ),
     },
     users: {
+      access: {
+        /**
+         * @description Pause access across the organization for up to 1,000 frontline members. Success means the
+         * request was queued, not that all updates have completed.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.users.access.pause `admin.users.access.pause` API reference}.
+         */
+        pause: bindApiCall<AdminUsersAccessPauseArguments, AdminUsersAccessPauseResponse>(
+          this,
+          'admin.users.access.pause',
+        ),
+      },
       /**
        * @description Add an Enterprise user to a workspace.
        * @see {@link https://docs.slack.dev/reference/methods/admin.users.assign `admin.users.assign` API reference}.

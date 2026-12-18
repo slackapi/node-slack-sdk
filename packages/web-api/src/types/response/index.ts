@@ -114,6 +114,7 @@ export { AdminUsergroupsRemoveTeamsResponse } from './AdminUsergroupsRemoveTeams
 export { AdminUsergroupsRemoveUsersResponse } from './AdminUsergroupsRemoveUsersResponse';
 export { AdminUsergroupsUpdateResponse } from './AdminUsergroupsUpdateResponse';
 export { AdminUsergroupsUploadUsersResponse } from './AdminUsergroupsUploadUsersResponse';
+export { AdminUsersAccessPauseResponse } from './AdminUsersAccessPauseResponse';
 export { AdminUsersAssignResponse } from './AdminUsersAssignResponse';
 export { AdminUsersGetExpirationResponse } from './AdminUsersGetExpirationResponse';
 export { AdminUsersInviteResponse } from './AdminUsersInviteResponse';
