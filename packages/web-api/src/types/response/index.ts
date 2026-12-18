@@ -117,6 +117,7 @@ export { AdminUsergroupsUploadUsersResponse } from './AdminUsergroupsUploadUsers
 export { AdminUsersAccessPauseResponse } from './AdminUsersAccessPauseResponse';
 export { AdminUsersAccessResumeResponse } from './AdminUsersAccessResumeResponse';
 export { AdminUsersAssignResponse } from './AdminUsersAssignResponse';
+export { AdminUsersDeactivateResponse } from './AdminUsersDeactivateResponse';
 export { AdminUsersGetExpirationResponse } from './AdminUsersGetExpirationResponse';
 export { AdminUsersInviteResponse } from './AdminUsersInviteResponse';
 export { AdminUsersListResponse } from './AdminUsersListResponse';

@@ -113,6 +113,7 @@ import type {
   AdminUsersAccessPauseArguments,
   AdminUsersAccessResumeArguments,
   AdminUsersAssignArguments,
+  AdminUsersDeactivateArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,
   AdminUsersListArguments,
@@ -484,6 +485,7 @@ import type {
   AdminUsersAccessPauseResponse,
   AdminUsersAccessResumeResponse,
   AdminUsersAssignResponse,
+  AdminUsersDeactivateResponse,
   AdminUsersGetExpirationResponse,
   AdminUsersInviteResponse,
   AdminUsersListResponse,
@@ -1732,6 +1734,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/admin.users.assign `admin.users.assign` API reference}.
        */
       assign: bindApiCall<AdminUsersAssignArguments, AdminUsersAssignResponse>(this, 'admin.users.assign'),
+      /**
+       * @description Deactivate a user from an enterprise organization and all its workspaces.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.users.deactivate `admin.users.deactivate` API reference}.
+       */
+      deactivate: bindApiCall<AdminUsersDeactivateArguments, AdminUsersDeactivateResponse>(
+        this,
+        'admin.users.deactivate',
+      ),
       /**
        * @description Fetches the expiration timestamp for a guest.
        * @see {@link https://docs.slack.dev/reference/methods/admin.users.getExpiration `admin.users.getExpiration` API reference}.
