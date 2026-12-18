@@ -1,4 +1,4 @@
-import { expectAssignable, expectError, expectType } from 'tsd';
+import { expectAssignable, expectDeprecated, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
