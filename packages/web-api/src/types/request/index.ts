@@ -133,7 +133,10 @@ export type {
   AdminUsergroupsUploadUsersArguments,
 } from './admin/usergroups';
 export type {
+  AdminUsersAccessPauseArguments,
+  AdminUsersAccessResumeArguments,
   AdminUsersAssignArguments,
+  AdminUsersDeactivateArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,
   AdminUsersListArguments,

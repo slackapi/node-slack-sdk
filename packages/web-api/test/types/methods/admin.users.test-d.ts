@@ -1,7 +1,52 @@
-import { expectAssignable, expectDeprecated, expectError } from 'tsd';
+import { expectAssignable, expectDeprecated, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
+
+// admin.users.access.pause
+// -- sad path
+expectError(web.admin.users.access.pause()); // lacking argument
+expectError(web.admin.users.access.pause({})); // empty argument
+expectError(
+  web.admin.users.access.pause({
+    reason: 'Shift ended', // missing user_ids
+  }),
+);
+expectError(
+  web.admin.users.access.pause({
+    user_ids: [], // requires at least 1 user
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.users.access.pause>>([
+  {
+    user_ids: ['U1111AAA111', 'U222BBB222'],
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.users.access.pause>>([
+  {
+    user_ids: ['U1111AAA111'],
+    reason: 'Shift ended',
+  },
+]);
+web.admin.users.access.pause({ user_ids: ['U1111AAA111'] }).then((response) => {
+  expectType<string | undefined>(response.invalid_users?.[0]?.reason);
+});
+
+// admin.users.access.resume
+// -- sad path
+expectError(web.admin.users.access.resume()); // lacking argument
+expectError(web.admin.users.access.resume({})); // empty argument
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.users.access.resume>>([
+  {
+    user_ids: ['U1111AAA111'],
+    reason: 'Shift started',
+  },
+]);
+web.admin.users.access.resume({ user_ids: ['U1111AAA111'] }).then((response) => {
+  expectType<string | undefined>(response.invalid_users?.[0]?.user_id);
+});
 
 // admin.users.assign
 // -- sad path
@@ -29,6 +74,18 @@ expectAssignable<Parameters<typeof web.admin.users.assign>>([
   {
     team_id: 'T1234',
     user_id: 'U1234',
+  },
+]);
+
+// admin.users.deactivate
+// -- sad path
+expectError(web.admin.users.deactivate()); // lacking argument
+expectError(web.admin.users.deactivate({})); // empty argument
+expectError(web.admin.users.deactivate({ user_id: 123 })); // non-string user_id
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.users.deactivate>>([
+  {
+    user_id: 'W12345678',
   },
 ]);
 
