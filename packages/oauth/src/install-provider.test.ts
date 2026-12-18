@@ -1154,6 +1154,31 @@ describe('InstallProvider', async () => {
       await installer.handleCallback(req, res, successExpectedCallbackOptions);
       assert.strictEqual(sent, true);
     });
+    it('should succeed if the state value contains "=" characters', async () => {
+      const fakeStateStore = createFakeStateStore();
+      const installer = new InstallProvider({
+        clientId,
+        clientSecret,
+        stateSecret,
+        installationStore,
+        stateStore: fakeStateStore,
+        authVersion: 'v2',
+        logger: noopLogger,
+        clientOptions: webClientOptions,
+      });
+      const fakeState = 'abc=123==';
+      const fakeCode = 'fakeCode';
+      const req = {
+        headers: {
+          host: 'example.com',
+          cookie: `other=foo=bar; slack-app-oauth-state=${fakeState}; trailing=1`,
+        },
+        url: `http://example.com?state=${encodeURIComponent(fakeState)}&code=${fakeCode}`,
+      };
+      // @ts-expect-error req is not an instance of IncomingMessage, TODO: type or stub IncomingMessage for req properly
+      await installer.handleCallback(req, res, successExpectedCallbackOptions);
+      assert.strictEqual(sent, true);
+    });
   });
 });
 
