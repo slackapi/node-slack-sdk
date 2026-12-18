@@ -255,6 +255,11 @@ export interface CardBlock extends Block {
    * that is, only one of `icon` & `slack_icon` can be present as they render in the same location on the card.
    */
   slack_icon?: SlackIcon;
+  /**
+   * @description Text shown below the body of the card, as a {@link TextObject} using `plain_text` or `mrkdwn`
+   * formatting. Maximum length for the text in this field is 200 characters.
+   */
+  subtext?: TextObject;
 }
 
 /**
@@ -755,8 +760,8 @@ export interface LayoutBlock extends Block {
  */
 interface LayoutItem {
   /**
-   * @description The child block rendered in this layout item. Must be an allowed child block type. Therefore, the
-   * number of child blocks per layout block allowed is 15 (5 layout rows × 3 layout items).
+   * @description The child block rendered in this layout item. Must be an allowed child block type. A layout block
+   * can hold at most 15 child blocks (5 layout rows × 3 layout items).
    */
   block:
     | ActionsBlock
@@ -959,7 +964,7 @@ export interface TaskCardBlock extends Block {
   sources?: URLSourceElement[];
 
   /**
-   * @description Icon associated with the task.
+   * @description A Slack icon object associated with the task.
    */
   icon?: SlackIcon;
 

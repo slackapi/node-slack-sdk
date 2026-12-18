@@ -53,7 +53,7 @@ export interface SocketModeOptions {
   serverPingTimeout?: number;
   /**
    * Should logging related to `ping` and `pong` messages between the client and server be logged at a
-   * `LogLevel.DEBUG` level. Defaults to `false.
+   * `LogLevel.DEBUG` level. Defaults to `false`.
    */
   pingPongLoggingEnabled?: boolean;
   /**

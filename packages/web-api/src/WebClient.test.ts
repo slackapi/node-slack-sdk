@@ -2010,6 +2010,78 @@ describe('WebClient', () => {
       uploader.done();
     });
 
+    it('uploads a single file with a customized file share message', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/files.getUploadURLExternal', { filename: 'test-txt.txt', length: 18 })
+        .reply(200, {
+          ok: true,
+          file_id: 'F0123456789',
+          upload_url: 'https://files.slack.com/upload/v1/abcdefghijklmnopqrstuvwxyz',
+        })
+        .post('/api/files.completeUploadExternal', {
+          channel_id: 'C0123456789',
+          files: '[{"id":"F0123456789","title":"test-txt.txt"}]',
+          icon_emoji: ':chart_with_upwards_trend:',
+          icon_url: 'https://example.com/icon.png',
+          username: 'My Bot',
+        })
+        .reply(200, { ok: true, files: [{ id: 'F0123456789', name: 'test-txt.txt' }] });
+      const uploader = nock('https://files.slack.com').post('/upload/v1/abcdefghijklmnopqrstuvwxyz').reply(200);
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      await client.filesUploadV2({
+        channel_id: 'C0123456789',
+        file: fs.createReadStream('./test/fixtures/test-txt.txt'),
+        filename: 'test-txt.txt',
+        icon_emoji: ':chart_with_upwards_trend:',
+        icon_url: 'https://example.com/icon.png',
+        username: 'My Bot',
+      });
+      scope.done();
+      uploader.done();
+    });
+
+    it('uploads multiple files with a customized file share message', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/files.getUploadURLExternal', { filename: 'first.txt', length: 5 })
+        .reply(200, {
+          ok: true,
+          file_id: 'F0000000001',
+          upload_url: 'https://files.slack.com/upload/v1/abcdefghijklmnopqrstuvwxyz',
+        })
+        .post('/api/files.getUploadURLExternal', { filename: 'second.txt', length: 6 })
+        .reply(200, {
+          ok: true,
+          file_id: 'F0000000002',
+          upload_url: 'https://files.slack.com/upload/v1/zyxwvutsrqponmlkjihgfedcba',
+        })
+        .post('/api/files.completeUploadExternal', {
+          channel_id: 'C0123456789',
+          files: '[{"id":"F0000000001","title":"first.txt"},{"id":"F0000000002","title":"second.txt"}]',
+          icon_emoji: ':chart_with_upwards_trend:',
+          icon_url: 'https://example.com/icon.png',
+          username: 'My Bot',
+        })
+        .reply(200, { ok: true, files: [{ id: 'F0000000001' }, { id: 'F0000000002' }] });
+      const uploader = nock('https://files.slack.com')
+        .post('/upload/v1/abcdefghijklmnopqrstuvwxyz')
+        .reply(200)
+        .post('/upload/v1/zyxwvutsrqponmlkjihgfedcba')
+        .reply(200);
+      const client = new WebClient(token, { retryConfig: { retries: 0 } });
+      await client.filesUploadV2({
+        channel_id: 'C0123456789',
+        icon_emoji: ':chart_with_upwards_trend:',
+        icon_url: 'https://example.com/icon.png',
+        username: 'My Bot',
+        file_uploads: [
+          { content: 'first', filename: 'first.txt' },
+          { content: 'second', filename: 'second.txt' },
+        ],
+      });
+      scope.done();
+      uploader.done();
+    });
+
     it('uploads multiple files', async () => {
       const scope = nock('https://slack.com')
         .post('/api/files.getUploadURLExternal', { filename: 'test-png.png', length: 55292, alt_txt: 'A test image' })

@@ -5,6 +5,10 @@ import type {
   AdminAnalyticsChannelsActivityArguments,
   AdminAnalyticsChannelsMetadataArguments,
   AdminAnalyticsGetFileArguments,
+  AdminAnalyticsMembersActivityArguments,
+  AdminAnalyticsMembersMetadataArguments,
+  AdminAnalyticsMessagesActivityArguments,
+  AdminAnalyticsMessagesMetadataArguments,
   AdminAnalyticsSlackbotSkillsArguments,
   AdminAnalyticsSlackbotToolsArguments,
   AdminAppsActivitiesListArguments,
@@ -16,11 +20,17 @@ import type {
   AdminAppsMcpServersListArguments,
   AdminAppsMcpServersPermissionsListArguments,
   AdminAppsMcpServersPermissionsSetArguments,
+  AdminAppsPermissionsAddArguments,
+  AdminAppsPermissionsListArguments,
+  AdminAppsPermissionsRemoveArguments,
+  AdminAppsPermissionsSetArguments,
   AdminAppsRequestsCancelArguments,
   AdminAppsRequestsListArguments,
   AdminAppsRestrictArguments,
   AdminAppsRestrictedListArguments,
   AdminAppsUninstallArguments,
+  AdminAuditAnomalyAllowGetItemArguments,
+  AdminAuditAnomalyAllowUpdateItemArguments,
   AdminAuthPolicyAssignEntitiesArguments,
   AdminAuthPolicyGetEntitiesArguments,
   AdminAuthPolicyRemoveEntitiesArguments,
@@ -32,6 +42,8 @@ import type {
   AdminConversationsBulkArchiveArguments,
   AdminConversationsBulkDeleteArguments,
   AdminConversationsBulkMoveArguments,
+  AdminConversationsBulkSetExcludeFromSlackAiArguments,
+  AdminConversationsBulkSetPropertiesArguments,
   AdminConversationsConvertToPrivateArguments,
   AdminConversationsConvertToPublicArguments,
   AdminConversationsCreateArguments,
@@ -43,6 +55,7 @@ import type {
   AdminConversationsGetCustomRetentionArguments,
   AdminConversationsGetTeamsArguments,
   AdminConversationsInviteArguments,
+  AdminConversationsKickArguments,
   AdminConversationsLinkObjectsArguments,
   AdminConversationsLookupArguments,
   AdminConversationsRemoveCustomRetentionArguments,
@@ -362,6 +375,10 @@ import type {
   AdminAnalyticsChannelsActivityResponse,
   AdminAnalyticsChannelsMetadataResponse,
   AdminAnalyticsGetFileResponse,
+  AdminAnalyticsMembersActivityResponse,
+  AdminAnalyticsMembersMetadataResponse,
+  AdminAnalyticsMessagesActivityResponse,
+  AdminAnalyticsMessagesMetadataResponse,
   AdminAnalyticsSlackbotSkillsResponse,
   AdminAnalyticsSlackbotToolsResponse,
   AdminAppsActivitiesListResponse,
@@ -373,11 +390,17 @@ import type {
   AdminAppsMcpServersListResponse,
   AdminAppsMcpServersPermissionsListResponse,
   AdminAppsMcpServersPermissionsSetResponse,
+  AdminAppsPermissionsAddResponse,
+  AdminAppsPermissionsListResponse,
+  AdminAppsPermissionsRemoveResponse,
+  AdminAppsPermissionsSetResponse,
   AdminAppsRequestsCancelResponse,
   AdminAppsRequestsListResponse,
   AdminAppsRestrictedListResponse,
   AdminAppsRestrictResponse,
   AdminAppsUninstallResponse,
+  AdminAuditAnomalyAllowGetItemResponse,
+  AdminAuditAnomalyAllowUpdateItemResponse,
   AdminAuthPolicyAssignEntitiesResponse,
   AdminAuthPolicyGetEntitiesResponse,
   AdminAuthPolicyRemoveEntitiesResponse,
@@ -389,6 +412,8 @@ import type {
   AdminConversationsBulkArchiveResponse,
   AdminConversationsBulkDeleteResponse,
   AdminConversationsBulkMoveResponse,
+  AdminConversationsBulkSetExcludeFromSlackAiResponse,
+  AdminConversationsBulkSetPropertiesResponse,
   AdminConversationsConvertToPrivateResponse,
   AdminConversationsConvertToPublicResponse,
   AdminConversationsCreateForObjectsResponse,
@@ -400,6 +425,7 @@ import type {
   AdminConversationsGetCustomRetentionResponse,
   AdminConversationsGetTeamsResponse,
   AdminConversationsInviteResponse,
+  AdminConversationsKickResponse,
   AdminConversationsLinkObjectsResponse,
   AdminConversationsLookupResponse,
   AdminConversationsRemoveCustomRetentionResponse,
@@ -805,6 +831,43 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.analytics.getFile',
       ),
+      members: {
+        /**
+         * @description Retrieves activity metrics for each member of an organization or workspace for one day.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.members.activity `admin.analytics.members.activity` API reference}.
+         */
+        activity: bindApiCallWithOptionalArgument<
+          AdminAnalyticsMembersActivityArguments,
+          AdminAnalyticsMembersActivityResponse
+        >(this, 'admin.analytics.members.activity'),
+        /**
+         * @description Retrieves profile metadata for each member of an organization or workspace.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.members.metadata `admin.analytics.members.metadata` API reference}.
+         */
+        metadata: bindApiCallWithOptionalArgument<
+          AdminAnalyticsMembersMetadataArguments,
+          AdminAnalyticsMembersMetadataResponse
+        >(this, 'admin.analytics.members.metadata'),
+      },
+      messages: {
+        /**
+         * @description Retrieves activity metrics for messages from a given channel, created between oldest_ts and
+         * latest_ts
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.messages.activity `admin.analytics.messages.activity` API reference}.
+         */
+        activity: bindApiCall<AdminAnalyticsMessagesActivityArguments, AdminAnalyticsMessagesActivityResponse>(
+          this,
+          'admin.analytics.messages.activity',
+        ),
+        /**
+         * @description Retrieves metadata for a list of messages from a given channel.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.analytics.messages.metadata `admin.analytics.messages.metadata` API reference}.
+         */
+        metadata: bindApiCall<AdminAnalyticsMessagesMetadataArguments, AdminAnalyticsMessagesMetadataResponse>(
+          this,
+          'admin.analytics.messages.metadata',
+        ),
+      },
       slackbot: {
         /**
          * @description Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned
@@ -905,6 +968,42 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
           },
         },
       },
+      permissions: {
+        /**
+         * @description Grant permission for entities to access an app that has its permission type set to
+         * named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.add `admin.apps.permissions.add` API reference}.
+         */
+        add: bindApiCall<AdminAppsPermissionsAddArguments, AdminAppsPermissionsAddResponse>(
+          this,
+          'admin.apps.permissions.add',
+        ),
+        /**
+         * @description Returns the permission type of an app and if applicable, includes the entities that have been
+         * granted access
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.list `admin.apps.permissions.list` API reference}.
+         */
+        list: bindApiCall<AdminAppsPermissionsListArguments, AdminAppsPermissionsListResponse>(
+          this,
+          'admin.apps.permissions.list',
+        ),
+        /**
+         * @description Revoke an entity's access to an app that has its permission type set to named_entities
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.remove `admin.apps.permissions.remove` API reference}.
+         */
+        remove: bindApiCall<AdminAppsPermissionsRemoveArguments, AdminAppsPermissionsRemoveResponse>(
+          this,
+          'admin.apps.permissions.remove',
+        ),
+        /**
+         * @description Set the permission type for who can access an app
+         * @see {@link https://docs.slack.dev/reference/methods/admin.apps.permissions.set `admin.apps.permissions.set` API reference}.
+         */
+        set: bindApiCall<AdminAppsPermissionsSetArguments, AdminAppsPermissionsSetResponse>(
+          this,
+          'admin.apps.permissions.set',
+        ),
+      },
       requests: {
         /**
          * @description Cancel app request for team.
@@ -943,6 +1042,28 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/admin.apps.uninstall `admin.apps.uninstall` API reference}.
        */
       uninstall: bindApiCall<AdminAppsUninstallArguments, AdminAppsUninstallResponse>(this, 'admin.apps.uninstall'),
+    },
+    audit: {
+      anomaly: {
+        allow: {
+          /**
+           * @description API to allow Enterprise org admins to read the allow list of IP blocks and ASNs from the enterprise configuration.
+           * @see {@link https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.getItem `admin.audit.anomaly.allow.getItem` API reference}.
+           */
+          getItem: bindApiCallWithOptionalArgument<
+            AdminAuditAnomalyAllowGetItemArguments,
+            AdminAuditAnomalyAllowGetItemResponse
+          >(this, 'admin.audit.anomaly.allow.getItem'),
+          /**
+           * @description API to allow Enterprise org admins to write/overwrite the allow list of IP blocks and ASNs from the enterprise configuration.
+           * @see {@link https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.updateItem `admin.audit.anomaly.allow.updateItem` API reference}.
+           */
+          updateItem: bindApiCallWithOptionalArgument<
+            AdminAuditAnomalyAllowUpdateItemArguments,
+            AdminAuditAnomalyAllowUpdateItemResponse
+          >(this, 'admin.audit.anomaly.allow.updateItem'),
+        },
+      },
     },
     auth: {
       policy: {
@@ -1030,6 +1151,22 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
         this,
         'admin.conversations.bulkMove',
       ),
+      /**
+       * @description Exclude channels from Slack AI in bulk.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.bulkSetExcludeFromSlackAi `admin.conversations.bulkSetExcludeFromSlackAi` API reference}.
+       */
+      bulkSetExcludeFromSlackAi: bindApiCall<
+        AdminConversationsBulkSetExcludeFromSlackAiArguments,
+        AdminConversationsBulkSetExcludeFromSlackAiResponse
+      >(this, 'admin.conversations.bulkSetExcludeFromSlackAi'),
+      /**
+       * @description Set properties on channels in bulk.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.bulkSetProperties `admin.conversations.bulkSetProperties` API reference}.
+       */
+      bulkSetProperties: bindApiCall<
+        AdminConversationsBulkSetPropertiesArguments,
+        AdminConversationsBulkSetPropertiesResponse
+      >(this, 'admin.conversations.bulkSetProperties'),
       /**
        * @description Convert a public channel to a private channel.
        * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate `admin.conversations.convertToPrivate` API reference}.
@@ -1121,6 +1258,14 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       invite: bindApiCall<AdminConversationsInviteArguments, AdminConversationsInviteResponse>(
         this,
         'admin.conversations.invite',
+      ),
+      /**
+       * @description Remove multiple users from a conversation. Admin version of conversations.kick with support for bulk user removal.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.conversations.kick `admin.conversations.kick` API reference}.
+       */
+      kick: bindApiCall<AdminConversationsKickArguments, AdminConversationsKickResponse>(
+        this,
+        'admin.conversations.kick',
       ),
       /**
        * @description Link a Salesforce record to a channel.
@@ -2087,6 +2232,10 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        */
       list: bindApiCallWithOptionalArgument<AuthTeamsListArguments, AuthTeamsListResponse>(this, 'auth.teams.list'),
     },
+    /**
+     * @description Checks authentication & identity.
+     * @see {@link https://docs.slack.dev/reference/methods/auth.test `auth.test` API reference}.
+     */
     test: bindApiCallWithOptionalArgument<AuthTestArguments, AuthTestResponse>(this, 'auth.test'),
   };
 
@@ -2156,6 +2305,10 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
        * @see {@link https://docs.slack.dev/reference/methods/calls.participants.add `calls.participants.add` API reference}.
        */
       add: bindApiCall<CallsParticipantsAddArguments, CallsParticipantsAddResponse>(this, 'calls.participants.add'),
+      /**
+       * @description Registers participants removed from a Call.
+       * @see {@link https://docs.slack.dev/reference/methods/calls.participants.remove `calls.participants.remove` API reference}.
+       */
       remove: bindApiCall<CallsParticipantsRemoveArguments, CallsParticipantsRemoveResponse>(
         this,
         'calls.participants.remove',
@@ -2543,7 +2696,7 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
     ),
     /**
      * @description Provide information about the entity to be displayed in the flexpane.
-     * @see {@link https://docs.slack.dev/reference/methods/entity.presentDetails}
+     * @see {@link https://docs.slack.dev/reference/methods/entity.presentDetails `entity.presentDetails` API reference}.
      */
     presentDetails: bindApiCall<EntityPresentDetailsArguments, EntityPresentDetailsResponse>(
       this,
