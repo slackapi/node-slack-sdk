@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersRemoveArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:116](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L116)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:135](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L135)
 
 ## Extends
 

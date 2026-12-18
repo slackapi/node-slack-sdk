@@ -2,7 +2,7 @@
 
 # Interface: Overflow
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:533
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:540
 
 ## Description
 
@@ -67,7 +67,7 @@ with.
 options: PlainTextOption[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:541
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:548
 
 #### Description
 
@@ -81,7 +81,7 @@ An array of up to 5 [PlainTextOption](PlainTextOption.md) to display in the menu
 type: "overflow";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:537
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:544
 
 #### Description
 

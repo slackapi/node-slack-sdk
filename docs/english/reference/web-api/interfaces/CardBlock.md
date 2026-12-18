@@ -112,6 +112,21 @@ that is, only one of `icon` & `slack_icon` can be present as they render in the 
 
 ***
 
+### subtext?
+
+```ts
+subtext?: TextObject;
+```
+
+Defined in: packages/types/dist/block-kit/blocks.d.ts:184
+
+#### Description
+
+Text shown below the body of the card, as a [TextObject](../type-aliases/TextObject.md) using `plain_text` or `mrkdwn`
+formatting. Maximum length for the text in this field is 200 characters.
+
+***
+
 ### subtitle?
 
 ```ts

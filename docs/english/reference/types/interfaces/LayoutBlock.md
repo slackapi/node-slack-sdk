@@ -2,7 +2,7 @@
 
 # Interface: LayoutBlock
 
-Defined in: [block-kit/blocks.ts:712](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L712)
+Defined in: [block-kit/blocks.ts:717](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L717)
 
 ## Description
 
@@ -54,7 +54,7 @@ fallback?: (
   | VideoBlock)[];
 ```
 
-Defined in: [block-kit/blocks.ts:740](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L740)
+Defined in: [block-kit/blocks.ts:745](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L745)
 
 #### Description
 
@@ -69,7 +69,7 @@ always present on output, as an empty array when you supply none.
 grid_lines?: "none" | "rows" | "outer";
 ```
 
-Defined in: [block-kit/blocks.ts:735](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L735)
+Defined in: [block-kit/blocks.ts:740](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L740)
 
 #### Description
 
@@ -83,7 +83,7 @@ One of `none` (default), `rows`, or `outer`. Refer to how items share space.
 is_label_visible?: boolean;
 ```
 
-Defined in: [block-kit/blocks.ts:731](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L731)
+Defined in: [block-kit/blocks.ts:736](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L736)
 
 #### Description
 
@@ -97,7 +97,7 @@ When set to `true`, renders the `label` as bold text above the grid. Defaults to
 label: string;
 ```
 
-Defined in: [block-kit/blocks.ts:723](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L723)
+Defined in: [block-kit/blocks.ts:728](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L728)
 
 #### Description
 
@@ -114,7 +114,7 @@ consumes proportionally more of the surface budget. Refer to accessibility consi
 rows: LayoutRow[];
 ```
 
-Defined in: [block-kit/blocks.ts:727](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L727)
+Defined in: [block-kit/blocks.ts:732](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L732)
 
 #### Description
 
@@ -128,7 +128,7 @@ Array of layout row objects. Minimum 1, maximum 5.
 type: "layout";
 ```
 
-Defined in: [block-kit/blocks.ts:716](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L716)
+Defined in: [block-kit/blocks.ts:721](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L721)
 
 #### Description
 

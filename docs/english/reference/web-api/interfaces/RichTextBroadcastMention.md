@@ -2,7 +2,7 @@
 
 # Interface: RichTextBroadcastMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:771
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:778
 
 ## Description
 
@@ -20,7 +20,7 @@ A broadcast mention element for use in a rich text message.
 range: "channel" | "here" | "everyone";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:779
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:786
 
 #### Description
 
@@ -52,7 +52,7 @@ A limited style object for styling rich text `text` elements.
 type: "broadcast";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:775
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:782
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextDate
 
-Defined in: [block-kit/block-elements.ts:1125](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1125)
+Defined in: [block-kit/block-elements.ts:1132](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1132)
 
 ## Description
 
@@ -20,7 +20,7 @@ A date element for use in a rich text message.
 fallback?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1165](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1165)
+Defined in: [block-kit/block-elements.ts:1172](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1172)
 
 #### Description
 
@@ -34,7 +34,7 @@ Text to display in place of the date should parsing, formatting or displaying fa
 format: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1157](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1157)
+Defined in: [block-kit/block-elements.ts:1164](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1164)
 
 #### Description
 
@@ -86,7 +86,7 @@ A limited style object for styling rich text `text` elements.
 timestamp: number;
 ```
 
-Defined in: [block-kit/block-elements.ts:1133](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1133)
+Defined in: [block-kit/block-elements.ts:1140](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1140)
 
 #### Description
 
@@ -100,7 +100,7 @@ A UNIX timestamp for the date to be displayed in seconds.
 type: "date";
 ```
 
-Defined in: [block-kit/block-elements.ts:1129](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1129)
+Defined in: [block-kit/block-elements.ts:1136](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1136)
 
 #### Description
 
@@ -114,7 +114,7 @@ The type of element. In this case `type` is always `date`.
 url?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1161](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1161)
+Defined in: [block-kit/block-elements.ts:1168](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1168)
 
 #### Description
 

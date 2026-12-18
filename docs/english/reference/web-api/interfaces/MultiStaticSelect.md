@@ -2,7 +2,7 @@
 
 # Interface: MultiStaticSelect
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:336
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:343
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_options?: PlainTextOption[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:345
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:352
 
 #### Description
 
@@ -120,7 +120,7 @@ Specifies the maximum number of items that can be selected. Minimum number is 1.
 option_groups?: object[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:355
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:362
 
 #### label
 
@@ -147,7 +147,7 @@ this field should not be.
 options?: PlainTextOption[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:350
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:357
 
 #### Description
 
@@ -181,7 +181,7 @@ length for the `text` field in this object is 150 characters.
 type: "multi_static_select";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:340
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:347
 
 #### Description
 

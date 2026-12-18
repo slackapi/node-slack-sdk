@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationAxisConfig
 
-Defined in: [block-kit/blocks.ts:434](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L434)
+Defined in: [block-kit/blocks.ts:439](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L439)
 
 ## Description
 
@@ -20,7 +20,7 @@ Axis configuration for a bar, area, or line [DataVisualizationBlock](DataVisuali
 categories: string[];
 ```
 
-Defined in: [block-kit/blocks.ts:439](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L439)
+Defined in: [block-kit/blocks.ts:444](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L444)
 
 #### Description
 
@@ -35,7 +35,7 @@ category label has a maximum of 20 characters.
 x_label?: string;
 ```
 
-Defined in: [block-kit/blocks.ts:443](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L443)
+Defined in: [block-kit/blocks.ts:448](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L448)
 
 #### Description
 
@@ -49,7 +49,7 @@ Descriptive title displayed below the x-axis (e.g., "Time of Day"). Maximum of 5
 y_label?: string;
 ```
 
-Defined in: [block-kit/blocks.ts:447](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L447)
+Defined in: [block-kit/blocks.ts:452](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L452)
 
 #### Description
 

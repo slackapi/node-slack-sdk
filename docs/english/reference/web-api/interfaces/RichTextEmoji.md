@@ -2,7 +2,7 @@
 
 # Interface: RichTextEmoji
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1059
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1066
 
 ## Description
 
@@ -20,7 +20,7 @@ An emoji element for use in a rich text message.
 name: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1067
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1074
 
 #### Description
 
@@ -52,7 +52,7 @@ A limited style object for styling rich text `text` elements.
 type: "emoji";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1063
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1070
 
 #### Description
 
@@ -66,7 +66,7 @@ The type of element. In this case `type` is always `emoji`.
 unicode?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1071
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1078
 
 #### Description
 
@@ -80,7 +80,7 @@ Lowercase hexadecimal Unicode representation of a standard emoji (not for use wi
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1075
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1082
 
 #### Description
 

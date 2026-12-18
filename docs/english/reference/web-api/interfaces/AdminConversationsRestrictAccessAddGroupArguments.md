@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsRestrictAccessAddGroupArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:182](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L182)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:215](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L215)
 
 ## Extends
 

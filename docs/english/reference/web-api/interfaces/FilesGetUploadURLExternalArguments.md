@@ -2,7 +2,7 @@
 
 # Interface: FilesGetUploadURLExternalArguments
 
-Defined in: [packages/web-api/src/types/request/files.ts:92](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L92)
+Defined in: [packages/web-api/src/types/request/files.ts:109](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L109)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/files.ts:92](https://github.com/
 alt_text?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:100](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L100)
+Defined in: [packages/web-api/src/types/request/files.ts:117](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L117)
 
 #### Deprecated
 
@@ -30,7 +30,7 @@ Slack does not use this. Use `alt_txt`.
 alt_txt?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:98](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L98)
+Defined in: [packages/web-api/src/types/request/files.ts:115](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L115)
 
 #### Description
 
@@ -44,7 +44,7 @@ Description of image for screen-reader.
 filename: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:94](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L94)
+Defined in: [packages/web-api/src/types/request/files.ts:111](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L111)
 
 #### Description
 
@@ -58,7 +58,7 @@ Name of the file being uploaded.
 length: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:96](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L96)
+Defined in: [packages/web-api/src/types/request/files.ts:113](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L113)
 
 #### Description
 
@@ -72,7 +72,7 @@ Size in bytes of the file being uploaded.
 snippet_type?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:102](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L102)
+Defined in: [packages/web-api/src/types/request/files.ts:119](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L119)
 
 #### Description
 

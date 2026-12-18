@@ -2,7 +2,7 @@
 
 # Interface: ExternalSelect
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:458
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:465
 
 ## Description
 
@@ -86,7 +86,7 @@ Defaults to `false`.
 initial_option?: PlainTextOption;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:466
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:473
 
 #### Description
 
@@ -100,7 +100,7 @@ A single option to be selected when the menu initially loads.
 min_query_length?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:472
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:479
 
 #### Description
 
@@ -135,7 +135,7 @@ length for the `text` field in this object is 150 characters.
 type: "external_select";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:462
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:469
 
 #### Description
 

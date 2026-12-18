@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsSetCustomRetentionArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:242](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L242)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:275](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L275)
 
 ## Extends
 
@@ -35,7 +35,7 @@ Encoded channel ID.
 duration_days: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:244](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L244)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:277](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L277)
 
 #### Description
 

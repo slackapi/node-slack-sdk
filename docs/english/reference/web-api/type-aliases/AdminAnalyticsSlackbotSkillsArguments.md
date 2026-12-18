@@ -6,4 +6,4 @@
 type AdminAnalyticsSlackbotSkillsArguments = OptionalArgument<TokenOverridable & object>;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/analytics.ts:119](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/analytics.ts#L119)
+Defined in: [packages/web-api/src/types/request/admin/analytics.ts:247](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/analytics.ts#L247)

@@ -2,7 +2,7 @@
 
 # Interface: ChatMeMessageArguments
 
-Defined in: [packages/web-api/src/types/request/chat.ts:193](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L193)
+Defined in: [packages/web-api/src/types/request/chat.ts:192](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L192)
 
 ## Extends
 

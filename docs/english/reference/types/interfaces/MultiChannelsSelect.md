@@ -2,7 +2,7 @@
 
 # Interface: MultiChannelsSelect
 
-Defined in: [block-kit/block-elements.ts:512](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L512)
+Defined in: [block-kit/block-elements.ts:519](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L519)
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_channels?: string[];
 ```
 
-Defined in: [block-kit/block-elements.ts:521](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L521)
+Defined in: [block-kit/block-elements.ts:528](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L528)
 
 #### Description
 
@@ -138,7 +138,7 @@ length for the `text` field in this object is 150 characters.
 type: "multi_channels_select";
 ```
 
-Defined in: [block-kit/block-elements.ts:516](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L516)
+Defined in: [block-kit/block-elements.ts:523](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L523)
 
 #### Description
 

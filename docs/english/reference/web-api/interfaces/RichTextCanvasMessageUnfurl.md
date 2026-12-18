@@ -2,7 +2,7 @@
 
 # Interface: RichTextCanvasMessageUnfurl
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:823
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:830
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as an inline preview of a message inside a canvas message.
 root_message_channel: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:835
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:842
 
 #### Description
 
@@ -38,7 +38,7 @@ The channel the root message was posted in.
 root_message_ts: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:831
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:838
 
 #### Description
 
@@ -70,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 type: "canvas_message_unfurl";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:827
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:834
 
 #### Description
 

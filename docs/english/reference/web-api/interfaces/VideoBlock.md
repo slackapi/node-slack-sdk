@@ -2,7 +2,7 @@
 
 # Interface: VideoBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:807
+Defined in: packages/types/dist/block-kit/blocks.d.ts:812
 
 ## Description
 
@@ -26,7 +26,7 @@ must have the [\`links.embed:write\` scope](https://docs.slack.dev/reference/sco
 alt_text: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:825
+Defined in: packages/types/dist/block-kit/blocks.d.ts:830
 
 #### Description
 
@@ -40,7 +40,7 @@ A tooltip for the video. Required for accessibility.
 author_name?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:838
+Defined in: packages/types/dist/block-kit/blocks.d.ts:843
 
 #### Description
 
@@ -76,7 +76,7 @@ a message. If a message is updated, use a new `block_id`.
 description?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:850
+Defined in: packages/types/dist/block-kit/blocks.d.ts:855
 
 #### Description
 
@@ -90,7 +90,7 @@ Description for video using a [PlainTextElement](PlainTextElement.md) object.
 provider_icon_url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:846
+Defined in: packages/types/dist/block-kit/blocks.d.ts:851
 
 #### Description
 
@@ -104,7 +104,7 @@ Icon for the video provider, e.g. YouTube icon.
 provider_name?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:842
+Defined in: packages/types/dist/block-kit/blocks.d.ts:847
 
 #### Description
 
@@ -118,7 +118,7 @@ The originating application or domain of the video, e.g. YouTube.
 thumbnail_url: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:821
+Defined in: packages/types/dist/block-kit/blocks.d.ts:826
 
 #### Description
 
@@ -132,7 +132,7 @@ The thumbnail image URL.
 title: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:829
+Defined in: packages/types/dist/block-kit/blocks.d.ts:834
 
 #### Description
 
@@ -146,7 +146,7 @@ Video title as a [PlainTextElement](PlainTextElement.md) object. `text` within m
 title_url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:834
+Defined in: packages/types/dist/block-kit/blocks.d.ts:839
 
 #### Description
 
@@ -161,7 +161,7 @@ Must go to an HTTPS URL.
 type: "video";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:811
+Defined in: packages/types/dist/block-kit/blocks.d.ts:816
 
 #### Description
 
@@ -179,7 +179,7 @@ The type of block. For a video block, `type` is always `video`.
 video_url: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:817
+Defined in: packages/types/dist/block-kit/blocks.d.ts:822
 
 #### Description
 

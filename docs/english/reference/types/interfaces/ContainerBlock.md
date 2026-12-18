@@ -2,7 +2,7 @@
 
 # Interface: ContainerBlock
 
-Defined in: [block-kit/blocks.ts:279](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L279)
+Defined in: [block-kit/blocks.ts:284](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L284)
 
 ## Description
 
@@ -58,7 +58,7 @@ child_blocks: (
   | VideoBlock)[];
 ```
 
-Defined in: [block-kit/blocks.ts:302](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L302)
+Defined in: [block-kit/blocks.ts:307](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L307)
 
 #### Description
 
@@ -73,7 +73,7 @@ levels of recursion.
 default_collapsed?: boolean;
 ```
 
-Defined in: [block-kit/blocks.ts:331](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L331)
+Defined in: [block-kit/blocks.ts:336](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L336)
 
 #### Description
 
@@ -87,7 +87,7 @@ Whether the container is collapsed by default. Requires `is_collapsible` to be `
 has_header_divider?: boolean;
 ```
 
-Defined in: [block-kit/blocks.ts:336](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L336)
+Defined in: [block-kit/blocks.ts:341](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L341)
 
 #### Description
 
@@ -102,7 +102,7 @@ Only applies when `is_collapsible` is not `true`. Defaults to `false`.
 icon?: ImageElement;
 ```
 
-Defined in: [block-kit/blocks.ts:323](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L323)
+Defined in: [block-kit/blocks.ts:328](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L328)
 
 #### Description
 
@@ -116,7 +116,7 @@ An image element displayed alongside the title and subtitle.
 is_collapsible?: boolean;
 ```
 
-Defined in: [block-kit/blocks.ts:327](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L327)
+Defined in: [block-kit/blocks.ts:332](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L332)
 
 #### Description
 
@@ -130,7 +130,7 @@ Whether the container can be collapsed. Defaults to `false`.
 rich_text_title?: RichTextBlock;
 ```
 
-Defined in: [block-kit/blocks.ts:293](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L293)
+Defined in: [block-kit/blocks.ts:298](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L298)
 
 #### Description
 
@@ -145,7 +145,7 @@ One of `title` or `rich_text_title` is required.
 subtitle?: TextObject;
 ```
 
-Defined in: [block-kit/blocks.ts:297](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L297)
+Defined in: [block-kit/blocks.ts:302](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L302)
 
 #### Description
 
@@ -159,7 +159,7 @@ Subtitle for the container in plain text or mrkdwn format. Maximum length is 150
 title?: PlainTextElement;
 ```
 
-Defined in: [block-kit/blocks.ts:288](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L288)
+Defined in: [block-kit/blocks.ts:293](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L293)
 
 #### Description
 
@@ -174,7 +174,7 @@ One of `title` or `rich_text_title` is required.
 type: "container";
 ```
 
-Defined in: [block-kit/blocks.ts:283](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L283)
+Defined in: [block-kit/blocks.ts:288](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L288)
 
 #### Description
 
@@ -192,7 +192,7 @@ The type of block. For a container block, `type` is always `container`.
 width?: "narrow" | "standard" | "wide" | "full";
 ```
 
-Defined in: [block-kit/blocks.ts:319](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L319)
+Defined in: [block-kit/blocks.ts:324](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L324)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: TaskCardBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:749
+Defined in: packages/types/dist/block-kit/blocks.d.ts:754
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 details?: RichTextBlock;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:765
+Defined in: packages/types/dist/block-kit/blocks.d.ts:770
 
 #### Description
 
@@ -60,11 +60,11 @@ Details of the task in the form of a single "rich_text" entity.
 icon?: SlackIcon;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:777
+Defined in: packages/types/dist/block-kit/blocks.d.ts:782
 
 #### Description
 
-Icon associated with the task.
+A Slack icon object associated with the task.
 
 ***
 
@@ -74,7 +74,7 @@ Icon associated with the task.
 output?: RichTextBlock;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:769
+Defined in: packages/types/dist/block-kit/blocks.d.ts:774
 
 #### Description
 
@@ -88,7 +88,7 @@ Output of the task in the form of a single "rich_text" entity.
 sources?: URLSourceElement[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:773
+Defined in: packages/types/dist/block-kit/blocks.d.ts:778
 
 #### Description
 
@@ -102,7 +102,7 @@ Array of URL source elements used to generate a response.
 status: "error" | "pending" | "in_progress" | "complete";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:781
+Defined in: packages/types/dist/block-kit/blocks.d.ts:786
 
 #### Description
 
@@ -116,7 +116,7 @@ The state of a task. Can be "pending", "in_progress", "complete", or "error".
 task_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:757
+Defined in: packages/types/dist/block-kit/blocks.d.ts:762
 
 #### Description
 
@@ -130,7 +130,7 @@ ID for the task.
 title: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:761
+Defined in: packages/types/dist/block-kit/blocks.d.ts:766
 
 #### Description
 
@@ -144,7 +144,7 @@ Title of the task in plain text.
 type: "task_card";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:753
+Defined in: packages/types/dist/block-kit/blocks.d.ts:758
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextTeamMention
 
-Defined in: [block-kit/block-elements.ts:1360](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1360)
+Defined in: [block-kit/block-elements.ts:1367](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1367)
 
 ## Description
 
@@ -38,7 +38,7 @@ A limited style object for styling rich text `text` elements.
 team_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1368](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1368)
+Defined in: [block-kit/block-elements.ts:1375](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1375)
 
 #### Description
 
@@ -52,7 +52,7 @@ The encoded team ID, e.g. T1234ABCD.
 type: "team";
 ```
 
-Defined in: [block-kit/block-elements.ts:1364](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1364)
+Defined in: [block-kit/block-elements.ts:1371](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1371)
 
 #### Description
 

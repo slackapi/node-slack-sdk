@@ -2,7 +2,7 @@
 
 # Interface: ChatGetPermalinkArguments
 
-Defined in: [packages/web-api/src/types/request/chat.ts:190](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L190)
+Defined in: [packages/web-api/src/types/request/chat.ts:189](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L189)
 
 ## Extends
 
@@ -39,7 +39,7 @@ Defined in: [packages/web-api/src/types/request/chat.ts:30](https://github.com/s
 
 #### Description
 
-Timestamp of the message.
+A message's `ts` value, uniquely identifying it within a channel
 
 #### Inherited from
 

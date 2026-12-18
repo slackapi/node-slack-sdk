@@ -19,7 +19,13 @@ error?: string;
 ### failed\_user\_ids?
 
 ```ts
-failed_user_ids?: FailedUserids;
+failed_user_ids?: object;
+```
+
+#### Index Signature
+
+```ts
+[key: string]: string
 ```
 
 ### needed?
@@ -38,4 +44,10 @@ ok?: boolean;
 
 ```ts
 provided?: string;
+```
+
+### warning?
+
+```ts
+warning?: string;
 ```

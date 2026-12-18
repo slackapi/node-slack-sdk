@@ -2,7 +2,7 @@
 
 # Interface: RichTextDate
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1014
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1021
 
 ## Description
 
@@ -20,7 +20,7 @@ A date element for use in a rich text message.
 fallback?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1054
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1061
 
 #### Description
 
@@ -34,7 +34,7 @@ Text to display in place of the date should parsing, formatting or displaying fa
 format: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1046
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1053
 
 #### Description
 
@@ -86,7 +86,7 @@ A limited style object for styling rich text `text` elements.
 timestamp: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1022
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1029
 
 #### Description
 
@@ -100,7 +100,7 @@ A UNIX timestamp for the date to be displayed in seconds.
 type: "date";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1018
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1025
 
 #### Description
 
@@ -114,7 +114,7 @@ The type of element. In this case `type` is always `date`.
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1050
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1057
 
 #### Description
 

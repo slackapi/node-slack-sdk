@@ -1,4 +1,4 @@
-# @slack/socket-mode v3.2.0
+# @slack/socket-mode v3.2.1
 
 ## Enumerations
 

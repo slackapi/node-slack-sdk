@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationBlock
 
-Defined in: [block-kit/blocks.ts:537](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L537)
+Defined in: [block-kit/blocks.ts:542](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L542)
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 chart: DataVisualizationChart;
 ```
 
-Defined in: [block-kit/blocks.ts:549](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L549)
+Defined in: [block-kit/blocks.ts:554](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L554)
 
 #### Description
 
@@ -60,7 +60,7 @@ The chart-specific payload. Must be one of the following: `pie`, `bar`, `area`, 
 title: string;
 ```
 
-Defined in: [block-kit/blocks.ts:545](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L545)
+Defined in: [block-kit/blocks.ts:550](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L550)
 
 #### Description
 
@@ -74,7 +74,7 @@ A short label displayed above the chart. Maximum 50 characters.
 type: "data_visualization";
 ```
 
-Defined in: [block-kit/blocks.ts:541](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L541)
+Defined in: [block-kit/blocks.ts:546](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L546)
 
 #### Description
 

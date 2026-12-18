@@ -6,7 +6,7 @@
 type ChatScheduleMessageArguments = TokenOverridable & MessageContents & object & ReplyInThread & Parse & LinkNames & AsUser & Metadata & Unfurls;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:222](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L222)
+Defined in: [packages/web-api/src/types/request/chat.ts:242](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L242)
 
 ## Type Declaration
 
@@ -18,4 +18,4 @@ post_at: string | number;
 
 #### Description
 
-Unix EPOCH timestamp of time in future to send the message.
+Unix timestamp representing the future time the message should post to Slack.

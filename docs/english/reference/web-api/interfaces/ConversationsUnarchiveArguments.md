@@ -2,7 +2,7 @@
 
 # Interface: ConversationsUnarchiveArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:249](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L249)
+Defined in: [packages/web-api/src/types/request/conversations.ts:256](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L256)
 
 ## Extends
 

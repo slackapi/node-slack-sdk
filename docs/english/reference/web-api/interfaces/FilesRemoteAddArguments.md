@@ -2,7 +2,7 @@
 
 # Interface: FilesRemoteAddArguments
 
-Defined in: [packages/web-api/src/types/request/files.ts:226](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L226)
+Defined in: [packages/web-api/src/types/request/files.ts:258](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L258)
 
 ## Extends
 
@@ -37,7 +37,7 @@ Creator defined GUID for the file.
 external_url: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:215](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L215)
+Defined in: [packages/web-api/src/types/request/files.ts:247](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L247)
 
 #### Description
 
@@ -77,7 +77,7 @@ A file type identifier.
 indexable_file_contents?: Buffer<ArrayBufferLike> | Stream;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:222](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L222)
+Defined in: [packages/web-api/src/types/request/files.ts:254](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L254)
 
 #### Description
 
@@ -96,7 +96,7 @@ of the remote file.
 preview_image?: Buffer<ArrayBufferLike> | Stream;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:217](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L217)
+Defined in: [packages/web-api/src/types/request/files.ts:249](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L249)
 
 #### Description
 
@@ -114,7 +114,7 @@ Preview of the document.
 title: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:213](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L213)
+Defined in: [packages/web-api/src/types/request/files.ts:245](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L245)
 
 #### Description
 

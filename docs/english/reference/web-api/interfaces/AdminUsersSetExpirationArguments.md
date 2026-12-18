@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersSetExpirationArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:156](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L156)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:179](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L179)
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [packages/web-api/src/types/request/admin/users.ts:156](https://gith
 expiration_ts: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:158](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L158)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:181](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L181)
 
 #### Description
 

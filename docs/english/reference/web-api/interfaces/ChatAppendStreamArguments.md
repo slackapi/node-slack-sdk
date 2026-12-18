@@ -36,12 +36,11 @@ Channel ID for the message.
 chunks?: AnyChunk[];
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:177](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L177)
+Defined in: [packages/web-api/src/types/request/chat.ts:176](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L176)
 
 #### Description
 
-An array of [chunk objects](https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming) to append to the stream.
-Either `markdown_text` or `chunks` is required.
+Array of streaming chunks that can contain either markdown text or task updates
 
 ***
 

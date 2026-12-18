@@ -2,7 +2,7 @@
 
 # Interface: UsersGetPresenceArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:30](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L30)
+Defined in: [packages/web-api/src/types/request/users.ts:32](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L32)
 
 ## Extends
 
@@ -34,7 +34,7 @@ Overridable authentication token bearing required scopes.
 user?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:32](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L32)
+Defined in: [packages/web-api/src/types/request/users.ts:34](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L34)
 
 #### Description
 

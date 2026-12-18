@@ -2,7 +2,7 @@
 
 # Interface: CanvasesEditArguments
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:87](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L87)
+Defined in: [packages/web-api/src/types/request/canvas.ts:90](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L90)
 
 ## Extends
 
@@ -21,7 +21,7 @@ Defined in: [packages/web-api/src/types/request/canvas.ts:6](https://github.com/
 
 #### Description
 
-Encoded ID of the canvas.
+Encoded ID of the canvas
 
 #### Inherited from
 
@@ -35,11 +35,12 @@ Encoded ID of the canvas.
 changes: [Change, ...Change[]];
 ```
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:89](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L89)
+Defined in: [packages/web-api/src/types/request/canvas.ts:95](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L95)
 
 #### Description
 
-List of changes to apply to the canvas.
+List of changes to apply on the specified canvas. The markdown content of each change is limited to
+1 MiB (1,048,576 characters).
 
 ***
 

@@ -2,7 +2,7 @@
 
 # Interface: BookmarksAddFolderArguments
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:25](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L25)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:27](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L27)
 
 ## Extends
 
@@ -90,7 +90,7 @@ Overridable authentication token bearing required scopes.
 type: "local_folder";
 ```
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:27](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L27)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:29](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L29)
 
 #### Description
 

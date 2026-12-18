@@ -2,7 +2,7 @@
 
 # Interface: FileBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:484
+Defined in: packages/types/dist/block-kit/blocks.d.ts:489
 
 ## Description
 
@@ -49,7 +49,7 @@ a message. If a message is updated, use a new `block_id`.
 external_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:496
+Defined in: packages/types/dist/block-kit/blocks.d.ts:501
 
 #### Description
 
@@ -63,7 +63,7 @@ The external unique ID for this file.
 source: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:492
+Defined in: packages/types/dist/block-kit/blocks.d.ts:497
 
 #### Description
 
@@ -77,7 +77,7 @@ At the moment, source will always be `remote` for a remote file.
 type: "file";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:488
+Defined in: packages/types/dist/block-kit/blocks.d.ts:493
 
 #### Description
 

@@ -1,5 +1,54 @@
 # @slack/oauth
 
+## 4.0.3
+
+### Patch Changes
+
+- 5d6d4e4: fix(oauth): send an organization-wide install from the default success page to the app's `manage/integrations/profile/<APP_ID>/workspaces/add` page, the path the [developing for Enterprise organizations](https://docs.slack.dev/enterprise/developing-for-enterprise-orgs) guide uses, in place of the older `manage/organization/apps/profile` path, which reaches the same page through an extra redirect
+- Updated dependencies [eb5e539]
+- Updated dependencies [714d5f9]
+- Updated dependencies [d940cea]
+- Updated dependencies [4ed54e4]
+- Updated dependencies [d2775cf]
+- Updated dependencies [ee7dfa7]
+- Updated dependencies [d114c4c]
+- Updated dependencies [dd094fe]
+- Updated dependencies [1909b5b]
+- Updated dependencies [e382cae]
+- Updated dependencies [d1ee4d6]
+- Updated dependencies [1f6a6e0]
+- Updated dependencies [26ddc79]
+- Updated dependencies [28b874e]
+- Updated dependencies [d30dcdd]
+- Updated dependencies [e93dce9]
+- Updated dependencies [b675059]
+- Updated dependencies [68b5d24]
+- Updated dependencies [dcca17d]
+- Updated dependencies [4015f17]
+- Updated dependencies [1e1206b]
+- Updated dependencies [58b8a1a]
+- Updated dependencies [83c5a73]
+- Updated dependencies [066bd38]
+- Updated dependencies [3fe4c46]
+- Updated dependencies [f3e7313]
+- Updated dependencies [9722a73]
+- Updated dependencies [c678cb9]
+- Updated dependencies [b577fa8]
+- Updated dependencies [4d47afa]
+- Updated dependencies [3fd13c3]
+- Updated dependencies [46f1f7b]
+- Updated dependencies [208abf9]
+- Updated dependencies [7cbbb0b]
+- Updated dependencies [c112a3a]
+- Updated dependencies [581a32d]
+- Updated dependencies [1ba8d81]
+- Updated dependencies [633b06d]
+- Updated dependencies [f6c4cbe]
+- Updated dependencies [ca84bed]
+- Updated dependencies [b251fda]
+- Updated dependencies [f2c671e]
+  - @slack/web-api@8.10.0
+
 ## 4.0.2
 
 ### Patch Changes

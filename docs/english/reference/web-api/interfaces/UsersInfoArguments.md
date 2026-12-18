@@ -2,7 +2,7 @@
 
 # Interface: UsersInfoArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:37](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L37)
+Defined in: [packages/web-api/src/types/request/users.ts:39](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L39)
 
 ## Extends
 
@@ -53,7 +53,7 @@ Overridable authentication token bearing required scopes.
 user: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:39](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L39)
+Defined in: [packages/web-api/src/types/request/users.ts:41](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L41)
 
 #### Description
 

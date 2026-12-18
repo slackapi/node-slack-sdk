@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationDataPoint
 
-Defined in: [block-kit/blocks.ts:401](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L401)
+Defined in: [block-kit/blocks.ts:406](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L406)
 
 ## Description
 
@@ -20,7 +20,7 @@ A single data point within a [DataVisualizationSeries](DataVisualizationSeries.m
 label: string;
 ```
 
-Defined in: [block-kit/blocks.ts:406](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L406)
+Defined in: [block-kit/blocks.ts:411](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L411)
 
 #### Description
 
@@ -35,7 +35,7 @@ Maximum of 20 characters.
 value: number;
 ```
 
-Defined in: [block-kit/blocks.ts:410](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L410)
+Defined in: [block-kit/blocks.ts:415](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L415)
 
 #### Description
 

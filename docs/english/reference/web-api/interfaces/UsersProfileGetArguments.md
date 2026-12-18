@@ -2,7 +2,7 @@
 
 # Interface: UsersProfileGetArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:66](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L66)
+Defined in: [packages/web-api/src/types/request/users.ts:68](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L68)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/users.ts:66](https://github.com/
 include_labels?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:71](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L71)
+Defined in: [packages/web-api/src/types/request/users.ts:73](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L73)
 
 #### Description
 
@@ -49,7 +49,7 @@ Overridable authentication token bearing required scopes.
 user?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:73](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L73)
+Defined in: [packages/web-api/src/types/request/users.ts:75](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L75)
 
 #### Description
 

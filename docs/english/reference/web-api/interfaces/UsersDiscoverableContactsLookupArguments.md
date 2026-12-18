@@ -2,7 +2,7 @@
 
 # Interface: UsersDiscoverableContactsLookupArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:28](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L28)
+Defined in: [packages/web-api/src/types/request/users.ts:30](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L30)
 
 ## Extends
 
