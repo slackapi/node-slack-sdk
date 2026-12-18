@@ -2,7 +2,7 @@
 
 # Interface: ConversationsCanvasesCreateArguments
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:99](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L99)
+Defined in: [packages/web-api/src/types/request/canvas.ts:105](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L105)
 
 ## Extends
 
@@ -35,11 +35,12 @@ Encoded channel ID.
 document_content?: DocumentContent;
 ```
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:101](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L101)
+Defined in: [packages/web-api/src/types/request/canvas.ts:110](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L110)
 
 #### Description
 
-Structure describing the type and contents of the Canvas being created.
+Structure describing the type and value of the content to create. The markdown content is limited to
+1 MiB (1,048,576 characters).
 
 ***
 
@@ -49,11 +50,11 @@ Structure describing the type and contents of the Canvas being created.
 title?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:103](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L103)
+Defined in: [packages/web-api/src/types/request/canvas.ts:112](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L112)
 
 #### Description
 
-Title of the newly created canvas.
+Title of the newly created canvas
 
 ***
 

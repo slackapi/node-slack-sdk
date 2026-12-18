@@ -156,6 +156,23 @@ length for the `text` field in this object is 150 characters.
 
 ***
 
+### show\_search\_input?
+
+```ts
+show_search_input?: boolean;
+```
+
+Defined in: [block-kit/block-elements.ts:384](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L384)
+
+#### Description
+
+Whether the menu shows a search input that filters the options as the user types. Set to `true` for
+long lists of options. If omitted, the menu shows a search input until Slack changes the default between
+January 13 and 20, 2027, after which it opens a standard list of options without one. The Slack mobile apps don't
+use this field.
+
+***
+
 ### type
 
 ```ts

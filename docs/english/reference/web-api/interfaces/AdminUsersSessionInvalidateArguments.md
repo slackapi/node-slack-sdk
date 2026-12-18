@@ -2,11 +2,10 @@
 
 # Interface: AdminUsersSessionInvalidateArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:125](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L125)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:144](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L144)
 
 ## Extends
 
-- `TeamID`
 - `TokenOverridable`
 
 ## Properties
@@ -17,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/users.ts:125](https://gith
 session_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:127](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L127)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:146](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L146)
 
 #### Description
 
@@ -25,21 +24,17 @@ ID of the session to invalidate.
 
 ***
 
-### team\_id
+### ~~team\_id?~~
 
 ```ts
-team_id: string;
+team_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/common.ts:61](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/common.ts#L61)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:148](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L148)
 
-#### Description
+#### Deprecated
 
-The encoded team ID.
-
-#### Inherited from
-
-`TeamID.team_id`
+No longer listed in the method reference. Use `user_id` instead.
 
 ***
 
@@ -58,3 +53,17 @@ Overridable authentication token bearing required scopes.
 #### Inherited from
 
 `TokenOverridable.token`
+
+***
+
+### user\_id?
+
+```ts
+user_id?: string;
+```
+
+Defined in: [packages/web-api/src/types/request/admin/users.ts:150](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L150)
+
+#### Description
+
+ID of the user that the session belongs to.

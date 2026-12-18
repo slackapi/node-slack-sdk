@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsDeleteArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:118](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L118)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:143](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L143)
 
 ## Extends
 

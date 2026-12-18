@@ -2,7 +2,7 @@
 
 # Interface: ConversationsRenameArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:181](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L181)
+Defined in: [packages/web-api/src/types/request/conversations.ts:182](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L182)
 
 ## Extends
 
@@ -35,7 +35,7 @@ ID of conversation.
 name: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:183](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L183)
+Defined in: [packages/web-api/src/types/request/conversations.ts:184](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L184)
 
 #### Description
 

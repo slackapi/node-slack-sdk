@@ -2,7 +2,7 @@
 
 # Interface: ContainerBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:199
+Defined in: packages/types/dist/block-kit/blocks.d.ts:204
 
 ## Description
 
@@ -58,7 +58,7 @@ child_blocks: (
   | VideoBlock)[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:222
+Defined in: packages/types/dist/block-kit/blocks.d.ts:227
 
 #### Description
 
@@ -73,7 +73,7 @@ levels of recursion.
 default_collapsed?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:238
+Defined in: packages/types/dist/block-kit/blocks.d.ts:243
 
 #### Description
 
@@ -87,7 +87,7 @@ Whether the container is collapsed by default. Requires `is_collapsible` to be `
 has_header_divider?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:243
+Defined in: packages/types/dist/block-kit/blocks.d.ts:248
 
 #### Description
 
@@ -102,7 +102,7 @@ Only applies when `is_collapsible` is not `true`. Defaults to `false`.
 icon?: ImageElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:230
+Defined in: packages/types/dist/block-kit/blocks.d.ts:235
 
 #### Description
 
@@ -116,7 +116,7 @@ An image element displayed alongside the title and subtitle.
 is_collapsible?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:234
+Defined in: packages/types/dist/block-kit/blocks.d.ts:239
 
 #### Description
 
@@ -130,7 +130,7 @@ Whether the container can be collapsed. Defaults to `false`.
 rich_text_title?: RichTextBlock;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:213
+Defined in: packages/types/dist/block-kit/blocks.d.ts:218
 
 #### Description
 
@@ -145,7 +145,7 @@ One of `title` or `rich_text_title` is required.
 subtitle?: TextObject;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:217
+Defined in: packages/types/dist/block-kit/blocks.d.ts:222
 
 #### Description
 
@@ -159,7 +159,7 @@ Subtitle for the container in plain text or mrkdwn format. Maximum length is 150
 title?: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:208
+Defined in: packages/types/dist/block-kit/blocks.d.ts:213
 
 #### Description
 
@@ -174,7 +174,7 @@ One of `title` or `rich_text_title` is required.
 type: "container";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:203
+Defined in: packages/types/dist/block-kit/blocks.d.ts:208
 
 #### Description
 
@@ -192,7 +192,7 @@ The type of block. For a container block, `type` is always `container`.
 width?: "narrow" | "standard" | "wide" | "full";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:226
+Defined in: packages/types/dist/block-kit/blocks.d.ts:231
 
 #### Description
 

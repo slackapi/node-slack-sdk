@@ -2,7 +2,7 @@
 
 # Interface: MultiExternalSelect
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:479
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:486
 
 ## Description
 
@@ -86,7 +86,7 @@ Defaults to `false`.
 initial_options?: PlainTextOption[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:487
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:494
 
 #### Description
 
@@ -118,7 +118,7 @@ Specifies the maximum number of items that can be selected. Minimum number is 1.
 min_query_length?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:493
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:500
 
 #### Description
 
@@ -153,7 +153,7 @@ length for the `text` field in this object is 150 characters.
 type: "multi_external_select";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:483
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:490
 
 #### Description
 

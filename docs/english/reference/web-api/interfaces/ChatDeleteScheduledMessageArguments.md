@@ -2,7 +2,7 @@
 
 # Interface: ChatDeleteScheduledMessageArguments
 
-Defined in: [packages/web-api/src/types/request/chat.ts:184](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L184)
+Defined in: [packages/web-api/src/types/request/chat.ts:183](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L183)
 
 ## Extends
 
@@ -56,11 +56,11 @@ Channel ID for the message.
 scheduled_message_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:186](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L186)
+Defined in: [packages/web-api/src/types/request/chat.ts:185](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L185)
 
 #### Description
 
-The `scheduled_message_id` returned from call to [\`chat.scheduleMessage\`](https://docs.slack.dev/reference/methods/chat.scheduleMessage).
+`scheduled_message_id` returned from call to chat.scheduleMessage
 
 ***
 

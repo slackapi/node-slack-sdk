@@ -6,7 +6,7 @@
 type ChatUpdateArguments = MessageContents & object & TokenOverridable & AsUser & LinkNames & Metadata & Parse & object;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:362](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L362)
+Defined in: [packages/web-api/src/types/request/chat.ts:388](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L388)
 
 ## Type Declaration
 
@@ -39,3 +39,13 @@ reply_broadcast?: boolean;
 #### Description
 
 Broadcast an existing thread reply to make it visible to everyone in the channel or conversation.
+
+### unfurled\_attachments?
+
+```ts
+unfurled_attachments?: MessageAttachment[];
+```
+
+#### Description
+
+An array of structured attachments.

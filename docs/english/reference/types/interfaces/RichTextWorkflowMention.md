@@ -2,7 +2,7 @@
 
 # Interface: RichTextWorkflowMention
 
-Defined in: [block-kit/block-elements.ts:1456](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1456)
+Defined in: [block-kit/block-elements.ts:1463](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1463)
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a workflow.
 channel_id?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1480](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1480)
+Defined in: [block-kit/block-elements.ts:1487](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1487)
 
 #### Description
 
@@ -38,7 +38,7 @@ The encoded channel ID where this workflow mention lives.
 function_trigger_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1468](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1468)
+Defined in: [block-kit/block-elements.ts:1475](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1475)
 
 #### Description
 
@@ -70,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 text: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1472](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1472)
+Defined in: [block-kit/block-elements.ts:1479](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1479)
 
 #### Description
 
@@ -84,7 +84,7 @@ The display text for the workflow link.
 ts?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1484](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1484)
+Defined in: [block-kit/block-elements.ts:1491](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1491)
 
 #### Description
 
@@ -98,7 +98,7 @@ The encoded message timestamp where this workflow mention lives.
 type: "workflow_mention";
 ```
 
-Defined in: [block-kit/block-elements.ts:1460](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1460)
+Defined in: [block-kit/block-elements.ts:1467](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1467)
 
 #### Description
 
@@ -112,7 +112,7 @@ The type of object; in this case, "workflow_mention".
 url?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1476](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1476)
+Defined in: [block-kit/block-elements.ts:1483](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1483)
 
 #### Description
 
@@ -126,7 +126,7 @@ URL of the workflow.
 workflow_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1464](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1464)
+Defined in: [block-kit/block-elements.ts:1471](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1471)
 
 #### Description
 

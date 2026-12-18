@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationDataPoint
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:302
+Defined in: packages/types/dist/block-kit/blocks.d.ts:307
 
 ## Description
 
@@ -20,7 +20,7 @@ A single data point within a [DataVisualizationSeries](DataVisualizationSeries.m
 label: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:307
+Defined in: packages/types/dist/block-kit/blocks.d.ts:312
 
 #### Description
 
@@ -35,7 +35,7 @@ Maximum of 20 characters.
 value: number;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:311
+Defined in: packages/types/dist/block-kit/blocks.d.ts:316
 
 #### Description
 

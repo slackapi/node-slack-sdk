@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsGetConversationPrefsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:132](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L132)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:157](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L157)
 
 ## Extends
 

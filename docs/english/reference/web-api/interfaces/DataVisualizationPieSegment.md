@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationPieSegment
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:287
+Defined in: packages/types/dist/block-kit/blocks.d.ts:292
 
 ## Description
 
@@ -20,7 +20,7 @@ A single slice of a DataVisualizationPieChart.
 label: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:291
+Defined in: packages/types/dist/block-kit/blocks.d.ts:296
 
 #### Description
 
@@ -34,7 +34,7 @@ Display name for this slice, shown in the legend and on hover. Maximum of 20 cha
 value: number;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:296
+Defined in: packages/types/dist/block-kit/blocks.d.ts:301
 
 #### Description
 

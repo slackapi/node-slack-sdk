@@ -6,7 +6,7 @@
 type ContextBlockElement = ImageElement | TextObject;
 ```
 
-Defined in: [block-kit/blocks.ts:343](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L343)
+Defined in: [block-kit/blocks.ts:348](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L348)
 
 A helper union type of all Block Elements that can be used in a [ContextBlock](../interfaces/ContextBlock.md).
 

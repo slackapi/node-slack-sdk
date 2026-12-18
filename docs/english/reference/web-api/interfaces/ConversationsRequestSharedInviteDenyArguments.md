@@ -2,7 +2,7 @@
 
 # Interface: ConversationsRequestSharedInviteDenyArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:217](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L217)
+Defined in: [packages/web-api/src/types/request/conversations.ts:224](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L224)
 
 ## Extends
 

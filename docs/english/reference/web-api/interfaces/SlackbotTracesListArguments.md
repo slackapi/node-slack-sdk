@@ -2,7 +2,7 @@
 
 # Interface: SlackbotTracesListArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:234](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L234)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:266](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L266)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackbot.ts:234](https://github.
 cursor?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:248](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L248)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:280](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L280)
 
 #### Description
 
@@ -30,7 +30,7 @@ Set `cursor` to `next_cursor` returned by the previous call to get the next page
 limit?: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:246](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L246)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:278](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L278)
 
 #### Description
 
@@ -45,7 +45,7 @@ be split across pages; OTel tools join them by `traceId`.
 since: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:239](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L239)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:271](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L271)
 
 #### Description
 
@@ -78,7 +78,7 @@ Overridable authentication token bearing required scopes.
 until: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:241](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L241)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:273](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L273)
 
 #### Description
 

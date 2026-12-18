@@ -530,6 +530,19 @@ expectAssignable<Parameters<typeof web.apps.manifest.create>>([
     },
   },
 ]);
+// -- happy path: a manager app subscribes to managed_app_deleted
+expectAssignable<Parameters<typeof web.apps.manifest.create>>([
+  {
+    manifest: {
+      display_information: { name: 'Manager' },
+      settings: {
+        event_subscriptions: {
+          bot_events: ['managed_app_deleted'],
+        },
+      },
+    },
+  },
+]);
 // -- happy path: hosted settings and SIWS links
 expectAssignable<Parameters<typeof web.apps.manifest.create>>([
   {

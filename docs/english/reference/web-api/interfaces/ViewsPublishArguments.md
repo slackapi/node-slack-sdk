@@ -2,7 +2,7 @@
 
 # Interface: ViewsPublishArguments
 
-Defined in: [packages/web-api/src/types/request/views.ts:40](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/views.ts#L40)
+Defined in: [packages/web-api/src/types/request/views.ts:34](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/views.ts#L34)
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [packages/web-api/src/types/request/views.ts:40](https://github.com/
 hash?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/views.ts:36](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/views.ts#L36)
+Defined in: [packages/web-api/src/types/request/views.ts:30](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/views.ts#L30)
 
 #### Description
 
@@ -58,11 +58,11 @@ Overridable authentication token bearing required scopes.
 user_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/views.ts:42](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/views.ts#L42)
+Defined in: [packages/web-api/src/types/request/views.ts:36](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/views.ts#L36)
 
 #### Description
 
-ID of the user you want publish a view to.
+`id` of the user you want publish a view to.
 
 ***
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextQuote
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1401
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1408
 
 ## Description
 
@@ -39,7 +39,7 @@ while `1` renders a border.
 elements: RichTextElement[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1409
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1416
 
 #### Description
 
@@ -53,7 +53,7 @@ An array of [RichTextElement](../type-aliases/RichTextElement.md) comprising the
 type: "rich_text_quote";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1405
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1412
 
 #### Description
 

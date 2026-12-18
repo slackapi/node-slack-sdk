@@ -10,13 +10,9 @@
 import type { WebAPICallResult } from '../../WebClient';
 export type AdminConversationsInviteResponse = WebAPICallResult & {
   error?: string;
-  failed_user_ids?: FailedUserids;
+  failed_user_ids?: { [key: string]: string };
   needed?: string;
   ok?: boolean;
   provided?: string;
+  warning?: string;
 };
-
-export interface FailedUserids {
-  U00000000?: string;
-  U00000001?: string;
-}

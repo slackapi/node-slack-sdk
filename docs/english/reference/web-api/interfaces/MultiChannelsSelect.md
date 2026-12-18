@@ -2,7 +2,7 @@
 
 # Interface: MultiChannelsSelect
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:442
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:449
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_channels?: string[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:450
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:457
 
 #### Description
 
@@ -138,7 +138,7 @@ length for the `text` field in this object is 150 characters.
 type: "multi_channels_select";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:446
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:453
 
 #### Description
 

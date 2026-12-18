@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:426
+Defined in: packages/types/dist/block-kit/blocks.d.ts:431
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 chart: DataVisualizationChart;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:438
+Defined in: packages/types/dist/block-kit/blocks.d.ts:443
 
 #### Description
 
@@ -60,7 +60,7 @@ The chart-specific payload. Must be one of the following: `pie`, `bar`, `area`, 
 title: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:434
+Defined in: packages/types/dist/block-kit/blocks.d.ts:439
 
 #### Description
 
@@ -74,7 +74,7 @@ A short label displayed above the chart. Maximum 50 characters.
 type: "data_visualization";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:430
+Defined in: packages/types/dist/block-kit/blocks.d.ts:435
 
 #### Description
 

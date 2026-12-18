@@ -2,7 +2,7 @@
 
 # Interface: RichTextAttachmentMention
 
-Defined in: [block-kit/block-elements.ts:806](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L806)
+Defined in: [block-kit/block-elements.ts:813](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L813)
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a rich app attachment or entity reference.
 app_id?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:822](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L822)
+Defined in: [block-kit/block-elements.ts:829](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L829)
 
 #### Description
 
@@ -38,7 +38,7 @@ The app ID that produced the unfurl. Used to fetch the app's profile for use in 
 channel_id?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:835](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L835)
+Defined in: [block-kit/block-elements.ts:842](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L842)
 
 #### Description
 
@@ -52,7 +52,7 @@ The encoded channel ID where this attachment lives.
 entity_id?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:826](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L826)
+Defined in: [block-kit/block-elements.ts:833](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L833)
 
 #### Description
 
@@ -66,7 +66,7 @@ The Work Object entity ID when the attachment is a Work Object.
 full_size_preview_enabled?: boolean;
 ```
 
-Defined in: [block-kit/block-elements.ts:843](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L843)
+Defined in: [block-kit/block-elements.ts:850](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L850)
 
 #### Description
 
@@ -80,7 +80,7 @@ Whether the work object supports full size preview.
 icon_name?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:848](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L848)
+Defined in: [block-kit/block-elements.ts:855](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L855)
 
 #### Description
 
@@ -95,7 +95,7 @@ Salesforce attachments).
 icon_url?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:831](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L831)
+Defined in: [block-kit/block-elements.ts:838](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L838)
 
 #### Description
 
@@ -110,7 +110,7 @@ icon, which can be different from the app's icon.
 product_name?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:858](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L858)
+Defined in: [block-kit/block-elements.ts:865](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L865)
 
 #### Description
 
@@ -125,7 +125,7 @@ per-product click behavior preferences when the attachment is not available.
 reference_object_type?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:853](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L853)
+Defined in: [block-kit/block-elements.ts:860](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L860)
 
 #### Description
 
@@ -158,7 +158,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:818](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L818)
+Defined in: [block-kit/block-elements.ts:825](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L825)
 
 #### Description
 
@@ -172,7 +172,7 @@ Fallback text if attachment not found.
 ts?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:839](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L839)
+Defined in: [block-kit/block-elements.ts:846](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L846)
 
 #### Description
 
@@ -186,7 +186,7 @@ The encoded message timestamp where this attachment lives.
 type: "attachment_mention";
 ```
 
-Defined in: [block-kit/block-elements.ts:810](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L810)
+Defined in: [block-kit/block-elements.ts:817](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L817)
 
 #### Description
 
@@ -200,7 +200,7 @@ The type of object; in this case, "attachment_mention".
 url: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:814](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L814)
+Defined in: [block-kit/block-elements.ts:821](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L821)
 
 #### Description
 

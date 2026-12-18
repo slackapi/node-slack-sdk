@@ -2,7 +2,7 @@
 
 # Interface: UsergroupsUsersListArguments
 
-Defined in: [packages/web-api/src/types/request/usergroups.ts:51](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L51)
+Defined in: [packages/web-api/src/types/request/usergroups.ts:61](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L61)
 
 ## Extends
 
@@ -17,7 +17,7 @@ Defined in: [packages/web-api/src/types/request/usergroups.ts:51](https://github
 include_disabled?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/usergroups.ts:55](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L55)
+Defined in: [packages/web-api/src/types/request/usergroups.ts:65](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L65)
 
 #### Description
 
@@ -67,7 +67,7 @@ Overridable authentication token bearing required scopes.
 usergroup: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/usergroups.ts:53](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L53)
+Defined in: [packages/web-api/src/types/request/usergroups.ts:63](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L63)
 
 #### Description
 
