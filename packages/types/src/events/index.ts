@@ -27,6 +27,7 @@ import type {
 import type { DNDUpdatedEvent, DNDUpdatedUserEvent } from './dnd';
 import type { EmailDomainChangedEvent } from './email';
 import type { EmojiChangedEvent } from './emoji';
+import type { EntityCommentsRequestedEvent } from './entity-comments-requested';
 import type { EntityDetailsRequestedEvent } from './entity-details-requested';
 import type {
   FileChangeEvent,
@@ -104,6 +105,7 @@ export * from './channel';
 export * from './dnd';
 export * from './email';
 export * from './emoji';
+export * from './entity-comments-requested';
 export * from './entity-details-requested';
 export * from './file';
 export * from './function';
@@ -159,6 +161,7 @@ export type SlackEvent =
   | DNDUpdatedUserEvent
   | EmailDomainChangedEvent
   | EmojiChangedEvent
+  | EntityCommentsRequestedEvent
   | EntityDetailsRequestedEvent
   | FileChangeEvent
   | FileCommentDeletedEvent
