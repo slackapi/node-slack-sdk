@@ -2,7 +2,7 @@
 
 # Interface: BookmarksListArguments
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:33](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L33)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:35](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L35)
 
 ## Extends
 
@@ -35,7 +35,7 @@ Encoded channel ID.
 include_folders?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:35](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L35)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:37](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L37)
 
 #### Description
 

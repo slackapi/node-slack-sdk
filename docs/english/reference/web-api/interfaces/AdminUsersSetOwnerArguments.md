@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersSetOwnerArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:162](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L162)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:185](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L185)
 
 ## Extends
 

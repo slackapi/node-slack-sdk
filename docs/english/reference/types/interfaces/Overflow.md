@@ -2,7 +2,7 @@
 
 # Interface: Overflow
 
-Defined in: [block-kit/block-elements.ts:614](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L614)
+Defined in: [block-kit/block-elements.ts:621](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L621)
 
 ## Description
 
@@ -67,7 +67,7 @@ with.
 options: PlainTextOption[];
 ```
 
-Defined in: [block-kit/block-elements.ts:623](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L623)
+Defined in: [block-kit/block-elements.ts:630](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L630)
 
 #### Description
 
@@ -81,7 +81,7 @@ An array of up to 5 [PlainTextOption](PlainTextOption.md) to display in the menu
 type: "overflow";
 ```
 
-Defined in: [block-kit/block-elements.ts:618](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L618)
+Defined in: [block-kit/block-elements.ts:625](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L625)
 
 #### Description
 

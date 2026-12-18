@@ -2,7 +2,7 @@
 
 # Interface: FilesRemoteListArguments
 
-Defined in: [packages/web-api/src/types/request/files.ts:232](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L232)
+Defined in: [packages/web-api/src/types/request/files.ts:264](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L264)
 
 ## Extends
 
@@ -17,7 +17,7 @@ Defined in: [packages/web-api/src/types/request/files.ts:232](https://github.com
 channel?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:234](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L234)
+Defined in: [packages/web-api/src/types/request/files.ts:266](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L266)
 
 #### Description
 
@@ -92,7 +92,7 @@ Overridable authentication token bearing required scopes.
 ts_from?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:236](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L236)
+Defined in: [packages/web-api/src/types/request/files.ts:268](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L268)
 
 #### Description
 
@@ -106,7 +106,7 @@ Filter files created after this timestamp (inclusive).
 ts_to?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:238](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L238)
+Defined in: [packages/web-api/src/types/request/files.ts:270](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L270)
 
 #### Description
 

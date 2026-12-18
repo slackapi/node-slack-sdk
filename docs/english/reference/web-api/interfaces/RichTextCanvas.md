@@ -2,7 +2,7 @@
 
 # Interface: RichTextCanvas
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:785
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:792
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a canvas.
 file_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:793
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:800
 
 #### Description
 
@@ -38,7 +38,7 @@ The ID of the canvas to link to.
 hide_title?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:801
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:808
 
 #### Description
 
@@ -52,7 +52,7 @@ Whether the title should be hidden.
 is_skill_invocation?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:817
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:824
 
 #### Description
 
@@ -66,7 +66,7 @@ True when this canvas element was inserted as a skill invocation.
 label?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:797
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:804
 
 #### Description
 
@@ -80,7 +80,7 @@ What the canvas is labeled.
 section_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:805
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:812
 
 #### Description
 
@@ -112,7 +112,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:809
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:816
 
 #### Description
 
@@ -126,7 +126,7 @@ Title of the canvas.
 type: "canvas";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:789
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:796
 
 #### Description
 
@@ -140,7 +140,7 @@ The type of object; in this case, "canvas".
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:813
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:820
 
 #### Description
 

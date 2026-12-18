@@ -30,6 +30,16 @@ An array of structured rich text blocks. If the `initial_comment` field is provi
 
 [https://docs.slack.dev/reference/block-kit/blocks](https://docs.slack.dev/reference/block-kit/blocks)
 
+### channels?
+
+```ts
+channels?: string;
+```
+
+#### Description
+
+Comma-separated string of channel IDs or user IDs where the file will be shared.
+
 ### files
 
 ```ts
@@ -46,6 +56,28 @@ Array of file IDs and their corresponding (optional) titles.
 [{"id":"F044GKUHN9Z", "title":"slack-test"}]
 ```
 
+### icon\_emoji?
+
+```ts
+icon_emoji?: string;
+```
+
+#### Description
+
+Emoji to use as the icon for the file share message. Overrides `icon_url`. Requires the
+[\`chat:write.customize\`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.
+
+### icon\_url?
+
+```ts
+icon_url?: string;
+```
+
+#### Description
+
+URL to an image to use as the icon for the file share message. Requires the
+[\`chat:write.customize\`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.
+
 ### initial\_comment?
 
 ```ts
@@ -55,3 +87,14 @@ initial_comment?: string;
 #### Description
 
 The message text introducing the file in the specified channel.
+
+### username?
+
+```ts
+username?: string;
+```
+
+#### Description
+
+Set your bot's user name for the file share message. Requires the
+[\`chat:write.customize\`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.

@@ -2,7 +2,7 @@
 
 # Interface: RichTextCanvasUserMention
 
-Defined in: [block-kit/block-elements.ts:937](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L937)
+Defined in: [block-kit/block-elements.ts:944](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L944)
 
 ## Description
 
@@ -42,7 +42,7 @@ A limited style object for styling rich text `text` elements.
 thread_id?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:949](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L949)
+Defined in: [block-kit/block-elements.ts:956](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L956)
 
 #### Description
 
@@ -56,7 +56,7 @@ The ID of the thread.
 type: "canvas_user_mention";
 ```
 
-Defined in: [block-kit/block-elements.ts:941](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L941)
+Defined in: [block-kit/block-elements.ts:948](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L948)
 
 #### Description
 
@@ -70,7 +70,7 @@ The type of object; in this case, "canvas_user_mention".
 user_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:945](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L945)
+Defined in: [block-kit/block-elements.ts:952](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L952)
 
 #### Description
 

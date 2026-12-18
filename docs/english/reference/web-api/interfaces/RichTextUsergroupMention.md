@@ -2,7 +2,7 @@
 
 # Interface: RichTextUsergroupMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1279
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1286
 
 ## Description
 
@@ -38,7 +38,7 @@ A limited style object for styling rich text `text` elements.
 type: "usergroup";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1283
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1290
 
 #### Description
 
@@ -52,7 +52,7 @@ The type of element. In this case `type` is always `usergroup`.
 usergroup_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1287
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1294
 
 #### Description
 

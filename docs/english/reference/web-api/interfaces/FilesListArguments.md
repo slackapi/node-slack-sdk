@@ -2,7 +2,7 @@
 
 # Interface: FilesListArguments
 
-Defined in: [packages/web-api/src/types/request/files.ts:111](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L111)
+Defined in: [packages/web-api/src/types/request/files.ts:128](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L128)
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [packages/web-api/src/types/request/files.ts:111](https://github.com
 channel?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:113](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L113)
+Defined in: [packages/web-api/src/types/request/files.ts:130](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L130)
 
 #### Description
 
@@ -68,7 +68,7 @@ Page number of results to return. Defaults to `1`.
 show_files_hidden_by_limit?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:118](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L118)
+Defined in: [packages/web-api/src/types/request/files.ts:135](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L135)
 
 #### Description
 
@@ -119,7 +119,7 @@ Overridable authentication token bearing required scopes.
 ts_from?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:120](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L120)
+Defined in: [packages/web-api/src/types/request/files.ts:137](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L137)
 
 #### Description
 
@@ -133,7 +133,7 @@ Filter files created after this timestamp (inclusive).
 ts_to?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:122](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L122)
+Defined in: [packages/web-api/src/types/request/files.ts:139](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L139)
 
 #### Description
 
@@ -147,7 +147,7 @@ Filter files created before this timestamp (inclusive).
 types?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:128](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L128)
+Defined in: [packages/web-api/src/types/request/files.ts:145](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L145)
 
 #### Description
 
@@ -163,7 +163,7 @@ Available types are `all`, `spaces`, `snippets`, `images`, `gdocs`, `zips` and `
 user?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:130](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L130)
+Defined in: [packages/web-api/src/types/request/files.ts:147](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L147)
 
 #### Description
 

@@ -53,7 +53,7 @@ Configuration options.
 readonly admin: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:761](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L761)
+Defined in: [packages/web-api/src/methods.ts:807](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L807)
 
 #### analytics
 
@@ -111,6 +111,75 @@ Retrieve analytics data for a given date, presented as a compressed JSON file.
 ###### See
 
 [\`admin.analytics.getFile\` API reference](https://docs.slack.dev/reference/methods/admin.analytics.getFile).
+
+##### analytics.members
+
+```ts
+members: object;
+```
+
+##### analytics.members.activity
+
+```ts
+activity: Method<AdminAnalyticsMembersActivityArguments, AdminAnalyticsMembersActivityResponse>;
+```
+
+###### Description
+
+Retrieves activity metrics for each member of an organization or workspace for one day.
+
+###### See
+
+[\`admin.analytics.members.activity\` API reference](https://docs.slack.dev/reference/methods/admin.analytics.members.activity).
+
+##### analytics.members.metadata
+
+```ts
+metadata: Method<AdminAnalyticsMembersMetadataArguments, AdminAnalyticsMembersMetadataResponse>;
+```
+
+###### Description
+
+Retrieves profile metadata for each member of an organization or workspace.
+
+###### See
+
+[\`admin.analytics.members.metadata\` API reference](https://docs.slack.dev/reference/methods/admin.analytics.members.metadata).
+
+##### analytics.messages
+
+```ts
+messages: object;
+```
+
+##### analytics.messages.activity
+
+```ts
+activity: MethodWithRequiredArgument<AdminAnalyticsMessagesActivityArguments, AdminAnalyticsMessagesActivityResponse>;
+```
+
+###### Description
+
+Retrieves activity metrics for messages from a given channel, created between oldest_ts and
+latest_ts
+
+###### See
+
+[\`admin.analytics.messages.activity\` API reference](https://docs.slack.dev/reference/methods/admin.analytics.messages.activity).
+
+##### analytics.messages.metadata
+
+```ts
+metadata: MethodWithRequiredArgument<AdminAnalyticsMessagesMetadataArguments, AdminAnalyticsMessagesMetadataResponse>;
+```
+
+###### Description
+
+Retrieves metadata for a list of messages from a given channel.
+
+###### See
+
+[\`admin.analytics.messages.metadata\` API reference](https://docs.slack.dev/reference/methods/admin.analytics.messages.metadata).
 
 ##### analytics.slackbot
 
@@ -316,6 +385,70 @@ Set the access control permission for who can use an MCP server.
 
 [\`admin.apps.mcp.servers.permissions.set\` API reference](https://docs.slack.dev/reference/methods/admin.apps.mcp.servers.permissions.set).
 
+##### apps.permissions
+
+```ts
+permissions: object;
+```
+
+##### apps.permissions.add
+
+```ts
+add: MethodWithRequiredArgument<AdminAppsPermissionsAddArguments, AdminAppsPermissionsAddResponse>;
+```
+
+###### Description
+
+Grant permission for entities to access an app that has its permission type set to
+named_entities
+
+###### See
+
+[\`admin.apps.permissions.add\` API reference](https://docs.slack.dev/reference/methods/admin.apps.permissions.add).
+
+##### apps.permissions.list
+
+```ts
+list: MethodWithRequiredArgument<AdminAppsPermissionsListArguments, AdminAppsPermissionsListResponse>;
+```
+
+###### Description
+
+Returns the permission type of an app and if applicable, includes the entities that have been
+granted access
+
+###### See
+
+[\`admin.apps.permissions.list\` API reference](https://docs.slack.dev/reference/methods/admin.apps.permissions.list).
+
+##### apps.permissions.remove
+
+```ts
+remove: MethodWithRequiredArgument<AdminAppsPermissionsRemoveArguments, AdminAppsPermissionsRemoveResponse>;
+```
+
+###### Description
+
+Revoke an entity's access to an app that has its permission type set to named_entities
+
+###### See
+
+[\`admin.apps.permissions.remove\` API reference](https://docs.slack.dev/reference/methods/admin.apps.permissions.remove).
+
+##### apps.permissions.set
+
+```ts
+set: MethodWithRequiredArgument<AdminAppsPermissionsSetArguments, AdminAppsPermissionsSetResponse>;
+```
+
+###### Description
+
+Set the permission type for who can access an app
+
+###### See
+
+[\`admin.apps.permissions.set\` API reference](https://docs.slack.dev/reference/methods/admin.apps.permissions.set).
+
 ##### apps.requests
 
 ```ts
@@ -397,6 +530,52 @@ Uninstall an app from one or many workspaces, or an entire enterprise organizati
 ###### See
 
 [\`admin.apps.uninstall\` API reference](https://docs.slack.dev/reference/methods/admin.apps.uninstall).
+
+#### audit
+
+```ts
+audit: object;
+```
+
+##### audit.anomaly
+
+```ts
+anomaly: object;
+```
+
+##### audit.anomaly.allow
+
+```ts
+allow: object;
+```
+
+##### audit.anomaly.allow.getItem
+
+```ts
+getItem: Method<AdminAuditAnomalyAllowGetItemArguments, AdminAuditAnomalyAllowGetItemResponse>;
+```
+
+###### Description
+
+API to allow Enterprise org admins to read the allow list of IP blocks and ASNs from the enterprise configuration.
+
+###### See
+
+[\`admin.audit.anomaly.allow.getItem\` API reference](https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.getItem).
+
+##### audit.anomaly.allow.updateItem
+
+```ts
+updateItem: Method<AdminAuditAnomalyAllowUpdateItemArguments, AdminAuditAnomalyAllowUpdateItemResponse>;
+```
+
+###### Description
+
+API to allow Enterprise org admins to write/overwrite the allow list of IP blocks and ASNs from the enterprise configuration.
+
+###### See
+
+[\`admin.audit.anomaly.allow.updateItem\` API reference](https://docs.slack.dev/reference/methods/admin.audit.anomaly.allow.updateItem).
 
 #### auth
 
@@ -576,6 +755,34 @@ Move public or private channels in bulk.
 
 [\`admin.conversations.bulkMove\` API reference](https://docs.slack.dev/reference/methods/admin.conversations.bulkMove).
 
+##### conversations.bulkSetExcludeFromSlackAi
+
+```ts
+bulkSetExcludeFromSlackAi: MethodWithRequiredArgument<AdminConversationsBulkSetExcludeFromSlackAiArguments, AdminConversationsBulkSetExcludeFromSlackAiResponse>;
+```
+
+###### Description
+
+Exclude channels from Slack AI in bulk.
+
+###### See
+
+[\`admin.conversations.bulkSetExcludeFromSlackAi\` API reference](https://docs.slack.dev/reference/methods/admin.conversations.bulkSetExcludeFromSlackAi).
+
+##### conversations.bulkSetProperties
+
+```ts
+bulkSetProperties: MethodWithRequiredArgument<AdminConversationsBulkSetPropertiesArguments, AdminConversationsBulkSetPropertiesResponse>;
+```
+
+###### Description
+
+Set properties on channels in bulk.
+
+###### See
+
+[\`admin.conversations.bulkSetProperties\` API reference](https://docs.slack.dev/reference/methods/admin.conversations.bulkSetProperties).
+
 ##### conversations.convertToPrivate
 
 ```ts
@@ -737,6 +944,20 @@ Invite a user to a public or private channel.
 ###### See
 
 [\`admin.conversations.invite\` API reference](https://docs.slack.dev/reference/methods/admin.conversations.invite).
+
+##### conversations.kick
+
+```ts
+kick: MethodWithRequiredArgument<AdminConversationsKickArguments, AdminConversationsKickResponse>;
+```
+
+###### Description
+
+Remove multiple users from a conversation. Admin version of conversations.kick with support for bulk user removal.
+
+###### See
+
+[\`admin.conversations.kick\` API reference](https://docs.slack.dev/reference/methods/admin.conversations.kick).
 
 ##### conversations.linkObjects
 
@@ -1461,6 +1682,50 @@ Associate one or more default workspaces with an organization-wide IDP group.
 
 [\`admin.usergroups.addTeams\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.addTeams).
 
+##### usergroups.addUsers
+
+```ts
+addUsers: MethodWithRequiredArgument<AdminUsergroupsAddUsersArguments, AdminUsergroupsAddUsersResponse>;
+```
+
+###### Description
+
+Add members to an existing organizational usergroup. This method is only available to Enterprise
+Grid organizations and to Enterprise+ workspaces with Admin API access.
+
+###### See
+
+[\`admin.usergroups.addUsers\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.addUsers).
+
+##### usergroups.create
+
+```ts
+create: MethodWithRequiredArgument<AdminUsergroupsCreateArguments, AdminUsergroupsCreateResponse>;
+```
+
+###### Description
+
+Create a new organizational usergroup. This method is only available to Enterprise Grid
+organizations and to Enterprise+ workspaces with Admin API access.
+
+###### See
+
+[\`admin.usergroups.create\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.create).
+
+##### usergroups.fetch
+
+```ts
+fetch: MethodWithRequiredArgument<AdminUsergroupsFetchArguments, AdminUsergroupsFetchResponse>;
+```
+
+###### Description
+
+Fetch an organizational usergroup.
+
+###### See
+
+[\`admin.usergroups.fetch\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.fetch).
+
 ##### usergroups.listChannels
 
 ```ts
@@ -1489,11 +1754,105 @@ Remove one or more default channels from an org-level IDP group (user group).
 
 [\`admin.usergroups.removeChannels\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.removeChannels).
 
+##### usergroups.removeTeams
+
+```ts
+removeTeams: MethodWithRequiredArgument<AdminUsergroupsRemoveTeamsArguments, AdminUsergroupsRemoveTeamsResponse>;
+```
+
+###### Description
+
+Remove one or more default workspaces from an organization-wide IDP Group or Admin Group.
+
+###### See
+
+[\`admin.usergroups.removeTeams\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.removeTeams).
+
+##### usergroups.removeUsers
+
+```ts
+removeUsers: MethodWithRequiredArgument<AdminUsergroupsRemoveUsersArguments, AdminUsergroupsRemoveUsersResponse>;
+```
+
+###### Description
+
+Remove members from an existing organizational usergroup. This method is only available to
+Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+
+###### See
+
+[\`admin.usergroups.removeUsers\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.removeUsers).
+
+##### usergroups.update
+
+```ts
+update: MethodWithRequiredArgument<AdminUsergroupsUpdateArguments, AdminUsergroupsUpdateResponse>;
+```
+
+###### Description
+
+Update one or more properties of an existing organizational usergroup.
+
+###### See
+
+[\`admin.usergroups.update\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.update).
+
+##### usergroups.uploadUsers
+
+```ts
+uploadUsers: MethodWithRequiredArgument<AdminUsergroupsUploadUsersArguments, AdminUsergroupsUploadUsersResponse>;
+```
+
+###### Description
+
+Add members to an existing organizational usergroup in bulk via CSV upload. This method is only
+available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+
+###### See
+
+[\`admin.usergroups.uploadUsers\` API reference](https://docs.slack.dev/reference/methods/admin.usergroups.uploadUsers).
+
 #### users
 
 ```ts
 users: object;
 ```
+
+##### users.access
+
+```ts
+access: object;
+```
+
+##### users.access.pause
+
+```ts
+pause: MethodWithRequiredArgument<AdminUsersAccessPauseArguments, AdminUsersAccessPauseResponse>;
+```
+
+###### Description
+
+Pause access across the organization for up to 1,000 frontline members. Success means the
+request was queued, not that all updates have completed.
+
+###### See
+
+[\`admin.users.access.pause\` API reference](https://docs.slack.dev/reference/methods/admin.users.access.pause).
+
+##### users.access.resume
+
+```ts
+resume: MethodWithRequiredArgument<AdminUsersAccessResumeArguments, AdminUsersAccessResumeResponse>;
+```
+
+###### Description
+
+Resume access across the organization for up to 1,000 frontline members. Success means the
+request was queued, not that all updates have completed.
+
+###### See
+
+[\`admin.users.access.resume\` API reference](https://docs.slack.dev/reference/methods/admin.users.access.resume).
 
 ##### users.assign
 
@@ -1508,6 +1867,20 @@ Add an Enterprise user to a workspace.
 ###### See
 
 [\`admin.users.assign\` API reference](https://docs.slack.dev/reference/methods/admin.users.assign).
+
+##### users.deactivate
+
+```ts
+deactivate: MethodWithRequiredArgument<AdminUsersDeactivateArguments, AdminUsersDeactivateResponse>;
+```
+
+###### Description
+
+Deactivate a user from an enterprise organization and all its workspaces.
+
+###### See
+
+[\`admin.users.deactivate\` API reference](https://docs.slack.dev/reference/methods/admin.users.deactivate).
 
 ##### users.getExpiration
 
@@ -1849,7 +2222,7 @@ Unpublish workflows within the team or enterprise.
 readonly agents: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1665](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1665)
+Defined in: [packages/web-api/src/methods.ts:1915](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1915)
 
 #### conversations
 
@@ -2029,7 +2402,7 @@ Set an agent session's lifecycle status, creating the session if needed.
 readonly api: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1757](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1757)
+Defined in: [packages/web-api/src/methods.ts:2007](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2007)
 
 #### test
 
@@ -2057,7 +2430,7 @@ Checks API calling code.
 readonly apps: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1816](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1816)
+Defined in: [packages/web-api/src/methods.ts:2066](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2066)
 
 #### auth
 
@@ -2462,7 +2835,7 @@ Updates the connection status between a user and an app.
 readonly assistant: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1765](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1765)
+Defined in: [packages/web-api/src/methods.ts:2015](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2015)
 
 #### search
 
@@ -2568,7 +2941,7 @@ See [replacing \`setStatus\` and \`setTitle\`](https://docs.slack.dev/ai/migrati
 readonly auth: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:1993](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L1993)
+Defined in: [packages/web-api/src/methods.ts:2243](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2243)
 
 #### revoke
 
@@ -2610,6 +2983,14 @@ Obtain a full list of workspaces your org-wide app has been approved for.
 test: Method<AuthTestArguments, AuthTestResponse>;
 ```
 
+##### Description
+
+Checks authentication & identity.
+
+##### See
+
+[\`auth.test\` API reference](https://docs.slack.dev/reference/methods/auth.test).
+
 #### Inherited from
 
 [`Methods`](Methods.md).[`auth`](Methods.md#auth)
@@ -2622,7 +3003,7 @@ test: Method<AuthTestArguments, AuthTestResponse>;
 readonly blocks: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2032](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2032)
+Defined in: [packages/web-api/src/methods.ts:2286](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2286)
 
 #### validate
 
@@ -2650,7 +3031,7 @@ Validates blocks, messages, and views Block Kit JSON payloads.
 readonly bookmarks: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2009](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2009)
+Defined in: [packages/web-api/src/methods.ts:2263](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2263)
 
 #### add
 
@@ -2722,7 +3103,7 @@ Remove bookmark from a channel.
 readonly bots: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2040](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2040)
+Defined in: [packages/web-api/src/methods.ts:2294](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2294)
 
 #### info
 
@@ -2750,7 +3131,7 @@ Gets information about a bot user.
 readonly calls: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2048](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2048)
+Defined in: [packages/web-api/src/methods.ts:2302](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2302)
 
 #### add
 
@@ -2820,6 +3201,14 @@ Registers new participants added to a Call.
 remove: MethodWithRequiredArgument<CallsParticipantsRemoveArguments, CallsParticipantsRemoveResponse>;
 ```
 
+###### Description
+
+Registers participants removed from a Call.
+
+###### See
+
+[\`calls.participants.remove\` API reference](https://docs.slack.dev/reference/methods/calls.participants.remove).
+
 #### update
 
 ```ts
@@ -2846,7 +3235,7 @@ Updates information about a Call.
 readonly canvases: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2082](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2082)
+Defined in: [packages/web-api/src/methods.ts:2340](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2340)
 
 #### access
 
@@ -2970,7 +3359,7 @@ Find sections matching the provided criteria.
 readonly chat: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2127](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2127)
+Defined in: [packages/web-api/src/methods.ts:2385](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2385)
 
 #### appendStream
 
@@ -3172,7 +3561,7 @@ Updates a message.
 readonly conversations: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2206](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2206)
+Defined in: [packages/web-api/src/methods.ts:2464](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2464)
 
 #### acceptSharedInvite
 
@@ -3598,7 +3987,7 @@ Reverses conversation archival.
 readonly dialog: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2399](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2399)
+Defined in: [packages/web-api/src/methods.ts:2657](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2657)
 
 #### open
 
@@ -3626,7 +4015,7 @@ Open a dialog with a user.
 readonly dnd: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2407](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2407)
+Defined in: [packages/web-api/src/methods.ts:2665](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2665)
 
 #### endDnd
 
@@ -3710,7 +4099,7 @@ Retrieves the Do Not Disturb status for up to 50 users on a team.
 readonly emoji: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2435](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2435)
+Defined in: [packages/web-api/src/methods.ts:2693](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2693)
 
 #### list
 
@@ -3738,7 +4127,7 @@ Lists custom emoji for a team.
 readonly entity: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2443](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2443)
+Defined in: [packages/web-api/src/methods.ts:2701](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2701)
 
 #### acknowledgeCommentAction
 
@@ -3780,7 +4169,7 @@ Provide information about the entity to be displayed in the flexpane.
 
 ##### See
 
-[https://docs.slack.dev/reference/methods/entity.presentDetails](https://docs.slack.dev/reference/methods/entity.presentDetails)
+[\`entity.presentDetails\` API reference](https://docs.slack.dev/reference/methods/entity.presentDetails).
 
 #### Inherited from
 
@@ -3794,7 +4183,7 @@ Provide information about the entity to be displayed in the flexpane.
 readonly files: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2470](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2470)
+Defined in: [packages/web-api/src/methods.ts:2728](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2728)
 
 #### comments
 
@@ -4039,7 +4428,7 @@ as multiple file uploads property.
 readonly functions: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2573](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2573)
+Defined in: [packages/web-api/src/methods.ts:2831](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2831)
 
 #### completeError
 
@@ -4195,7 +4584,7 @@ Download form responses of a workflow
 readonly migration: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2650](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2650)
+Defined in: [packages/web-api/src/methods.ts:2908](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2908)
 
 #### exchange
 
@@ -4223,7 +4612,7 @@ For Enterprise Grid workspaces, map local user IDs to global user IDs.
 readonly oauth: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2658](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2658)
+Defined in: [packages/web-api/src/methods.ts:2916](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2916)
 
 #### ~~access~~
 
@@ -4339,7 +4728,7 @@ Exchanges a temporary OAuth verifier code for a user access token.
 readonly openid: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2707](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2707)
+Defined in: [packages/web-api/src/methods.ts:2965](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2965)
 
 #### connect
 
@@ -4387,7 +4776,7 @@ Get the identity of a user who has authorized [Sign in with Slack](https://docs.
 readonly pins: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2725](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2725)
+Defined in: [packages/web-api/src/methods.ts:2983](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2983)
 
 #### add
 
@@ -4443,7 +4832,7 @@ Un-pins an item from a channel.
 readonly reactions: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2743](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2743)
+Defined in: [packages/web-api/src/methods.ts:3001](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3001)
 
 #### add
 
@@ -4513,7 +4902,7 @@ Removes a reaction from an item.
 readonly reminders: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2768](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2768)
+Defined in: [packages/web-api/src/methods.ts:3026](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3026)
 
 #### add
 
@@ -4597,7 +4986,7 @@ Lists all reminders created by or for a given user.
 readonly rtm: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2796](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2796)
+Defined in: [packages/web-api/src/methods.ts:3054](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3054)
 
 #### connect
 
@@ -4625,7 +5014,7 @@ Starts a Real Time Messaging session.
 readonly search: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2804](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2804)
+Defined in: [packages/web-api/src/methods.ts:3062](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3062)
 
 #### all
 
@@ -4693,7 +5082,7 @@ The base URL for reaching Slack's Web API. Consider changing this value for test
 readonly slackbot: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2822](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2822)
+Defined in: [packages/web-api/src/methods.ts:3080](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3080)
 
 #### feedback
 
@@ -5003,7 +5392,7 @@ gap of a day or more between `until` and now.
 readonly slackLists: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:2964](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L2964)
+Defined in: [packages/web-api/src/methods.ts:3222](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3222)
 
 #### access
 
@@ -5203,7 +5592,7 @@ Update a list.
 readonly stars: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:3294](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3294)
+Defined in: [packages/web-api/src/methods.ts:3552](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3552)
 
 #### ~~add~~
 
@@ -5274,7 +5663,7 @@ See [our post on stars and the Later list](https://docs.slack.dev/changelog/2023
 readonly team: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:3051](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3051)
+Defined in: [packages/web-api/src/methods.ts:3309](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3309)
 
 #### accessLogs
 
@@ -5438,7 +5827,7 @@ Retrieve a team's profile.
 readonly todos: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:3122](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3122)
+Defined in: [packages/web-api/src/methods.ts:3380](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3380)
 
 #### create
 
@@ -5508,7 +5897,7 @@ Authentication and authorization token for accessing Slack Web API (usually begi
 readonly tooling: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:3142](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3142)
+Defined in: [packages/web-api/src/methods.ts:3400](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3400)
 
 #### tokens
 
@@ -5542,7 +5931,7 @@ Exchanges a refresh token for a new app configuration token.
 readonly usergroups: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:3152](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3152)
+Defined in: [packages/web-api/src/methods.ts:3410](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3410)
 
 #### create
 
@@ -5660,7 +6049,7 @@ Update the list of users in a User Group.
 readonly users: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:3195](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3195)
+Defined in: [packages/web-api/src/methods.ts:3453](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3453)
 
 #### conversations
 
@@ -5854,7 +6243,7 @@ Manually sets user presence.
 readonly views: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:3265](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3265)
+Defined in: [packages/web-api/src/methods.ts:3523](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3523)
 
 #### open
 
@@ -5924,7 +6313,7 @@ Update an existing view.
 readonly workflows: object;
 ```
 
-Defined in: [packages/web-api/src/methods.ts:3318](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3318)
+Defined in: [packages/web-api/src/methods.ts:3576](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/methods.ts#L3576)
 
 #### featured
 

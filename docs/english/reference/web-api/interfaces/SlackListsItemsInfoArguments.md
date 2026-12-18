@@ -2,7 +2,7 @@
 
 # Interface: SlackListsItemsInfoArguments
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:479](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L479)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:520](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L520)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackLists.ts:479](https://githu
 id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:488](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L488)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:529](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L529)
 
 #### Description
 
@@ -30,7 +30,7 @@ ID of item to delete.
 include_is_subscribed?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:493](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L493)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:534](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L534)
 
 #### Description
 
@@ -44,7 +44,7 @@ Set to true to include is_subscribed data for the returned List row.
 list_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:483](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L483)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:524](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L524)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: LayoutBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:579
+Defined in: packages/types/dist/block-kit/blocks.d.ts:584
 
 ## Description
 
@@ -54,7 +54,7 @@ fallback?: (
   | VideoBlock)[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:607
+Defined in: packages/types/dist/block-kit/blocks.d.ts:612
 
 #### Description
 
@@ -69,7 +69,7 @@ always present on output, as an empty array when you supply none.
 grid_lines?: "none" | "rows" | "outer";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:602
+Defined in: packages/types/dist/block-kit/blocks.d.ts:607
 
 #### Description
 
@@ -83,7 +83,7 @@ One of `none` (default), `rows`, or `outer`. Refer to how items share space.
 is_label_visible?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:598
+Defined in: packages/types/dist/block-kit/blocks.d.ts:603
 
 #### Description
 
@@ -97,7 +97,7 @@ When set to `true`, renders the `label` as bold text above the grid. Defaults to
 label: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:590
+Defined in: packages/types/dist/block-kit/blocks.d.ts:595
 
 #### Description
 
@@ -114,7 +114,7 @@ consumes proportionally more of the surface budget. Refer to accessibility consi
 rows: LayoutRow[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:594
+Defined in: packages/types/dist/block-kit/blocks.d.ts:599
 
 #### Description
 
@@ -128,7 +128,7 @@ Array of layout row objects. Minimum 1, maximum 5.
 type: "layout";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:583
+Defined in: packages/types/dist/block-kit/blocks.d.ts:588
 
 #### Description
 

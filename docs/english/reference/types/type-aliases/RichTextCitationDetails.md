@@ -11,7 +11,7 @@ type RichTextCitationDetails =
   | RichTextCitationWebDetails;
 ```
 
-Defined in: [block-kit/block-elements.ts:992](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L992)
+Defined in: [block-kit/block-elements.ts:999](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L999)
 
 ## Description
 

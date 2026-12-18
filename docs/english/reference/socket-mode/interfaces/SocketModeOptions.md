@@ -117,7 +117,7 @@ pingPongLoggingEnabled?: boolean;
 Defined in: [packages/socket-mode/src/SocketModeOptions.ts:58](https://github.com/slackapi/node-slack-sdk/blob/main/packages/socket-mode/src/SocketModeOptions.ts#L58)
 
 Should logging related to `ping` and `pong` messages between the client and server be logged at a
-`LogLevel.DEBUG` level. Defaults to `false.
+`LogLevel.DEBUG` level. Defaults to `false`.
 
 ***
 

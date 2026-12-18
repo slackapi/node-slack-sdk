@@ -980,6 +980,7 @@ type ManifestEvent =
   | 'im_open'
   | 'invite_requested'
   | 'link_shared'
+  | 'managed_app_deleted'
   | 'member_joined_channel'
   | 'member_left_channel'
   | 'message'

@@ -2,7 +2,7 @@
 
 # Interface: ExternalSelect
 
-Defined in: [block-kit/block-elements.ts:530](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L530)
+Defined in: [block-kit/block-elements.ts:537](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L537)
 
 ## Description
 
@@ -86,7 +86,7 @@ Defaults to `false`.
 initial_option?: PlainTextOption;
 ```
 
-Defined in: [block-kit/block-elements.ts:539](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L539)
+Defined in: [block-kit/block-elements.ts:546](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L546)
 
 #### Description
 
@@ -100,7 +100,7 @@ A single option to be selected when the menu initially loads.
 min_query_length?: number;
 ```
 
-Defined in: [block-kit/block-elements.ts:545](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L545)
+Defined in: [block-kit/block-elements.ts:552](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L552)
 
 #### Description
 
@@ -135,7 +135,7 @@ length for the `text` field in this object is 150 characters.
 type: "external_select";
 ```
 
-Defined in: [block-kit/block-elements.ts:534](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L534)
+Defined in: [block-kit/block-elements.ts:541](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L541)
 
 #### Description
 

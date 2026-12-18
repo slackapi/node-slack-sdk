@@ -50,6 +50,20 @@ Set to `true` to exclude archived channels from the list. Default is `false`.
 
 ***
 
+### exclude\_muted?
+
+```ts
+exclude_muted?: boolean;
+```
+
+Defined in: [packages/web-api/src/types/request/users.ts:15](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L15)
+
+#### Description
+
+Set to `true` to exclude muted channels from the list
+
+***
+
 ### limit?
 
 ```ts
@@ -111,7 +125,7 @@ Overridable authentication token bearing required scopes.
 types?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:18](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L18)
+Defined in: [packages/web-api/src/types/request/users.ts:20](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L20)
 
 #### Description
 
@@ -126,7 +140,7 @@ Mix and match channel types by providing a comma-separated list of any combinati
 user?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:23](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L23)
+Defined in: [packages/web-api/src/types/request/users.ts:25](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L25)
 
 #### Description
 

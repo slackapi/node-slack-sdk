@@ -27,6 +27,16 @@ interface SessionExpirationTarget {
   web_only?: boolean;
 }
 
+interface UserAccessChange {
+  /**
+   * @description IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are
+   * returned in invalid_users.
+   */
+  user_ids: [string, ...string[]];
+  /** @description Optional explanation for the access change. */
+  reason?: string;
+}
+
 export interface TeamIDWithoutDeactivatedWorkspaces extends TeamID {
   include_deactivated_user_workspaces?: false;
 }
@@ -50,6 +60,12 @@ export interface NeitherTeamNorUserID {
 // `admin.users.session.list` accepts either BOTH team_id+user_id, or neither
 type EitherTeamAndUserIDOrNeither = BothTeamAndUserID | NeitherTeamNorUserID;
 
+// https://docs.slack.dev/reference/methods/admin.users.access.pause
+export interface AdminUsersAccessPauseArguments extends UserAccessChange, TokenOverridable {}
+
+// https://docs.slack.dev/reference/methods/admin.users.access.resume
+export interface AdminUsersAccessResumeArguments extends UserAccessChange, TokenOverridable {}
+
 // https://docs.slack.dev/reference/methods/admin.users.assign
 export interface AdminUsersAssignArguments
   extends TeamID,
@@ -58,6 +74,9 @@ export interface AdminUsersAssignArguments
     IsRestricted,
     IsUltraRestricted,
     TokenOverridable {}
+
+// https://docs.slack.dev/reference/methods/admin.users.deactivate
+export interface AdminUsersDeactivateArguments extends UserID, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/admin.users.getExpiration
 export interface AdminUsersGetExpirationArguments extends TokenOverridable {
@@ -122,9 +141,13 @@ export interface AdminUsersSessionClearSettingsArguments extends UserIDs, TokenO
 export interface AdminUsersSessionGetSettingsArguments extends UserIDs, TokenOverridable {}
 
 // https://docs.slack.dev/reference/methods/admin.users.session.invalidate
-export interface AdminUsersSessionInvalidateArguments extends TeamID, TokenOverridable {
+export interface AdminUsersSessionInvalidateArguments extends TokenOverridable {
   /** @description ID of the session to invalidate. */
   session_id: string;
+  /** @deprecated No longer listed in the method reference. Use `user_id` instead. */
+  team_id?: string;
+  /** @description ID of the user that the session belongs to. */
+  user_id?: string;
 }
 
 // https://docs.slack.dev/reference/methods/admin.users.session.list

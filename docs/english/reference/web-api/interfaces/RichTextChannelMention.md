@@ -2,7 +2,7 @@
 
 # Interface: RichTextChannelMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1001
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1008
 
 ## Description
 
@@ -20,7 +20,7 @@ A channel mention element for use in a rich text message.
 channel_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1009
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1016
 
 #### Description
 
@@ -52,7 +52,7 @@ A limited style object for styling rich text `text` elements.
 type: "channel";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1005
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1012
 
 #### Description
 

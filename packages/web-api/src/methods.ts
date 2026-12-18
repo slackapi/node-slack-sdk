@@ -110,7 +110,10 @@ import type {
   AdminUsergroupsRemoveUsersArguments,
   AdminUsergroupsUpdateArguments,
   AdminUsergroupsUploadUsersArguments,
+  AdminUsersAccessPauseArguments,
+  AdminUsersAccessResumeArguments,
   AdminUsersAssignArguments,
+  AdminUsersDeactivateArguments,
   AdminUsersGetExpirationArguments,
   AdminUsersInviteArguments,
   AdminUsersListArguments,
@@ -479,7 +482,10 @@ import type {
   AdminUsergroupsRemoveUsersResponse,
   AdminUsergroupsUpdateResponse,
   AdminUsergroupsUploadUsersResponse,
+  AdminUsersAccessPauseResponse,
+  AdminUsersAccessResumeResponse,
   AdminUsersAssignResponse,
+  AdminUsersDeactivateResponse,
   AdminUsersGetExpirationResponse,
   AdminUsersInviteResponse,
   AdminUsersListResponse,
@@ -1703,11 +1709,39 @@ export abstract class Methods extends EventEmitter<WebClientEvent> {
       ),
     },
     users: {
+      access: {
+        /**
+         * @description Pause access across the organization for up to 1,000 frontline members. Success means the
+         * request was queued, not that all updates have completed.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.users.access.pause `admin.users.access.pause` API reference}.
+         */
+        pause: bindApiCall<AdminUsersAccessPauseArguments, AdminUsersAccessPauseResponse>(
+          this,
+          'admin.users.access.pause',
+        ),
+        /**
+         * @description Resume access across the organization for up to 1,000 frontline members. Success means the
+         * request was queued, not that all updates have completed.
+         * @see {@link https://docs.slack.dev/reference/methods/admin.users.access.resume `admin.users.access.resume` API reference}.
+         */
+        resume: bindApiCall<AdminUsersAccessResumeArguments, AdminUsersAccessResumeResponse>(
+          this,
+          'admin.users.access.resume',
+        ),
+      },
       /**
        * @description Add an Enterprise user to a workspace.
        * @see {@link https://docs.slack.dev/reference/methods/admin.users.assign `admin.users.assign` API reference}.
        */
       assign: bindApiCall<AdminUsersAssignArguments, AdminUsersAssignResponse>(this, 'admin.users.assign'),
+      /**
+       * @description Deactivate a user from an enterprise organization and all its workspaces.
+       * @see {@link https://docs.slack.dev/reference/methods/admin.users.deactivate `admin.users.deactivate` API reference}.
+       */
+      deactivate: bindApiCall<AdminUsersDeactivateArguments, AdminUsersDeactivateResponse>(
+        this,
+        'admin.users.deactivate',
+      ),
       /**
        * @description Fetches the expiration timestamp for a guest.
        * @see {@link https://docs.slack.dev/reference/methods/admin.users.getExpiration `admin.users.getExpiration` API reference}.

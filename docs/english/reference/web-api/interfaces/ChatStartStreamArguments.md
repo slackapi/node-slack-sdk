@@ -2,7 +2,7 @@
 
 # Interface: ChatStartStreamArguments
 
-Defined in: [packages/web-api/src/types/request/chat.ts:242](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L242)
+Defined in: [packages/web-api/src/types/request/chat.ts:262](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L262)
 
 ## Extends
 
@@ -37,12 +37,15 @@ Channel ID for the message.
 chunks?: AnyChunk[];
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:247](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L247)
+Defined in: [packages/web-api/src/types/request/chat.ts:270](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L270)
 
 #### Description
 
-An array of [chunk objects](https://docs.slack.dev/messaging/sending-and-scheduling-messages#text-streaming) to start the stream with.
-Either `markdown_text` or `chunks` is required.
+Array of streaming chunks. Can include
+[markdown text chunk](https://docs.slack.dev/reference/methods/chat.startStream#markdown_text-chunks) objects,
+[task update chunk](https://docs.slack.dev/reference/methods/chat.startStream#task_update-chunks) objects,
+[plan update chunks](https://docs.slack.dev/reference/methods/chat.startStream#plan_update-chunks), or
+[blocks chunks](https://docs.slack.dev/reference/methods/chat.startStream#blocks-chunks).
 
 ***
 
@@ -52,7 +55,7 @@ Either `markdown_text` or `chunks` is required.
 icon_emoji?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:267](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L267)
+Defined in: [packages/web-api/src/types/request/chat.ts:289](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L289)
 
 #### Description
 
@@ -72,7 +75,7 @@ Emoji to use as the icon for this message. Overrides `icon_url`.
 icon_url?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:272](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L272)
+Defined in: [packages/web-api/src/types/request/chat.ts:294](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L294)
 
 #### Description
 
@@ -116,12 +119,12 @@ Accepts message text formatted in markdown. This argument should not be used in 
 recipient_team_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:252](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L252)
+Defined in: [packages/web-api/src/types/request/chat.ts:275](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L275)
 
 #### Description
 
-The ID of the team that is associated with `recipient_user_id`.
-This is required when starting a streaming conversation outside of a DM.
+The encoded ID of the team the user receiving the streaming text belongs to. Required when streaming
+to channels.
 
 ***
 
@@ -131,12 +134,11 @@ This is required when starting a streaming conversation outside of a DM.
 recipient_user_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:257](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L257)
+Defined in: [packages/web-api/src/types/request/chat.ts:279](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L279)
 
 #### Description
 
-The ID of the user to receive the streaming conversation messages.
-This is required when starting a streaming conversation outside of a DM.
+The encoded ID of the user to receive the streaming text. Required when streaming to channels.
 
 ***
 
@@ -146,12 +148,12 @@ This is required when starting a streaming conversation outside of a DM.
 task_display_mode?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:262](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L262)
+Defined in: [packages/web-api/src/types/request/chat.ts:284](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L284)
 
 #### Description
 
-Specifies how tasks are displayed in the message. A "timeline" displays individual tasks
- with text and "plan" displays all tasks together.
+Specifies how tasks are displayed in the message. `timeline` task updates render as individual task
+cards interleaved with streamed text. `plan` task updates render together in a plan block.
 
 ***
 
@@ -198,7 +200,7 @@ Overridable authentication token bearing required scopes.
 username?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:277](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L277)
+Defined in: [packages/web-api/src/types/request/chat.ts:299](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L299)
 
 #### Description
 

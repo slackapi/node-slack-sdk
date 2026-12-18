@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersSessionSetSettingsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:142](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L142)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:165](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L165)
 
 ## Extends
 
@@ -17,7 +17,7 @@ Defined in: [packages/web-api/src/types/request/admin/users.ts:142](https://gith
 desktop_app_browser_quit?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:144](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L144)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:167](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L167)
 
 #### Description
 
@@ -31,7 +31,7 @@ Terminate the session when the client—either the desktop app or a browser wind
 duration?: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:149](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L149)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:172](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L172)
 
 #### Description
 

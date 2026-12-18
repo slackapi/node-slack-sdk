@@ -2,7 +2,7 @@
 
 # Interface: SlackListsDownloadStartArguments
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:417](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L417)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:442](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L442)
 
 ## Extends
 
@@ -10,17 +10,60 @@ Defined in: [packages/web-api/src/types/request/slackLists.ts:417](https://githu
 
 ## Properties
 
+### format?
+
+```ts
+format?: "csv" | "json";
+```
+
+Defined in: [packages/web-api/src/types/request/slackLists.ts:457](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L457)
+
+#### Description
+
+Format of the export. Defaults to `csv` for backward compatibility. Use `json` for a complete,
+hierarchical export.
+
+***
+
 ### include\_archived?
 
 ```ts
 include_archived?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:426](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L426)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:451](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L451)
 
 #### Description
 
 Boolean indicating whether to include archived items.
+
+***
+
+### include\_attachments?
+
+```ts
+include_attachments?: boolean;
+```
+
+Defined in: [packages/web-api/src/types/request/slackLists.ts:462](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L462)
+
+#### Description
+
+Include file attachment metadata and access paths in the export. Only applies when `format` is `json`.
+
+***
+
+### include\_threads?
+
+```ts
+include_threads?: boolean;
+```
+
+Defined in: [packages/web-api/src/types/request/slackLists.ts:467](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L467)
+
+#### Description
+
+Include each item's conversation thread in the export. Only applies when `format` is `json`.
 
 ***
 
@@ -30,7 +73,7 @@ Boolean indicating whether to include archived items.
 list_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:421](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L421)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:446](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L446)
 
 #### Description
 

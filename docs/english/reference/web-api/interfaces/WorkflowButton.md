@@ -2,7 +2,7 @@
 
 # Interface: WorkflowButton
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:654
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:661
 
 ## Description
 
@@ -25,7 +25,7 @@ Allows users to run a [link trigger](https://docs.slack.dev/tools/deno-slack-sdk
 accessibility_label?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:708
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:715
 
 #### Description
 
@@ -77,7 +77,7 @@ with.
 style?: ColorScheme;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:703
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:710
 
 #### Description
 
@@ -96,7 +96,7 @@ If you don't include this field, the default button style will be used.
 text: PlainTextElement;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:663
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:670
 
 #### Description
 
@@ -111,7 +111,7 @@ Maximum length for the `text` in this field is 75 characters.
 type: "workflow_button";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:658
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:665
 
 #### Description
 
@@ -129,7 +129,7 @@ The type of element. In this case `type` is always `workflow_button`.
 workflow: object;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:667
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:674
 
 #### trigger
 

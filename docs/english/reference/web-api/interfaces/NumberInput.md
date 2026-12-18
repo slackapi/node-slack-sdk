@@ -2,7 +2,7 @@
 
 # Interface: NumberInput
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:502
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:509
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_value?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:514
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:521
 
 #### Description
 
@@ -101,7 +101,7 @@ The initial value in the input when it is loaded.
 is_decimal_allowed: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:510
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:517
 
 #### Description
 
@@ -115,7 +115,7 @@ Decimal numbers are allowed if this property is `true`, set the value to `false`
 max_value?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:522
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:529
 
 #### Description
 
@@ -129,7 +129,7 @@ The maximum value, cannot be less than `min_value`.
 min_value?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:518
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:525
 
 #### Description
 
@@ -162,7 +162,7 @@ length for the `text` field in this object is 150 characters.
 type: "number_input";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:506
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:513
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: CanvasesDeleteArguments
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:84](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L84)
+Defined in: [packages/web-api/src/types/request/canvas.ts:87](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L87)
 
 ## Extends
 
@@ -21,7 +21,7 @@ Defined in: [packages/web-api/src/types/request/canvas.ts:6](https://github.com/
 
 #### Description
 
-Encoded ID of the canvas.
+Encoded ID of the canvas
 
 #### Inherited from
 

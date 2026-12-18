@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsUnlinkObjectsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:267](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L267)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:300](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L300)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/conversations.ts:267](http
 channel: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:269](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L269)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:302](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L302)
 
 #### Description
 
@@ -30,7 +30,7 @@ Channel ID for Slack channel that will be unlinked from the Salesforce record.
 new_name: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:271](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L271)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:304](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L304)
 
 #### Description
 

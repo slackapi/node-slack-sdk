@@ -2,7 +2,7 @@
 
 # Interface: UsersProfileSetArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:76](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L76)
+Defined in: [packages/web-api/src/types/request/users.ts:78](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L78)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/users.ts:76](https://github.com/
 name?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:90](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L90)
+Defined in: [packages/web-api/src/types/request/users.ts:92](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L92)
 
 #### Description
 
@@ -34,7 +34,7 @@ Name of a single profile field to set. If both `name` and `profile` are set, `na
 profile?: Record<string, unknown>;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:83](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L83)
+Defined in: [packages/web-api/src/types/request/users.ts:85](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L85)
 
 #### Description
 
@@ -72,7 +72,7 @@ Overridable authentication token bearing required scopes.
 user?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:85](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L85)
+Defined in: [packages/web-api/src/types/request/users.ts:87](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L87)
 
 #### Description
 
@@ -86,7 +86,7 @@ ID of user to change. This argument may only be specified by admins on paid team
 value?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:95](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L95)
+Defined in: [packages/web-api/src/types/request/users.ts:97](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L97)
 
 #### Description
 

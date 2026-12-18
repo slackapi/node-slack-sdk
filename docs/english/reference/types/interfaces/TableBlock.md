@@ -2,7 +2,7 @@
 
 # Interface: TableBlock
 
-Defined in: [block-kit/blocks.ts:896](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L896)
+Defined in: [block-kit/blocks.ts:901](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L901)
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 column_settings?: TableBlockColumnSettings[];
 ```
 
-Defined in: [block-kit/blocks.ts:908](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L908)
+Defined in: [block-kit/blocks.ts:913](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L913)
 
 #### Description
 
@@ -63,7 +63,7 @@ rows: (
   | RawNumberElement)[][];
 ```
 
-Defined in: [block-kit/blocks.ts:904](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L904)
+Defined in: [block-kit/blocks.ts:909](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L909)
 
 #### Description
 
@@ -77,7 +77,7 @@ An array consisting of table rows. Maximum 100 rows. Each row object is an array
 type: "table";
 ```
 
-Defined in: [block-kit/blocks.ts:900](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L900)
+Defined in: [block-kit/blocks.ts:905](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L905)
 
 #### Description
 

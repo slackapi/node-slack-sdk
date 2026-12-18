@@ -92,7 +92,7 @@ export function defaultCallbackSuccess(
     redirectUrl = `slack://app?team=${installation.team.id}&id=${installation.appId}`;
   } else if (isOrgInstall(installation)) {
     // redirect to Slack app management dashboard
-    redirectUrl = `${installation.enterpriseUrl}manage/organization/apps/profile/${installation.appId}/workspaces/add`;
+    redirectUrl = `${installation.enterpriseUrl}manage/integrations/profile/${installation.appId}/workspaces/add`;
   } else {
     // redirect back to Slack native app
     // does not change the workspace the slack client was last in

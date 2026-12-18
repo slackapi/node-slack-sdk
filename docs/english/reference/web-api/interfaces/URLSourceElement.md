@@ -2,7 +2,7 @@
 
 # Interface: URLSourceElement
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:636
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:643
 
 ## Description
 
@@ -20,7 +20,7 @@ A URL source element that displays a URL source for referencing within a task ca
 text: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:648
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:655
 
 #### Description
 
@@ -34,7 +34,7 @@ Display text for the URL.
 type: "url";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:640
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:647
 
 #### Description
 
@@ -48,7 +48,7 @@ The type of element. In this case `type` is always `url`.
 url: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:644
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:651
 
 #### Description
 

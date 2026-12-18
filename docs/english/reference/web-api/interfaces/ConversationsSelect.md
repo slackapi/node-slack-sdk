@@ -2,7 +2,7 @@
 
 # Interface: ConversationsSelect
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:366
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:373
 
 ## Description
 
@@ -67,7 +67,7 @@ with.
 default_to_current_conversation?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:380
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:387
 
 #### Description
 
@@ -82,7 +82,7 @@ modal, if available. Default is `false`.
 filter?: object;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:384
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:391
 
 #### exclude\_bot\_users?
 
@@ -134,7 +134,7 @@ Defaults to `false`.
 initial_conversation?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:375
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:382
 
 #### Description
 
@@ -189,7 +189,7 @@ for the message will be determined by the value of this select menu.
 type: "conversations_select";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:370
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:377
 
 #### Description
 

@@ -140,6 +140,7 @@ export interface Accessory {
   options?: InitialOptionElement[];
   placeholder?: DescriptionElement;
   response_url_enabled?: boolean;
+  show_search_input?: boolean;
   slack_file?: SlackFile;
   style?: string;
   text?: DescriptionElement;

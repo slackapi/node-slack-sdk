@@ -2,7 +2,7 @@
 
 # Interface: UsersListArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:42](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L42)
+Defined in: [packages/web-api/src/types/request/users.ts:44](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L44)
 
 ## Extends
 
