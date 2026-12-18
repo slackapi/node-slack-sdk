@@ -194,6 +194,7 @@ jobs:
 
           - Each run rebuilds the \`${BRANCH}\` branch from \`main\`, so a commit pushed to it is lost on the next run. A type that looks wrong is fixed in the java-slack-sdk samples or in \`scripts/code_generator.rb\`.
           - A property removed from a type breaks code that reads it. If one is, hold this pull request and restore the field in the java-slack-sdk sample, unless the API dropped it, which waits for a major version.
+          - The changeset only says that the response types were updated. Before this pull request merges, rewrite it to match the actual changes: each response type that changed, its method linked to its docs.slack.dev reference page, and the fields added, removed or widened. A later run rebuilds the changeset from \`main\`, so check it again at the final head.
           EOF
           git config user.name "slackapi[bot]"
           git config user.email "186980925+slackapi[bot]@users.noreply.github.com"
