@@ -964,7 +964,7 @@ export interface TaskCardBlock extends Block {
   sources?: URLSourceElement[];
 
   /**
-   * @description Icon associated with the task.
+   * @description A Slack icon object associated with the task.
    */
   icon?: SlackIcon;
 
