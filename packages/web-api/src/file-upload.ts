@@ -224,7 +224,7 @@ export async function getFileDataAsStream(readable: Readable): Promise<Buffer> {
     readable.on('readable', () => {
       let chunk = readable.read();
       while (chunk !== null) {
-        chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+        chunks.push(typeof chunk === 'string' ? Buffer.from(chunk, readable.readableEncoding ?? 'utf8') : chunk);
         chunk = readable.read();
       }
     });
