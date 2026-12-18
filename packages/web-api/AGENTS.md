@@ -309,6 +309,8 @@ When you have a token with the method's scopes, call it live before opening the 
 
 The `.github/workflows/response-types.yml` workflow runs the same steps against `java-slack-sdk` when its `json-logs/samples/api/` samples change on `main`, which `java-slack-sdk` signals with a `json-logs` repository dispatch. It opens a `feat(web-api): add webapi response changes as of <date>` pull request on the `response-types` branch with a minor changeset, or updates the one already open, and closes it when the response types on `main` match the samples again. Generation runs without credentials and hands a patch to a second job that holds the slackapi App token. Run it by hand with `gh workflow run response-types.yml -f ref=<java-slack-sdk branch, tag or commit>`.
 
+The workflow's changeset only says that the response types were updated. Before the pull request merges, rewrite it to match the actual changes: each response type that changed, its method linked to its docs.slack.dev reference page, and the fields added, removed or widened. A later run rebuilds the branch and its changeset from `main`, so check the changeset again at the final head.
+
 ## Testing
 
 ```bash
