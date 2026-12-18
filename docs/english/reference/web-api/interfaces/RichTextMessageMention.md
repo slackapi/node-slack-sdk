@@ -2,7 +2,7 @@
 
 # Interface: RichTextMessageMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1158
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1165
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a Slack message.
 author_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1174
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1181
 
 #### Description
 
@@ -38,7 +38,7 @@ ID of the author of the message.
 channel_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1166
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1173
 
 #### Description
 
@@ -52,7 +52,7 @@ The ID of the channel containing the message.
 message_ts: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1170
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1177
 
 #### Description
 
@@ -84,7 +84,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1182
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1189
 
 #### Description
 
@@ -98,7 +98,7 @@ Text representing the message.
 thread_ts?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1178
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1185
 
 #### Description
 
@@ -112,7 +112,7 @@ Timestamp of when the message mention occurred.
 type: "message_mention";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1162
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1169
 
 #### Description
 
@@ -126,7 +126,7 @@ The type of object; in this case, "message_mention".
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1186
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1193
 
 #### Description
 

@@ -1,5 +1,17 @@
 # @slack/types
 
+## 3.6.0
+
+### Minor Changes
+
+- 9690ab9: feat(types): add `subtext` to the [`card`](https://docs.slack.dev/reference/block-kit/blocks/card-block) block
+- c381664: feat(types): add the `show_search_input` field to the [`static_select`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#static_select) element
+
+### Patch Changes
+
+- b6f53a0: docs(types): match the `LayoutItem` `block` description to the [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block) block reference, which states the 15 child block limit on its own instead of as a result of the allowed child block types
+- c6a7613: docs(types): note in the `SlackIcon` description that a [`task_card`](https://docs.slack.dev/reference/block-kit/blocks/task-card-block) block takes one in its `icon` field, matching the [Slack icon object](https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object) reference
+
 ## 3.5.0
 
 ### Minor Changes

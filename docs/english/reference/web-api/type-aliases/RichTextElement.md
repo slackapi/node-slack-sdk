@@ -28,7 +28,7 @@ type RichTextElement =
   | RichTextWorkflowMention;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1364
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1371
 
 ## Description
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextColor
 
-Defined in: [block-kit/block-elements.ts:1097](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1097)
+Defined in: [block-kit/block-elements.ts:1104](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1104)
 
 ## Description
 
@@ -38,7 +38,7 @@ A limited style object for styling rich text `text` elements.
 type: "color";
 ```
 
-Defined in: [block-kit/block-elements.ts:1101](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1101)
+Defined in: [block-kit/block-elements.ts:1108](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1108)
 
 #### Description
 
@@ -52,7 +52,7 @@ The type of element. In this case `type` is always `color`.
 value: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1105](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1105)
+Defined in: [block-kit/block-elements.ts:1112](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1112)
 
 #### Description
 

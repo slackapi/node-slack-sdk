@@ -2,7 +2,7 @@
 
 # Interface: ConversationsRequestSharedInviteApproveArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:195](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L195)
+Defined in: [packages/web-api/src/types/request/conversations.ts:196](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L196)
 
 ## Extends
 
@@ -54,11 +54,11 @@ ID of the invite.
 is_external_limited?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:203](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L203)
+Defined in: [packages/web-api/src/types/request/conversations.ts:204](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L204)
 
 #### Description
 
-Whether the invited team will have post-only permissions in the channel.
+Optional boolean on whether the invited team will have post-only permissions in the channel.
 Will override the value on the requested invite.
 
 ***
@@ -69,7 +69,7 @@ Will override the value on the requested invite.
 message?: object;
 ```
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:205](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L205)
+Defined in: [packages/web-api/src/types/request/conversations.ts:212](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L212)
 
 #### is\_override
 
@@ -94,7 +94,11 @@ Text to include along with the email invite.
 
 #### Description
 
-Optional additional messaging to attach to the invite approval message.
+Object describing the text to send along with the invite. If this object is specified, both `text`
+and `is_override` are required properties. If `is_override` is set to `true`, `text` will override the original
+invitation message. Otherwise, `text` will be appended to the original invitation message. The total length of the
+message cannot exceed 560 characters. If `is_override` is set to `false`, the length of `text` and the user
+specified message on the invite request in total must be less than 560 characters.
 
 ***
 

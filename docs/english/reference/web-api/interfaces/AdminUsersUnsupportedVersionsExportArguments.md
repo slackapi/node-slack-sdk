@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersUnsupportedVersionsExportArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:168](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L168)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:191](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L191)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/users.ts:168](https://gith
 date_end_of_support?: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:173](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L173)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:196](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L196)
 
 #### Description
 
@@ -31,7 +31,7 @@ If not provided will include all announced end of support cycles. Defaults to `0
 date_sessions_started?: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:178](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L178)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:201](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L201)
 
 #### Description
 

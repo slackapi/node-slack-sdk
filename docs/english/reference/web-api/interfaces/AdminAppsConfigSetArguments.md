@@ -2,7 +2,7 @@
 
 # Interface: AdminAppsConfigSetArguments
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:73](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L73)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:87](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L87)
 
 ## Extends
 
@@ -35,7 +35,7 @@ The ID of the app.
 domain_restrictions?: object;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:75](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L75)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:89](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L89)
 
 #### emails?
 
@@ -63,6 +63,24 @@ Domain restrictions for the app.
 
 ***
 
+### rich\_link\_preview\_type?
+
+```ts
+rich_link_preview_type?: 
+  | "all_details"
+  | "limited_details"
+  | "no_preview"
+  | "default_to_global_setting";
+```
+
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:96](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L96)
+
+#### Description
+
+Indicates the app-level override for rich link preview. Unsupported for free teams.
+
+***
+
 ### token?
 
 ```ts
@@ -87,7 +105,7 @@ Overridable authentication token bearing required scopes.
 workflow_auth_strategy?: "builder_choice" | "end_user_only";
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:82](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L82)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:98](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L98)
 
 #### Description
 

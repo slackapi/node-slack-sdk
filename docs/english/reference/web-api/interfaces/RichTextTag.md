@@ -2,7 +2,7 @@
 
 # Interface: RichTextTag
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1218
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1225
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a colored tag or pill.
 color?: RichTextTagColor;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1231
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1238
 
 #### Description
 
@@ -57,7 +57,7 @@ A limited style object for styling rich text `text` elements.
 text: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1226
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1233
 
 #### Description
 
@@ -71,7 +71,7 @@ The text displayed in the tag.
 type: "tag";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1222
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1229
 
 #### Description
 

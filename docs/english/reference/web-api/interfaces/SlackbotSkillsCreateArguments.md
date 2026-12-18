@@ -50,6 +50,21 @@ One of the skill categories.
 
 ***
 
+### custom\_category\_id?
+
+```ts
+custom_category_id?: string;
+```
+
+Defined in: [packages/web-api/src/types/request/slackbot.ts:133](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L133)
+
+#### Description
+
+An existing custom category ID from the caller's organization. Requires custom categories to be
+enabled for the caller. Cannot be combined with `category`.
+
+***
+
 ### description?
 
 ```ts
@@ -84,7 +99,7 @@ Human-readable label. Max 255 characters; not unique.
 example_prompt?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:130](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L130)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:135](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L135)
 
 #### Description
 
@@ -112,7 +127,7 @@ Markdown body of the skill. Send exactly one of `instructions` or `canvas_id`.
 mcp_servers?: object[];
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:135](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L135)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:140](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L140)
 
 #### app\_id?
 

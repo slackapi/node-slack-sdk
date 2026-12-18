@@ -2,7 +2,7 @@
 
 # Interface: AdminUsergroupsListChannelsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/usergroups.ts:35](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/usergroups.ts#L35)
+Defined in: [packages/web-api/src/types/request/admin/usergroups.ts:66](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/usergroups.ts#L66)
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [packages/web-api/src/types/request/admin/usergroups.ts:35](https://
 include_num_members?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/usergroups.ts:37](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/usergroups.ts#L37)
+Defined in: [packages/web-api/src/types/request/admin/usergroups.ts:68](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/usergroups.ts#L68)
 
 #### Description
 

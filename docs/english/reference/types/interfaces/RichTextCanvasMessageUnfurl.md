@@ -2,7 +2,7 @@
 
 # Interface: RichTextCanvasMessageUnfurl
 
-Defined in: [block-kit/block-elements.ts:918](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L918)
+Defined in: [block-kit/block-elements.ts:925](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L925)
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as an inline preview of a message inside a canvas message.
 root_message_channel: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:930](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L930)
+Defined in: [block-kit/block-elements.ts:937](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L937)
 
 #### Description
 
@@ -38,7 +38,7 @@ The channel the root message was posted in.
 root_message_ts: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:926](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L926)
+Defined in: [block-kit/block-elements.ts:933](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L933)
 
 #### Description
 
@@ -70,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 type: "canvas_message_unfurl";
 ```
 
-Defined in: [block-kit/block-elements.ts:922](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L922)
+Defined in: [block-kit/block-elements.ts:929](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L929)
 
 #### Description
 

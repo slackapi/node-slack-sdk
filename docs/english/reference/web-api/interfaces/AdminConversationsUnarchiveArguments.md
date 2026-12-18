@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsUnarchiveArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:264](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L264)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:297](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L297)
 
 ## Extends
 

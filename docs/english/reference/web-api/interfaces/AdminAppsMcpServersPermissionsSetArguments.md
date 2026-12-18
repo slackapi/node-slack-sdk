@@ -2,7 +2,7 @@
 
 # Interface: AdminAppsMcpServersPermissionsSetArguments
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:92](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L92)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:108](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L108)
 
 ## Extends
 
@@ -35,7 +35,7 @@ The ID of the app.
 permission_type: "everyone" | "named_entities" | "named_entities_exclude" | "no_one";
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:96](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L96)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:112](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L112)
 
 #### Description
 
@@ -49,7 +49,7 @@ The type of permission that defines who can use this MCP server.
 server_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:94](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L94)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:110](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L110)
 
 #### Description
 
@@ -81,7 +81,7 @@ Overridable authentication token bearing required scopes.
 user_ids?: string[];
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:98](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L98)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:114](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L114)
 
 #### Description
 
@@ -95,7 +95,7 @@ List of user IDs to set for named_entities or named_entities_exclude.
 usergroup_ids?: string[];
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:100](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L100)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:116](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L116)
 
 #### Description
 

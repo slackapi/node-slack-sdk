@@ -2,7 +2,7 @@
 
 # Interface: RichTextWorkflowMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1331
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1338
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a workflow.
 channel_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1355
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1362
 
 #### Description
 
@@ -38,7 +38,7 @@ The encoded channel ID where this workflow mention lives.
 function_trigger_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1343
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1350
 
 #### Description
 
@@ -70,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 text: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1347
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1354
 
 #### Description
 
@@ -84,7 +84,7 @@ The display text for the workflow link.
 ts?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1359
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1366
 
 #### Description
 
@@ -98,7 +98,7 @@ The encoded message timestamp where this workflow mention lives.
 type: "workflow_mention";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1335
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1342
 
 #### Description
 
@@ -112,7 +112,7 @@ The type of object; in this case, "workflow_mention".
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1351
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1358
 
 #### Description
 
@@ -126,7 +126,7 @@ URL of the workflow.
 workflow_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1339
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1346
 
 #### Description
 

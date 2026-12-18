@@ -2,7 +2,7 @@
 
 # Interface: DataTableBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:444
+Defined in: packages/types/dist/block-kit/blocks.d.ts:449
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 caption: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:456
+Defined in: packages/types/dist/block-kit/blocks.d.ts:461
 
 #### Description
 
@@ -60,7 +60,7 @@ A caption for the table; used as the value for the HTML caption element.
 page_size?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:460
+Defined in: packages/types/dist/block-kit/blocks.d.ts:465
 
 #### Description
 
@@ -74,7 +74,7 @@ Number of rows per page. Min `1`, Max `100`. Defaults to `5` if omitted.
 row_header_column_index?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:464
+Defined in: packages/types/dist/block-kit/blocks.d.ts:469
 
 #### Description
 
@@ -92,7 +92,7 @@ rows: (
   | RawNumberElement)[][];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:452
+Defined in: packages/types/dist/block-kit/blocks.d.ts:457
 
 #### Description
 
@@ -106,7 +106,7 @@ An array consisting of table rows.
 type: "data_table";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:448
+Defined in: packages/types/dist/block-kit/blocks.d.ts:453
 
 #### Description
 

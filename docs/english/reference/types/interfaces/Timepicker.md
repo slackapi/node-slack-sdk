@@ -2,7 +2,7 @@
 
 # Interface: Timepicker
 
-Defined in: [block-kit/block-elements.ts:685](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L685)
+Defined in: [block-kit/block-elements.ts:692](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L692)
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_time?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:695](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L695)
+Defined in: [block-kit/block-elements.ts:702](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L702)
 
 #### Description
 
@@ -122,7 +122,7 @@ length for the `text` field in this object is 150 characters.
 timezone?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:700](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L700)
+Defined in: [block-kit/block-elements.ts:707](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L707)
 
 #### Description
 
@@ -137,7 +137,7 @@ text underneath the time picker. It is also passed to the app upon certain inter
 type: "timepicker";
 ```
 
-Defined in: [block-kit/block-elements.ts:689](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L689)
+Defined in: [block-kit/block-elements.ts:696](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L696)
 
 #### Description
 

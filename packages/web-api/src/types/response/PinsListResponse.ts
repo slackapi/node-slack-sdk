@@ -292,6 +292,7 @@ export interface Accessory {
   options?: InitialOptionElement[];
   placeholder?: Text;
   response_url_enabled?: boolean;
+  show_search_input?: boolean;
   slack_file?: SlackFile;
   style?: string;
   text?: Text;

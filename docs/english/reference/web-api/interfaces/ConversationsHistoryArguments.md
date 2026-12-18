@@ -66,7 +66,7 @@ Defined in: [packages/web-api/src/types/request/conversations.ts:24](https://git
 
 #### Description
 
-Return all metadata associated with messages. Defaults to `false`.
+Return all metadata associated with this message.
 
 #### Inherited from
 

@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsCreateForObjectsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:96](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L96)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:121](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L121)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/conversations.ts:96](https
 invite_object_team?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:114](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L114)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:139](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L139)
 
 #### Description
 
@@ -37,7 +37,7 @@ true
 object_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:102](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L102)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:127](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L127)
 
 #### Description
 
@@ -58,7 +58,7 @@ Object / Record ID (15 or 18 digit accepted). See
 salesforce_org_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:108](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L108)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:133](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L133)
 
 #### Description
 

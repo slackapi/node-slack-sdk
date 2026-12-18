@@ -2,7 +2,7 @@
 
 # Interface: UsergroupsDisableArguments
 
-Defined in: [packages/web-api/src/types/request/usergroups.ts:21](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L21)
+Defined in: [packages/web-api/src/types/request/usergroups.ts:31](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L31)
 
 ## Extends
 
@@ -72,7 +72,7 @@ Overridable authentication token bearing required scopes.
 usergroup: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/usergroups.ts:23](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L23)
+Defined in: [packages/web-api/src/types/request/usergroups.ts:33](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L33)
 
 #### Description
 

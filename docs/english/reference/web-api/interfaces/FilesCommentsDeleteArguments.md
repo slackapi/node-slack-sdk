@@ -2,7 +2,7 @@
 
 # Interface: FilesCommentsDeleteArguments
 
-Defined in: [packages/web-api/src/types/request/files.ts:207](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L207)
+Defined in: [packages/web-api/src/types/request/files.ts:239](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L239)
 
 ## Extends
 
@@ -35,7 +35,7 @@ Encoded file ID.
 id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/files.ts:209](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L209)
+Defined in: [packages/web-api/src/types/request/files.ts:241](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/files.ts#L241)
 
 #### Description
 

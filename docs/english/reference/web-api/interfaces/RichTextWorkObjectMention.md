@@ -2,7 +2,7 @@
 
 # Interface: RichTextWorkObjectMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1293
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1300
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a Work Object reference.
 app_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1305
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1312
 
 #### Description
 
@@ -38,7 +38,7 @@ The ID of the app associated with the Work Object.
 entity_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1301
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1308
 
 #### Description
 
@@ -52,7 +52,7 @@ The ID of the Work Object entity.
 full_size_preview_enabled?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1321
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1328
 
 #### Description
 
@@ -66,7 +66,7 @@ Whether the Work Object supports full size preview.
 icon_url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1317
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1324
 
 #### Description
 
@@ -80,7 +80,7 @@ Optional product icon URL for the Work Object.
 product_name?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1325
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1332
 
 #### Description
 
@@ -112,7 +112,7 @@ A limited style object for styling rich text `text` elements.
 text: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1309
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1316
 
 #### Description
 
@@ -126,7 +126,7 @@ The display text for the Work Object reference.
 type: "work_object_mention";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1297
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1304
 
 #### Description
 
@@ -140,7 +140,7 @@ The type of object; in this case, "work_object_mention".
 url: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1313
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1320
 
 #### Description
 

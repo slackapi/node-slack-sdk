@@ -2,7 +2,7 @@
 
 # Interface: UsersLookupByEmailArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:48](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L48)
+Defined in: [packages/web-api/src/types/request/users.ts:50](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L50)
 
 ## Extends
 

@@ -2,7 +2,7 @@
 
 # Interface: SlackListsItemsUpdateArguments
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:520](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L520)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:576](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L576)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackLists.ts:520](https://githu
 cells: SlackListsItemCellUpdate[];
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:529](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L529)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:585](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L585)
 
 #### Description
 
@@ -30,7 +30,7 @@ Cells to update. Each cell includes the row_id, column_id, and field value.
 list_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:524](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L524)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:580](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L580)
 
 #### Description
 

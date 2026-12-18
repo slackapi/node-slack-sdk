@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationAxisConfig
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:333
+Defined in: packages/types/dist/block-kit/blocks.d.ts:338
 
 ## Description
 
@@ -20,7 +20,7 @@ Axis configuration for a bar, area, or line [DataVisualizationBlock](DataVisuali
 categories: string[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:338
+Defined in: packages/types/dist/block-kit/blocks.d.ts:343
 
 #### Description
 
@@ -35,7 +35,7 @@ category label has a maximum of 20 characters.
 x_label?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:342
+Defined in: packages/types/dist/block-kit/blocks.d.ts:347
 
 #### Description
 
@@ -49,7 +49,7 @@ Descriptive title displayed below the x-axis (e.g., "Time of Day"). Maximum of 5
 y_label?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:346
+Defined in: packages/types/dist/block-kit/blocks.d.ts:351
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: RadioButtons
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:578
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:585
 
 ## Description
 
@@ -84,7 +84,7 @@ Defaults to `false`.
 initial_option?: Option;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:587
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:594
 
 #### Description
 
@@ -99,7 +99,7 @@ be selected when the radio button group initially loads.
 options: Option[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:591
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:598
 
 #### Description
 
@@ -113,7 +113,7 @@ An array of [Option](../type-aliases/Option.md) objects. A maximum of 10 options
 type: "radio_buttons";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:582
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:589
 
 #### Description
 

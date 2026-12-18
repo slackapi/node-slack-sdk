@@ -2,7 +2,7 @@
 
 # Interface: ConversationsRepliesArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:187](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L187)
+Defined in: [packages/web-api/src/types/request/conversations.ts:188](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L188)
 
 ## Extends
 
@@ -66,7 +66,7 @@ Defined in: [packages/web-api/src/types/request/conversations.ts:24](https://git
 
 #### Description
 
-Return all metadata associated with messages. Defaults to `false`.
+Return all metadata associated with this message.
 
 #### Inherited from
 

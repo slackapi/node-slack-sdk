@@ -12,13 +12,14 @@ File.truncate(index_file, 0)
 # The java-slack-sdk sample recorder masks each ID as "<letter>00000000" and each
 # timestamp as "0000000000.000000", and the samples write each map as a key and its
 # twin with a trailing underscore, like "0000000000" and "0000000000_" or
-# "datastore" and "datastore_". quicktype reads a placeholder repeated across a
+# "datastore" and "datastore_", or as the masked IDs it's keyed by, like "T00000000"
+# and "T00000001". quicktype reads a placeholder repeated across a
 # sample as an enum or a literal type, and reads an object with word keys as a
 # class instead of a map, so these placeholders are blanked and the keys of an
 # object whose keys are all map keys renumbered.
 module SampleNormalizer
   PLACEHOLDER_VALUE = /\A(?:[A-Z]0{8}|0{10}\.0{6})\z/
-  PLACEHOLDER_KEY = /\A0{10}_*\z/
+  PLACEHOLDER_KEY = /\A(?:0{10}|[A-Z]\d{8})_*\z/
 
   def self.normalize(node)
     case node

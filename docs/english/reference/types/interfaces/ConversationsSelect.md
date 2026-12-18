@@ -2,7 +2,7 @@
 
 # Interface: ConversationsSelect
 
-Defined in: [block-kit/block-elements.ts:423](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L423)
+Defined in: [block-kit/block-elements.ts:430](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L430)
 
 ## Description
 
@@ -67,7 +67,7 @@ with.
 default_to_current_conversation?: boolean;
 ```
 
-Defined in: [block-kit/block-elements.ts:437](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L437)
+Defined in: [block-kit/block-elements.ts:444](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L444)
 
 #### Description
 
@@ -82,7 +82,7 @@ modal, if available. Default is `false`.
 filter?: object;
 ```
 
-Defined in: [block-kit/block-elements.ts:441](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L441)
+Defined in: [block-kit/block-elements.ts:448](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L448)
 
 #### exclude\_bot\_users?
 
@@ -134,7 +134,7 @@ Defaults to `false`.
 initial_conversation?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:432](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L432)
+Defined in: [block-kit/block-elements.ts:439](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L439)
 
 #### Description
 
@@ -189,7 +189,7 @@ for the message will be determined by the value of this select menu.
 type: "conversations_select";
 ```
 
-Defined in: [block-kit/block-elements.ts:427](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L427)
+Defined in: [block-kit/block-elements.ts:434](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L434)
 
 #### Description
 

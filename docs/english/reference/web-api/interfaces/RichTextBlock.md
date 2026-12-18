@@ -2,7 +2,7 @@
 
 # Interface: RichTextBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:668
+Defined in: packages/types/dist/block-kit/blocks.d.ts:673
 
 ## Description
 
@@ -51,7 +51,7 @@ a message. If a message is updated, use a new `block_id`.
 elements: RichTextBlockElement[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:673
+Defined in: packages/types/dist/block-kit/blocks.d.ts:678
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: packages/types/dist/block-kit/blocks.d.ts:673
 type: "rich_text";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:672
+Defined in: packages/types/dist/block-kit/blocks.d.ts:677
 
 #### Description
 
