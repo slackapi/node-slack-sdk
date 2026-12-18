@@ -2,7 +2,7 @@
 
 # Interface: UsergroupsUsersUpdateArguments
 
-Defined in: [packages/web-api/src/types/request/usergroups.ts:58](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L58)
+Defined in: [packages/web-api/src/types/request/usergroups.ts:68](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L68)
 
 ## Extends
 
@@ -11,6 +11,21 @@ Defined in: [packages/web-api/src/types/request/usergroups.ts:58](https://github
 - `UsergroupsIncludeCount`
 
 ## Properties
+
+### additional\_channels?
+
+```ts
+additional_channels?: string;
+```
+
+Defined in: [packages/web-api/src/types/request/usergroups.ts:83](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L83)
+
+#### Description
+
+A comma separated string of encoded channel IDs for which the User Group can custom add usergroup
+members too.
+
+***
 
 ### include\_count?
 
@@ -27,6 +42,20 @@ Include the number of users in each User Group.
 #### Inherited from
 
 `UsergroupsIncludeCount.include_count`
+
+***
+
+### is\_shared?
+
+```ts
+is_shared?: boolean;
+```
+
+Defined in: [packages/web-api/src/types/request/usergroups.ts:85](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L85)
+
+#### Description
+
+Boolean to identify if the API is getting called when a shared section is getting shared
 
 ***
 
@@ -72,7 +101,7 @@ Overridable authentication token bearing required scopes.
 usergroup: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/usergroups.ts:63](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L63)
+Defined in: [packages/web-api/src/types/request/usergroups.ts:73](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L73)
 
 #### Description
 
@@ -86,7 +115,7 @@ The encoded ID of the User Group to update users for.
 users: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/usergroups.ts:68](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L68)
+Defined in: [packages/web-api/src/types/request/usergroups.ts:78](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/usergroups.ts#L78)
 
 #### Description
 

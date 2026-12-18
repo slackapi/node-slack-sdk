@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersSetAdminArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:153](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L153)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:176](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L176)
 
 ## Extends
 

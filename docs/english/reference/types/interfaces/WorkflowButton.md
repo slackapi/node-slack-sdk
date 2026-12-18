@@ -2,7 +2,7 @@
 
 # Interface: WorkflowButton
 
-Defined in: [block-kit/block-elements.ts:745](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L745)
+Defined in: [block-kit/block-elements.ts:752](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L752)
 
 ## Description
 
@@ -25,7 +25,7 @@ Allows users to run a [link trigger](https://docs.slack.dev/tools/deno-slack-sdk
 accessibility_label?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:799](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L799)
+Defined in: [block-kit/block-elements.ts:806](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L806)
 
 #### Description
 
@@ -77,7 +77,7 @@ with.
 style?: ColorScheme;
 ```
 
-Defined in: [block-kit/block-elements.ts:794](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L794)
+Defined in: [block-kit/block-elements.ts:801](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L801)
 
 #### Description
 
@@ -96,7 +96,7 @@ If you don't include this field, the default button style will be used.
 text: PlainTextElement;
 ```
 
-Defined in: [block-kit/block-elements.ts:754](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L754)
+Defined in: [block-kit/block-elements.ts:761](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L761)
 
 #### Description
 
@@ -111,7 +111,7 @@ Maximum length for the `text` in this field is 75 characters.
 type: "workflow_button";
 ```
 
-Defined in: [block-kit/block-elements.ts:749](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L749)
+Defined in: [block-kit/block-elements.ts:756](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L756)
 
 #### Description
 
@@ -129,7 +129,7 @@ The type of element. In this case `type` is always `workflow_button`.
 workflow: object;
 ```
 
-Defined in: [block-kit/block-elements.ts:758](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L758)
+Defined in: [block-kit/block-elements.ts:765](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L765)
 
 #### trigger
 

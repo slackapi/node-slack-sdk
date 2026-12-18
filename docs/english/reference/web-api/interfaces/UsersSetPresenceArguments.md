@@ -2,7 +2,7 @@
 
 # Interface: UsersSetPresenceArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:61](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L61)
+Defined in: [packages/web-api/src/types/request/users.ts:63](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L63)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/users.ts:61](https://github.com/
 presence: "auto" | "away";
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:63](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L63)
+Defined in: [packages/web-api/src/types/request/users.ts:65](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L65)
 
 #### Description
 

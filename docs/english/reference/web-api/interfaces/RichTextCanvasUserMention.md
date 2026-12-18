@@ -2,7 +2,7 @@
 
 # Interface: RichTextCanvasUserMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:841
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:848
 
 ## Description
 
@@ -42,7 +42,7 @@ A limited style object for styling rich text `text` elements.
 thread_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:853
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:860
 
 #### Description
 
@@ -56,7 +56,7 @@ The ID of the thread.
 type: "canvas_user_mention";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:845
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:852
 
 #### Description
 
@@ -70,7 +70,7 @@ The type of object; in this case, "canvas_user_mention".
 user_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:849
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:856
 
 #### Description
 

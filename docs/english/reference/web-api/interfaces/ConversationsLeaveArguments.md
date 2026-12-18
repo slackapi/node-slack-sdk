@@ -2,7 +2,7 @@
 
 # Interface: ConversationsLeaveArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:134](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L134)
+Defined in: [packages/web-api/src/types/request/conversations.ts:135](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L135)
 
 ## Extends
 

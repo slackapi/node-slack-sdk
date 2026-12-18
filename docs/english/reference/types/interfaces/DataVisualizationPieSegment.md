@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationPieSegment
 
-Defined in: [block-kit/blocks.ts:385](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L385)
+Defined in: [block-kit/blocks.ts:390](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L390)
 
 ## Description
 
@@ -20,7 +20,7 @@ A single slice of a DataVisualizationPieChart.
 label: string;
 ```
 
-Defined in: [block-kit/blocks.ts:389](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L389)
+Defined in: [block-kit/blocks.ts:394](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L394)
 
 #### Description
 
@@ -34,7 +34,7 @@ Display name for this slice, shown in the legend and on hover. Maximum of 20 cha
 value: number;
 ```
 
-Defined in: [block-kit/blocks.ts:394](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L394)
+Defined in: [block-kit/blocks.ts:399](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L399)
 
 #### Description
 

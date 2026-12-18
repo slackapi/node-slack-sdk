@@ -2,7 +2,7 @@
 
 # Interface: ConversationsSetTopicArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:243](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L243)
+Defined in: [packages/web-api/src/types/request/conversations.ts:250](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L250)
 
 ## Extends
 
@@ -53,7 +53,7 @@ Overridable authentication token bearing required scopes.
 topic: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:245](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L245)
+Defined in: [packages/web-api/src/types/request/conversations.ts:252](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L252)
 
 #### Description
 

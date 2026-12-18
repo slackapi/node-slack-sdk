@@ -2,7 +2,7 @@
 
 # Interface: RichTextListRecord
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1128
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1135
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a Slack list record.
 file_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1136
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1143
 
 #### Description
 
@@ -38,7 +38,7 @@ The ID of the Slack list record to link to.
 record_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1140
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1147
 
 #### Description
 
@@ -70,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1148
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1155
 
 #### Description
 
@@ -84,7 +84,7 @@ Title of the list record.
 type: "list_record";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1132
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1139
 
 #### Description
 
@@ -98,7 +98,7 @@ The type of object; in this case, "list_record".
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1152
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1159
 
 #### Description
 
@@ -112,7 +112,7 @@ URL of the list record.
 view_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1144
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1151
 
 #### Description
 

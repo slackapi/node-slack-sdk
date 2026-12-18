@@ -1,4 +1,4 @@
-# @slack/types v3.5.0
+# @slack/types v3.6.0
 
 ## Enumerations
 

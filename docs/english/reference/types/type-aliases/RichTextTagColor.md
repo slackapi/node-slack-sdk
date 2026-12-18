@@ -15,7 +15,7 @@ type RichTextTagColor =
   | "yellow";
 ```
 
-Defined in: [block-kit/block-elements.ts:1355](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1355)
+Defined in: [block-kit/block-elements.ts:1362](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1362)
 
 ## Description
 

@@ -10,7 +10,7 @@ type DataVisualizationChart =
   | DataVisualizationLineChart;
 ```
 
-Defined in: [block-kit/blocks.ts:527](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L527)
+Defined in: [block-kit/blocks.ts:532](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L532)
 
 ## Description
 

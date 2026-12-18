@@ -22,7 +22,7 @@ Defined in: [packages/web-api/src/types/request/conversations.ts:89](https://git
 
 #### Description
 
-The type of action be taken: `upgrade` or `downgrade`.
+Type of action to be taken: upgrade or downgrade
 
 ***
 

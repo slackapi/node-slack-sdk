@@ -2,7 +2,7 @@
 
 # Interface: RichTextTeamMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1240
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1247
 
 ## Description
 
@@ -38,7 +38,7 @@ A limited style object for styling rich text `text` elements.
 team_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1248
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1255
 
 #### Description
 
@@ -52,7 +52,7 @@ The encoded team ID, e.g. T1234ABCD.
 type: "team";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1244
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1251
 
 #### Description
 

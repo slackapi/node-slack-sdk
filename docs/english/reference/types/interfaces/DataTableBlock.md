@@ -2,7 +2,7 @@
 
 # Interface: DataTableBlock
 
-Defined in: [block-kit/blocks.ts:556](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L556)
+Defined in: [block-kit/blocks.ts:561](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L561)
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 caption: string;
 ```
 
-Defined in: [block-kit/blocks.ts:568](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L568)
+Defined in: [block-kit/blocks.ts:573](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L573)
 
 #### Description
 
@@ -60,7 +60,7 @@ A caption for the table; used as the value for the HTML caption element.
 page_size?: number;
 ```
 
-Defined in: [block-kit/blocks.ts:572](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L572)
+Defined in: [block-kit/blocks.ts:577](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L577)
 
 #### Description
 
@@ -74,7 +74,7 @@ Number of rows per page. Min `1`, Max `100`. Defaults to `5` if omitted.
 row_header_column_index?: number;
 ```
 
-Defined in: [block-kit/blocks.ts:576](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L576)
+Defined in: [block-kit/blocks.ts:581](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L581)
 
 #### Description
 
@@ -92,7 +92,7 @@ rows: (
   | RawNumberElement)[][];
 ```
 
-Defined in: [block-kit/blocks.ts:564](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L564)
+Defined in: [block-kit/blocks.ts:569](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L569)
 
 #### Description
 
@@ -106,7 +106,7 @@ An array consisting of table rows.
 type: "data_table";
 ```
 
-Defined in: [block-kit/blocks.ts:560](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L560)
+Defined in: [block-kit/blocks.ts:565](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L565)
 
 #### Description
 

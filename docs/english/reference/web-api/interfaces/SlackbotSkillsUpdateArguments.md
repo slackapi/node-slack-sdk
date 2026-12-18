@@ -2,7 +2,7 @@
 
 # Interface: SlackbotSkillsUpdateArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:199](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L199)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:225](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L225)
 
 ## Extends
 
@@ -29,11 +29,27 @@ category?:
   | "team_management";
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:209](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L209)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:235](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L235)
 
 #### Description
 
 One of the skill categories. Send an empty string to clear.
+
+***
+
+### custom\_category\_id?
+
+```ts
+custom_category_id?: string;
+```
+
+Defined in: [packages/web-api/src/types/request/slackbot.ts:254](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L254)
+
+#### Description
+
+An existing custom category ID from the caller's organization. Replaces the current category.
+Requires custom categories to be enabled for the caller. Cannot be combined with `category`; omit both fields to
+leave the category unchanged.
 
 ***
 
@@ -43,7 +59,7 @@ One of the skill categories. Send an empty string to clear.
 description?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:207](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L207)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:233](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L233)
 
 #### Description
 
@@ -57,7 +73,7 @@ When Slackbot should use the skill. Max 400 characters. Send an empty string to 
 display_name?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:203](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L203)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:229](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L229)
 
 #### Description
 
@@ -71,7 +87,7 @@ Human-readable label. Max 255 characters.
 example_prompt?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:224](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L224)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:256](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L256)
 
 #### Description
 
@@ -85,7 +101,7 @@ Max 200 characters. May contain `{skill}`. Send an empty string to clear.
 instructions?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:205](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L205)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:231](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L231)
 
 #### Description
 
@@ -99,7 +115,7 @@ Markdown that replaces the whole document.
 mcp_servers?: object[];
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:226](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L226)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:258](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L258)
 
 #### app\_id?
 
@@ -131,7 +147,7 @@ Apps the skill needs. Replaces the whole list; send `[]` to clear.
 skill_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:201](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L201)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:227](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L227)
 
 #### Description
 

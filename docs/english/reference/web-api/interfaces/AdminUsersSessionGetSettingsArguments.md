@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersSessionGetSettingsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:122](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L122)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:141](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L141)
 
 ## Extends
 

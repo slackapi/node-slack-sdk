@@ -2,7 +2,7 @@
 
 # Interface: ChatDeleteArguments
 
-Defined in: [packages/web-api/src/types/request/chat.ts:181](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L181)
+Defined in: [packages/web-api/src/types/request/chat.ts:180](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L180)
 
 ## Extends
 

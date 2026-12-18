@@ -2,7 +2,7 @@
 
 # Interface: RichTextListRecord
 
-Defined in: [block-kit/block-elements.ts:1243](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1243)
+Defined in: [block-kit/block-elements.ts:1250](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1250)
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a Slack list record.
 file_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1251](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1251)
+Defined in: [block-kit/block-elements.ts:1258](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1258)
 
 #### Description
 
@@ -38,7 +38,7 @@ The ID of the Slack list record to link to.
 record_id?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1255](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1255)
+Defined in: [block-kit/block-elements.ts:1262](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1262)
 
 #### Description
 
@@ -70,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1263](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1263)
+Defined in: [block-kit/block-elements.ts:1270](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1270)
 
 #### Description
 
@@ -84,7 +84,7 @@ Title of the list record.
 type: "list_record";
 ```
 
-Defined in: [block-kit/block-elements.ts:1247](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1247)
+Defined in: [block-kit/block-elements.ts:1254](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1254)
 
 #### Description
 
@@ -98,7 +98,7 @@ The type of object; in this case, "list_record".
 url?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1267](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1267)
+Defined in: [block-kit/block-elements.ts:1274](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1274)
 
 #### Description
 
@@ -112,7 +112,7 @@ URL of the list record.
 view_id?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1259](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1259)
+Defined in: [block-kit/block-elements.ts:1266](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1266)
 
 #### Description
 

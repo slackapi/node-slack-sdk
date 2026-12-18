@@ -11,7 +11,7 @@ type RichTextCitationDetails =
   | RichTextCitationWebDetails;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:894
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:901
 
 ## Description
 

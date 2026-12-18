@@ -6,7 +6,7 @@
 type ChatUnfurlArguments = (ChatUnfurlUnfurls | ChatUnfurlMetadata) & UnfurlTarget & TokenOverridable & object;
 ```
 
-Defined in: [packages/web-api/src/types/request/chat.ts:313](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L313)
+Defined in: [packages/web-api/src/types/request/chat.ts:339](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/chat.ts#L339)
 
 ## Type Declaration
 
@@ -18,8 +18,8 @@ user_auth_blocks?: (KnownBlock | Block)[];
 
 #### Description
 
-Provide a JSON based array of structured blocks presented as URL-encoded string to send as an
-ephemeral message to the user as invitation to authenticate further and enable full unfurling behavior.
+Provide a JSON based array of structured blocks to send as an ephemeral message to the user as
+invitation to authenticate further and enable full unfurling behavior
 
 ### user\_auth\_message?
 
@@ -30,7 +30,7 @@ user_auth_message?: string;
 #### Description
 
 Provide a simply-formatted string to send as an ephemeral message to the user as invitation to
-authenticate further and enable full unfurling behavior. Provides two buttons, Not now or Never ask me again.
+authenticate further and enable full unfurling behavior. Provides two buttons, `Not now` or `Never ask me again`.
 
 ### user\_auth\_required?
 

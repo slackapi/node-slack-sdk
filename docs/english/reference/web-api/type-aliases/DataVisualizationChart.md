@@ -10,7 +10,7 @@ type DataVisualizationChart =
   | DataVisualizationLineChart;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:421
+Defined in: packages/types/dist/block-kit/blocks.d.ts:426
 
 ## Description
 

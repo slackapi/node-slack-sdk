@@ -15,7 +15,7 @@ type RichTextTagColor =
   | "yellow";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1236
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1243
 
 ## Description
 

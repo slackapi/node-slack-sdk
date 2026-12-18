@@ -2,7 +2,7 @@
 
 # Interface: RichTextFile
 
-Defined in: [block-kit/block-elements.ts:1194](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1194)
+Defined in: [block-kit/block-elements.ts:1201](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1201)
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a Slack file.
 file_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1202](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1202)
+Defined in: [block-kit/block-elements.ts:1209](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1209)
 
 #### Description
 
@@ -38,7 +38,7 @@ The ID of the file to link to.
 is_skill_invocation?: boolean;
 ```
 
-Defined in: [block-kit/block-elements.ts:1214](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1214)
+Defined in: [block-kit/block-elements.ts:1221](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1221)
 
 #### Description
 
@@ -70,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1206](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1206)
+Defined in: [block-kit/block-elements.ts:1213](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1213)
 
 #### Description
 
@@ -84,7 +84,7 @@ Title of the file.
 type: "file";
 ```
 
-Defined in: [block-kit/block-elements.ts:1198](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1198)
+Defined in: [block-kit/block-elements.ts:1205](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1205)
 
 #### Description
 
@@ -98,7 +98,7 @@ The type of object; in this case, "file".
 url?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1210](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1210)
+Defined in: [block-kit/block-elements.ts:1217](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1217)
 
 #### Description
 

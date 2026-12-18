@@ -2,7 +2,7 @@
 
 # Interface: RichTextEmoji
 
-Defined in: [block-kit/block-elements.ts:1171](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1171)
+Defined in: [block-kit/block-elements.ts:1178](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1178)
 
 ## Description
 
@@ -20,7 +20,7 @@ An emoji element for use in a rich text message.
 name: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1179](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1179)
+Defined in: [block-kit/block-elements.ts:1186](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1186)
 
 #### Description
 
@@ -52,7 +52,7 @@ A limited style object for styling rich text `text` elements.
 type: "emoji";
 ```
 
-Defined in: [block-kit/block-elements.ts:1175](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1175)
+Defined in: [block-kit/block-elements.ts:1182](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1182)
 
 #### Description
 
@@ -66,7 +66,7 @@ The type of element. In this case `type` is always `emoji`.
 unicode?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1183](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1183)
+Defined in: [block-kit/block-elements.ts:1190](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1190)
 
 #### Description
 
@@ -80,7 +80,7 @@ Lowercase hexadecimal Unicode representation of a standard emoji (not for use wi
 url?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1187](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1187)
+Defined in: [block-kit/block-elements.ts:1194](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1194)
 
 #### Description
 

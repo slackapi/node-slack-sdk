@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsRenameArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:176](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L176)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:209](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L209)
 
 ## Extends
 
@@ -35,7 +35,7 @@ Encoded channel ID.
 name: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:178](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L178)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:211](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L211)
 
 #### Description
 

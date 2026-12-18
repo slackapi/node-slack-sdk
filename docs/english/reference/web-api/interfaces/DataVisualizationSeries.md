@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationSeries
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:317
+Defined in: packages/types/dist/block-kit/blocks.d.ts:322
 
 ## Description
 
@@ -20,7 +20,7 @@ A series of data points displayed in a bar, area, or line [DataVisualizationBloc
 data: DataVisualizationDataPoint[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:327
+Defined in: packages/types/dist/block-kit/blocks.d.ts:332
 
 #### Description
 
@@ -35,7 +35,7 @@ Ordered data points. Min 1, max 20. Must contain exactly one entry for every lab
 name: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:322
+Defined in: packages/types/dist/block-kit/blocks.d.ts:327
 
 #### Description
 
