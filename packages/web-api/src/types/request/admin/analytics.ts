@@ -116,6 +116,133 @@ export type AdminAnalyticsChannelsMetadataArguments = OptionalArgument<
 // https://docs.slack.dev/reference/methods/admin.analytics.getFile
 export type AdminAnalyticsGetFileArguments = TokenOverridable & (MemberArgs | PublicChannelArgs);
 
+// https://docs.slack.dev/reference/methods/admin.analytics.members.activity
+export type AdminAnalyticsMembersActivityArguments = OptionalArgument<
+  TokenOverridable & {
+    /**
+     * @description The day to report on, as `YYYY-MM-DD` in UTC. Each metric counts that day's activity. Defaults to
+     * the most recent day with data. The response's `available_date_range` gives the earliest and latest days you can
+     * request.
+     */
+    date?: string;
+    /**
+     * @description Workspace ID to scope the results to. With an organization-level token, omit it for
+     * organization-wide results. A workspace-level token may only pass its own workspace.
+     */
+    team_id?: string;
+    /** @description Comma-separated list of member types to include. Omit to include every member type. */
+    member_types?:
+      | (
+          | 'regular_members'
+          | 'single_channel_guests'
+          | 'multi_channel_guests'
+          | 'frontline_members'
+          | 'org_owners'
+          | 'org_admins'
+          | 'workspace_owners'
+          | 'workspace_admins'
+          | 'invited'
+        )[]
+      | string;
+    /**
+     * @description Comma-separated list of user IDs to return. Use `admin.analytics.members.metadata`, which supports
+     * searching by name and email, to find them; this method never returns names or email addresses. Up to 500 IDs.
+     * Deactivated members may be included. Omit to return every member.
+     */
+    user_ids?: string | string[];
+    /**
+     * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+     * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+     */
+    cursor?: string;
+    /** @description Maximum number of members to return. Max allowed is 500. */
+    limit?: number;
+  }
+>;
+
+// https://docs.slack.dev/reference/methods/admin.analytics.members.metadata
+export type AdminAnalyticsMembersMetadataArguments = OptionalArgument<
+  TokenOverridable & {
+    /**
+     * @description Also return members deactivated on or after this day, as `YYYY-MM-DD` in UTC. Without it, only
+     * active members are returned.
+     */
+    include_deactivated_since?: string;
+    /**
+     * @description Workspace ID to scope the results to. With an organization-level token, omit it for
+     * organization-wide results. A workspace-level token may only pass its own workspace.
+     */
+    team_id?: string;
+    /** @description Comma-separated list of member types to include. Omit to include every member type. */
+    member_types?:
+      | (
+          | 'regular_members'
+          | 'single_channel_guests'
+          | 'multi_channel_guests'
+          | 'frontline_members'
+          | 'org_owners'
+          | 'org_admins'
+          | 'workspace_owners'
+          | 'workspace_admins'
+          | 'invited'
+        )[]
+      | string;
+    /**
+     * @description Space-delimited search terms matched against member names, and against email addresses when the
+     * organization shows them. When the organization hides email addresses, or hides guest email addresses, the search
+     * does not match on email at all, so a hidden address cannot be recovered by searching for it. Only matching
+     * members are returned.
+     */
+    query?: string;
+    /**
+     * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+     * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+     */
+    cursor?: string;
+    /** @description Maximum number of members to return. Max allowed is 500. */
+    limit?: number;
+  }
+>;
+
+// https://docs.slack.dev/reference/methods/admin.analytics.messages.activity
+export interface AdminAnalyticsMessagesActivityArguments extends TokenOverridable {
+  /** @description Channel ID for channel of the message activity to query. */
+  channel: string;
+  /**
+   * @description Oldest timestamp to include in the results. Defaults to 7 days before current time. If not passed
+   * while still passing the `latest_ts` parameter, defaults to 7 days before `latest_ts`.
+   */
+  oldest_ts?: string;
+  /**
+   * @description Most recent timestamp to include in results. Defaults to current time. If not passed while still
+   * passing the `oldest_ts` parameter, defaults to 7 days after `oldest_ts`.
+   */
+  latest_ts?: string;
+  /**
+   * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+   * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+   */
+  cursor?: string;
+  /** @description Maximum number of entries to return. Defaults to 50 if not passed. Max allowed is 100. */
+  limit?: number;
+}
+
+// https://docs.slack.dev/reference/methods/admin.analytics.messages.metadata
+export interface AdminAnalyticsMessagesMetadataArguments extends TokenOverridable {
+  /** @description Channel ID for channel containing the messages to query. */
+  channel: string;
+  /** @description Oldest timestamp to include in the results */
+  oldest_ts?: string;
+  /** @description Most recent timestamp to include in the results. If not passed, defaults to current time. */
+  latest_ts?: string;
+  /**
+   * @description Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute
+   * returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
+   * See {@link https://docs.slack.dev/apis/web-api/pagination pagination} for more detail.
+   */
+  cursor?: string;
+}
+
 // https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills
 export type AdminAnalyticsSlackbotSkillsArguments = OptionalArgument<
   TokenOverridable & {

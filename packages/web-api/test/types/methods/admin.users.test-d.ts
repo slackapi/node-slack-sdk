@@ -1,4 +1,4 @@
-import { expectAssignable, expectError, expectType } from 'tsd';
+import { expectAssignable, expectDeprecated, expectError, expectType } from 'tsd';
 import { WebClient } from '../../../src/WebClient';
 
 const web = new WebClient('TOKEN');
@@ -244,11 +244,6 @@ expectError(
     team_id: 'T1234', // missing session_id
   }),
 );
-expectError(
-  web.admin.users.session.invalidate({
-    session_id: '1234', // missing team_id
-  }),
-);
 // -- happy path
 expectAssignable<Parameters<typeof web.admin.users.session.invalidate>>([
   {
@@ -256,6 +251,14 @@ expectAssignable<Parameters<typeof web.admin.users.session.invalidate>>([
     session_id: '1234',
   },
 ]);
+expectAssignable<Parameters<typeof web.admin.users.session.invalidate>>([
+  {
+    session_id: '1234',
+    user_id: 'U1234',
+  },
+]);
+declare const sessionInvalidateArguments: Parameters<typeof web.admin.users.session.invalidate>[0];
+expectDeprecated(sessionInvalidateArguments.team_id);
 
 // admin.users.session.list
 // -- sad path

@@ -18,6 +18,7 @@ import type {
   RichTextTag,
   RichTextWorkflowMention,
   RichTextWorkObjectMention,
+  StaticSelect,
   WorkflowButton,
 } from '../src/index';
 
@@ -771,4 +772,19 @@ expectAssignable<Button>({
   agent_prompt: 'Summarize this incident and suggest next steps.',
   agent_prompt_display: 'Summarize this incident',
   visible_to_user_ids: ['U123456'],
+});
+
+// StaticSelect with show_search_input
+expectAssignable<StaticSelect>({
+  type: 'static_select',
+  action_id: 'office_select',
+  show_search_input: true,
+  options: [{ text: { type: 'plain_text', text: 'Amsterdam' }, value: 'ams' }],
+});
+
+// StaticSelect show_search_input must be a boolean
+expectError<StaticSelect>({
+  type: 'static_select',
+  action_id: 'office_select',
+  show_search_input: 'true',
 });

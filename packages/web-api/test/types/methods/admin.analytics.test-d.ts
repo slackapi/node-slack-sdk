@@ -114,6 +114,114 @@ expectAssignable<Parameters<typeof web.admin.analytics.getFile>>([
   },
 ]);
 
+// admin.analytics.members.activity
+// -- sad path
+expectError(
+  web.admin.analytics.members.activity({
+    member_types: ['not_a_member_type'], // unknown member type
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.analytics.members.activity>>([]); // no arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.members.activity>>([{}]); // empty arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.members.activity>>([
+  {
+    member_types: 'regular_members,org_admins',
+    user_ids: 'U1234,U5678',
+  },
+]); // comma-separated strings are fine
+expectAssignable<Parameters<typeof web.admin.analytics.members.activity>>([
+  {
+    date: '2026-09-30',
+    team_id: 'T1234',
+    member_types: ['regular_members', 'org_admins'],
+    user_ids: ['U1234', 'U5678'],
+    limit: 100,
+    cursor: '5c3e53d5',
+  },
+]);
+
+// admin.analytics.members.metadata
+// -- sad path
+expectError(
+  web.admin.analytics.members.metadata({
+    member_types: ['not_a_member_type'], // unknown member type
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.analytics.members.metadata>>([]); // no arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.members.metadata>>([{}]); // empty arg is fine
+expectAssignable<Parameters<typeof web.admin.analytics.members.metadata>>([
+  {
+    member_types: 'regular_members,org_admins',
+  },
+]); // comma-separated strings are fine
+expectAssignable<Parameters<typeof web.admin.analytics.members.metadata>>([
+  {
+    include_deactivated_since: '2026-09-30',
+    team_id: 'T1234',
+    member_types: ['regular_members', 'single_channel_guests'],
+    query: 'alex',
+    limit: 100,
+    cursor: '5c3e53d5',
+  },
+]);
+
+// admin.analytics.messages.activity
+// -- sad path
+expectError(web.admin.analytics.messages.activity()); // lacking argument
+expectError(web.admin.analytics.messages.activity({})); // empty argument
+expectError(
+  web.admin.analytics.messages.activity({
+    oldest_ts: '1234567890.123456', // missing channel
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.analytics.messages.activity>>([
+  {
+    channel: 'C123ABC456',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.analytics.messages.activity>>([
+  {
+    channel: 'C123ABC456',
+    oldest_ts: '1234567890.123456',
+    latest_ts: '1234567899.123456',
+    cursor: 'cGFnZTo0',
+    limit: 50,
+  },
+]);
+web.admin.analytics.messages.activity({ channel: 'C123ABC456' }).then((response) => {
+  expectType<number | undefined>(response.message_activities?.[0]?.unique_user_views_count);
+});
+
+// admin.analytics.messages.metadata
+// -- sad path
+expectError(web.admin.analytics.messages.metadata()); // lacking argument
+expectError(web.admin.analytics.messages.metadata({})); // empty argument
+expectError(
+  web.admin.analytics.messages.metadata({
+    oldest_ts: '1234567890.123456', // missing channel
+  }),
+);
+// -- happy path
+expectAssignable<Parameters<typeof web.admin.analytics.messages.metadata>>([
+  {
+    channel: 'C123ABC456',
+  },
+]);
+expectAssignable<Parameters<typeof web.admin.analytics.messages.metadata>>([
+  {
+    channel: 'C123ABC456',
+    oldest_ts: '1234567890.123456',
+    latest_ts: '1234567899.123456',
+    cursor: 'cGFnZTo0',
+  },
+]);
+web.admin.analytics.messages.metadata({ channel: 'C123ABC456' }).then((response) => {
+  expectType<number | undefined>(response.messages?.[0]?.text_character_count);
+});
+
 // admin.analytics.slackbot.skills
 // -- sad path
 expectError(
