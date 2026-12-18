@@ -1178,6 +1178,7 @@ describe('InstallProvider', async () => {
       // @ts-expect-error req is not an instance of IncomingMessage, TODO: type or stub IncomingMessage for req properly
       await installer.handleCallback(req, res, successExpectedCallbackOptions);
       assert.strictEqual(sent, true);
+      assert.strictEqual(fakeStateStore.verifyStateParam.mock.calls[0].arguments[1], fakeState);
     });
   });
 });
