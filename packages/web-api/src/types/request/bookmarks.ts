@@ -18,6 +18,8 @@ export interface BookmarksAddArguments extends ChannelID, BookmarkFields, TokenO
   type: 'link';
   /** @description ID of the entity being bookmarked. Only applies to message and file types. */
   entity_id?: string;
+  /** @description The level that we are setting the file's permission to (read or write) */
+  access_level?: 'read' | 'write';
   /** @description ID of the folder to add this link to. Must be a `local_folder` bookmark. */
   parent_id?: string;
 }
@@ -36,4 +38,7 @@ export interface BookmarksListArguments extends ChannelID, TokenOverridable {
 }
 
 // https://docs.slack.dev/reference/methods/bookmarks.remove
-export interface BookmarksRemoveArguments extends ChannelID, ID, TokenOverridable {}
+export interface BookmarksRemoveArguments extends ChannelID, ID, TokenOverridable {
+  /** @description Quip section ID to unbookmark */
+  quip_section_id?: string;
+}

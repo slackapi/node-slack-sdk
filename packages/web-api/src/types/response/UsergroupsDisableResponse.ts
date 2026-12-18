@@ -26,6 +26,7 @@ export interface Usergroup {
   date_update?: number;
   deleted_by?: string;
   description?: string;
+  enterprise_id?: string;
   enterprise_subteam_id?: string;
   handle?: string;
   id?: string;
