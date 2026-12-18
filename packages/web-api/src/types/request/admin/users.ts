@@ -63,6 +63,9 @@ type EitherTeamAndUserIDOrNeither = BothTeamAndUserID | NeitherTeamNorUserID;
 // https://docs.slack.dev/reference/methods/admin.users.access.pause
 export interface AdminUsersAccessPauseArguments extends UserAccessChange, TokenOverridable {}
 
+// https://docs.slack.dev/reference/methods/admin.users.access.resume
+export interface AdminUsersAccessResumeArguments extends UserAccessChange, TokenOverridable {}
+
 // https://docs.slack.dev/reference/methods/admin.users.assign
 export interface AdminUsersAssignArguments
   extends TeamID,
