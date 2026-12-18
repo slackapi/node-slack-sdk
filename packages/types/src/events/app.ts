@@ -254,3 +254,9 @@ export interface AppContextChangedEvent {
 export interface AppUninstalledEvent {
   type: 'app_uninstalled';
 }
+
+export interface ManagedAppDeletedEvent {
+  type: 'managed_app_deleted';
+  app_id: string;
+  event_ts: string;
+}

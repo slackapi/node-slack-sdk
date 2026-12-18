@@ -1,5 +1,5 @@
-import { expectAssignable, expectError } from 'tsd';
-import type { AppContextChangedEvent, AppHomeOpenedEvent, SlackEvent } from '../../src/index';
+import { expectAssignable, expectError, expectType } from 'tsd';
+import type { AppContextChangedEvent, AppHomeOpenedEvent, ManagedAppDeletedEvent, SlackEvent } from '../../src/index';
 
 // a channel_id context entity
 const channelContextChangedEvent: AppContextChangedEvent = {
@@ -92,3 +92,19 @@ expectAssignable<AppHomeOpenedEvent>({
   },
   event_ts: '1234567890.123456',
 });
+
+const managedAppDeleted: ManagedAppDeletedEvent = {
+  type: 'managed_app_deleted',
+  app_id: 'A12345678',
+  event_ts: '1757550000.000100',
+};
+expectAssignable<SlackEvent>(managedAppDeleted);
+
+expectError<ManagedAppDeletedEvent>({
+  type: 'managed_app_deleted',
+  event_ts: '1757550000.000100',
+});
+
+declare const managedAppDeletedEvent: ManagedAppDeletedEvent;
+expectType<string>(managedAppDeletedEvent.app_id);
+expectType<string>(managedAppDeletedEvent.event_ts);
