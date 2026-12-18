@@ -2,7 +2,7 @@
 
 # Interface: RichTextLink
 
-Defined in: [block-kit/block-elements.ts:1220](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1220)
+Defined in: [block-kit/block-elements.ts:1227](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1227)
 
 ## Description
 
@@ -38,7 +38,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1228](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1228)
+Defined in: [block-kit/block-elements.ts:1235](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1235)
 
 #### Description
 
@@ -52,7 +52,7 @@ The text to link.
 type: "link";
 ```
 
-Defined in: [block-kit/block-elements.ts:1224](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1224)
+Defined in: [block-kit/block-elements.ts:1231](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1231)
 
 #### Description
 
@@ -66,7 +66,7 @@ The type of element. In this case `type` is always `link`.
 unsafe?: boolean;
 ```
 
-Defined in: [block-kit/block-elements.ts:1232](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1232)
+Defined in: [block-kit/block-elements.ts:1239](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1239)
 
 #### Description
 
@@ -80,7 +80,7 @@ TODO: ?
 url: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1236](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1236)
+Defined in: [block-kit/block-elements.ts:1243](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1243)
 
 #### Description
 

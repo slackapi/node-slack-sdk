@@ -2,7 +2,7 @@
 
 # Interface: UsersSetPhotoArguments
 
-Defined in: [packages/web-api/src/types/request/users.ts:50](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L50)
+Defined in: [packages/web-api/src/types/request/users.ts:52](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L52)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/users.ts:50](https://github.com/
 crop_w?: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:54](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L54)
+Defined in: [packages/web-api/src/types/request/users.ts:56](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L56)
 
 #### Description
 
@@ -30,7 +30,7 @@ Width/height of crop box (always square).
 crop_x?: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:56](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L56)
+Defined in: [packages/web-api/src/types/request/users.ts:58](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L58)
 
 #### Description
 
@@ -44,7 +44,7 @@ X coordinate of top-left corner of crop box.
 crop_y?: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:58](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L58)
+Defined in: [packages/web-api/src/types/request/users.ts:60](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L60)
 
 #### Description
 
@@ -58,7 +58,7 @@ Y coordinate of top-left corner of crop box.
 image: Buffer<ArrayBufferLike> | Stream;
 ```
 
-Defined in: [packages/web-api/src/types/request/users.ts:52](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L52)
+Defined in: [packages/web-api/src/types/request/users.ts:54](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/users.ts#L54)
 
 #### Description
 

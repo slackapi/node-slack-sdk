@@ -2,7 +2,7 @@
 
 # Interface: PlainTextInput
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:548
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:555
 
 ## Description
 
@@ -85,7 +85,7 @@ Defaults to `false`.
 initial_value?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:556
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:563
 
 #### Description
 
@@ -99,7 +99,7 @@ The initial value in the plain-text input when it is loaded.
 max_length?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:571
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:578
 
 #### Description
 
@@ -114,7 +114,7 @@ they will receive an error.
 min_length?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:566
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:573
 
 #### Description
 
@@ -129,7 +129,7 @@ an error. Maximum value is 3000.
 multiline?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:561
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:568
 
 #### Description
 
@@ -163,7 +163,7 @@ length for the `text` field in this object is 150 characters.
 type: "plain_text_input";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:552
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:559
 
 #### Description
 

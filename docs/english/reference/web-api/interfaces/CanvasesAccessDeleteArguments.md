@@ -23,7 +23,7 @@ Defined in: [packages/web-api/src/types/request/canvas.ts:6](https://github.com/
 
 #### Description
 
-Encoded ID of the canvas.
+Encoded ID of the canvas
 
 #### Inherited from
 

@@ -28,7 +28,7 @@ type RichTextElement =
   | RichTextWorkflowMention;
 ```
 
-Defined in: [block-kit/block-elements.ts:1490](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1490)
+Defined in: [block-kit/block-elements.ts:1497](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1497)
 
 ## Description
 

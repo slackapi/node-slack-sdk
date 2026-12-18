@@ -2,7 +2,7 @@
 
 # Interface: AdminSlackbotSkillsSetAutoEnabledArguments
 
-Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:53](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L53)
+Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:58](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L58)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:53](https://gi
 permission_type: "everyone" | "named_entities" | "no_one";
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:57](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L57)
+Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:62](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L62)
 
 #### Description
 
@@ -30,7 +30,7 @@ Deployment audience.
 skill_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:55](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L55)
+Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:60](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L60)
 
 #### Description
 
@@ -62,7 +62,7 @@ Overridable authentication token bearing required scopes.
 usergroup_ids?: string[];
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:62](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L62)
+Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:67](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L67)
 
 #### Description
 

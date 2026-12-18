@@ -2,7 +2,7 @@
 
 # Interface: CanvasesSectionsLookupArguments
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:78](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L78)
+Defined in: [packages/web-api/src/types/request/canvas.ts:81](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L81)
 
 ## Extends
 
@@ -21,7 +21,7 @@ Defined in: [packages/web-api/src/types/request/canvas.ts:6](https://github.com/
 
 #### Description
 
-Encoded ID of the canvas.
+Encoded ID of the canvas
 
 #### Inherited from
 
@@ -35,11 +35,11 @@ Encoded ID of the canvas.
 criteria: Criteria;
 ```
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:80](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L80)
+Defined in: [packages/web-api/src/types/request/canvas.ts:83](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L83)
 
 #### Description
 
-Filtering criteria.
+Filtering criteria
 
 ***
 

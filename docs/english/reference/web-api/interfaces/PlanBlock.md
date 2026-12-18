@@ -2,7 +2,7 @@
 
 # Interface: PlanBlock
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:787
+Defined in: packages/types/dist/block-kit/blocks.d.ts:792
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 tasks?: (Record<string, unknown> | TaskCardBlock)[];
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:799
+Defined in: packages/types/dist/block-kit/blocks.d.ts:804
 
 #### Description
 
@@ -60,7 +60,7 @@ A sequence of task card blocks. Each task represents a single action within the 
 title: string;
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:795
+Defined in: packages/types/dist/block-kit/blocks.d.ts:800
 
 #### Description
 
@@ -74,7 +74,7 @@ Title of the plan in plain text.
 type: "plan";
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:791
+Defined in: packages/types/dist/block-kit/blocks.d.ts:796
 
 #### Description
 

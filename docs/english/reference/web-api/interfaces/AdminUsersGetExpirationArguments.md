@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersGetExpirationArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:63](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L63)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:82](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L82)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/users.ts:63](https://githu
 target_team?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:69](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L69)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:88](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L88)
 
 #### Description
 
@@ -49,7 +49,7 @@ Overridable authentication token bearing required scopes.
 user_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:65](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L65)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:84](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L84)
 
 #### Description
 

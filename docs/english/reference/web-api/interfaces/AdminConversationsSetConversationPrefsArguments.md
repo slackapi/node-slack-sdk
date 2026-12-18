@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsSetConversationPrefsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:236](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L236)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:269](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L269)
 
 ## Extends
 
@@ -35,7 +35,7 @@ Encoded channel ID.
 prefs: Record<string, unknown>;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:238](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L238)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:271](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L271)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextWorkObjectMention
 
-Defined in: [block-kit/block-elements.ts:1417](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1417)
+Defined in: [block-kit/block-elements.ts:1424](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1424)
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a Work Object reference.
 app_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1429](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1429)
+Defined in: [block-kit/block-elements.ts:1436](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1436)
 
 #### Description
 
@@ -38,7 +38,7 @@ The ID of the app associated with the Work Object.
 entity_id: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1425](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1425)
+Defined in: [block-kit/block-elements.ts:1432](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1432)
 
 #### Description
 
@@ -52,7 +52,7 @@ The ID of the Work Object entity.
 full_size_preview_enabled?: boolean;
 ```
 
-Defined in: [block-kit/block-elements.ts:1445](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1445)
+Defined in: [block-kit/block-elements.ts:1452](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1452)
 
 #### Description
 
@@ -66,7 +66,7 @@ Whether the Work Object supports full size preview.
 icon_url?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1441](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1441)
+Defined in: [block-kit/block-elements.ts:1448](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1448)
 
 #### Description
 
@@ -80,7 +80,7 @@ Optional product icon URL for the Work Object.
 product_name?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1449](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1449)
+Defined in: [block-kit/block-elements.ts:1456](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1456)
 
 #### Description
 
@@ -112,7 +112,7 @@ A limited style object for styling rich text `text` elements.
 text: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1433](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1433)
+Defined in: [block-kit/block-elements.ts:1440](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1440)
 
 #### Description
 
@@ -126,7 +126,7 @@ The display text for the Work Object reference.
 type: "work_object_mention";
 ```
 
-Defined in: [block-kit/block-elements.ts:1421](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1421)
+Defined in: [block-kit/block-elements.ts:1428](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1428)
 
 #### Description
 
@@ -140,7 +140,7 @@ The type of object; in this case, "work_object_mention".
 url: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1437](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1437)
+Defined in: [block-kit/block-elements.ts:1444](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1444)
 
 #### Description
 

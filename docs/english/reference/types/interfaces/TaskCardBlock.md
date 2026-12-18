@@ -2,7 +2,7 @@
 
 # Interface: TaskCardBlock
 
-Defined in: [block-kit/blocks.ts:930](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L930)
+Defined in: [block-kit/blocks.ts:935](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L935)
 
 ## Description
 
@@ -46,7 +46,7 @@ a message. If a message is updated, use a new `block_id`.
 details?: RichTextBlock;
 ```
 
-Defined in: [block-kit/blocks.ts:949](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L949)
+Defined in: [block-kit/blocks.ts:954](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L954)
 
 #### Description
 
@@ -60,11 +60,11 @@ Details of the task in the form of a single "rich_text" entity.
 icon?: SlackIcon;
 ```
 
-Defined in: [block-kit/blocks.ts:964](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L964)
+Defined in: [block-kit/blocks.ts:969](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L969)
 
 #### Description
 
-Icon associated with the task.
+A Slack icon object associated with the task.
 
 ***
 
@@ -74,7 +74,7 @@ Icon associated with the task.
 output?: RichTextBlock;
 ```
 
-Defined in: [block-kit/blocks.ts:954](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L954)
+Defined in: [block-kit/blocks.ts:959](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L959)
 
 #### Description
 
@@ -88,7 +88,7 @@ Output of the task in the form of a single "rich_text" entity.
 sources?: URLSourceElement[];
 ```
 
-Defined in: [block-kit/blocks.ts:959](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L959)
+Defined in: [block-kit/blocks.ts:964](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L964)
 
 #### Description
 
@@ -102,7 +102,7 @@ Array of URL source elements used to generate a response.
 status: "error" | "pending" | "in_progress" | "complete";
 ```
 
-Defined in: [block-kit/blocks.ts:969](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L969)
+Defined in: [block-kit/blocks.ts:974](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L974)
 
 #### Description
 
@@ -116,7 +116,7 @@ The state of a task. Can be "pending", "in_progress", "complete", or "error".
 task_id: string;
 ```
 
-Defined in: [block-kit/blocks.ts:939](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L939)
+Defined in: [block-kit/blocks.ts:944](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L944)
 
 #### Description
 
@@ -130,7 +130,7 @@ ID for the task.
 title: string;
 ```
 
-Defined in: [block-kit/blocks.ts:944](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L944)
+Defined in: [block-kit/blocks.ts:949](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L949)
 
 #### Description
 
@@ -144,7 +144,7 @@ Title of the task in plain text.
 type: "task_card";
 ```
 
-Defined in: [block-kit/blocks.ts:934](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L934)
+Defined in: [block-kit/blocks.ts:939](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L939)
 
 #### Description
 

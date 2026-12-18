@@ -12,6 +12,20 @@ Defined in: [packages/web-api/src/types/request/bookmarks.ts:16](https://github.
 
 ## Properties
 
+### access\_level?
+
+```ts
+access_level?: "read" | "write";
+```
+
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:22](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L22)
+
+#### Description
+
+The level that we are setting the file's permission to (read or write)
+
+***
+
 ### channel\_id
 
 ```ts
@@ -86,7 +100,7 @@ Link to bookmark.
 parent_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:22](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L22)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:24](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L24)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: NumberInput
 
-Defined in: [block-kit/block-elements.ts:582](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L582)
+Defined in: [block-kit/block-elements.ts:589](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L589)
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_value?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:594](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L594)
+Defined in: [block-kit/block-elements.ts:601](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L601)
 
 #### Description
 
@@ -101,7 +101,7 @@ The initial value in the input when it is loaded.
 is_decimal_allowed: boolean;
 ```
 
-Defined in: [block-kit/block-elements.ts:590](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L590)
+Defined in: [block-kit/block-elements.ts:597](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L597)
 
 #### Description
 
@@ -115,7 +115,7 @@ Decimal numbers are allowed if this property is `true`, set the value to `false`
 max_value?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:602](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L602)
+Defined in: [block-kit/block-elements.ts:609](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L609)
 
 #### Description
 
@@ -129,7 +129,7 @@ The maximum value, cannot be less than `min_value`.
 min_value?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:598](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L598)
+Defined in: [block-kit/block-elements.ts:605](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L605)
 
 #### Description
 
@@ -162,7 +162,7 @@ length for the `text` field in this object is 150 characters.
 type: "number_input";
 ```
 
-Defined in: [block-kit/block-elements.ts:586](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L586)
+Defined in: [block-kit/block-elements.ts:593](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L593)
 
 #### Description
 

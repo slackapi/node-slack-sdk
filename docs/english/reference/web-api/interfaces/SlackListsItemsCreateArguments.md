@@ -2,7 +2,7 @@
 
 # Interface: SlackListsItemsCreateArguments
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:430](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L430)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:471](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L471)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackLists.ts:430](https://githu
 duplicated_item_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:439](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L439)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:480](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L480)
 
 #### Description
 
@@ -30,7 +30,7 @@ ID of the record to make a copy of.
 initial_fields?: SlackListsItemField[];
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:449](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L449)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:490](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L490)
 
 #### Description
 
@@ -44,7 +44,7 @@ Initial item data.
 list_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:434](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L434)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:475](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L475)
 
 #### Description
 
@@ -58,7 +58,7 @@ Encoded ID of the List.
 parent_item_id?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:444](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L444)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:485](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L485)
 
 #### Description
 

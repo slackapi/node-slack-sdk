@@ -8,7 +8,7 @@ type ImageBlock = object & Block & (
   | SlackFileImageObject);
 ```
 
-Defined in: packages/types/dist/block-kit/blocks.d.ts:518
+Defined in: packages/types/dist/block-kit/blocks.d.ts:523
 
 ## Type Declaration
 

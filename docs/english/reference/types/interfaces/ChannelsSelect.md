@@ -2,7 +2,7 @@
 
 # Interface: ChannelsSelect
 
-Defined in: [block-kit/block-elements.ts:495](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L495)
+Defined in: [block-kit/block-elements.ts:502](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L502)
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_channel?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:503](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L503)
+Defined in: [block-kit/block-elements.ts:510](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L510)
 
 #### Description
 
@@ -141,7 +141,7 @@ for the message will be determined by the value of this select menu.
 type: "channels_select";
 ```
 
-Defined in: [block-kit/block-elements.ts:499](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L499)
+Defined in: [block-kit/block-elements.ts:506](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L506)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: RichTextSalesforceDataField
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1192
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1199
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a Salesforce data field reference.
 salesforce_field_api_name?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1208
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1215
 
 #### Description
 
@@ -38,7 +38,7 @@ The Salesforce field API name.
 salesforce_field_label?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1204
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1211
 
 #### Description
 
@@ -52,7 +52,7 @@ The Salesforce field label.
 salesforce_include_field_label?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1212
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1219
 
 #### Description
 
@@ -66,7 +66,7 @@ When true, display the field label before the field value.
 salesforce_record_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1200
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1207
 
 #### Description
 
@@ -98,7 +98,7 @@ A limited style object for styling rich text `text` elements.
 type: "salesforce_data_field";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1196
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1203
 
 #### Description
 

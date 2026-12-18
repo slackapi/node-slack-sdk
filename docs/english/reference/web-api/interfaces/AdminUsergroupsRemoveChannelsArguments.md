@@ -2,7 +2,7 @@
 
 # Interface: AdminUsergroupsRemoveChannelsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/usergroups.ts:41](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/usergroups.ts#L41)
+Defined in: [packages/web-api/src/types/request/admin/usergroups.ts:72](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/usergroups.ts#L72)
 
 ## Extends
 

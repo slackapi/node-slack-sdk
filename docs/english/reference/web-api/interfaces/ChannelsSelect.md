@@ -2,7 +2,7 @@
 
 # Interface: ChannelsSelect
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:426
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:433
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_channel?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:434
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:441
 
 #### Description
 
@@ -141,7 +141,7 @@ for the message will be determined by the value of this select menu.
 type: "channels_select";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:430
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:437
 
 #### Description
 

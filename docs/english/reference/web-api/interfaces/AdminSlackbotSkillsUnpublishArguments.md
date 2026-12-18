@@ -2,7 +2,7 @@
 
 # Interface: AdminSlackbotSkillsUnpublishArguments
 
-Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:66](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L66)
+Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:71](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L71)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:66](https://gi
 skill_ids: string[];
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:68](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L68)
+Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:73](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L73)
 
 #### Description
 

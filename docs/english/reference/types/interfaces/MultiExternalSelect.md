@@ -2,7 +2,7 @@
 
 # Interface: MultiExternalSelect
 
-Defined in: [block-kit/block-elements.ts:553](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L553)
+Defined in: [block-kit/block-elements.ts:560](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L560)
 
 ## Description
 
@@ -86,7 +86,7 @@ Defaults to `false`.
 initial_options?: PlainTextOption[];
 ```
 
-Defined in: [block-kit/block-elements.ts:562](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L562)
+Defined in: [block-kit/block-elements.ts:569](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L569)
 
 #### Description
 
@@ -118,7 +118,7 @@ Specifies the maximum number of items that can be selected. Minimum number is 1.
 min_query_length?: number;
 ```
 
-Defined in: [block-kit/block-elements.ts:568](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L568)
+Defined in: [block-kit/block-elements.ts:575](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L575)
 
 #### Description
 
@@ -153,7 +153,7 @@ length for the `text` field in this object is 150 characters.
 type: "multi_external_select";
 ```
 
-Defined in: [block-kit/block-elements.ts:557](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L557)
+Defined in: [block-kit/block-elements.ts:564](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L564)
 
 #### Description
 
