@@ -67,6 +67,9 @@ jobs:
       - name: Run test coverage
         if: matrix.node-version == env.LATEST_SUPPORTED_NODE
         run: npm run test:coverage
+      - name: Test the response types generator
+        if: matrix.node-version == env.LATEST_SUPPORTED_NODE && matrix.os == 'ubuntu-latest'
+        run: ruby scripts/sample_normalizer_test.rb
       - name: Upload code coverage
         if: matrix.node-version == env.LATEST_SUPPORTED_NODE && matrix.os == 'ubuntu-latest'
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
