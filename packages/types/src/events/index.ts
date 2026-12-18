@@ -104,6 +104,7 @@ export * from './channel';
 export * from './dnd';
 export * from './email';
 export * from './emoji';
+export * from './entity-details-requested';
 export * from './file';
 export * from './function';
 export * from './grid-migration';
