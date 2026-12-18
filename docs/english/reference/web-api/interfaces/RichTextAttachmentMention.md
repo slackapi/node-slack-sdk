@@ -2,7 +2,7 @@
 
 # Interface: RichTextAttachmentMention
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:714
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:721
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a rich app attachment or entity reference.
 app_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:730
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:737
 
 #### Description
 
@@ -38,7 +38,7 @@ The app ID that produced the unfurl. Used to fetch the app's profile for use in 
 channel_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:743
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:750
 
 #### Description
 
@@ -52,7 +52,7 @@ The encoded channel ID where this attachment lives.
 entity_id?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:734
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:741
 
 #### Description
 
@@ -66,7 +66,7 @@ The Work Object entity ID when the attachment is a Work Object.
 full_size_preview_enabled?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:751
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:758
 
 #### Description
 
@@ -80,7 +80,7 @@ Whether the work object supports full size preview.
 icon_name?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:756
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:763
 
 #### Description
 
@@ -95,7 +95,7 @@ Salesforce attachments).
 icon_url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:739
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:746
 
 #### Description
 
@@ -110,7 +110,7 @@ icon, which can be different from the app's icon.
 product_name?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:766
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:773
 
 #### Description
 
@@ -125,7 +125,7 @@ per-product click behavior preferences when the attachment is not available.
 reference_object_type?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:761
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:768
 
 #### Description
 
@@ -158,7 +158,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:726
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:733
 
 #### Description
 
@@ -172,7 +172,7 @@ Fallback text if attachment not found.
 ts?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:747
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:754
 
 #### Description
 
@@ -186,7 +186,7 @@ The encoded message timestamp where this attachment lives.
 type: "attachment_mention";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:718
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:725
 
 #### Description
 
@@ -200,7 +200,7 @@ The type of object; in this case, "attachment_mention".
 url: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:722
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:729
 
 #### Description
 

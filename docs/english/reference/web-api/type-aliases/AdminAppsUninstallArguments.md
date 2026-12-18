@@ -3,7 +3,7 @@
 # Type Alias: AdminAppsUninstallArguments
 
 ```ts
-type AdminAppsUninstallArguments = AppID & TeamOrEnterpriseID & TokenOverridable;
+type AdminAppsUninstallArguments = AppID & AdminAppsUninstallTeamOrEnterpriseID & TokenOverridable;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/apps.ts:122](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L122)
+Defined in: [packages/web-api/src/types/request/admin/apps.ts:271](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/apps.ts#L271)

@@ -2,7 +2,7 @@
 
 # Interface: URLInput
 
-Defined in: [block-kit/block-elements.ts:708](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L708)
+Defined in: [block-kit/block-elements.ts:715](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L715)
 
 ## Description
 
@@ -85,7 +85,7 @@ Defaults to `false`.
 initial_value?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:716](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L716)
+Defined in: [block-kit/block-elements.ts:723](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L723)
 
 #### Description
 
@@ -118,7 +118,7 @@ length for the `text` field in this object is 150 characters.
 type: "url_text_input";
 ```
 
-Defined in: [block-kit/block-elements.ts:712](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L712)
+Defined in: [block-kit/block-elements.ts:719](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L719)
 
 #### Description
 

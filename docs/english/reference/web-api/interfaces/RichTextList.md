@@ -2,7 +2,7 @@
 
 # Interface: RichTextList
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1378
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1385
 
 ## Description
 
@@ -39,7 +39,7 @@ while `1` renders a border.
 elements: RichTextSection[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1386
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1393
 
 #### Description
 
@@ -53,7 +53,7 @@ An array of [RichTextSection](RichTextSection.md) elements comprising each list 
 indent?: number;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1396
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1403
 
 #### Description
 
@@ -68,7 +68,7 @@ or characters rendered as the list points. Also affected by the `style` property
 style: "bullet" | "ordered";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1391
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1398
 
 #### Description
 
@@ -83,7 +83,7 @@ The type of list. Can be either `bullet` (the list points are all rendered the s
 type: "rich_text_list";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1382
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1389
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: SlackbotSkillsLibraryAddArguments
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:154](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L154)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:159](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L159)
 
 ## Extends
 
@@ -10,13 +10,28 @@ Defined in: [packages/web-api/src/types/request/slackbot.ts:154](https://github.
 
 ## Properties
 
+### app\_id?
+
+```ts
+app_id?: string;
+```
+
+Defined in: [packages/web-api/src/types/request/slackbot.ts:166](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L166)
+
+#### Description
+
+Encoded ID of an agent app. Turns the skill on for that agent only, leaving the caller's own library
+unchanged. A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass `app_id`.
+
+***
+
 ### skill\_id
 
 ```ts
 skill_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackbot.ts:156](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L156)
+Defined in: [packages/web-api/src/types/request/slackbot.ts:161](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackbot.ts#L161)
 
 #### Description
 

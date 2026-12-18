@@ -2,7 +2,7 @@
 
 # Interface: ConversationsSetPurposeArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:237](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L237)
+Defined in: [packages/web-api/src/types/request/conversations.ts:244](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L244)
 
 ## Extends
 
@@ -35,11 +35,11 @@ ID of conversation.
 purpose: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:239](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L239)
+Defined in: [packages/web-api/src/types/request/conversations.ts:246](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L246)
 
 #### Description
 
-A new, specialer purpose.
+The description
 
 ***
 

@@ -2,7 +2,7 @@
 
 # Interface: MultiConversationsSelect
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:396
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:403
 
 ## Description
 
@@ -67,7 +67,7 @@ with.
 default_to_current_conversation?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:410
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:417
 
 #### Description
 
@@ -82,7 +82,7 @@ modal, if available. Default is `false`.
 filter?: object;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:414
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:421
 
 #### exclude\_bot\_users?
 
@@ -134,7 +134,7 @@ Defaults to `false`.
 initial_conversations?: string[];
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:405
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:412
 
 #### Description
 
@@ -186,7 +186,7 @@ length for the `text` field in this object is 150 characters.
 type: "multi_conversations_select";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:400
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:407
 
 #### Description
 

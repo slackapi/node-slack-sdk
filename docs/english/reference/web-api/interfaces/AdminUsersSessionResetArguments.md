@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersSessionResetArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:136](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L136)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:159](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L159)
 
 ## Extends
 

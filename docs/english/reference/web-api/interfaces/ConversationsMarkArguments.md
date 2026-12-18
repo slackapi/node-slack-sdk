@@ -2,7 +2,7 @@
 
 # Interface: ConversationsMarkArguments
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:163](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L163)
+Defined in: [packages/web-api/src/types/request/conversations.ts:164](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L164)
 
 ## Extends
 

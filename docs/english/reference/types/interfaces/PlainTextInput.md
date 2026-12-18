@@ -2,7 +2,7 @@
 
 # Interface: PlainTextInput
 
-Defined in: [block-kit/block-elements.ts:631](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L631)
+Defined in: [block-kit/block-elements.ts:638](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L638)
 
 ## Description
 
@@ -85,7 +85,7 @@ Defaults to `false`.
 initial_value?: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:639](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L639)
+Defined in: [block-kit/block-elements.ts:646](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L646)
 
 #### Description
 
@@ -99,7 +99,7 @@ The initial value in the plain-text input when it is loaded.
 max_length?: number;
 ```
 
-Defined in: [block-kit/block-elements.ts:654](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L654)
+Defined in: [block-kit/block-elements.ts:661](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L661)
 
 #### Description
 
@@ -114,7 +114,7 @@ they will receive an error.
 min_length?: number;
 ```
 
-Defined in: [block-kit/block-elements.ts:649](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L649)
+Defined in: [block-kit/block-elements.ts:656](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L656)
 
 #### Description
 
@@ -129,7 +129,7 @@ an error. Maximum value is 3000.
 multiline?: boolean;
 ```
 
-Defined in: [block-kit/block-elements.ts:644](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L644)
+Defined in: [block-kit/block-elements.ts:651](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L651)
 
 #### Description
 
@@ -163,7 +163,7 @@ length for the `text` field in this object is 150 characters.
 type: "plain_text_input";
 ```
 
-Defined in: [block-kit/block-elements.ts:635](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L635)
+Defined in: [block-kit/block-elements.ts:642](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L642)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsLookupArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:162](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L162)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:195](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L195)
 
 ## Extends
 
@@ -42,7 +42,7 @@ Default value fetches the first "page" of the collection.
 last_message_activity_before: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:167](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L167)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:200](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L200)
 
 #### Description
 
@@ -76,7 +76,7 @@ even if the end of the list hasn't been reached. Must be an integer with a max v
 max_member_count?: number;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:169](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L169)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:202](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L202)
 
 #### Description
 

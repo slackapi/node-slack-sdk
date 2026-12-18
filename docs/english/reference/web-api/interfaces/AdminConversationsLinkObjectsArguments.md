@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsLinkObjectsArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:144](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L144)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:177](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L177)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/conversations.ts:144](http
 channel: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:146](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L146)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:179](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L179)
 
 #### Description
 
@@ -30,7 +30,7 @@ Channel ID for Slack channel that will be linked to a Salesforce record.
 record_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:152](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L152)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:185](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L185)
 
 #### Description
 
@@ -51,7 +51,7 @@ Salesforce record ID (15 or 18 digit accepted). See
 salesforce_org_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:158](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L158)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:191](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L191)
 
 #### Description
 

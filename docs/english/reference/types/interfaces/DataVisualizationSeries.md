@@ -2,7 +2,7 @@
 
 # Interface: DataVisualizationSeries
 
-Defined in: [block-kit/blocks.ts:417](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L417)
+Defined in: [block-kit/blocks.ts:422](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L422)
 
 ## Description
 
@@ -20,7 +20,7 @@ A series of data points displayed in a bar, area, or line [DataVisualizationBloc
 data: DataVisualizationDataPoint[];
 ```
 
-Defined in: [block-kit/blocks.ts:427](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L427)
+Defined in: [block-kit/blocks.ts:432](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L432)
 
 #### Description
 
@@ -35,7 +35,7 @@ Ordered data points. Min 1, max 20. Must contain exactly one entry for every lab
 name: string;
 ```
 
-Defined in: [block-kit/blocks.ts:422](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L422)
+Defined in: [block-kit/blocks.ts:427](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/blocks.ts#L427)
 
 #### Description
 

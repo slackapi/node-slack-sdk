@@ -2,7 +2,7 @@
 
 # Interface: URLInput
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:622
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:629
 
 ## Description
 
@@ -85,7 +85,7 @@ Defaults to `false`.
 initial_value?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:630
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:637
 
 #### Description
 
@@ -118,7 +118,7 @@ length for the `text` field in this object is 150 characters.
 type: "url_text_input";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:626
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:633
 
 #### Description
 

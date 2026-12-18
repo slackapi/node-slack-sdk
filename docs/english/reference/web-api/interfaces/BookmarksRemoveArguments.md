@@ -2,7 +2,7 @@
 
 # Interface: BookmarksRemoveArguments
 
-Defined in: [packages/web-api/src/types/request/bookmarks.ts:39](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L39)
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:41](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L41)
 
 ## Extends
 
@@ -41,6 +41,20 @@ Encoded channel ID.
 #### Inherited from
 
 `ChannelID.channel_id`
+
+***
+
+### quip\_section\_id?
+
+```ts
+quip_section_id?: string;
+```
+
+Defined in: [packages/web-api/src/types/request/bookmarks.ts:43](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/bookmarks.ts#L43)
+
+#### Description
+
+Quip section ID to unbookmark
 
 ***
 

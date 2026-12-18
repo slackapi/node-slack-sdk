@@ -2,7 +2,7 @@
 
 # Interface: Timepicker
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:600
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:607
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_time?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:610
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:617
 
 #### Description
 
@@ -122,7 +122,7 @@ length for the `text` field in this object is 150 characters.
 timezone?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:615
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:622
 
 #### Description
 
@@ -137,7 +137,7 @@ text underneath the time picker. It is also passed to the app upon certain inter
 type: "timepicker";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:604
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:611
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: SlackListsUpdateArguments
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:533](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L533)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:589](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L589)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackLists.ts:533](https://githu
 description_blocks?: RichTextBlock[];
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:547](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L547)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:603](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L603)
 
 #### Description
 
@@ -30,7 +30,7 @@ A rich text description of the List.
 id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:537](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L537)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:593](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L593)
 
 #### Description
 
@@ -44,7 +44,7 @@ Encoded ID of the List.
 name?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:542](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L542)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:598](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L598)
 
 #### Description
 
@@ -58,7 +58,7 @@ Name of the List.
 todo_mode?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:552](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L552)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:608](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L608)
 
 #### Description
 

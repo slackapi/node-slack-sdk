@@ -2,7 +2,7 @@
 
 # Interface: MultiConversationsSelect
 
-Defined in: [block-kit/block-elements.ts:457](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L457)
+Defined in: [block-kit/block-elements.ts:464](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L464)
 
 ## Description
 
@@ -67,7 +67,7 @@ with.
 default_to_current_conversation?: boolean;
 ```
 
-Defined in: [block-kit/block-elements.ts:477](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L477)
+Defined in: [block-kit/block-elements.ts:484](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L484)
 
 #### Description
 
@@ -82,7 +82,7 @@ modal, if available. Default is `false`.
 filter?: object;
 ```
 
-Defined in: [block-kit/block-elements.ts:481](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L481)
+Defined in: [block-kit/block-elements.ts:488](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L488)
 
 #### exclude\_bot\_users?
 
@@ -134,7 +134,7 @@ Defaults to `false`.
 initial_conversations?: string[];
 ```
 
-Defined in: [block-kit/block-elements.ts:472](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L472)
+Defined in: [block-kit/block-elements.ts:479](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L479)
 
 #### Description
 
@@ -186,7 +186,7 @@ length for the `text` field in this object is 150 characters.
 type: "multi_conversations_select";
 ```
 
-Defined in: [block-kit/block-elements.ts:466](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L466)
+Defined in: [block-kit/block-elements.ts:473](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L473)
 
 #### Description
 

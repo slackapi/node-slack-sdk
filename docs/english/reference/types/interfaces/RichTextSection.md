@@ -2,7 +2,7 @@
 
 # Interface: RichTextSection
 
-Defined in: [block-kit/block-elements.ts:1517](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1517)
+Defined in: [block-kit/block-elements.ts:1524](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1524)
 
 ## Description
 
@@ -16,7 +16,7 @@ A section block within a rich text field.
 elements: RichTextElement[];
 ```
 
-Defined in: [block-kit/block-elements.ts:1522](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1522)
+Defined in: [block-kit/block-elements.ts:1529](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1529)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [block-kit/block-elements.ts:1522](https://github.com/slackapi/node-
 type: "rich_text_section";
 ```
 
-Defined in: [block-kit/block-elements.ts:1521](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1521)
+Defined in: [block-kit/block-elements.ts:1528](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1528)
 
 #### Description
 

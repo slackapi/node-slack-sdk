@@ -2,7 +2,7 @@
 
 # Interface: AdminSlackbotSkillsPublishArguments
 
-Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:47](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L47)
+Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:52](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L52)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:47](https://gi
 skill_ids: string[];
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:49](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L49)
+Defined in: [packages/web-api/src/types/request/admin/slackbot.ts:54](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/slackbot.ts#L54)
 
 #### Description
 

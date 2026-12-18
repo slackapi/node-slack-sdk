@@ -18,4 +18,4 @@ external_limited?: boolean;
 
 #### Description
 
-Whether invite is to an external limited member. Defaults to `true`.
+Optional boolean on whether invite is to an external limited member. Defaults to `true`.

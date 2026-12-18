@@ -2,7 +2,7 @@
 
 # Interface: SlackListsItemsDeleteArguments
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:453](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L453)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:494](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L494)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [packages/web-api/src/types/request/slackLists.ts:453](https://githu
 id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:462](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L462)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:503](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L503)
 
 #### Description
 
@@ -30,7 +30,7 @@ ID of item to delete.
 list_id: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/slackLists.ts:457](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L457)
+Defined in: [packages/web-api/src/types/request/slackLists.ts:498](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/slackLists.ts#L498)
 
 #### Description
 

@@ -53,4 +53,8 @@ Overridable authentication token bearing required scopes.
 user: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/conversations.ts:130](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L130)
+Defined in: [packages/web-api/src/types/request/conversations.ts:131](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/conversations.ts#L131)
+
+#### Description
+
+User ID to be removed.

@@ -2,7 +2,7 @@
 
 # Interface: AdminUsersInviteArguments
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:73](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L73)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:92](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L92)
 
 ## Extends
 
@@ -38,7 +38,7 @@ An array of channel IDs (must include at least one ID).
 custom_message?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:82](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L82)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:101](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L101)
 
 #### Description
 
@@ -52,7 +52,7 @@ An optional message to send to the user in the invite email.
 email: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:80](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L80)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:99](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L99)
 
 #### Description
 
@@ -66,7 +66,7 @@ The email address of the person to invite.
 email_password_policy_enabled?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:87](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L87)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:106](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L106)
 
 #### Description
 
@@ -81,7 +81,7 @@ admin invite.
 guest_expiration_ts?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:92](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L92)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:111](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L111)
 
 #### Description
 
@@ -132,7 +132,7 @@ Set to `true` if user should be added to the workspace as a guest.
 real_name?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:94](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L94)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:113](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L113)
 
 #### Description
 
@@ -146,7 +146,7 @@ Full name of the user.
 resend?: boolean;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/users.ts:99](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L99)
+Defined in: [packages/web-api/src/types/request/admin/users.ts:118](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/users.ts#L118)
 
 #### Description
 

@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsConvertToPublicArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:63](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L63)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:88](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L88)
 
 ## Extends
 

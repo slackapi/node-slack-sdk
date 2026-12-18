@@ -2,7 +2,7 @@
 
 # Interface: MultiStaticSelect
 
-Defined in: [block-kit/block-elements.ts:386](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L386)
+Defined in: [block-kit/block-elements.ts:393](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L393)
 
 ## Description
 
@@ -87,7 +87,7 @@ Defaults to `false`.
 initial_options?: PlainTextOption[];
 ```
 
-Defined in: [block-kit/block-elements.ts:396](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L396)
+Defined in: [block-kit/block-elements.ts:403](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L403)
 
 #### Description
 
@@ -120,7 +120,7 @@ Specifies the maximum number of items that can be selected. Minimum number is 1.
 option_groups?: object[];
 ```
 
-Defined in: [block-kit/block-elements.ts:411](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L411)
+Defined in: [block-kit/block-elements.ts:418](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L418)
 
 #### label
 
@@ -147,7 +147,7 @@ this field should not be.
 options?: PlainTextOption[];
 ```
 
-Defined in: [block-kit/block-elements.ts:403](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L403)
+Defined in: [block-kit/block-elements.ts:410](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L410)
 
 #### Description
 
@@ -181,7 +181,7 @@ length for the `text` field in this object is 150 characters.
 type: "multi_static_select";
 ```
 
-Defined in: [block-kit/block-elements.ts:390](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L390)
+Defined in: [block-kit/block-elements.ts:397](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L397)
 
 #### Description
 

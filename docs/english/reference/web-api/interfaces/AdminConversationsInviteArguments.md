@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsInviteArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:141](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L141)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:166](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L166)
 
 ## Extends
 

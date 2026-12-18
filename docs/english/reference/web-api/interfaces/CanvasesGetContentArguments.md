@@ -2,7 +2,7 @@
 
 # Interface: CanvasesGetContentArguments
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:93](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L93)
+Defined in: [packages/web-api/src/types/request/canvas.ts:99](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L99)
 
 ## Extends
 
@@ -21,7 +21,7 @@ Defined in: [packages/web-api/src/types/request/canvas.ts:6](https://github.com/
 
 #### Description
 
-Encoded ID of the canvas.
+Encoded ID of the canvas
 
 #### Inherited from
 
@@ -35,7 +35,7 @@ Encoded ID of the canvas.
 content_type?: "markdown" | "html";
 ```
 
-Defined in: [packages/web-api/src/types/request/canvas.ts:95](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L95)
+Defined in: [packages/web-api/src/types/request/canvas.ts:101](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/canvas.ts#L101)
 
 #### Description
 

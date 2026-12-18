@@ -2,7 +2,7 @@
 
 # Interface: RichTextFile
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1081
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1088
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a link to a Slack file.
 file_id: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1089
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1096
 
 #### Description
 
@@ -38,7 +38,7 @@ The ID of the file to link to.
 is_skill_invocation?: boolean;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1101
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1108
 
 #### Description
 
@@ -70,7 +70,7 @@ A limited style object for styling rich text `text` elements.
 text?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1093
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1100
 
 #### Description
 
@@ -84,7 +84,7 @@ Title of the file.
 type: "file";
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1085
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1092
 
 #### Description
 
@@ -98,7 +98,7 @@ The type of object; in this case, "file".
 url?: string;
 ```
 
-Defined in: packages/types/dist/block-kit/block-elements.d.ts:1097
+Defined in: packages/types/dist/block-kit/block-elements.d.ts:1104
 
 #### Description
 

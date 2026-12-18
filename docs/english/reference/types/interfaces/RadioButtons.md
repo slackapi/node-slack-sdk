@@ -2,7 +2,7 @@
 
 # Interface: RadioButtons
 
-Defined in: [block-kit/block-elements.ts:662](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L662)
+Defined in: [block-kit/block-elements.ts:669](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L669)
 
 ## Description
 
@@ -84,7 +84,7 @@ Defaults to `false`.
 initial_option?: Option;
 ```
 
-Defined in: [block-kit/block-elements.ts:671](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L671)
+Defined in: [block-kit/block-elements.ts:678](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L678)
 
 #### Description
 
@@ -99,7 +99,7 @@ be selected when the radio button group initially loads.
 options: Option[];
 ```
 
-Defined in: [block-kit/block-elements.ts:675](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L675)
+Defined in: [block-kit/block-elements.ts:682](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L682)
 
 #### Description
 
@@ -113,7 +113,7 @@ An array of [Option](../type-aliases/Option.md) objects. A maximum of 10 options
 type: "radio_buttons";
 ```
 
-Defined in: [block-kit/block-elements.ts:666](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L666)
+Defined in: [block-kit/block-elements.ts:673](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L673)
 
 #### Description
 

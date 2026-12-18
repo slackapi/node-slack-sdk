@@ -6,7 +6,7 @@ Defined in: packages/types/dist/block-kit/composition-objects.d.ts:277
 
 ## Description
 
-Defines an object containing Slack icon information to be used in a card block.
+Defines an object containing Slack icon information to be used in a card block or task card block.
 
 ## See
 

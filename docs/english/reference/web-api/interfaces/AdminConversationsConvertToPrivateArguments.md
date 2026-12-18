@@ -2,7 +2,7 @@
 
 # Interface: AdminConversationsConvertToPrivateArguments
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:57](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L57)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:82](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L82)
 
 ## Extends
 
@@ -35,7 +35,7 @@ Encoded channel ID.
 name?: string;
 ```
 
-Defined in: [packages/web-api/src/types/request/admin/conversations.ts:59](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L59)
+Defined in: [packages/web-api/src/types/request/admin/conversations.ts:84](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/types/request/admin/conversations.ts#L84)
 
 #### Description
 

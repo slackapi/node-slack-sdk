@@ -23,7 +23,7 @@ Defined in: [packages/web-api/src/types/request/canvas.ts:63](https://github.com
 
 #### Description
 
-Desired level of access.
+Desired level of access
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [packages/web-api/src/types/request/canvas.ts:6](https://github.com/
 
 #### Description
 
-Encoded ID of the canvas.
+Encoded ID of the canvas
 
 #### Inherited from
 

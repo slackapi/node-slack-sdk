@@ -2,7 +2,7 @@
 
 # Interface: RichTextTag
 
-Defined in: [block-kit/block-elements.ts:1336](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1336)
+Defined in: [block-kit/block-elements.ts:1343](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1343)
 
 ## Description
 
@@ -24,7 +24,7 @@ Renders as a colored tag or pill.
 color?: RichTextTagColor;
 ```
 
-Defined in: [block-kit/block-elements.ts:1349](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1349)
+Defined in: [block-kit/block-elements.ts:1356](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1356)
 
 #### Description
 
@@ -57,7 +57,7 @@ A limited style object for styling rich text `text` elements.
 text: string;
 ```
 
-Defined in: [block-kit/block-elements.ts:1344](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1344)
+Defined in: [block-kit/block-elements.ts:1351](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1351)
 
 #### Description
 
@@ -71,7 +71,7 @@ The text displayed in the tag.
 type: "tag";
 ```
 
-Defined in: [block-kit/block-elements.ts:1340](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1340)
+Defined in: [block-kit/block-elements.ts:1347](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/block-kit/block-elements.ts#L1347)
 
 #### Description
 
