@@ -138,6 +138,7 @@ export { AdminWorkflowsCollaboratorsAddResponse } from './AdminWorkflowsCollabor
 export { AdminWorkflowsCollaboratorsRemoveResponse } from './AdminWorkflowsCollaboratorsRemoveResponse';
 export { AdminWorkflowsPermissionsLookupResponse } from './AdminWorkflowsPermissionsLookupResponse';
 export { AdminWorkflowsSearchResponse } from './AdminWorkflowsSearchResponse';
+export { AdminWorkflowsTriggersTypesPermissionsLookupResponse } from './AdminWorkflowsTriggersTypesPermissionsLookupResponse';
 export { AdminWorkflowsUnpublishResponse } from './AdminWorkflowsUnpublishResponse';
 export { AgentsConversationsArchiveResponse } from './AgentsConversationsArchiveResponse';
 export { AgentsConversationsCreateResponse } from './AgentsConversationsCreateResponse';

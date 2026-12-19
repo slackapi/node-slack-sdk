@@ -159,6 +159,7 @@ export type {
   AdminWorkflowsCollaboratorsRemoveArguments,
   AdminWorkflowsPermissionsLookupArguments,
   AdminWorkflowsSearchArguments,
+  AdminWorkflowsTriggersTypesPermissionsLookupArguments,
   AdminWorkflowsUnpublishArguments,
 } from './admin/workflows';
 export type {
