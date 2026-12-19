@@ -12,7 +12,6 @@
     "packages/cli-test",
     "packages/logger",
     "packages/oauth",
-    "packages/rtm-api",
     "packages/socket-mode",
     "packages/types",
     "packages/web-api",

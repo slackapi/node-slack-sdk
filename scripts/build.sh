@@ -15,5 +15,4 @@ npm run build --workspace=packages/webhook
 
 # Build packages that depend on the Web API
 npm run build --workspace=packages/oauth
-npm run build --workspace=packages/rtm-api
 npm run build --workspace=packages/socket-mode

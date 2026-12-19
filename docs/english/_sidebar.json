@@ -10,7 +10,6 @@
   "tools/node-slack-sdk/typescript",
   "tools/node-slack-sdk/web-api",
   "tools/node-slack-sdk/oauth",
-  "tools/node-slack-sdk/rtm-api",
   "tools/node-slack-sdk/webhook",
   "tools/node-slack-sdk/socket-mode",
   {
@@ -76,7 +75,7 @@
   {
     "type": "category",
     "label": "Deprecated packages",
-    "items": ["tools/node-slack-sdk/legacy/events-api", "tools/node-slack-sdk/legacy/interactive-messages"]
+    "items": ["tools/node-slack-sdk/legacy/events-api", "tools/node-slack-sdk/legacy/interactive-messages", "tools/node-slack-sdk/rtm-api"]
   },
   {
     "type": "category",
