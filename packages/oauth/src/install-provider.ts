@@ -347,7 +347,7 @@ export class InstallProvider {
     try {
       let shouldProceed = true;
       if (options?.beforeRedirection !== undefined) {
-        shouldProceed = await options.beforeRedirection(req, res, installOptions);
+        shouldProceed = await options.beforeRedirection(req, res, _installOptions);
       }
       if (!shouldProceed) {
         this.logger.debug('Skipped to proceed with the built-in redirection as beforeRedirection returned false');
