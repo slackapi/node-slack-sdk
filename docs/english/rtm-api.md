@@ -5,7 +5,7 @@ app to stay connected to the Slack platform over a persistent Websocket connecti
 
 :::danger[The RTM API isn't available for modern granular-permissions apps, and you can no longer create new legacy apps.] 
 
-Development has stopped for this package, and [`@slack/rtm-api@7.0.4`](https://www.npmjs.com/package/@slack/rtm-api/v/7.0.4) is its last release. The package was removed from the project in [PR #PRNUM](https://github.com/slackapi/node-slack-sdk/pull/PRNUM).
+Development has stopped for this package, and [`@slack/rtm-api@7.0.4`](https://www.npmjs.com/package/@slack/rtm-api/v/7.0.4) is its last release. The package was removed from the project in [PR #3087](https://github.com/slackapi/node-slack-sdk/pull/3087).
 
 We recommend using [Bolt for JavaScript](/tools/bolt-js). If you have an existing RTM app, do not update its scopes as it will be updated to a granular-permissions app and stop working with the RTM API.
 
