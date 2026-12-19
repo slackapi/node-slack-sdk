@@ -906,7 +906,7 @@ function extractCookieValue(req: IncomingMessage, name: string): string | undefi
   if (allCookies) {
     const found = allCookies.split(';').find((c) => c.trim().startsWith(`${name}=`));
     if (found) {
-      return found.split('=')[1].trim();
+      return found.slice(found.indexOf('=') + 1).trim();
     }
   }
   return undefined;
