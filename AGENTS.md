@@ -111,6 +111,18 @@ Block Kit types are defined in the `@slack/types` package. See `packages/types/A
 
 Web API methods are added to the `@slack/web-api` package. See `packages/web-api/AGENTS.md` "Adding a New Slack API Method" for the files to touch, generating the response type from the `java-slack-sdk` samples, type tests, the changeset and the special cases.
 
+### Adding or Removing a Package
+
+Adding or removing a package in `packages/` updates each of these places that lists it, in the same pull request:
+
+- `package.json` `workspaces`, then `npm install` to update `package-lock.json`
+- `scripts/build.sh` and both "Build packages" steps in `.github/workflows/release.yml`, in dependency order
+- The test results `files` in `.github/workflows/ci-build.yml` and the `flags` in `codecov.yml`
+- An entry in `.github/dependabot.yml` with the package's `pkg:*` label
+- The folders in `node-slack-sdk.code-workspace`
+- The package table, dependency graph and build order in this file
+- The package guide in `docs/english/`, its entry in `docs/english/_sidebar.json`, and the reference that the package's `typedoc.json` writes to `docs/english/reference/`
+
 ## Pull Requests
 
 When opening a pull request, use the repository's PR template at `.github/PULL_REQUEST_TEMPLATE.md` as the PR body — the `gh` CLI does not populate it automatically, so pass the filled-in template explicitly (e.g. via `gh pr create --body-file`). Fill in every section.
