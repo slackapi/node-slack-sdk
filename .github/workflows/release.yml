@@ -45,7 +45,6 @@ jobs:
 
           # Build packages that depend on the Web API
           npm run build --workspace=@slack/oauth
-          npm run build --workspace=@slack/rtm-api
           npm run build --workspace=@slack/socket-mode
 
       - name: Gather credentials
@@ -125,7 +124,6 @@ jobs:
 
           # Build packages that depend on the Web API
           npm run build --workspace=@slack/oauth
-          npm run build --workspace=@slack/rtm-api
           npm run build --workspace=@slack/socket-mode
 
       - name: Pack packages

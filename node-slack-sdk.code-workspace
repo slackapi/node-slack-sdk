@@ -21,10 +21,6 @@
 			"path": "packages/interactive-messages"
 		},
 		{
-			"name": "RTM API",
-			"path": "packages/rtm-api"
-		},
-		{
 			"name": "Incoming Webhook",
 			"path": "packages/webhook"
 		},
@@ -54,7 +50,7 @@
 			120
 		],
 		"editor.tabSize": 2,
-		"typescript.tsdk": "RTM API/node_modules/typescript/lib",
+		"typescript.tsdk": "node_modules/typescript/lib",
 		"cSpell.words": [
 			"Overridable",
 			"workspaces"

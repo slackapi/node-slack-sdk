@@ -21,7 +21,7 @@ Instructions for AI coding agents working on this repository.
 | [`@slack/socket-mode`](https://www.npmjs.com/package/@slack/socket-mode) | `packages/socket-mode` | WebSocket-based real-time event client |
 | [`@slack/cli-hooks`](https://www.npmjs.com/package/@slack/cli-hooks) | `packages/cli-hooks` | CLI integration hooks for Slack CLI |
 
-Additional internal packages: `cli-test` (test utilities), `rtm-api` (legacy RTM client).
+Additional internal packages: `cli-test` (test utilities).
 
 ### Dependency Graph (Build Order)
 
@@ -29,7 +29,7 @@ Additional internal packages: `cli-test` (test utilities), `rtm-api` (legacy RTM
 Independent (no internal deps): cli-hooks, cli-test
 Base:                           logger, types
 Depends on base:                web-api, webhook
-Depends on web-api:             oauth, rtm-api, socket-mode
+Depends on web-api:             oauth, socket-mode
 ```
 
 Build packages in this order — a package can only be built after its dependencies.
@@ -68,7 +68,6 @@ npm run build --workspace=@slack/webhook
 
 # 4. Packages depending on web-api
 npm run build --workspace=@slack/oauth
-npm run build --workspace=@slack/rtm-api
 npm run build --workspace=@slack/socket-mode
 ```
 
