@@ -2,7 +2,7 @@
 
 # Interface: UserHuddleChangedEvent
 
-Defined in: packages/types/dist/events/user.d.ts:100
+Defined in: packages/types/dist/events/user.d.ts:106
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/types/dist/events/user.d.ts:100
 cache_ts: number;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:176
+Defined in: packages/types/dist/events/user.d.ts:182
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: packages/types/dist/events/user.d.ts:176
 event_ts: string;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:177
+Defined in: packages/types/dist/events/user.d.ts:183
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: packages/types/dist/events/user.d.ts:177
 type: "user_huddle_changed";
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:101
+Defined in: packages/types/dist/events/user.d.ts:107
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: packages/types/dist/events/user.d.ts:101
 user: object;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:102
+Defined in: packages/types/dist/events/user.d.ts:108
 
 #### color
 

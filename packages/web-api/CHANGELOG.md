@@ -1,5 +1,20 @@
 # @slack/web-api
 
+## 8.11.0
+
+### Minor Changes
+
+- 79fe519: feat: add the [`managed_app_deleted`](https://docs.slack.dev/reference/events/managed_app_deleted) event to the app manifest event types
+- 0b1574e: Adds `enterprise` to the `OauthV2UserAccessResponse` type of the [`oauth.v2.user.access`](https://docs.slack.dev/reference/methods/oauth.v2.user.access) method, which now shares its `Enterprise` interface with `team` in place of `Team`, regenerated from the latest java-slack-sdk samples.
+
+### Patch Changes
+
+- Updated dependencies [9825082]
+- Updated dependencies [da2bb80]
+- Updated dependencies [a16d949]
+- Updated dependencies [9e9a996]
+  - @slack/types@3.7.0
+
 ## 8.10.0
 
 ### Minor Changes

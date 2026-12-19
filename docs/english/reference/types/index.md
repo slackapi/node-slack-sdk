@@ -1,4 +1,4 @@
-# @slack/types v3.6.0
+# @slack/types v3.7.0
 
 ## Enumerations
 
@@ -88,7 +88,9 @@
 - [EntityAttributes](interfaces/EntityAttributes.md)
 - [EntityBooleanCheckboxField](interfaces/EntityBooleanCheckboxField.md)
 - [EntityBooleanTextField](interfaces/EntityBooleanTextField.md)
+- [EntityCommentsRequestedEvent](interfaces/EntityCommentsRequestedEvent.md)
 - [EntityCustomField](interfaces/EntityCustomField.md)
+- [EntityDetailsRequestedEvent](interfaces/EntityDetailsRequestedEvent.md)
 - [EntityEditSupport](interfaces/EntityEditSupport.md)
 - [EntityFullSizePreview](interfaces/EntityFullSizePreview.md)
 - [EntityIconField](interfaces/EntityIconField.md)
@@ -141,6 +143,7 @@
 - [LayoutBlock](interfaces/LayoutBlock.md)
 - [LinkSharedEvent](interfaces/LinkSharedEvent.md)
 - [LinkUnfurls](interfaces/LinkUnfurls.md)
+- [ManagedAppDeletedEvent](interfaces/ManagedAppDeletedEvent.md)
 - [MarkdownBlock](interfaces/MarkdownBlock.md)
 - [MarkdownTextChunk](interfaces/MarkdownTextChunk.md)
 - [MaxItemsSelectable](interfaces/MaxItemsSelectable.md)
@@ -249,6 +252,7 @@
 - [UserConnectionConnectEvent](interfaces/UserConnectionConnectEvent.md)
 - [UserConnectionDisconnectEvent](interfaces/UserConnectionDisconnectEvent.md)
 - [UserConnectionStatusRequestedEvent](interfaces/UserConnectionStatusRequestedEvent.md)
+- [UserGuestStatusChangedEvent](interfaces/UserGuestStatusChangedEvent.md)
 - [UserHuddleChangedEvent](interfaces/UserHuddleChangedEvent.md)
 - [UserProfileChangedEvent](interfaces/UserProfileChangedEvent.md)
 - [UsersSelect](interfaces/UsersSelect.md)

@@ -1,5 +1,14 @@
 # @slack/oauth
 
+## 4.0.4
+
+### Patch Changes
+
+- cd42cc3: fix(oauth): preserve `=` characters in state cookie values in `extractCookieValue`
+- Updated dependencies [79fe519]
+- Updated dependencies [0b1574e]
+  - @slack/web-api@8.11.0
+
 ## 4.0.3
 
 ### Patch Changes
