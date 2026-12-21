@@ -2,7 +2,7 @@
 
 # Interface: UserProfileChangedEvent
 
-Defined in: packages/types/dist/events/user.d.ts:179
+Defined in: packages/types/dist/events/user.d.ts:185
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/types/dist/events/user.d.ts:179
 cache_ts: number;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:254
+Defined in: packages/types/dist/events/user.d.ts:260
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: packages/types/dist/events/user.d.ts:254
 event_ts: string;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:255
+Defined in: packages/types/dist/events/user.d.ts:261
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: packages/types/dist/events/user.d.ts:255
 type: "user_profile_changed";
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:180
+Defined in: packages/types/dist/events/user.d.ts:186
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: packages/types/dist/events/user.d.ts:180
 user: object;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:181
+Defined in: packages/types/dist/events/user.d.ts:187
 
 #### color
 
