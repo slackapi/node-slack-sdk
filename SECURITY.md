@@ -12,7 +12,7 @@ If you believe you have found a security vulnerability in any package within thi
 
 Even if these packages are not explicitly listed as in-scope assets on the HackerOne program page, reports for vulnerabilities in them should still be submitted there. The Slack security team triages reports for all `slackapi` open-source repositories through this program.
 
-If HackerOne is inaccessible, you may alternatively report the issue to [security@salesforce.com](mailto:security@salesforce.com).
+If HackerOne is inaccessible, you may alternatively report the issue to [https://www.sfdc.co/SubmitVuln](https://www.sfdc.co/SubmitVuln).
 
 Please do not discuss potential vulnerabilities in public without first coordinating with the security team.
 
