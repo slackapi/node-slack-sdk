@@ -245,6 +245,7 @@ export class SocketModeClient extends EventEmitter {
   /**
    * End a Socket Mode session. After this method is called no messages will be sent or received
    * unless you call start() again later.
+   * The returned promise resolves once the connection being closed reports its close, even if start() is called before then.
    */
   public disconnect(): Promise<void> {
     this.lifecycle.abort();
