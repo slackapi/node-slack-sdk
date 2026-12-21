@@ -462,6 +462,7 @@ export interface FileElement {
   is_skill?: boolean;
   is_skill_admin_deactivated?: boolean;
   is_starred?: boolean;
+  is_transcription_region_supported?: boolean;
   last_editor?: string;
   last_read?: number;
   lines?: number;
@@ -799,6 +800,7 @@ export interface Private {
 }
 
 export interface Transcription {
+  display_error?: string;
   locale?: string;
   preview?: TranscriptionPreview;
   status?: string;
@@ -1083,6 +1085,7 @@ export interface MessageFile {
   is_skill?: boolean;
   is_skill_admin_deactivated?: boolean;
   is_starred?: boolean;
+  is_transcription_region_supported?: boolean;
   last_editor?: string;
   last_read?: number;
   lines?: number;
