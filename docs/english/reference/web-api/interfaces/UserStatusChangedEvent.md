@@ -2,7 +2,7 @@
 
 # Interface: UserStatusChangedEvent
 
-Defined in: packages/types/dist/events/user.d.ts:257
+Defined in: packages/types/dist/events/user.d.ts:263
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: packages/types/dist/events/user.d.ts:257
 cache_ts: number;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:330
+Defined in: packages/types/dist/events/user.d.ts:336
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: packages/types/dist/events/user.d.ts:330
 event_ts: string;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:331
+Defined in: packages/types/dist/events/user.d.ts:337
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: packages/types/dist/events/user.d.ts:331
 type: "user_status_changed";
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:258
+Defined in: packages/types/dist/events/user.d.ts:264
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: packages/types/dist/events/user.d.ts:258
 user: object;
 ```
 
-Defined in: packages/types/dist/events/user.d.ts:259
+Defined in: packages/types/dist/events/user.d.ts:265
 
 #### color
 

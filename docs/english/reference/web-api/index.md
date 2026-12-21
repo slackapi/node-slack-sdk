@@ -1,4 +1,4 @@
-# @slack/web-api v8.10.0
+# @slack/web-api v8.11.0
 
 ## Enumerations
 
@@ -289,7 +289,9 @@
 - [EntityAttributes](interfaces/EntityAttributes.md)
 - [EntityBooleanCheckboxField](interfaces/EntityBooleanCheckboxField.md)
 - [EntityBooleanTextField](interfaces/EntityBooleanTextField.md)
+- [EntityCommentsRequestedEvent](interfaces/EntityCommentsRequestedEvent.md)
 - [EntityCustomField](interfaces/EntityCustomField.md)
+- [EntityDetailsRequestedEvent](interfaces/EntityDetailsRequestedEvent.md)
 - [EntityEditSupport](interfaces/EntityEditSupport.md)
 - [EntityFullSizePreview](interfaces/EntityFullSizePreview.md)
 - [EntityIconField](interfaces/EntityIconField.md)
@@ -355,6 +357,7 @@
 - [LinkSharedEvent](interfaces/LinkSharedEvent.md)
 - [LinkUnfurls](interfaces/LinkUnfurls.md)
 - [Logger](interfaces/Logger.md)
+- [ManagedAppDeletedEvent](interfaces/ManagedAppDeletedEvent.md)
 - [MarkdownBlock](interfaces/MarkdownBlock.md)
 - [MarkdownTextChunk](interfaces/MarkdownTextChunk.md)
 - [MaxItemsSelectable](interfaces/MaxItemsSelectable.md)
@@ -521,6 +524,7 @@
 - [UsergroupsUpdateArguments](interfaces/UsergroupsUpdateArguments.md)
 - [UsergroupsUsersListArguments](interfaces/UsergroupsUsersListArguments.md)
 - [UsergroupsUsersUpdateArguments](interfaces/UsergroupsUsersUpdateArguments.md)
+- [UserGuestStatusChangedEvent](interfaces/UserGuestStatusChangedEvent.md)
 - [UserHuddleChangedEvent](interfaces/UserHuddleChangedEvent.md)
 - [UserProfileChangedEvent](interfaces/UserProfileChangedEvent.md)
 - [UsersConversationsArguments](interfaces/UsersConversationsArguments.md)
