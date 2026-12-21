@@ -14,6 +14,10 @@ import type {
   DataVisualizationSeries,
   KnownBlock,
   LayoutBlock,
+  QuestionBlock,
+  QuestionBlockAnswer,
+  QuestionBlockOption,
+  QuestionBlockQuestion,
   TableBlock,
   TaskCardBlock,
 } from '../src/index';
@@ -496,6 +500,89 @@ expectAssignable<KnownBlock>({
         { block: { type: 'section', text: { type: 'mrkdwn', text: '*Stage*\nNegotiation' } } },
         { block: { type: 'section', text: { type: 'mrkdwn', text: '*Amount*\n$125,000' } } },
       ],
+    },
+  ],
+});
+
+// QuestionBlock
+// -- sad path
+expectError<QuestionBlock>({}); // missing type and questions
+expectError<QuestionBlock>({ type: 'question' }); // missing required questions
+expectError<QuestionBlock>({
+  type: 'question',
+  questions: [{ question: 'Which environment should I deploy the web app to?', options: [] }],
+}); // question missing required header
+expectError<QuestionBlockQuestion>({
+  question: 'Which environment should I deploy the web app to?',
+  header: 'Environment',
+}); // question missing required options
+expectError<QuestionBlockOption>({ description: 'Deploy to staging for the QA team to review.' }); // option missing required label
+expectError<QuestionBlockAnswer>({ question: 'Which environment should I deploy the web app to?' }); // answer missing required answer
+// -- happy path
+expectAssignable<QuestionBlock>({
+  type: 'question',
+  block_id: 'deploy_questions',
+  questions: [
+    {
+      question: 'Which environment should I deploy the web app to?',
+      header: 'Environment',
+      options: [
+        {
+          label: 'Staging',
+          description: 'Deploy to staging for the QA team to review.',
+          preview: 'slack deploy --env staging',
+        },
+        {
+          label: 'Production',
+          description: 'Deploy to production for all customers.',
+          preview: 'slack deploy --env production',
+        },
+      ],
+    },
+    {
+      question: 'Which checks should I run before deploying?',
+      header: 'Checks',
+      multi_select: true,
+      options: [
+        { label: 'Unit tests', description: 'Run the unit test suite.' },
+        { label: 'Smoke tests', description: 'Run the smoke tests against the deployed app.' },
+        { label: 'Accessibility audit', description: 'Check the changed pages for accessibility issues.' },
+      ],
+    },
+  ],
+});
+// A question block read back after a user submits
+expectAssignable<QuestionBlock>({
+  type: 'question',
+  block_id: 'deploy_questions',
+  questions: [
+    {
+      question: 'Which checks should I run before deploying?',
+      header: 'Checks',
+      multi_select: true,
+      options: [{ label: 'Unit tests' }, { label: 'Smoke tests' }],
+    },
+  ],
+  submitted: true,
+  answers: [
+    {
+      question: 'Which checks should I run before deploying?',
+      answer: 'Unit tests, Other: Lint',
+      header: 'Checks',
+      selected_options: ['Unit tests'],
+      other_text: 'Lint',
+    },
+  ],
+  answered_by: 'U0123456789',
+  fallback: [{ type: 'section', text: { type: 'mrkdwn', text: '*Checks*\nUnit tests, Other: Lint' } }],
+});
+expectAssignable<KnownBlock>({
+  type: 'question',
+  questions: [
+    {
+      question: 'Which environment should I deploy the web app to?',
+      header: 'Environment',
+      options: [{ label: 'Staging' }, { label: 'Production' }],
     },
   ],
 });
