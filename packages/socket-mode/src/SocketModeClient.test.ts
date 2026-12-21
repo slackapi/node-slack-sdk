@@ -1023,6 +1023,28 @@ describe('SocketModeClient', () => {
       sinon.assert.notCalled(error);
     });
 
+    it('should resolve disconnect() mid-refresh once the current connection closes, not the retiring one', async () => {
+      const { client } = createClient();
+      const old = await connect(client);
+      old.receive(refreshRequested);
+      await sleep(0);
+      const current = sockets[1];
+      old.disconnect = () => {};
+      current.disconnect = () => {};
+      let resolved = false;
+      const disconnecting = client.disconnect().then(() => {
+        resolved = true;
+      });
+
+      old.drop();
+      await sleep(0);
+      assert.strictEqual(resolved, false);
+
+      current.drop();
+      await disconnecting;
+      assert.strictEqual(resolved, true);
+    });
+
     it('should close without reconnecting when auto-reconnect is disabled', async () => {
       const { client } = createClient({ autoReconnectEnabled: false });
       const old = await connect(client);

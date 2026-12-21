@@ -256,9 +256,14 @@ export class SocketModeClient extends EventEmitter {
         this.emit(State.Disconnected);
         resolve();
       } else {
-        // Resolve (or reject) on disconnect
-        this.once(State.Disconnected, resolve);
-        this.websocket?.disconnect();
+        const closing = this.websocket;
+        const onClose = (socket: SlackWebSocket) => {
+          if (socket !== closing) return;
+          this.removeListener('close', onClose);
+          resolve();
+        };
+        this.on('close', onClose);
+        closing.disconnect();
       }
     });
   }
