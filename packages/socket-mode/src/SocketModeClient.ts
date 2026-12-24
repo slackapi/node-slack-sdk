@@ -409,8 +409,7 @@ export class SocketModeClient extends EventEmitter {
 
     // Slack has finalized the handshake with a hello message; we are good to go.
     if (event.type === 'hello') {
-      // Emitted ahead of the connected state, since `start()` resolves on that state and listeners would otherwise
-      // miss the handshake details of the first connection.
+      // Emitted ahead of the connected state so the handshake details are available to `connected` listeners.
       this.emit('hello', event as unknown as HelloMessage);
       this.emit(State.Connected, this.connectionResponse);
       return;
