@@ -74,6 +74,7 @@ export type KnownBlock =
   | InputBlock
   | LayoutBlock
   | MarkdownBlock
+  | QuestionBlock
   | RichTextBlock
   | SectionBlock
   | TableBlock
@@ -817,6 +818,113 @@ export interface MarkdownBlock extends Block {
    * @description The standard markdown-formatted text. Limit 12,000 characters max.
    */
   text: string;
+}
+
+/**
+ * @description A choice for a {@link QuestionBlockQuestion}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/question-block#option-fields Question block reference}.
+ */
+export interface QuestionBlockOption {
+  /**
+   * @description The text of the option, up to 75 characters.
+   */
+  label: string;
+  /**
+   * @description A second line of text under the label that explains the option, up to 200 characters.
+   */
+  description?: string;
+  /**
+   * @description Text shown in a code-style panel under the option while selected, such as a snippet of the change, up
+   * to 2000 characters.
+   */
+  preview?: string;
+}
+
+/**
+ * @description A multiple-choice question in a {@link QuestionBlock}.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/question-block#question-fields Question block reference}.
+ */
+export interface QuestionBlockQuestion {
+  /**
+   * @description The question to ask, up to 500 characters. Each question must be unique within the block, since your
+   * app receives the answers keyed by question text.
+   */
+  question: string;
+  /**
+   * @description A short label shown above the question, up to 30 characters, e.g., `Environment`. Each header must be
+   * unique within the block.
+   */
+  header: string;
+  /**
+   * @description An array of 2-10 options. Each option's `label` must be unique within the question. The user can also
+   * type their own answer in an **Other** option that's added to every question.
+   */
+  options: QuestionBlockOption[];
+  /**
+   * @description Whether the user can choose more than one option. Defaults to `false`.
+   */
+  multi_select?: boolean;
+}
+
+/**
+ * @description The answer to a {@link QuestionBlockQuestion} that Slack records on a {@link QuestionBlock} once a user
+ * submits.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/question-block#after-submit Question block reference}.
+ */
+export interface QuestionBlockAnswer {
+  /**
+   * @description The text of the question this answers.
+   */
+  question: string;
+  /**
+   * @description The user's answer: the chosen option's `label`, the chosen labels joined with a comma and a space, or
+   * `Other:` followed by the user's text. A skipped question has an empty string.
+   */
+  answer: string;
+  /**
+   * @description The `header` of the question this answers.
+   */
+  header?: string;
+  /**
+   * @description The `label` of each chosen option.
+   */
+  selected_options?: string[];
+  /**
+   * @description The answer the user typed in the **Other** option.
+   */
+  other_text?: string;
+}
+
+/**
+ * @description Asks the user one or more multiple-choice questions and sends their answers to your app.
+ * @see {@link https://docs.slack.dev/reference/block-kit/blocks/question-block Question block reference}.
+ */
+export interface QuestionBlock extends Block {
+  /**
+   * @description The type of block. For a question block, `type` is always `question`.
+   */
+  type: 'question';
+  /**
+   * @description The questions, which the user answers one at a time. Minimum 1, maximum 10.
+   */
+  questions: QuestionBlockQuestion[];
+  /**
+   * @description `true` once a user submits. Send it back unchanged so the card stays answered.
+   */
+  submitted?: boolean;
+  /**
+   * @description One entry per question, set by Slack once a user submits. Send it back unchanged.
+   */
+  answers?: QuestionBlockAnswer[];
+  /**
+   * @description The submitting user's ID. Ignored if an app sets it. Slack sets it when the user submits.
+   */
+  answered_by?: string;
+  /**
+   * @description Section blocks with each question and its options, or its answer once submitted. Ignored; Slack
+   * regenerates it on every post or update.
+   */
+  fallback?: KnownBlock[];
 }
 
 /**
