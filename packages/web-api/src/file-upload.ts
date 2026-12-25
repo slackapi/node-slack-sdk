@@ -224,14 +224,23 @@ export async function getFileDataAsStream(readable: Readable): Promise<Buffer> {
     readable.on('readable', () => {
       let chunk = readable.read();
       while (chunk !== null) {
-        chunks.push(chunk);
+        chunks.push(typeof chunk === 'string' ? Buffer.from(chunk, readable.readableEncoding ?? 'utf8') : chunk);
         chunk = readable.read();
       }
     });
     readable.on('end', () => {
       if (chunks.length > 0) {
-        const content = Buffer.concat(chunks);
-        resolve(content);
+        try {
+          const content = Buffer.concat(chunks);
+          resolve(content);
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          reject(
+            new WebAPIFileUploadReadFileDataError(`Unable to read file data from the supplied stream: ${message}`, {
+              cause: err,
+            }),
+          );
+        }
       } else {
         reject(Error('No data in supplied file'));
       }

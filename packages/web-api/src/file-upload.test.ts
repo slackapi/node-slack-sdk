@@ -411,6 +411,29 @@ describe('file-upload', () => {
         return true;
       });
     });
+    it('reads file data from a stream with string encoding', async () => {
+      const readable = Readable.from(['hello ', 'world'], { encoding: 'utf8' });
+      const res = await getFileDataAsStream(readable);
+      assert.ok(Buffer.isBuffer(res));
+      assert.strictEqual(res.toString('utf8'), 'hello world');
+    });
+    it('preserves non-ASCII bytes from a latin1-encoded stream', async () => {
+      const pngHeader = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+      const readable = Readable.from([pngHeader]);
+      readable.setEncoding('latin1');
+      const res = await getFileDataAsStream(readable);
+      assert.ok(Buffer.isBuffer(res));
+      assert.deepStrictEqual(res, pngHeader);
+    });
+    it('rejects if an objectMode stream emits non-buffer, non-string chunks', async () => {
+      const readable = Readable.from([{ notABuffer: true }], { objectMode: true });
+      await assert.rejects(getFileDataAsStream(readable), (err: unknown) => {
+        assert.ok(err instanceof WebAPIFileUploadReadFileDataError);
+        assert.strictEqual(err.code, ErrorCode.FileUploadReadFileDataError);
+        assert.ok(err.cause instanceof TypeError);
+        return true;
+      });
+    });
     it('ensures complete file is uploaded', async () => {
       try {
         // create a large file
