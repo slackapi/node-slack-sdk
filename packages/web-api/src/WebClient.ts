@@ -363,9 +363,7 @@ export class WebClient extends Methods {
   ): Promise<A> | AsyncIterable<WebAPICallResult> {
     const pageSize = (() => {
       if (options !== undefined && typeof options.limit === 'number') {
-        const { limit } = options;
-        options.limit = undefined;
-        return limit;
+        return options.limit;
       }
       return defaultPageSize;
     })();
@@ -384,7 +382,7 @@ export class WebClient extends Methods {
       // NOTE: test for the situation where you're resuming a pagination using and existing cursor
 
       while (result === undefined || paginationOptions !== undefined) {
-        result = await this.apiCall(method, Object.assign(options !== undefined ? options : {}, paginationOptions));
+        result = await this.apiCall(method, Object.assign({}, options, paginationOptions));
         yield result;
         paginationOptions = paginationOptionsForNextPage(result, pageSize);
       }
