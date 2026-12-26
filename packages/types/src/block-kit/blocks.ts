@@ -232,20 +232,20 @@ export interface CardBlock extends Block {
    */
   icon?: ImageElement;
   /**
-   * @description The title of the card in the form of a {@link MrkdwnElement}.
+   * @description The title of the card, as a {@link TextObject} using `plain_text` or `mrkdwn` formatting.
    * Maximum length for the text in this field is 150 characters.
    */
-  title?: MrkdwnElement;
+  title?: TextObject;
   /**
-   * @description The subtitle of the card in the form of a {@link MrkdwnElement}.
+   * @description The subtitle of the card, as a {@link TextObject} using `plain_text` or `mrkdwn` formatting.
    * Maximum length for the text in this field is 150 characters.
    */
-  subtitle?: MrkdwnElement;
+  subtitle?: TextObject;
   /**
-   * @description The body text of the card in the form of a {@link MrkdwnElement}.
+   * @description The body text of the card, as a {@link TextObject} using `plain_text` or `mrkdwn` formatting.
    * Maximum length for the text in this field is 200 characters.
    */
-  body?: MrkdwnElement;
+  body?: TextObject;
   /**
    * @description An array of {@link Button} elements displayed at the bottom of the card.
    */
