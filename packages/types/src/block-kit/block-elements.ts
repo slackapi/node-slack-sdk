@@ -300,11 +300,7 @@ export type Select = UsersSelect | StaticSelect | ConversationsSelect | Channels
  * @see {@link https://docs.slack.dev/interactivity/handling-user-interaction This is an interactive component - see our guide to enabling interactivity}.
  */
 export type MultiSelect =
-  | MultiUsersSelect
-  | MultiStaticSelect
-  | MultiConversationsSelect
-  | MultiChannelsSelect
-  | MultiExternalSelect;
+  MultiUsersSelect | MultiStaticSelect | MultiConversationsSelect | MultiChannelsSelect | MultiExternalSelect;
 
 /**
  * @description This select menu will populate its options with a list of Slack users visible to the current user in the

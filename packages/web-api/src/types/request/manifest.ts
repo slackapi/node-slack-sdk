@@ -561,9 +561,7 @@ interface ManifestParameters {
 }
 
 export type ManifestParameterProperty =
-  | CommonManifestParameterProperty
-  | StringManifestParameterProperty
-  | NumberManifestParameterProperty;
+  CommonManifestParameterProperty | StringManifestParameterProperty | NumberManifestParameterProperty;
 
 interface CommonManifestParameterProperty {
   /** @description The type of the property. */
