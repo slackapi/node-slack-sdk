@@ -877,8 +877,7 @@ export interface QuestionBlockAnswer {
    */
   question: string;
   /**
-   * @description The user's answer: the chosen option's `label`, the chosen labels joined with a comma and a space, or
-   * `Other:` followed by the user's text. A skipped question has an empty string.
+   * @description The user's answer to the question.
    */
   answer: string;
   /**
@@ -924,7 +923,7 @@ export interface QuestionBlock extends Block {
    * @description Section blocks with each question and its options, or its answer once submitted. Ignored; Slack
    * regenerates it on every post or update.
    */
-  fallback?: KnownBlock[];
+  fallback?: SectionBlock[];
 }
 
 /**

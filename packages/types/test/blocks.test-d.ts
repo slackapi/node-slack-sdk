@@ -518,6 +518,17 @@ expectError<QuestionBlockQuestion>({
 }); // question missing required options
 expectError<QuestionBlockOption>({ description: 'Deploy to staging for the QA team to review.' }); // option missing required label
 expectError<QuestionBlockAnswer>({ question: 'Which environment should I deploy the web app to?' }); // answer missing required answer
+expectError<QuestionBlock>({
+  type: 'question',
+  questions: [
+    {
+      question: 'Which environment should I deploy the web app to?',
+      header: 'Environment',
+      options: [{ label: 'Staging' }, { label: 'Production' }],
+    },
+  ],
+  fallback: [{ type: 'divider' }],
+}); // fallback that isn't section blocks
 // -- happy path
 expectAssignable<QuestionBlock>({
   type: 'question',
