@@ -19,11 +19,7 @@ export enum ErrorCode {
 }
 
 export type SMCallError =
-  | SMPlatformError
-  | SMWebsocketError
-  | SMNoReplyReceivedError
-  | SMSendWhileDisconnectedError
-  | SMSendWhileNotReadyError;
+  SMPlatformError | SMWebsocketError | SMNoReplyReceivedError | SMSendWhileDisconnectedError | SMSendWhileNotReadyError;
 
 /**
  * The shape of a Slack platform error event that backs an {@link SMPlatformError}.

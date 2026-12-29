@@ -530,10 +530,7 @@ interface DataVisualizationLineChart {
  * @description The chart-specific payload of a {@link DataVisualizationBlock}: a pie, bar, area, or line chart.
  */
 export type DataVisualizationChart =
-  | DataVisualizationPieChart
-  | DataVisualizationBarChart
-  | DataVisualizationAreaChart
-  | DataVisualizationLineChart;
+  DataVisualizationPieChart | DataVisualizationBarChart | DataVisualizationAreaChart | DataVisualizationLineChart;
 
 /**
  * @description Displays a chart visualizing a dataset, such as a pie, bar, area, or line chart.
