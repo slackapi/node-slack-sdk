@@ -36,6 +36,6 @@
     "tsx": "^4.23.16",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   }
 }
