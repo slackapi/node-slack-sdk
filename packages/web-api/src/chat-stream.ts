@@ -14,6 +14,10 @@ export interface ChatStreamerOptions {
 
 export class ChatStreamer {
   private buffer = '';
+  /** Text of a failed request. It is sent again with the next request. */
+  private unsentText = '';
+  /** Settles when all requests made so far are done. Requests are sent one at a time, in the order of the calls. */
+  private pendingRequests: Promise<unknown> = Promise.resolve();
   private client: WebClient;
   private logger: Logger;
   private options: Required<ChatStreamerOptions>;
@@ -97,7 +101,7 @@ export class ChatStreamer {
     if (markdown_text) {
       this.buffer += markdown_text;
     }
-    if (this.buffer.length >= this.options.buffer_size || chunks) {
+    if (this.unsentText.length + this.buffer.length >= this.options.buffer_size || chunks) {
       return await this.flushBuffer({ chunks, ...opts });
     }
     const details = {
@@ -141,72 +145,89 @@ export class ChatStreamer {
     if (markdown_text) {
       this.buffer += markdown_text;
     }
-    if (!this.streamTs) {
-      const response = await this.client.chat.startStream({
-        ...this.streamArgs,
-        token: this.token,
-      });
-      if (!response.ts) {
-        throw new Error('failed to stop stream: stream not started');
+    const token = this.token;
+    return await this.sendBuffer('stop', chunks, async (chunksToFlush) => {
+      if (!this.streamTs) {
+        const response = await this.client.chat.startStream({
+          ...this.streamArgs,
+          token,
+        });
+        if (!response.ts) {
+          throw new Error('failed to stop stream: stream not started');
+        }
+        this.streamTs = response.ts;
+        this.state = 'in_progress';
       }
-      this.streamTs = response.ts;
-      this.state = 'in_progress';
-    }
-    const chunksToFlush: AnyChunk[] = [];
-    if (this.buffer.length > 0) {
-      chunksToFlush.push({
-        type: 'markdown_text',
-        text: this.buffer,
+      const response = await this.client.chat.stopStream({
+        token,
+        channel: this.streamArgs.channel,
+        ts: this.streamTs,
+        chunks: chunksToFlush,
+        ...opts,
       });
-    }
-    if (chunks) {
-      chunksToFlush.push(...chunks);
-    }
-    const response = await this.client.chat.stopStream({
-      token: this.token,
-      channel: this.streamArgs.channel,
-      ts: this.streamTs,
-      chunks: chunksToFlush,
-      ...opts,
+      this.state = 'completed';
+      return response;
     });
-    this.state = 'completed';
-    return response;
   }
 
   private async flushBuffer(
     args: Omit<ChatStartStreamArguments | ChatAppendStreamArguments, 'channel' | 'ts'>,
   ): Promise<ChatStartStreamResponse | ChatAppendStreamResponse> {
     const { chunks, ...opts } = args ?? {};
-    const chunksToFlush: AnyChunk[] = [];
-    if (this.buffer.length > 0) {
-      chunksToFlush.push({
-        type: 'markdown_text',
-        text: this.buffer,
-      });
-    }
-    if (chunks) {
-      chunksToFlush.push(...chunks);
-    }
-    if (!this.streamTs) {
-      const response = await this.client.chat.startStream({
-        ...this.streamArgs,
-        token: this.token,
+    const token = this.token;
+    return await this.sendBuffer('append', chunks, async (chunksToFlush) => {
+      if (!this.streamTs) {
+        const response = await this.client.chat.startStream({
+          ...this.streamArgs,
+          token,
+          chunks: chunksToFlush,
+          ...opts,
+        });
+        this.streamTs = response.ts;
+        this.state = 'in_progress';
+        return response;
+      }
+      return await this.client.chat.appendStream({
+        token,
+        channel: this.streamArgs.channel,
+        ts: this.streamTs,
         chunks: chunksToFlush,
         ...opts,
       });
-      this.buffer = '';
-      this.streamTs = response.ts;
-      this.state = 'in_progress';
-      return response;
-    }
-    const response = await this.client.chat.appendStream({
-      token: this.token,
-      channel: this.streamArgs.channel,
-      ts: this.streamTs,
-      chunks: chunksToFlush,
-      ...opts,
     });
+  }
+
+  /**
+   * Takes the text out of the buffer and sends it, followed by the chunks, after all earlier requests are done.
+   */
+  private sendBuffer<T>(
+    action: 'append' | 'stop',
+    chunks: AnyChunk[] | undefined,
+    send: (chunksToFlush: AnyChunk[]) => Promise<T>,
+  ): Promise<T> {
+    const bufferedText = this.buffer;
     this.buffer = '';
-    return response;
+    const request = this.pendingRequests.then(async () => {
+      const text = this.unsentText + bufferedText;
+      this.unsentText = '';
+      if (this.state === 'completed') {
+        throw new Error(`failed to ${action} stream: stream state is ${this.state}`);
+      }
+      const chunksToFlush: AnyChunk[] = [];
+      if (text.length > 0) {
+        chunksToFlush.push({ type: 'markdown_text', text });
+      }
+      if (chunks) {
+        chunksToFlush.push(...chunks);
+      }
+      try {
+        return await send(chunksToFlush);
+      } catch (error) {
+        this.unsentText = text;
+        throw error;
+      }
+    });
+    this.pendingRequests = request.catch(() => {});
+    return request;
   }
 }
