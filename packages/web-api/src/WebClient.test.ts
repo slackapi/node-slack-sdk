@@ -750,6 +750,36 @@ describe('WebClient', () => {
       }
     });
 
+    for (const { name, error, expected } of [
+      {
+        name: 'the code of the cause',
+        error: new TypeError('fetch failed', { cause: Object.assign(new Error(''), { code: 'ECONNREFUSED' }) }),
+        expected: 'http request failed: fetch failed (ECONNREFUSED)',
+      },
+      {
+        name: 'the message of a cause without a code',
+        error: new TypeError('fetch failed', { cause: new Error('bad port') }),
+        expected: 'http request failed: fetch failed (bad port)',
+      },
+      {
+        name: 'only the message of an error without a cause',
+        error: new Error('something broke'),
+        expected: 'http request failed: something broke',
+      },
+    ]) {
+      it(`should log ${name} when the API request fails`, async () => {
+        const client = new WebClient(token, {
+          logger,
+          retryConfig: { retries: 0 },
+          fetch: async () => {
+            throw error;
+          },
+        });
+        await assert.rejects(client.apiCall('method'), WebAPIRequestError);
+        sinon.assert.calledOnceWithExactly(logger.warn as sinon.SinonSpy, expected);
+      });
+    }
+
     it('should set error.body to the raw string when HTTP error response is not valid JSON', async () => {
       const htmlBody = '<html><body><h1>502 Bad Gateway</h1></body></html>';
       const scope = nock('https://slack.com').post(/api/).reply(502, htmlBody);
