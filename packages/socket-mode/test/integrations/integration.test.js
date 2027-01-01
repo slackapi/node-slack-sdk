@@ -38,7 +38,7 @@ describe('Integration tests with a WebSocket server', { timeout: 30000 }, () => 
         assert.fail(err);
       });
       // Send `Event.ServerHello`
-      ws.send(JSON.stringify({ type: 'hello' }));
+      ws.send(JSON.stringify({ type: 'hello', num_connections: 1 }));
       exposed_ws_connection = ws;
     });
   });
@@ -73,6 +73,15 @@ describe('Integration tests with a WebSocket server', { timeout: 30000 }, () => 
       const result = await client.start();
       assert.equal(result.ok, true);
       assert.equal(result.url, `ws://localhost:${WSS_PORT}/`);
+      await client.disconnect();
+    });
+    it('emits `hello` with the handshake payload before `start()` resolves', async () => {
+      let hello = null;
+      client.on('hello', (message) => {
+        hello = message;
+      });
+      await client.start();
+      assert.deepEqual(hello, { type: 'hello', num_connections: 1 });
       await client.disconnect();
     });
     it('can call `disconnect()` even if already disconnected without issue', async () => {
@@ -177,6 +186,28 @@ describe('Integration tests with a WebSocket server', { timeout: 30000 }, () => 
 
       assert.strictEqual(connections, 1);
       assert.strictEqual(wss.clients.size, 1);
+      await client.disconnect();
+    });
+    it('emits `hello` before `connected` for the replacement connection', async () => {
+      await client.start();
+      const old = exposed_ws_connection;
+      wss.removeAllListeners('connection');
+      wss.on('connection', (ws) => {
+        ws.send(JSON.stringify({ type: 'hello', num_connections: 2 }));
+      });
+      const observed = [];
+      client.on('hello', (message) => observed.push(['hello', message]));
+      const connected = new Promise((resolve) =>
+        client.once('connected', () => {
+          observed.push(['connected']);
+          resolve();
+        }),
+      );
+
+      old.send(JSON.stringify({ type: 'disconnect', reason: 'refresh_requested' }));
+      await connected;
+
+      assert.deepStrictEqual(observed, [['hello', { type: 'hello', num_connections: 2 }], ['connected']]);
       await client.disconnect();
     });
     it('receives and acknowledges an envelope sent on the old connection after the new one says hello', async () => {
