@@ -684,7 +684,11 @@ export class WebClient extends Methods {
             throw error;
           }
           const message = error instanceof Error ? error.message : String(error);
-          this.logger.warn('http request failed', message);
+          // fetch reports most network errors as "fetch failed" and keeps the reason in `cause`. The code comes first
+          // because the message is empty when every address of a host refuses the connection.
+          const cause = error instanceof Error ? (error.cause as NodeJS.ErrnoException | undefined) : undefined;
+          const reason = cause?.code || cause?.message;
+          this.logger.warn(`http request failed: ${message}${reason ? ` (${reason})` : ''}`);
           throw new WebAPIRequestError(error instanceof Error ? error : new Error(String(error)));
         }
       });
