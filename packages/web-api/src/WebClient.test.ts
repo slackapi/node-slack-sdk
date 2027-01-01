@@ -1909,6 +1909,52 @@ describe('WebClient', () => {
       });
       scope.done();
     });
+
+    it('sends all text once and in order when append is called before earlier calls are done', async () => {
+      const text = (value: string) => JSON.stringify([{ type: 'markdown_text', text: value }]);
+      const args = { channel: 'C0123456789', ts: '123.123' };
+      const scope = nock('https://slack.com')
+        .post('/api/chat.startStream', { channel: 'C0123456789', thread_ts: '123.000', chunks: text('one, ') })
+        .delay(20)
+        .reply(200, { ok: true, ts: '123.123' })
+        .post('/api/chat.appendStream', { ...args, chunks: text('2, three, ') })
+        .delay(20)
+        .reply(200, { ok: true })
+        .post('/api/chat.appendStream', { ...args, chunks: text('four, ') })
+        .reply(200, { ok: true })
+        .post('/api/chat.stopStream', { ...args, chunks: text('5') })
+        .reply(200, { ok: true });
+      const streamer = new WebClient(token, { retryConfig: { retries: 0 } }).chatStream({
+        buffer_size: 5,
+        channel: 'C0123456789',
+        thread_ts: '123.000',
+      });
+      await Promise.all([
+        ...['one, ', '2, ', 'three, ', 'four, ', '5'].map((markdown_text) => streamer.append({ markdown_text })),
+        streamer.stop(),
+      ]);
+      scope.done();
+    });
+
+    it('sends the text of a failed append again with the next one', async () => {
+      const scope = nock('https://slack.com')
+        .post('/api/chat.startStream')
+        .reply(200, { ok: false, error: 'internal_error' })
+        .post('/api/chat.startStream', {
+          channel: 'C0123456789',
+          thread_ts: '123.000',
+          chunks: JSON.stringify([{ type: 'markdown_text', text: 'hello world' }]),
+        })
+        .reply(200, { ok: true, ts: '123.123' });
+      const streamer = new WebClient(token, { retryConfig: { retries: 0 } }).chatStream({
+        buffer_size: 5,
+        channel: 'C0123456789',
+        thread_ts: '123.000',
+      });
+      await assert.rejects(streamer.append({ markdown_text: 'hello' }), /internal_error/);
+      await streamer.append({ markdown_text: ' world' });
+      scope.done();
+    });
   });
 
   describe('filesUploadV2', () => {
