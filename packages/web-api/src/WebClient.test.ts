@@ -1087,6 +1087,43 @@ describe('WebClient', () => {
 
         scope.done();
       });
+      it('should not mutate the caller options object', async () => {
+        const scope = nock('https://slack.com')
+          .post(/api/, (body) => {
+            return body.limit === '4' && body.types === 'public_channel' && body.cursor === undefined;
+          })
+          .reply(200, { ok: true, response_metadata: { next_cursor: 'CURSOR' } })
+          .post(/api/, (body) => {
+            return body.limit === '4' && body.types === 'public_channel' && body.cursor === 'CURSOR';
+          })
+          .reply(200, { ok: true });
+
+        const options = { limit: 4, types: 'public_channel' };
+        const iterator = client.paginate(method, options);
+
+        // options should not be mutated synchronously (e.g. setting options.limit = undefined)
+        assert.deepStrictEqual(options, { limit: 4, types: 'public_channel' });
+
+        // @ts-expect-error TODO: the types do not line up here
+        const { value: firstPage, done: firstDone } = await iterator.next();
+        assert.ok(firstPage);
+        assert.strictEqual(firstDone, false);
+        assert.deepStrictEqual(options, { limit: 4, types: 'public_channel' });
+
+        // @ts-expect-error TODO: the types do not line up here
+        const { value: secondPage, done: secondDone } = await iterator.next();
+        assert.ok(secondPage);
+        assert.strictEqual(secondDone, false);
+        assert.deepStrictEqual(options, { limit: 4, types: 'public_channel' });
+
+        // @ts-expect-error TODO: the types do not line up here
+        const { value: thirdPage, done: thirdDone } = await iterator.next();
+        assert.ok(!thirdPage);
+        assert.strictEqual(thirdDone, true);
+        assert.deepStrictEqual(options, { limit: 4, types: 'public_channel' });
+
+        scope.done();
+      });
     });
 
     describe('when given shouldStop predicate', () => {
