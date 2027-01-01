@@ -21,7 +21,6 @@ import type {
 // CardBlock
 // -- sad path
 expectError<CardBlock>({}); // missing type
-expectError<CardBlock>({ type: 'card', title: { type: 'plain_text', text: 'wrong type' } }); // title must be mrkdwn
 expectError<CardBlock>({ type: 'card', slack_icon: { type: 'icon', name: 'unknown' } }); // unknown icon name
 // -- happy path
 expectAssignable<CardBlock>({
@@ -42,6 +41,19 @@ expectAssignable<CardBlock>({
   hero_image: { type: 'image', image_url: 'https://example.com/hero.png', alt_text: 'hero' },
   body: { type: 'mrkdwn', text: 'Please enjoy each card equally.' },
   actions: [{ type: 'button', text: { type: 'plain_text', text: 'Click' }, action_id: 'btn' }],
+});
+expectAssignable<CardBlock>({
+  type: 'card',
+  title: { type: 'plain_text', text: 'Lumon Industries' },
+  subtitle: { type: 'plain_text', text: 'Committed to work-life balance' },
+  body: { type: 'plain_text', text: 'Please enjoy each card equally.' },
+});
+expectAssignable<CardBlock>({
+  type: 'card',
+  slack_icon: { type: 'icon', name: 'calendar' },
+  title: { type: 'mrkdwn', text: '*Waffle party*' },
+  subtitle: { type: 'plain_text', text: 'Break room' },
+  body: { type: 'mrkdwn', text: 'Please enjoy each waffle equally.' },
 });
 expectAssignable<CardBlock>({
   type: 'card',
