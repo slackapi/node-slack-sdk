@@ -643,6 +643,7 @@ describe('InstallProvider', async () => {
       end: () => {
         sent = true;
       },
+      getHeader: () => undefined,
       setHeader: () => {},
     };
     beforeEach(() => {
@@ -1179,6 +1180,44 @@ describe('InstallProvider', async () => {
       await installer.handleCallback(req, res, successExpectedCallbackOptions);
       assert.strictEqual(sent, true);
       assert.strictEqual(fakeStateStore.verifyStateParam.mock.calls[0].arguments[1], fakeState);
+    });
+    it('should keep the cookies that are already set when deleting the state cookie', async () => {
+      const installer = new InstallProvider({
+        clientId,
+        clientSecret,
+        stateSecret,
+        installationStore,
+        stateStore: fakeStateStore,
+        logger: noopLogger,
+        clientOptions: webClientOptions,
+      });
+      const stateDeletionCookie =
+        'slack-app-oauth-state=deleted; Secure; HttpOnly; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      const req = {
+        headers: { host: 'example.com', cookie: 'slack-app-oauth-state=fakeState' },
+        url: 'http://example.com?state=fakeState&code=fakeCode',
+      };
+      const testCases: [string | string[] | undefined, string | string[]][] = [
+        [undefined, stateDeletionCookie],
+        ['session=abc', ['session=abc', stateDeletionCookie]],
+        [
+          ['session=abc', 'theme=dark'],
+          ['session=abc', 'theme=dark', stateDeletionCookie],
+        ],
+      ];
+      for (const [existingCookies, expectedCookies] of testCases) {
+        const headers: Record<string, string | string[] | undefined> = { 'Set-Cookie': existingCookies };
+        const res = {
+          getHeader: (name: string) => headers[name],
+          setHeader: (name: string, value: string | string[]) => {
+            headers[name] = value;
+          },
+          end: () => {},
+        };
+        // @ts-expect-error req is not an instance of IncomingMessage, TODO: type or stub IncomingMessage for req properly
+        await installer.handleCallback(req, res, successExpectedCallbackOptions);
+        assert.deepStrictEqual(headers['Set-Cookie'], expectedCookies);
+      }
     });
   });
 });

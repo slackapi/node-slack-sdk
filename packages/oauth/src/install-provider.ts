@@ -357,24 +357,7 @@ export class InstallProvider {
       if (this.stateVerification) {
         if (this.stateStore) {
           state = await this.stateStore.generateStateParam(_installOptions, new Date());
-          const stateCookie: string = this.buildSetCookieHeaderForNewState(state);
-          if (res.getHeader('Set-Cookie')) {
-            // If the cookies already exist
-            const existingCookies = res.getHeader('Set-Cookie') || [];
-            const allCookies: string[] = [];
-            if (Array.isArray(existingCookies)) {
-              allCookies.push(...existingCookies);
-            } else if (typeof existingCookies === 'string') {
-              allCookies.push(existingCookies);
-            } else {
-              allCookies.push(existingCookies.toString());
-            }
-            // Append the state cookie
-            allCookies.push(stateCookie);
-            res.setHeader('Set-Cookie', allCookies);
-          } else {
-            res.setHeader('Set-Cookie', stateCookie);
-          }
+          this.appendSetCookieHeader(res, this.buildSetCookieHeaderForNewState(state));
         } else if (this.stateStore === undefined) {
           throw new GenerateInstallUrlError('StateStore is not properly configured');
         }
@@ -537,7 +520,7 @@ export class InstallProvider {
           }
         } finally {
           // Delete the state value in cookies in any case
-          res.setHeader('Set-Cookie', this.buildSetCookieHeaderForStateDeletion());
+          this.appendSetCookieHeader(res, this.buildSetCookieHeaderForStateDeletion());
         }
       }
       if (!installOptions) {
@@ -757,6 +740,23 @@ export class InstallProvider {
   private buildSetCookieHeaderForStateDeletion(): string {
     const name = this.stateCookieName;
     return `${name}=deleted; Secure; HttpOnly; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+  }
+
+  private appendSetCookieHeader(res: ServerResponse, cookie: string): void {
+    const existingCookies = res.getHeader('Set-Cookie');
+    if (existingCookies) {
+      // If the cookies already exist
+      const allCookies: string[] = [];
+      if (Array.isArray(existingCookies)) {
+        allCookies.push(...existingCookies);
+      } else {
+        allCookies.push(existingCookies.toString());
+      }
+      allCookies.push(cookie);
+      res.setHeader('Set-Cookie', allCookies);
+    } else {
+      res.setHeader('Set-Cookie', cookie);
+    }
   }
 }
 
