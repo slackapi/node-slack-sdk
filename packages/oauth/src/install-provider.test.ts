@@ -422,6 +422,30 @@ describe('InstallProvider', async () => {
         'slack-app-oauth-state=fakeState; Secure; HttpOnly; Path=/; Max-Age=600',
       );
     });
+
+    it('should pass the resolved installOptions to InstallPathOptions.beforeRedirection()', async () => {
+      const installer = new InstallProvider({
+        clientId,
+        clientSecret,
+        installUrlOptions,
+        stateStore: createFakeStateStore(),
+        logger: noopLogger,
+      });
+      const req = {};
+      const res = {
+        end: () => {},
+      };
+      const beforeRedirection = mock.fn<NonNullable<InstallPathOptions['beforeRedirection']>>(async () => false);
+
+      // @ts-expect-error req is not an instance of IncomingMessage, TODO: type or stub IncomingMessage for req properly
+      await installer.handleInstallPath(req, res, { beforeRedirection });
+      assert.strictEqual(beforeRedirection.mock.calls[0].arguments[2], installUrlOptions);
+
+      const installOptions = { scopes: ['chat:write'] };
+      // @ts-expect-error req is not an instance of IncomingMessage, TODO: type or stub IncomingMessage for req properly
+      await installer.handleInstallPath(req, res, { beforeRedirection }, installOptions);
+      assert.strictEqual(beforeRedirection.mock.calls[1].arguments[2], installOptions);
+    });
   });
 
   describe('installer.generateInstallUrl', async () => {
