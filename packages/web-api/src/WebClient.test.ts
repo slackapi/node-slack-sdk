@@ -1338,6 +1338,26 @@ describe('WebClient', () => {
       }
       scope.done();
     });
+    it('does not retry a request whose JSON response is not an object', async () => {
+      for (const body of [JSON.stringify('invalid SDK data'), 'null']) {
+        let attempts = 0;
+        const client = new WebClient(token, {
+          fetch: async () => {
+            attempts += 1;
+            return new Response(body, { status: 200, headers: { 'content-type': 'application/json' } });
+          },
+          retryConfig: rapidRetryPolicy,
+        });
+        try {
+          await client.apiCall('method');
+          assert.fail('expected error to be thrown');
+        } catch (error) {
+          assert.ok(error instanceof TypeError);
+          assert.ok(!(error instanceof WebAPIRequestError));
+          assert.strictEqual(attempts, 1);
+        }
+      }
+    });
     it('should produce a WebAPIRequestError with original when the response body is interrupted', async () => {
       const client = new WebClient(token, {
         fetch: async () => responseInterruptedMidBody(),

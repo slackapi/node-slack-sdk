@@ -42,6 +42,8 @@ const defaultFilename = 'Untitled';
 const defaultPageSize = 200;
 const noopPageReducer: PageReducer = () => undefined;
 
+type ResponseBody = { type: 'gzip'; buffer: Buffer } | { type: 'text'; text: string };
+
 /*
  * Exported types
  */
@@ -279,15 +281,18 @@ export class WebClient extends Methods {
     if (options.token) headers.Authorization = `Bearer ${options.token}`;
 
     const url = this.deriveRequestUrl(method);
-    const { response, result } = await this.makeRequest(
+    const { response, body } = await this.makeRequest(
       url,
       {
         team_id: this.teamId,
         ...options,
       },
       headers,
-      async (response) => ({ response, result: await this.buildResult(response) }),
+      async (response) => ({ response, body: await this.readResponseBody(response) }),
     );
+    // Process the fully received response outside the retry loop so parsing or
+    // metadata errors are not retried or misclassified as transport failures.
+    const result = await this.buildResult(response, body);
     this.logger.debug(`http request result: ${JSON.stringify(redact(result))}`);
 
     // log warnings in response metadata
@@ -774,23 +779,32 @@ export class WebClient extends Methods {
   }
 
   /**
+   * Reads the response body inside the retry loop so interrupted body reads are retried as transport failures.
+   * @param response - an http response
+   */
+  private async readResponseBody(response: FetchResponse): Promise<ResponseBody> {
+    const contentType = response.headers.get('content-type');
+    if (contentType === 'application/gzip') {
+      return { type: 'gzip', buffer: Buffer.from(await response.arrayBuffer()) };
+    }
+    return { type: 'text', text: await response.text() };
+  }
+
+  /**
    * Processes an HTTP response into a WebAPICallResult by performing JSON parsing on the body and merging relevant
    * HTTP headers into the object.
    * @param response - an http response
+   * @param body - the already read response body
    */
-  private async buildResult(response: FetchResponse): Promise<WebAPICallResult> {
-    const contentType = response.headers.get('content-type');
-    const isGzipResponse = contentType === 'application/gzip';
-
+  private async buildResult(response: FetchResponse, body: ResponseBody): Promise<WebAPICallResult> {
     // biome-ignore lint/suspicious/noExplicitAny: HTTP response data can be anything
     let data: any;
 
     // admin.analytics.getFile returns a gzip binary response that can be unzipped
-    if (isGzipResponse) {
-      const buffer = Buffer.from(await response.arrayBuffer());
+    if (body.type === 'gzip') {
       try {
         const unzippedData = await new Promise((resolve, reject) => {
-          zlib.unzip(buffer, (err, buf) => {
+          zlib.unzip(body.buffer, (err, buf) => {
             if (err) {
               return reject(err);
             }
@@ -812,12 +826,11 @@ export class WebClient extends Methods {
         data = { ok: false, error: err };
       }
     } else {
-      const text = await response.text();
       try {
-        data = JSON.parse(text);
+        data = JSON.parse(body.text);
       } catch (_) {
         // failed to parse the response body as JSON
-        data = { ok: false, error: text };
+        data = { ok: false, error: body.text };
       }
     }
 
