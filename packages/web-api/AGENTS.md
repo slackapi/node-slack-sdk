@@ -13,7 +13,7 @@ The core Slack Web API client. Wraps every Slack API method with typed request a
 - **Axios** for HTTP requests
 - **p-queue** for request concurrency control
 - **p-retry** for automatic retries with backoff
-- **ChatStreamer** (`src/ChatStreamer.ts`) for streaming support via `chatStream()`
+- **ChatStreamer** (`src/chat-stream.ts`) for streaming support via `chatStream()`
 - Built-in cursor pagination via `paginate()`
 - Rate limiting with emitted events
 
