@@ -6,6 +6,6 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "quicktype": "^26.0.0"
+    "quicktype": "^26.1.1"
   }
 }
