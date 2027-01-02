@@ -119,6 +119,25 @@ describe('Integration tests with a WebSocket server', { timeout: 30000 }, () => 
       await client.disconnect();
     });
   });
+  describe('restarting before disconnect() settles', () => {
+    it('resolves disconnect() when start() runs before the old connection closes', async () => {
+      client = new SocketModeClient({
+        appToken: 'whatever',
+        logLevel: LogLevel.ERROR,
+        clientOptions: {
+          slackApiUrl: `http://localhost:${HTTP_PORT}/`,
+        },
+      });
+      await client.start();
+
+      const disconnecting = client.disconnect();
+      await client.start();
+      const settled = await Promise.race([disconnecting.then(() => true), sleep(1500).then(() => false)]);
+
+      assert.strictEqual(settled, true);
+      await client.disconnect();
+    });
+  });
   describe('overlapping refreshes (issue #2767)', () => {
     beforeEach(() => {
       client = new SocketModeClient({
