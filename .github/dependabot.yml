@@ -311,6 +311,9 @@ updates:
       - dependency-name: "nock"
         versions:
           - "15.x"
+      # Avoid pure ESM p-queue (v7+) / p-retry (v5+) to prevent CJS require() breakage on Node >= 20 (see #2711).
+      - dependency-name: "p-queue"
+      - dependency-name: "p-retry"
       - dependency-name: "@types/node"
         versions:
           - "21.x"
