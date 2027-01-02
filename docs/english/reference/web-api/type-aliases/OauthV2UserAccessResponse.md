@@ -22,6 +22,12 @@ access_token?: string;
 app_id?: string;
 ```
 
+### enterprise?
+
+```ts
+enterprise?: Enterprise;
+```
+
 ### error?
 
 ```ts
@@ -73,7 +79,7 @@ scope?: string;
 ### team?
 
 ```ts
-team?: Team;
+team?: Enterprise;
 ```
 
 ### token\_type?

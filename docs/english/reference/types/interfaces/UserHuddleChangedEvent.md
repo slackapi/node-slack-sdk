@@ -2,7 +2,7 @@
 
 # Interface: UserHuddleChangedEvent
 
-Defined in: [events/user.ts:109](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L109)
+Defined in: [events/user.ts:116](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L116)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [events/user.ts:109](https://github.com/slackapi/node-slack-sdk/blob
 cache_ts: number;
 ```
 
-Defined in: [events/user.ts:188](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L188)
+Defined in: [events/user.ts:195](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L195)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [events/user.ts:188](https://github.com/slackapi/node-slack-sdk/blob
 event_ts: string;
 ```
 
-Defined in: [events/user.ts:189](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L189)
+Defined in: [events/user.ts:196](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L196)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [events/user.ts:189](https://github.com/slackapi/node-slack-sdk/blob
 type: "user_huddle_changed";
 ```
 
-Defined in: [events/user.ts:110](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L110)
+Defined in: [events/user.ts:117](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L117)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [events/user.ts:110](https://github.com/slackapi/node-slack-sdk/blob
 user: object;
 ```
 
-Defined in: [events/user.ts:111](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L111)
+Defined in: [events/user.ts:118](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L118)
 
 #### color
 

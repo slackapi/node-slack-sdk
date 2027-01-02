@@ -2,7 +2,7 @@
 
 # Interface: UserProfileChangedEvent
 
-Defined in: [events/user.ts:192](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L192)
+Defined in: [events/user.ts:199](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L199)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [events/user.ts:192](https://github.com/slackapi/node-slack-sdk/blob
 cache_ts: number;
 ```
 
-Defined in: [events/user.ts:270](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L270)
+Defined in: [events/user.ts:277](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L277)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [events/user.ts:270](https://github.com/slackapi/node-slack-sdk/blob
 event_ts: string;
 ```
 
-Defined in: [events/user.ts:271](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L271)
+Defined in: [events/user.ts:278](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L278)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [events/user.ts:271](https://github.com/slackapi/node-slack-sdk/blob
 type: "user_profile_changed";
 ```
 
-Defined in: [events/user.ts:193](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L193)
+Defined in: [events/user.ts:200](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L200)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [events/user.ts:193](https://github.com/slackapi/node-slack-sdk/blob
 user: object;
 ```
 
-Defined in: [events/user.ts:194](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L194)
+Defined in: [events/user.ts:201](https://github.com/slackapi/node-slack-sdk/blob/main/packages/types/src/events/user.ts#L201)
 
 #### color
 

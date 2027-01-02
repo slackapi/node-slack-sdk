@@ -1,5 +1,17 @@
 # @slack/types
 
+## 3.7.0
+
+### Minor Changes
+
+- 9825082: feat(types): add the [`entity_comments_requested`](https://docs.slack.dev/reference/events/entity_comments_requested) event interface
+- a16d949: feat(types): add the [`managed_app_deleted`](https://docs.slack.dev/reference/events/managed_app_deleted) event interface
+- 9e9a996: feat(types): add the [`user_guest_status_changed`](https://docs.slack.dev/reference/events/user_guest_status_changed) event interface
+
+### Patch Changes
+
+- da2bb80: fix(types): export the [`entity_details_requested`](https://docs.slack.dev/reference/events/entity_details_requested) event interface
+
 ## 3.6.0
 
 ### Minor Changes

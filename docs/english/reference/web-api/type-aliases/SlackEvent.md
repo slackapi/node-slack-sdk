@@ -32,6 +32,7 @@ type SlackEvent =
   | DNDUpdatedUserEvent
   | EmailDomainChangedEvent
   | EmojiChangedEvent
+  | EntityCommentsRequestedEvent
   | EntityDetailsRequestedEvent
   | FileChangeEvent
   | FileCommentDeletedEvent
@@ -57,6 +58,7 @@ type SlackEvent =
   | IMOpenEvent
   | InviteRequestedEvent
   | LinkSharedEvent
+  | ManagedAppDeletedEvent
   | MemberJoinedChannelEvent
   | MemberLeftChannelEvent
   | AllMessageEvents
@@ -86,6 +88,7 @@ type SlackEvent =
   | UserChangeEvent
   | UserConnectionEvent
   | UserConnectionStatusRequestedEvent
+  | UserGuestStatusChangedEvent
   | UserHuddleChangedEvent
   | UserProfileChangedEvent
   | UserStatusChangedEvent
@@ -96,7 +99,7 @@ type SlackEvent =
   | WorkflowStepExecuteEvent;
 ```
 
-Defined in: packages/types/dist/events/index.d.ts:61
+Defined in: packages/types/dist/events/index.d.ts:64
 
 All known event types in Slack's Events API
 Please refer to https://docs.slack.dev/reference/events for more details
